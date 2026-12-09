@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "cerebro",
+	"version": "${version}",
+	"name": "Cerebro: cuerpos para la red neuronal",
+	"description": "Da a los cerebros de la red neuronal (python -m cerebro.interfaz) un cuerpo dentro del servidor: jugadores simulados con miembros articulados, vista por rayos, oído, olfato, gusto, tacto, dolor, hambre y cansancio.",
+	"authors": ["brain"],
+	"license": "MIT",
+	"environment": "server",
+	"entrypoints": {
+		"main": ["cerebro.minecraft.CerebroMod"]
+	},
+	"mixins": ["cerebro.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

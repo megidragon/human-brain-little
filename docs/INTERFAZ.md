@@ -68,6 +68,8 @@ Dos ejemplos completos, que sirven de plantilla:
 | `python ejemplos/juego_lluvia.py` | Un juego: caen gotas claras (dulces) y oscuras (amargas) y el cerebro mueve un cuenco con el eje de un mando que empujan sus brazos. Con `--quieto` o `--azar`, lo que recogería un cuenco quieto o uno movido al azar, como referencia. |
 | `python ejemplos/figura_sentidos.py` | Genera la figura de más abajo. |
 
+Y un mundo completo: un servidor de Minecraft en el que cada cerebro tiene el cuerpo de un jugador, con vista, oído, olfato, gusto, tacto, dolor y un cuerpo articulado ([MINECRAFT.md](MINECRAFT.md)).
+
 ## Cómo se determina cada sentido
 
 ![Cómo le llega una escena a la red por cada sentido](../resultados/interfaz_sentidos_1.png)
@@ -224,7 +226,7 @@ TCP, un objeto JSON por línea, petición y respuesta. El cerebro es el servidor
 Las matrices (imágenes, ondas) van como listas JSON o, más compacto, como `{"b64": "...", "forma": [alto, ancho], "tipo": "u8" | "f4" | "f8"}`. El servidor escucha solo en 127.0.0.1 salvo que se le pida otra cosa, no ejecuta nada que llegue por la red y solo guarda dentro de la carpeta que se le dio al arrancar. Cuando el mundo se desconecta, el cerebro conserva lo aprendido y espera al siguiente.
 
 ```
-python -m cerebro.interfaz [--escala 0.05] [--estado CARPETA] [--puerto 8765] [--host 127.0.0.1] [--dt 20]
+python -m cerebro.interfaz [--escala 0.05] [--semilla 1] [--estado CARPETA] [--puerto 8765] [--host 127.0.0.1] [--dt 20]
                            [--sin-fisiologia] [--compresion 60] [--deglucion refleja|voluntaria]
                            [--homeostasis F] [--tiempo-real] [--guardar-en CARPETA] [--guardar-cada S]
                            [--congelado] [--hilos N]

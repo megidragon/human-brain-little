@@ -1,0 +1,79 @@
+package cerebro.minecraft;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.phys.Vec3;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Cerebro: cuerpos de Minecraft para los cerebros de la red neuronal.
+ *
+ * <p>Cada bot es un jugador simulado del servidor (sin cliente) cuyos músculos, ojos y boca
+ * mueve un cerebro de cerebro/interfaz que corre como proceso aparte; el mod le da un cuerpo
+ * articulado visible y le traduce el mundo a sus sentidos.  Ver docs/MINECRAFT.md.
+ */
+public class CerebroMod implements ModInitializer {
+	public static final Logger LOG = LoggerFactory.getLogger("cerebro");
+	/** Etiqueta de las entidades de las marionetas (las que quedan de una sesión anterior se borran). */
+	static final String ETIQUETA = "cerebro_cuerpo";
+	static volatile Bots bots;
+
+	@Override
+	public void onInitialize() {
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			Bots b = new Bots(server);
+			bots = b;
+			b.arrancar();
+		});
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			Bots b = bots;
+			bots = null;
+			if (b != null) {
+				b.apagar();
+			}
+		});
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			Bots b = bots;
+			if (b != null) {
+				b.tic();
+			}
+		});
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entidad, fuente, base, dano, bloqueado) -> {
+			Bots b = bots;
+			Bot bot = b == null ? null : b.botDe(entidad);
+			if (bot != null) {
+				bot.herido(fuente, dano);
+			}
+		});
+		ServerEntityEvents.ENTITY_LOAD.register((entidad, nivel) -> {
+			if (entidad.entityTags().contains(ETIQUETA)) {
+				Bots b = bots;
+				if (b == null || !b.esPieza(entidad)) {
+					entidad.discard();
+				}
+			}
+		});
+		UseEntityCallback.EVENT.register((jugador, nivel, mano, entidad, golpe) -> {
+			Bots b = bots;
+			if (b == null || nivel.isClientSide() || !(jugador instanceof ServerPlayer sp) || Ganchos.esBot(jugador)) {
+				return InteractionResult.PASS;
+			}
+			Bot bot = b.botDe(entidad);
+			if (bot == null) {
+				return InteractionResult.PASS;
+			}
+			Vec3 punto = golpe != null ? golpe.getLocation() : entidad.position().add(0.0, 1.2, 0.0);
+			return bot.interactuar(sp, mano, punto);
+		});
+		CommandRegistrationCallback.EVENT.register((despachador, registros, entorno) -> Comandos.registrar(despachador));
+		LOG.info("Cerebro: listo para dar cuerpo a los cerebros (/cerebro nacer NOMBRE)");
+	}
+}

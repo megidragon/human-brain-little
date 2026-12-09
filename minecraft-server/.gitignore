@@ -1,0 +1,18 @@
+# Binarios, mundo y datos generados por el servidor: no se versionan.
+*
+!.gitignore
+!start.ps1
+# server.properties no se versiona: contiene management-server-secret.
+
+# El código del mod sí se versiona (sin lo que genera Gradle).
+!mod/
+mod/*
+!mod/src/
+!mod/src/**
+!mod/build.gradle
+!mod/settings.gradle
+!mod/gradle.properties
+!mod/gradlew
+!mod/gradlew.bat
+!mod/gradle/
+!mod/gradle/**

@@ -90,6 +90,7 @@ Los nombres de las poblaciones son `división.región.lado.población` (`ctx.v1.
 │   └── interfaz/        el cuerpo: órganos de los sentidos, músculos, medio interno y protocolo para mundos externos
 ├── experimentos/        desarrollo, estímulos, fármacos, aprendizaje, hemisferios
 ├── ejemplos/            un mundo con físicas y un juego conectados a la interfaz
+├── minecraft-server/    servidor de Minecraft con el mod que da a cada cerebro un cuerpo de jugador
 ├── pruebas/             pruebas rápidas de regresión (la red y la interfaz)
 ├── docs/                documentación
 ├── resultados/          informes, figuras y cerebros adultos guardados
@@ -150,6 +151,16 @@ accion['articulaciones']['codo_D']['par']                                       
 Para un mundo en otro lenguaje, `python -m cerebro.interfaz` sirve el mismo `paso` por TCP con mensajes JSON. Hay dos ejemplos (`ejemplos/arena.py`, un mundo con físicas, y `ejemplos/juego_lluvia.py`, un juego) y una batería de pruebas (`python pruebas/prueba_interfaz.py`). Todo, con lo que la red hace y no hace «de fábrica» con ese cuerpo, está en [docs/INTERFAZ.md](docs/INTERFAZ.md).
 
 ![Cómo le llega una escena a la red por cada sentido](resultados/interfaz_sentidos_1.png)
+
+**En Minecraft.** `minecraft-server/` es un servidor de Minecraft con un mod que da a cada cerebro el cuerpo de un jugador simulado. Con él, el bot:
+
+- ve el mundo con una retina de trazado de rayos;
+- oye cada sonido del juego con su dirección;
+- huele animales, comida y bloques, y saborea lo que come;
+- siente el dolor de cada daño en la parte del cuerpo que lo recibe;
+- mueve cada articulación por separado, hombro, codo y muñeca incluidos, y puede sostener a otro bot.
+
+Minecraft pone la física, la vida y el hambre. Cada bot es un individuo (otra semilla) de la red del 2 %, de 160.930 neuronas, que vive al ritmo del juego. Todo está en [docs/MINECRAFT.md](docs/MINECRAFT.md).
 
 ## Qué se ha medido en la red de 8 millones
 
@@ -348,6 +359,7 @@ Esto es una prueba, no un modelo validado del cerebro.
 | [docs/NEUROQUIMICA.md](docs/NEUROQUIMICA.md) | química por volumen, receptores, fármacos y aprendizaje modulado |
 | [docs/ENTRADAS_Y_SALIDAS.md](docs/ENTRADAS_Y_SALIDAS.md) | todas las neuronas receptoras y efectoras |
 | [docs/INTERFAZ.md](docs/INTERFAZ.md) | el cuerpo, los sentidos, el medio interno y el protocolo para conectarla a un simulador o un juego |
+| [docs/MINECRAFT.md](docs/MINECRAFT.md) | el servidor de Minecraft donde cada cerebro tiene un cuerpo: sentidos, cuerpo articulado, comandos y cuántas neuronas por bot |
 | [docs/POBLACIONES.md](docs/POBLACIONES.md) | las 1.059 poblaciones y los tipos celulares |
 | [docs/CONEXIONES.md](docs/CONEXIONES.md) | quién puede conectarse con quién (y `docs/proyecciones.csv`, las 9.033 proyecciones) |
 | [docs/TABLAS_NEUROQUIMICA.md](docs/TABLAS_NEUROQUIMICA.md) | liberación, receptores por tipo celular y fármacos |
