@@ -86,9 +86,11 @@ Los nombres de las poblaciones son `división.región.lado.población` (`ctx.v1.
 │   ├── nucleo.py        motor numérico (numba, varios hilos)
 │   ├── neuroquimica.py  química por volumen y señales de aprendizaje
 │   ├── simulador.py     la clase Cerebro
-│   └── documentar.py    genera docs/ a partir del genoma
+│   ├── documentar.py    genera docs/ a partir del genoma
+│   └── interfaz/        el cuerpo: órganos de los sentidos, músculos, medio interno y protocolo para mundos externos
 ├── experimentos/        desarrollo, estímulos, fármacos, aprendizaje, hemisferios
-├── pruebas/             prueba rápida de regresión
+├── ejemplos/            un mundo con físicas y un juego conectados a la interfaz
+├── pruebas/             pruebas rápidas de regresión (la red y la interfaz)
 ├── docs/                documentación
 ├── resultados/          informes, figuras y cerebros adultos guardados
 └── brain-map/           base de conocimiento del encéfalo (01-anatomia … 05-recursos) y atlas 3D
@@ -130,6 +132,24 @@ La red solo se comunica con el exterior por ellas. Están documentadas a tres ni
 | Temperatura (calor y frío) | 720 | | | |
 | Equilibrio, gusto, vísceras, sensores de la sangre | 1.568 | | | |
 | **Total** | **14.616** | | **Total** | **4.152** |
+
+## Conectarla a un mundo: la interfaz
+
+`cerebro/interfaz/` le da a la red un cuerpo y la deja vivir en un entorno ajeno: un simulador de físicas, un juego, un robot. El mundo entrega **magnitudes físicas** (una imagen por ojo, el sonido de cada oído, la concentración de cada olor y sabor, contactos sobre la piel, ángulos de las articulaciones, el giro de la cabeza) y la interfaz las convierte en la tasa de disparo de cada neurona receptora siguiendo la topografía con la que la red se cableó. A la vuelta, las espigas de las motoneuronas son la fuerza de 76 músculos y las de las neuronas autónomas y hormonales gobiernan un medio interno (energía, agua, temperatura, respiración, cansancio, enfermedad, dolor) que la red siente por sus sensores internos. No hay canal de recompensa: lo bueno y lo malo entran por los sentidos.
+
+```python
+from cerebro import Cerebro
+from cerebro.interfaz import Cuerpo
+
+c = Cerebro(escala=0.05); c.cargar('resultados/estado_adulto_0.05')
+cuerpo = Cuerpo(c)
+accion = cuerpo.paso({'vista': {'imagen': imagen}, 'gusto': {'dulce': 0.8}})   # el cerebro vive 20 ms
+accion['articulaciones']['codo_D']['par']                                       # lo que aplica el motor de físicas
+```
+
+Para un mundo en otro lenguaje, `python -m cerebro.interfaz` sirve el mismo `paso` por TCP con mensajes JSON. Hay dos ejemplos (`ejemplos/arena.py`, un mundo con físicas, y `ejemplos/juego_lluvia.py`, un juego) y una batería de pruebas (`python pruebas/prueba_interfaz.py`). Todo, con lo que la red hace y no hace «de fábrica» con ese cuerpo, está en [docs/INTERFAZ.md](docs/INTERFAZ.md).
+
+![Cómo le llega una escena a la red por cada sentido](resultados/interfaz_sentidos_1.png)
 
 ## Qué se ha medido en la red de 8 millones
 
@@ -306,7 +326,7 @@ Esto es una prueba, no un modelo validado del cerebro.
 - **Componente lento del hipocampo.** Las vías de avance del hipocampo (de la corteza entorrinal al giro dentado, a CA3 y a CA1; de CA3 a CA1 y de CA1 al subículo) llevan, además de su sinapsis rápida, una proyección NMDA de peso fijo. Sin ella sus células solo respondían a las salvas síncronas de la entorrinal, y un aumento sostenido de su actividad no pasaba del primer eslabón. La base de conocimiento sitúa el receptor NMDA en la vía perforante y en las colaterales de Schaffer; extenderlo a las otras dos vías, el número de contactos y el peso son decisiones del modelo. Hay poco margen para subirlos: en la prueba que se hizo con un peso un 50 % mayor, el hipocampo en reposo se volvió biestable y la red, al congelar la homeostasis, se durmió. Y cambia algo que no se buscaba: la red que madura con él resiste mejor el desequilibrio entre hemisferios del apartado 5.
 - **Medidas con la homeostasis congelada.** Los experimentos congelan la homeostasis para medir efectos agudos, y sin ella el interruptor sueño-vigilia, que la red viva mantiene en equilibrio, cae en un segundo del lado de la vigilia: la noradrenalina, la histamina y la serotonina quedan entre un 20 y un 45 % por encima de su nivel tónico. Cada medida se compara con una línea base tomada en ese mismo estado.
 - **Red del 5 %.** Sirve para probar, no para medir. Sus núcleos son tan pequeños (entre 30 y 120 neuronas en cada parte del hipocampo) que la vigilia de la red entera oscila, y el hipocampo, ahora sensible a sus entradas, amplifica esos vaivenes: su tasa cambia alrededor de un 50 % entre ventanas de 2 s y ese ruido llega a lo que depende de él, como la dopamina del accumbens. Por eso la prueba rápida repite 16 veces su comprobación más ruidosa.
-- **Sin cuerpo ni mundo.** Las salidas no mueven nada y las entradas no vienen de un entorno: los experimentos encienden receptores y leen efectores.
+- **Cuerpo y mundo mínimos.** Los experimentos de este documento encienden receptores y leen efectores directamente. La interfaz ([docs/INTERFAZ.md](docs/INTERFAZ.md)) da a la red un cuerpo y un medio interno, pero simplificados y con parámetros elegidos; y la red actual no trae reflejo de retirada, ni generador de la marcha, ni mueve los ojos hacia lo que ve.
 - **Efectos agudos.** Las simulaciones duran segundos o minutos: no hay tolerancia a los fármacos, ni memoria a largo plazo, ni sueño completo.
 - **No modelado.** Glía, sinapsis eléctricas, endocannabinoides, óxido nítrico, glicina, cotransmisión y morfología dendrítica.
 
@@ -317,6 +337,7 @@ Esto es una prueba, no un modelo validado del cerebro.
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | cómo está hecha: genoma, tipos de neurona, autocableado, homeostasis, plasticidad, motor |
 | [docs/NEUROQUIMICA.md](docs/NEUROQUIMICA.md) | química por volumen, receptores, fármacos y aprendizaje modulado |
 | [docs/ENTRADAS_Y_SALIDAS.md](docs/ENTRADAS_Y_SALIDAS.md) | todas las neuronas receptoras y efectoras |
+| [docs/INTERFAZ.md](docs/INTERFAZ.md) | el cuerpo, los sentidos, el medio interno y el protocolo para conectarla a un simulador o un juego |
 | [docs/POBLACIONES.md](docs/POBLACIONES.md) | las 1.042 poblaciones y los tipos celulares |
 | [docs/CONEXIONES.md](docs/CONEXIONES.md) | quién puede conectarse con quién (y `docs/proyecciones.csv`, las 8.947 proyecciones) |
 | [docs/TABLAS_NEUROQUIMICA.md](docs/TABLAS_NEUROQUIMICA.md) | liberación, receptores por tipo celular y fármacos |

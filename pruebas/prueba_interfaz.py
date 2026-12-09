@@ -1,0 +1,434 @@
+# -*- coding: utf-8 -*-
+"""
+Prueba de la interfaz: ¿el cuerpo y el mundo siguen bien conectados al cerebro?
+(alrededor de un minuto a escala 0.05 y tres a escala 0.25)
+
+    python pruebas/prueba_interfaz.py [escala] [carpeta_del_estado]
+
+Usa el cerebro adulto guardado a esa escala (0.05 por omisión) y comprueba, con
+márgenes amplios:
+
+  1. que cada neurona receptora tiene un órgano de los sentidos que la gobierna y
+     cada neurona efectora un músculo o un órgano que la lee;
+  2. la codificación de cada sentido (lado, lugar y cualidad correctos);
+  3. el medio interno por sí solo (energía, sed, cansancio, infección y fiebre);
+  4. los bucles cerrados con el cerebro real (sabor y dopamina, pupila,
+     respiración, hambre, orden motora cruzada y mando de juego);
+  5. el protocolo por TCP y la persistencia.
+
+Termina con código 0 si todo pasa y 1 si algo falla.
+"""
+import os
+import shutil
+import sys
+import tempfile
+import threading
+import time
+
+import numpy as np
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+
+from cerebro import Cerebro  # noqa: E402
+from cerebro.interfaz import Cuerpo, MedioInterno  # noqa: E402
+from cerebro.interfaz.efectores import Boca  # noqa: E402
+from cerebro.interfaz.juego import Jugador, Mando, musculos_de  # noqa: E402
+from cerebro.interfaz.protocolo import Cliente, Servidor  # noqa: E402
+
+FALLOS = []
+DT = 20
+
+
+def comprobar(nombre, ok, detalle=''):
+    print(f"  {'✔' if ok else '✘'} {nombre}" + (f'  ({detalle})' if detalle else ''), flush=True)
+    if not ok:
+        FALLOS.append(nombre)
+
+
+def cargar(escala, carpeta):
+    c = Cerebro(escala=escala, semilla=1, verbose=False)
+    c.cargar(carpeta)
+    return c
+
+
+def tasa_de(c, patron, p0, t0):
+    r, i = c.red, c.ids(patron)
+    return float((r.pop_cuenta[i] - p0[i]).sum() / (r.pop_n[i].sum() * (c.t - t0) * 1e-3))
+
+
+def correr(cu, seg, obs=None, fn=None):
+    """Avanza `seg` segundos; devuelve (media de fn(acción), última acción, marcas para medir tasas)."""
+    c = cu.c
+    p0, t0 = c.red.pop_cuenta.copy(), c.t
+    v = []
+    for _ in range(int(seg * 1000 / DT)):
+        a = cu.paso(obs)
+        if fn:
+            v.append(fn(a))
+    return (np.mean(v, axis=0) if v else None), a, (p0, t0)
+
+
+# =============================================================================== 1
+def cobertura(cu):
+    print('1 · Nervios: ninguna neurona de entrada o salida queda suelta')
+    N, red = cu.N, cu.c.red
+    comprobar('las receptoras y efectoras de la interfaz son las del genoma',
+              N.n_receptoras == sum(h.n for h in N.ent.values()) and N.n_efectoras == sum(h.n for h in N.sal.values()),
+              f'{N.n_receptoras} receptoras, {N.n_efectoras} efectoras')
+    a, b = min(h.ini for h in N.ent.values()), max(h.fin for h in N.ent.values())
+    red.tasa_ent[a:b] = np.nan
+    cu._ver({'imagen': np.full((8, 8), 0.5, np.float32)}, DT)
+    cu._oir({}, DT)
+    cu._oler(None, None, DT)
+    cu._saborear(None, None, DT)
+    cu._tocar({}, None, DT)
+    cu._moverse(None)
+    cu.vestibulo.sentir()
+    cu.intero.sentir(cu.medio.senales())
+    sueltas = int(np.isnan(red.tasa_ent[a:b]).sum())
+    comprobar('cada neurona receptora la gobierna un órgano de los sentidos', sueltas == 0, f'{sueltas} sin dueño')
+    cu.N.reposo()
+    usados = set(cu.musculos.sel.tolist()) | set(cu.organos.sel.tolist())
+    comprobar('cada canal efector lo lee un músculo o un órgano',
+              len(usados) == len(N.canales) == len(cu.musculos.sel) + len(cu.organos.sel),
+              f'{len(cu.musculos.sel)} músculos + {len(cu.organos.sel)} órganos de {len(N.canales)} canales')
+    m = cu.manifiesto()
+    comprobar('el manifiesto describe la observación y la acción',
+              set(m['observacion']) >= {'vista', 'oido', 'olfato', 'gusto', 'tacto'} and 'musculos' in m['accion'])
+
+
+# =============================================================================== 2
+def codificacion(cu):
+    print('2 · Codificación de cada sentido (sin hacer avanzar la red)')
+    N, red = cu.N, cu.c.red
+
+    def media(nombre, grupo=None):
+        a, b = N.ent[nombre].tramo(grupo)
+        return float(red.tasa_ent[a:b].mean())
+
+    # vista: un punto claro en el campo visual izquierdo
+    img = np.full((40, 80), 0.2, np.float32)
+    img[14:26, 12:24] = 1.0
+    for _ in range(3):
+        cu._ver({'imagen': img, 'proyeccion': 'angular', 'campo': [120, 90]}, DT)
+    on = {k: media(f'ent.retina.{k[0]}.{k[1]}', 'ON') for k in (('I', 'nasal'), ('I', 'temporal'), ('D', 'nasal'), ('D', 'temporal'))}
+    comprobar('un punto a la izquierda cae en la retina nasal izquierda y la temporal derecha',
+              on['I', 'nasal'] > on['I', 'temporal'] + 1 and on['D', 'temporal'] > on['D', 'nasal'] + 1,
+              ', '.join(f'{k[0]} {k[1]} {v:.1f} Hz' for k, v in on.items()))
+    cu.vista.ver('I', np.full((8, 8), 0.9, np.float32), DT)
+    luz = media('ent.retina.I.iprgc')
+    cu.vista.ver('I', np.zeros((8, 8), np.float32), DT)
+    comprobar('las células con melanopsina miden la luz total', luz > 5 * max(media('ent.retina.I.iprgc'), 0.5),
+              f'{luz:.1f} Hz con luz, {media("ent.retina.I.iprgc"):.1f} a oscuras')
+    # oído: un tono agudo a la derecha
+    for _ in range(3):
+        cu._oir({'fuentes': [dict(hz=4000, db=70, azimut=80, distancia=1.0)]}, DT)
+    h = N.ent['ent.coclea.D.ganglio_espiral']
+    por_banda = [media(h.nombre, g) for g in h.orden]
+    banda = int(np.argmax(por_banda))
+    comprobar('un tono de 4 kHz excita su banda y más el oído del lado de la fuente',
+              abs(cu.oido.centros[banda] - 4000) < 1500
+              and media('ent.coclea.D.ganglio_espiral', h.orden[banda]) > media('ent.coclea.I.ganglio_espiral', h.orden[banda]) + 1,
+              f'banda de {cu.oido.centros[banda]:.0f} Hz; D {por_banda[banda]:.1f} Hz, I {media("ent.coclea.I.ganglio_espiral", h.orden[banda]):.1f} Hz')
+    # olfato: código combinatorio estable y distinto para cada olor
+    def patron_olor(olor):
+        cu.olfato.adapta['I'].media[:] = 0.0
+        cu.olfato.oler('I', DT, {olor: 0.6})
+        hz = N.ent['ent.olfato.I.orn']
+        return red.tasa_ent[hz.ini:hz.fin].copy()
+    f1, f2, m1 = patron_olor('fruta'), patron_olor('fruta'), patron_olor('moho')
+    comprobar('cada olor tiene su código y siempre el mismo',
+              np.allclose(f1, f2) and np.corrcoef(f1, m1)[0, 1] < 0.8 and f1.max() > 10,
+              f'correlación fruta-moho {np.corrcoef(f1, m1)[0, 1]:+.2f}')
+    # gusto
+    cu.gusto.saborear('I', DT, {'dulce': 0.8})
+    g = {q: media('ent.gusto.I.ganglios', q) for q in N.ent['ent.gusto.I.ganglios'].orden}
+    comprobar('el dulce excita solo la línea del dulce', g['dulce'] > 12 and max(v for q, v in g.items() if q != 'dulce') < 4,
+              ', '.join(f'{q} {v:.1f}' for q, v in g.items()))
+    # piel
+    cu.piel.sentir(DT, contactos=[dict(parte='mano', lado='D', presion=0.6)])
+    t = {(lado, p): media(f'ent.tacto.{lado}.cuerpo', p) for lado in 'ID' for p in ('mano', 'pie')}
+    d0 = media('ent.dolor.D.cuerpo', 'mano')
+    cu.piel.sentir(DT, contactos=[dict(parte='mano', lado='D', presion=2.5)])
+    d1 = media('ent.dolor.D.cuerpo', 'mano')
+    comprobar('un contacto en la mano derecha excita solo esa piel; si aprieta demasiado, duele',
+              t['D', 'mano'] > 3 * max(t['I', 'mano'], t['D', 'pie']) and d1 > 5 * max(d0, 0.5),
+              f'tacto {t["D", "mano"]:.1f} Hz (otras {t["I", "mano"]:.1f}); nociceptores {d0:.1f} -> {d1:.1f} Hz')
+    cu.piel.sentir(DT, temperatura={'mano_I': 42.0, 'pie_D': 15.0})
+    comprobar('el calor y el frío van por fibras distintas',
+              media('ent.calor.I.piel', 'mano') > 2 * media('ent.frio.I.piel', 'mano')
+              and media('ent.frio.D.piel', 'pie') > 2 * media('ent.calor.D.piel', 'pie'))
+    # propiocepción: el codo derecho flexionado estira el extensor
+    q = {lado: np.zeros(10) for lado in 'ID'}
+    q['D'][7] = 0.8                                           # codo
+    cero = {lado: np.zeros(10) for lado in 'ID'}
+    cu.propio.sentir(q, cero, {lado: np.zeros(20) for lado in 'ID'})
+    hz = N.ent['ent.propio.D.cuerpo']
+    r = red.tasa_ent[hz.ini:hz.fin]
+    mus, huso = cu.propio.musculo['D'], ~cu.propio.tendon['D']
+    ext, fle = r[(mus == 15) & huso].mean(), r[(mus == 14) & huso].mean()
+    comprobar('flexionar el codo estira los husos del extensor y descarga los del flexor', ext > fle + 5,
+              f'extensor {ext:.1f} Hz, flexor {fle:.1f} Hz')
+    # articulaciones que da el mundo: mandan mientras llegan; después el esqueleto propio vuelve a seguir a los músculos
+    cu._moverse({'codo_D': 0.8})
+    dado = bool(cu.esqueleto.externo['D'][7]) and cu.esqueleto.q['D'][7] == 0.8
+    cu._moverse(None)
+    comprobar('el ángulo que da el mundo manda en ese tic y la articulación queda libre en el siguiente',
+              dado and not cu.esqueleto.externo['D'].any())
+    cu.esqueleto.q['D'][7] = 0.0
+    # vestíbulo y sensores internos
+    cu.vestibulo.sentir(giro=(2.0, 0.0, 0.0))
+    comprobar('girar la cabeza a la izquierda excita el canal horizontal izquierdo y frena el derecho',
+              media('ent.vestibular.I.ganglio', 'canal_horizontal') > media('ent.vestibular.D.ganglio', 'canal_horizontal') + 10)
+    cu.intero.sentir({'glucosa': -0.8, 'grelina_hambre': 0.9})
+    comprobar('los sensores internos suben y bajan alrededor de su tasa de reposo',
+              media('ent.humoral.M.sensores', 'glucosa') < 2 and media('ent.humoral.M.sensores', 'grelina_hambre') > 15)
+    cu.N.reposo()
+
+
+# =============================================================================== 3
+class _Organos:
+    """Órganos de mentira con un nivel fijo, para probar el medio interno sin cerebro."""
+
+    def __init__(self, **niveles):
+        self.niveles = niveles
+
+    def __getitem__(self, k):
+        return self.niveles.get(k, 1.0)
+
+    def de_lado(self, k, lado):
+        return self[k]
+
+
+class _Musculos:
+    def __init__(self, **act):
+        self.act = act
+
+    def par(self, k):
+        return self.act.get(k, 0.083)
+
+
+def medio_interno():
+    print('3 · El medio interno por sí solo (órganos en su tono de reposo)')
+    reposo = {lado: np.full(20, 0.083) for lado in 'ID'}
+    org = _Organos()
+
+    def vivir(m, horas, organos=org, act=reposo, **kw):
+        for _ in range(int(horas * 3600 / m.K / (DT * 1e-3))):
+            m.paso(DT, organos, act, **kw)
+
+    m = MedioInterno(600)
+    vivir(m, 24)
+    comprobar('un día en reposo a 22 °C no saca al cuerpo de sus márgenes',
+              36.0 < m.temperatura < 38.0 and m.salud == 1.0 and 0.9 < m.co2 < 1.1,
+              f'{m.temperatura:.2f} °C, agua {m.agua:.3f}, glucosa {m.glucosa:.2f}')
+    comprobar('un día sin comer ni beber da hambre y sed', m.senales()['grelina_hambre'] > 0.3 and m.senales()['osmolaridad'] > 0.5,
+              f"hambre {m.grelina:.2f}, osmolaridad {m.osmolaridad():.3f}")
+    g0, h0, o0 = m.glucosa, m.grelina, m.senales()['osmolaridad']
+    m.ingerir(dict(nutrientes=4.0, agua=0.08, volumen=0.5))
+    vivir(m, 2)
+    comprobar('comer y beber los corrige',
+              m.glucosa > g0 and m.grelina < 0.5 * h0 and m.senales()['osmolaridad'] < 0.5 * o0,
+              f'glucosa {g0:.2f} -> {m.glucosa:.2f}, hambre {h0:.2f} -> {m.grelina:.2f}, osmolaridad {m.osmolaridad():.3f}')
+    # cansancio
+    m = MedioInterno(60)
+    esfuerzo = {lado: np.full(20, 0.083) for lado in 'ID'}
+    esfuerzo['D'][12:20] = 0.8                                # el brazo derecho a tope
+    for _ in range(int(30 / (DT * 1e-3))):
+        m.paso(DT, org, esfuerzo, diafragma=1.0)
+    f, cap, arde = m.fatiga['D'][12:20].mean(), m.capacidad()['D'][12:20].mean(), m.dolor_sordo()['brazo_D']
+    for _ in range(int(180 / (DT * 1e-3))):
+        m.paso(DT, org, reposo)
+    comprobar('el esfuerzo sostenido cansa el músculo, le quita fuerza y se recupera con el reposo',
+              f > 0.3 and cap < 0.85 and m.fatiga['D'][12:20].mean() < 0.1,
+              f'fatiga {f:.2f}, fuerza disponible {cap:.2f}; tras 3 min {m.fatiga["D"][12:20].mean():.2f}')
+    # infección y fiebre
+    m = MedioInterno(600)
+    m.infectar(0.15)
+    pico = dict(pirogenos=0.0, malestar=0.0, senal=0.0, ado=0.0)
+    for _ in range(int(30 * 3600 / 600 / (DT * 1e-3))):
+        m.paso(DT, org, reposo)
+        pico = dict(pirogenos=max(pico['pirogenos'], m.pirogenos), malestar=max(pico['malestar'], m.malestar),
+                    senal=min(pico['senal'], m.senales()['temperatura_central']), ado=max(pico['ado'], m.adenosina_extra()))
+    comprobar('una infección da pirógenos, malestar y sueño, sube el punto de ajuste térmico y se cura',
+              pico['pirogenos'] > 0.2 and pico['malestar'] > 0.2 and pico['senal'] < -0.3 and pico['ado'] > 0.1
+              and m.infeccion < 0.02 and m.inmunidad > 0.3,
+              f"punto de ajuste +{2.5 * pico['pirogenos']:.1f} °C, malestar máx {pico['malestar']:.2f}, defensas {m.inmunidad:.2f}")
+    m = MedioInterno(600)
+    m.infectar(0.15)
+    vivir(m, 1, organos=_Organos(termogenesis=2.0, vasoconstriccion=1.8))
+    comprobar('si el simpático responde (termogénesis y vasoconstricción), la temperatura sube: fiebre',
+              38.0 < m.temperatura < 41.5, f'{m.temperatura:.2f} °C al cabo de una hora')
+    m = MedioInterno(60)
+    m.herir('mano_D', 0.6)
+    comprobar('una herida duele de forma sostenida y sensibiliza', m.dolor_sordo()['mano_D'] > 0.5 and m.sensibilizacion() > 0.2)
+    m.paso(DT, org, reposo)
+    primero = list(m.sucesos)
+    m.paso(DT, org, reposo)
+    comprobar('lo que el mundo le hace al cuerpo se notifica en el tic siguiente, una sola vez',
+              primero == ['herida:mano_D'] and m.sucesos == [], f'{primero}')
+    # boca
+    b = Boca()
+    fruta = dict(sabores={'dulce': 0.8}, nutrientes=1.0)
+    cerrada, abierta = _Musculos(cierre_mandibula=0.3), _Musculos(apertura_mandibula=0.4)
+    for _ in range(25):
+        b.paso(cerrada, DT, fruta)
+    no_entra = b.contenido is None
+    tragos = sum(b.paso(abierta, DT, fruta) is not None for _ in range(100))
+    comprobar('con la boca cerrada no entra nada; abierta, el bocado se saborea y se traga', no_entra and tragos >= 2,
+              f'{tragos} bocados en 2 s')
+
+
+# =============================================================================== 4
+def bucles(escala, carpeta):
+    print('4 · Bucles cerrados con el cerebro real')
+    c = cargar(escala, carpeta)
+    cu = Cuerpo(c, dt_ms=DT, fisiologia=False)
+    da = lambda a: [c.q.nivel('DA', 'accumbens')]          # noqa: E731
+    correr(cu, 2.0)
+    base, _, _ = correr(cu, 2.0, None, da)
+    dulce, _, marca = correr(cu, 2.0, {'gusto': {'dulce': 0.9}}, da)
+    correr(cu, 2.0)
+    base2, _, marca0 = correr(cu, 2.0, None, da)
+    hab0 = tasa_de(c, 'epi.habenula.*.lateral', *marca0)
+    amargo, _, marca = correr(cu, 2.0, {'gusto': {'amargo': 0.9}}, da)
+    hab1 = tasa_de(c, 'epi.habenula.*.lateral', *marca)
+    comprobar('una gota dulce sube la dopamina del accumbens', dulce[0] > 1.08 * base[0], f'{base[0]:.2f} -> {dulce[0]:.2f}')
+    comprobar('una gota amarga excita la habénula lateral y baja la dopamina',
+              hab1 > 1.25 * hab0 and amargo[0] < base2[0], f'habénula {hab0:.1f} -> {hab1:.1f} Hz; dopamina {base2[0]:.2f} -> {amargo[0]:.2f}')
+    # hambre impuesta en los sensores
+    _, _, marca = correr(cu, 3.0)
+    a0 = tasa_de(c, 'hpt.arc.*.AgRP', *marca)
+    _, _, marca = correr(cu, 3.0, {'interocepcion': {'grelina_hambre': 1.0}})
+    a1 = tasa_de(c, 'hpt.arc.*.AgRP', *marca)
+    comprobar('la señal de hambre excita las neuronas AgRP del arcuato', a1 > 1.5 * a0, f'{a0:.1f} -> {a1:.1f} Hz')
+    # orden motora cruzada y mando
+    jug = Jugador(cu)
+    brazo = {lado: musculos_de(f'brazo_{lado}') for lado in 'ID'}
+    fn = lambda a: [np.mean([a['musculos'][m] for m in brazo['D']]), np.mean([a['musculos'][m] for m in brazo['I']])]   # noqa: E731
+    c.corriente('ctx.m1.I.L5_ET', 5.0)
+    v, a, _ = correr(cu, 4.0, None, fn)
+    ejes = [jug.mando.leer(cu.paso()['musculos'], DT)['ejes']['x'] for _ in range(50)]
+    c.corriente('ctx.m1.I.L5_ET', 0.0)
+    comprobar('la corteza motora izquierda contrae el brazo derecho (vía cruzada) y empuja el eje x del mando',
+              v[0] > 1.2 * v[1] and np.mean(ejes) > 0.05,
+              f'activación brazo D {v[0]:.3f}, I {v[1]:.3f}; eje x {np.mean(ejes):+.2f}')
+    cu.detalle = 'minimo'
+    try:
+        jug.paso()
+        avisa = False
+    except RuntimeError:
+        avisa = True
+    cu.detalle = 'completo'
+    comprobar('el mando avisa si la acción no trae los músculos (detalle mínimo)', avisa)
+    # con fisiología: pupila y respiración
+    c = cargar(escala, carpeta)
+    cu = Cuerpo(c, dt_ms=DT)
+    claro, oscuro = np.full((16, 16), 0.9, np.float32), np.zeros((16, 16), np.float32)
+    correr(cu, 1.0, {'vista': {'imagen': oscuro}})
+    _, a, _ = correr(cu, 4.0, {'vista': {'imagen': claro}})
+    p_luz = 0.5 * (a['ojos']['I']['pupila'] + a['ojos']['D']['pupila'])
+    _, a, _ = correr(cu, 4.0, {'vista': {'imagen': oscuro}})
+    p_osc = 0.5 * (a['ojos']['I']['pupila'] + a['ojos']['D']['pupila'])
+    comprobar('la luz cierra la pupila y la oscuridad la abre (reflejo fotomotor en bucle cerrado)', p_osc > p_luz + 0.5,
+              f'{p_luz:.2f} mm con luz, {p_osc:.2f} mm a oscuras')
+    v0, _, _ = correr(cu, 6.0, {'ambiente': {'aire': 1.0}}, lambda a: [a['respiracion']['ventilacion']])
+    correr(cu, 8.0, {'ambiente': {'aire': 0.3}})                  # el CO2 tarda unos segundos en acumularse
+    v1, a, _ = correr(cu, 6.0, {'ambiente': {'aire': 0.3}}, lambda a: [a['respiracion']['ventilacion']])
+    comprobar('con poco aire sube el CO2 y el cerebro respira más', v1[0] > 1.25 * v0[0] and a['interno']['respiracion']['co2'] > 1.1,
+              f"ventilación {v0[0]:.2f} -> {v1[0]:.2f}; CO2 {a['interno']['respiracion']['co2']:.2f}")
+    correr(cu, 3.0)
+    cu.medio.herir('mano_D', 0.8)
+    _, a, _ = correr(cu, 1.0)
+    comprobar('una herida entra por los nociceptores de su región', a['sentidos']['dolor'] > 0.01 and a['interno']['dolor']['sensibilizacion'] > 0.2)
+    try:
+        cu.paso({'tatco': []})
+        comprobar('un campo de observación mal escrito se rechaza', False)
+    except KeyError:
+        comprobar('un campo de observación mal escrito se rechaza', True)
+    return cu
+
+
+# =============================================================================== 5
+def protocolo(cu):
+    print('5 · Protocolo por TCP y persistencia')
+    tmp = tempfile.mkdtemp(prefix='cerebro_interfaz_')
+    try:
+        s = Servidor(cu, puerto=0, carpeta=tmp, verbose=False)
+        hilo = threading.Thread(target=s.atender, kwargs=dict(sesiones=1), daemon=True)
+        hilo.start()
+        t0 = cu.c.t
+        with Cliente('127.0.0.1', s.puerto, nombre='prueba') as m:
+            man = m.manifiesto
+            comprobar('el saludo devuelve el manifiesto', man['tipo'] == 'manifiesto' and man['red']['receptoras'] == cu.N.n_receptoras)
+            img = (np.random.default_rng(0).random((24, 32)) * 255).astype(np.uint8)
+            a = m.paso({'vista': {'imagen': img}, 'gusto': {'dulce': 0.5}}, dt_ms=40)
+            comprobar('un paso con una imagen empaquetada devuelve la acción y avanza el reloj de la red',
+                      a['tipo'] == 'accion' and a['t_ms'] == t0 + 40 and len(a['musculos']) == len(cu.musculos.nombres)
+                      and a['sentidos']['luz']['I'] > 0.1, f"luz {a['sentidos']['luz']['I']:.2f}")
+            try:
+                m.pedir(dict(tipo='paso', dt_ms=15))
+                mal = False
+            except RuntimeError:
+                mal = True
+            try:
+                m.guardar('../fuera')
+                fuera = False
+            except RuntimeError:
+                fuera = True
+            comprobar('una petición incorrecta devuelve un error y la conexión sigue viva', mal and m.estado()['tipo'] == 'estado')
+            comprobar('no se puede guardar fuera de la carpeta del servidor', fuera)
+            clases = man['sentidos']['olfato']['clases']
+            m.configurar(sabores={'caramelo': {'dulce': 1.0}}, olores={'rosa': [1.0] + [0.0] * (clases - 1)})
+            a = m.paso({'gusto': {'caramelo': 0.6}, 'olfato': {'rosa': 0.5},
+                        'sucesos': [{'tipo': 'ingerir', 'nutrientes': 0.5}]})
+            malas = 0
+            for tabla in (dict(sabores={'x': {'picante': 1.0}}), dict(olores={'x': [1.0, 0.0]})):
+                try:
+                    m.configurar(**tabla)
+                except RuntimeError:
+                    malas += 1
+            comprobar('el mundo declara sus sabores y olores (las tablas mal formadas se rechazan) y sus sucesos se notifican',
+                      malas == 2 and 'ingesta' in a['interno']['sucesos'] and 'caramelo' in cu.gusto.tabla
+                      and 'x' not in cu.gusto.tabla and 'x' not in cu.olfato.tabla, f"sucesos {a['interno']['sucesos']}")
+            r = m.guardar('sesion')
+            guardado = os.path.exists(os.path.join(r['carpeta'], 'cuerpo.json'))
+        hilo.join(5)
+        comprobar('guardar deja el cerebro y el cuerpo en disco', guardado)
+        antes = cu.medio.estado()
+        c2 = Cerebro(escala=cu.c.red.escala, semilla=1, verbose=False)
+        cu2 = Cuerpo(c2, dt_ms=DT)
+        cu2.cargar(os.path.join(tmp, 'sesion'))
+        despues = cu2.medio.estado()
+        comprobar('al cargar se recupera el mismo cuerpo', c2.t == cu.c.t and antes['dolor'] == despues['dolor']
+                  and antes['energia'] == despues['energia'], f"herida {despues['dolor']['heridas']}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def main():
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
+    escala = float(sys.argv[1]) if len(sys.argv) > 1 else 0.05
+    carpeta = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RAIZ, 'resultados', f'estado_adulto_{escala:g}')
+    if not os.path.exists(os.path.join(carpeta, 'cerebro.json')):
+        print(f'no hay cerebro adulto en {carpeta}: ejecuta antes pruebas/prueba_rapida.py {escala:g}')
+        return 1
+    t0 = time.time()
+    c = cargar(escala, carpeta)
+    cu = Cuerpo(c, dt_ms=DT)
+    cobertura(cu)
+    codificacion(cu)
+    medio_interno()
+    cu = bucles(escala, carpeta)
+    protocolo(cu)
+    print(f'\n{"TODO CORRECTO" if not FALLOS else f"{len(FALLOS)} FALLO(S): " + "; ".join(FALLOS)}'
+          f'  ({time.time() - t0:.0f} s)')
+    return 1 if FALLOS else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
