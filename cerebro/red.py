@@ -131,6 +131,8 @@ class Red:
         self.pp_obj = np.array([p.tasa if p.tasa is not None else t.tasa
                                 for p, t in zip(pobs, tipos)], f32)
         self.pp_hmodo = np.array([1 if t.homeo == 'intrinseca' else 0 for t in tipos], np.int32)
+        self.pp_hf = np.array([p.homeostasis for p in pobs], f32)      # solo actúa en la fase adulta
+        self.pp_hf1 = np.ones(P, f32)
         self.pp_iext = np.zeros(P, f32)
         self.pop_mni = np.array([p.mni for p in pobs], np.float32)
 
@@ -401,7 +403,7 @@ class Red:
         h.update(repr((self.escala, self.semilla, sorted(AJUSTE.items()), RUIDO_P, RUIDO_W,
                        VENTANA_INH, ALFA_CB, GR_THETA, VEL_MM_MS)).encode())
         for p in self.pobs:
-            h.update(repr((p.nombre, p.tipo, p.n, p.tasa, p.grupos, p.forma)).encode())
+            h.update(repr((p.nombre, p.tipo, p.n, p.tasa, p.grupos, p.forma, p.homeostasis)).encode())
         for t in sorted(TIPOS.values(), key=lambda t: t.nombre):
             h.update(repr((t.nombre, t.abcd, t.signo, t.tasa, t.homeo, t.sesgo, t.nmda, t.ruido)).encode())
         for pr in self.proys:

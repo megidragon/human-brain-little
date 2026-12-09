@@ -65,7 +65,7 @@ Dos ejemplos completos, que sirven de plantilla:
 | Ejemplo | Qué es |
 |---|---|
 | `python ejemplos/arena.py` | Un mundo con físicas: una arena con frutas, setas venenosas, una brasa y paredes. Le da al cuerpo imagen por ojo, sonido, olores por fosa nasal, contactos, calor, comida en la boca y giro de la cabeza, y mueve el cuerpo con el empuje de sus piernas. Con `--red HOST:PUERTO` hace lo mismo por TCP. |
-| `python ejemplos/juego_lluvia.py` | Un juego: caen gotas claras (dulces) y oscuras (amargas) y el cerebro mueve un cuenco con el eje de un mando que empujan sus brazos. |
+| `python ejemplos/juego_lluvia.py` | Un juego: caen gotas claras (dulces) y oscuras (amargas) y el cerebro mueve un cuenco con el eje de un mando que empujan sus brazos. Con `--quieto` o `--azar`, lo que recogería un cuenco quieto o uno movido al azar, como referencia. |
 | `python ejemplos/figura_sentidos.py` | Genera la figura de más abajo. |
 
 ## Cómo se determina cada sentido
@@ -78,7 +78,7 @@ Regla común: cada neurona receptora tiene una tasa de **reposo** y una tasa **a
 
 | | |
 |---|---|
-| **Lo que da el mundo** | Una imagen por ojo (o la misma para los dos), de cualquier resolución, con el ángulo que abarca y su proyección (`perspectiva`, la de la cámara de un motor gráfico, o `angular`). RGB se convierte a luminancia. |
+| **Lo que da el mundo** | Una imagen por ojo (o la misma para los dos), de cualquier resolución, con el ángulo que abarca y su proyección (`perspectiva`, la de la cámara de un motor gráfico, o `angular`). RGB se convierte a luminancia. Lo que la imagen no cubre cuenta como el gris al que está adaptado el ojo, no como negro: el borde de la imagen no es un contorno que atraiga la mirada. |
 | **Neuronas** | `ent.retina.{I,D}.{nasal,temporal}` (grupos ON y OFF) y `ent.retina.{I,D}.iprgc`: 4.928 a escala completa. Cada retina abarca 120° × 90° del campo visual. |
 | **Cómo se reparte** | Cada célula ganglionar es un campo receptor centro-periferia en una dirección visual fija respecto de la fóvea. La mitad del campo del lado del ojo (campo temporal) cae en la hemirretina **nasal**, cuyo nervio cruza en el quiasma; la otra mitad en la **temporal**, que no cruza. Así todo el hemicampo izquierdo de los dos ojos llega al hemisferio derecho, y los puntos correspondientes de los dos ojos caen en el mismo sitio del geniculado. Hay aumento foveal (exponente 1,5): más células por grado en el centro. |
 | **Qué codifica cada célula** | Contraste, no luz: (centro − periferia) en el espacio más (centro ahora − centro hace 80 ms) en el tiempo, divididos por la luminancia local y por la adaptación del ojo (600 ms). Las ON responden al signo positivo, las OFF al negativo. Una imagen uniforme y quieta deja la retina en reposo. |
@@ -140,8 +140,8 @@ La red tiene 76 músculos (40 del cuerpo, 14 de los ojos y párpados, y los de l
 
 - **De espigas a fuerza.** La tasa media de las motoneuronas de un músculo, filtrada con la constante de una sacudida (80 ms), pasa por una curva fuerza-frecuencia sigmoide (media fuerza a 10 Hz). En reposo (3 Hz) el músculo tiene un tono de 0,08. Valores elegidos a partir de lo medido en la red: la corteza motora lleva a las motoneuronas a unos 5,5 Hz y una corriente directa a 45 Hz.
 - **Articulaciones.** Cada uno de los 10 segmentos por lado (dedos del pie, tobillo, rodilla, cadera, tronco, cuello, hombro, codo, muñeca, dedos de la mano) tiene un flexor y un extensor. La acción da, por articulación, `par` = flexor − extensor (lo que aplica un motor de físicas) y `rigidez` = flexor + extensor (cocontracción). La fuerza ya viene reducida por la fatiga, la falta de glucosa u oxígeno, la enfermedad y las heridas.
-- **Ojos.** Azimut y elevación de cada ojo según la diferencia entre músculos antagonistas; el oblicuo superior lo mueve el IV par del lado contrario, como en la anatomía. Párpado: elevador contra orbicular.
-- **Boca.** Mandíbula, lengua y voz. El alimento que el mundo acerca a los labios solo entra si la mandíbula está abierta o la lengua fuera; en la boca se saborea y se huele; y se traga solo (`deglucion='refleja'`) o cuando la red contrae la faringe (`'voluntaria'`).
+- **Ojos.** Azimut y elevación de cada ojo según la diferencia entre músculos antagonistas; el oblicuo superior lo mueve el IV par del lado contrario, como en la anatomía. Las motoneuronas oculares reposan a 6 Hz, más alto que las del cuerpo, para que agonista y antagonista puedan desequilibrarse en los dos sentidos. Párpado: lo que el elevador y el orbicular se apartan de su tono de reposo.
+- **Boca.** Mandíbula, lengua y voz. El alimento que el mundo acerca a los labios solo entra si la mandíbula está abierta o la lengua fuera; en la boca se saborea y se huele; y se traga solo (`deglucion='refleja'`, por omisión) o cuando la red contrae la faringe (`'voluntaria'`). Con `'voluntaria'` el generador de la deglución del genoma traga por sí solo lo dulce, lo salado y lo umami; lo amargo, lo ácido y lo insípido se quedan en la boca.
 - **Cabeza y respiración.** Giro, cabeceo y ladeo del cuello; la ventilación sigue a la descarga del nervio frénico.
 - **Glándulas y hormonas.** 24 salidas autónomas y neuroendocrinas, cada una como nivel relativo a su tono (1 = reposo), filtradas con 1,5 s (autónomas) o 5 s (hormonas).
 
@@ -238,34 +238,52 @@ python -m cerebro.interfaz [--escala 0.05] [--estado CARPETA] [--puerto 8765] [-
 
 ## Qué hace la red «de fábrica» con este cuerpo
 
-Medido con el cerebro adulto, sin entrenar nada. Las cifras son de las redes del 5 % y del 25 % (`pruebas/prueba_interfaz.py` y sondas de los reflejos). Con la red completa de 8 millones solo se ha hecho una comprobación breve, que da lo mismo: una gota dulce sube la dopamina del accumbens de 1,21 a 1,63, la pupila mide 2,8 mm con luz y 4,8 mm a oscuras, y con 40 motoneuronas por músculo el cuerpo en reposo está quieto.
+Medido con el cerebro adulto, sin entrenar nada. Las cifras de los bucles son de las redes del 5 % y del 25 % (`pruebas/prueba_interfaz.py`); los reflejos innatos se midieron también con la red completa de 8 millones (tabla siguiente). Con ella, una comprobación breve de los bucles da lo mismo: una gota dulce sube la dopamina del accumbens de 1,17 a 1,54, la pupila mide 2,9 mm con luz y 5,0 mm a oscuras, y con 40 motoneuronas por músculo el cuerpo en reposo está casi quieto (par medio de las articulaciones 0,05, sobre un máximo de 1).
 
 | Bucle | Medida (5 % / 25 %) | Estado |
 |---|---|---|
-| Dulce → dopamina | Dopamina del accumbens 0,88 → 1,26 / 1,19 → 1,90 | Funciona |
-| Amargo → habénula → menos dopamina | Habénula 10,9 → 15,5 Hz y dopamina 0,86 → 0,80 / 9,7 → 18,0 Hz y 0,94 → 0,59 | Funciona |
-| Reflejo fotomotor, en bucle cerrado | Pupila de 3,0 mm con luz y 5,0 mm a oscuras / 2,6 y 4,8 mm | Funciona |
-| Respiración: aire al 30 % | Ventilación 1,07 → 2,25 / 0,95 → 2,29 | Funciona |
-| Hambre → arcuato | Neuronas AgRP 3,8 → 10,4 Hz / 3,4 → 11,0 Hz | Funciona |
-| Orden motora cruzada | Con la corteza motora izquierda activa, brazo derecho 0,30 e izquierdo 0,10 / 0,28 y 0,14 | Funciona |
-| Barorreflejo | El vago cardíaco responde (3 → 7 Hz con presión alta); la rama simpática apenas | A medias |
-| Dolor en la cara | Parpadeo (facial superior 2,4 → 4,0 Hz / 3,3 → 4,8 Hz) y lagrimeo (2,1 → 8,8 Hz / 2,4 → 5,8 Hz) | Funciona |
-| Sed → vasopresina | 2,1 → 11,2 Hz / 1,4 → 12,1 Hz | Funciona |
-| Saciedad → POMC y motilidad gástrica | POMC 5,0 → 12,8 Hz y vago dorsal 3,0 → 7,2 Hz / 4,6 → 13,4 y 2,8 → 6,1 Hz | Funciona |
-| Luz → reloj circadiano y pineal | Supraquiasmático 6,7 → 22,4 Hz y pineal 2,4 → 0,7 Hz / 5,8 → 22,0 y 2,2 → 0,1 Hz | Funciona |
-| Sobresalto ante un ruido fuerte | La formación reticular responde (5,6 → 7,7 Hz / 5,8 → 8,2 Hz), las motoneuronas no | No funciona |
-| Reflejo miotático | El estiramiento sube 1-2 Hz las motoneuronas del mismo segmento, sin distinguir flexor de extensor | Débil |
-| Reflejo vestíbulo-ocular | Los ojos se desvían unos grados en sentido contrario al giro, de forma irregular | A medias |
-| Mirar hacia un estímulo | Con medio campo iluminado responde el colículo del lado contrario (5,6 → 7,6 Hz / 6,1 → 8,0 Hz), pero los músculos oculares no lo siguen; con un punto pequeño el colículo apenas se lateraliza | No funciona |
-| Retirada ante el dolor | Sube la noradrenalina y la sustancia gris periacueductal; no hay movimiento de retirada | No existe en el genoma |
-| Frío y fiebre | El hipotálamo responde (preóptica 8,4 → 5,0 Hz con pirógenos; dorsomedial 5,3 → 9,2 Hz con frío), pero la salida simpática no cambia de forma apreciable (2,9 → 2,9 Hz con fiebre; 2,8 → 3,0 Hz con frío): la temperatura no se defiende ni sube | A medias |
-| Deglución | Con comida en la boca la faringe (núcleo ambiguo) no llega a contraerse | No funciona (por eso la deglución refleja la completa el cuerpo) |
+| Dulce → dopamina | Dopamina del accumbens 0,89 → 1,23 / 1,12 → 1,63 | Funciona |
+| Amargo → habénula → menos dopamina | Habénula 11,8 → 15,1 Hz y dopamina 0,86 → 0,80 / 9,6 → 18,1 Hz y 0,89 → 0,56 | Funciona |
+| Reflejo fotomotor, en bucle cerrado | Pupila de 3,0 mm con luz y 4,8 mm a oscuras / 2,6 y 4,8 mm | Funciona |
+| Respiración: aire al 30 % | Ventilación 1,29 → 2,15 / 1,10 → 1,98 | Funciona |
+| Hambre → arcuato | Neuronas AgRP 4,1 → 10,5 Hz / 3,4 → 10,9 Hz | Funciona |
+| Orden motora cruzada | Con la corteza motora izquierda activa, brazo derecho 0,25 e izquierdo 0,11 / 0,24 y 0,10 | Funciona |
+| Barorreflejo | El vago cardíaco responde (2,8 → 6,9 Hz / 2,4 → 7,2 Hz con presión alta); la rama simpática apenas | A medias |
+| Dolor en la cara | Parpadeo (facial superior 3,5 → 4,2 Hz / 2,5 → 4,9 Hz) y lagrimeo (2,6 → 7,3 Hz / 2,9 → 6,0 Hz) | Funciona |
+| Sed → vasopresina | 2,2 → 11,0 Hz / 1,6 → 11,9 Hz | Funciona |
+| Saciedad → POMC y motilidad gástrica | POMC 4,7 → 12,6 Hz y vago dorsal 3,2 → 6,0 Hz / 4,3 → 13,2 y 2,8 → 6,0 Hz | Funciona |
+| Luz → reloj circadiano y pineal | Supraquiasmático 7,0 → 22,8 Hz y pineal 1,8 → 1,2 Hz / 5,9 → 21,9 y 2,1 → 0,3 Hz | Funciona |
+| Sobresalto ante un ruido fuerte | La formación reticular responde (5,9 → 7,1 Hz / 6,1 → 7,2 Hz), las motoneuronas no | No funciona |
+| Reflejo miotático | Estirar el brazo sube entre 0,5 y 1,8 Hz las motoneuronas de ese brazo, sin distinguir flexor de extensor | Débil |
+| Reflejos innatos: retirada, vestíbulo-ocular, mirada, deglución y defensa de la temperatura | Tabla siguiente | Funcionan, toscos |
 | Locomoción | No hay generador de patrón | No existe en el genoma |
-| Jugar a «Lluvia» diez minutos (5 %) | Recoge 58 de 140 gotas claras y 42 de 88 oscuras; con el cuenco quieto, 56 y 43 | No aprende en ese tiempo |
+| Jugar a «Lluvia» diez minutos (5 %) | Recoge 57 de 140 gotas claras y 28 de 88 oscuras. Un cuenco quieto recoge 56 y 43; uno que se mueve al azar tanto como el del cerebro, entre 45 y 66 claras y entre 29 y 44 oscuras (el 95 % de 200 partidas simuladas). Las claras quedan en lo que da el azar y las oscuras en su borde inferior, sin tendencia a lo largo de los diez minutos | No se aprecia aprendizaje; con una sola partida no se puede decir más |
 
-El barorreflejo, el dolor en la cara, la sed, la saciedad, la luz y el reloj, el reflejo miotático, el sobresalto y la fila del colículo son sondas directas: se llevó el receptor a su tasa activa durante 1 s, tres veces. El resto se midió a través del cuerpo completo.
+El barorreflejo, el dolor en la cara, la sed, la saciedad, la luz y el reloj, el reflejo miotático, y el sobresalto son sondas directas: se llevó el receptor a su tasa activa durante 1 s, tres veces. El resto se midió a través del cuerpo completo.
 
-**Las señales sostenidas se apagan.** La homeostasis de la red adulta actúa en decenas de segundos. Una señal del cuerpo que dura (hambre, fiebre) sigue excitando su primer relevo, pero sus consecuencias se desvanecen: con el sensor de hambre al máximo la orexina sube de 3,2 a 5,6 Hz y en un minuto ha vuelto a 3,3; con el sensor térmico callado, la preóptica cae de 7,2 a 2,2 Hz y en un minuto está otra vez en 7. Con `--homeostasis 0.1` (diez veces más lenta) las dos respuestas se mantienen los dos minutos medidos y la red sigue estable. Es un parámetro de ejecución, no del genoma; por omisión no se toca, y el factor se guarda con la sesión.
+### Reflejos innatos
+
+El genoma trae cinco reflejos del tronco y la médula, al nivel de un recién nacido: existen y van en la dirección correcta, pero son toscos (ver [ARQUITECTURA.md](ARQUITECTURA.md) para sus circuitos). Medidos en bucle cerrado, a través del cuerpo:
+
+| Reflejo | 5 % | 25 % | 8 millones |
+|---|---|---|---|
+| **Retirada**: estímulo nocivo de 0,8 en la mano derecha (ángulo del hombro, el codo y la muñeca; 0 = reposo, 1 = flexión máxima) | +0,45, +0,32 y +0,22, con mucho temblor | +0,74, +0,77 y +0,75; el otro brazo, +0,06 | +0,82, +0,83 y +0,84; el otro brazo, +0,02 |
+| Con un estímulo de 0,3 | +0,12, +0,13 y −0,03 | +0,35, +0,50 y +0,45 | +0,48, +0,42 y +0,49 |
+| En el pie izquierdo (rodilla y cadera de esa pierna; rodilla de la otra) | +0,60 y +0,72; −0,18 | +0,77 y +0,68; −0,28 | +0,88 y +0,89; −0,52 (extensión cruzada) |
+| Un tacto inocuo en la mano | nada | nada | nada |
+| **Vestíbulo-ocular**: girar la cabeza a 2 rad/s a oscuras (azimut de los ojos; + = derecha) | a la izquierda, ojos a +15 a +21°; a la derecha, a −10 a −20° | +14 a +21°; −11 a −22° | +20 a +25°; −19 a −31° |
+| **Mirada**: mancha brillante grande a 30° a la izquierda o a la derecha, sobre fondo oscuro (azimut medio en 3 s ± desviación) | −4 ± 6° y +1 ± 6°: ruido (2 motoneuronas en el recto medial) | −6 ± 6° y +13 ± 9° | −11 ± 5° y +11 ± 8° |
+| Un punto pequeño a 35° | +2 ± 10° y +3 ± 10° | −11 ± 7° y +4 ± 9° | −4 ± 8° y +2 ± 8°: apenas lo nota |
+| A oscuras | deriva de ± 6 a 8° | ± 5 a 8° | ± 5 a 6° |
+| **Deglución** (`deglucion='voluntaria'`): un bocado puesto en la boca | dulce, unas veces sí (a los 0,9 a 1,7 s) y otras no; umami y salado, a los 0,3 s; amargo, nunca | dulce, a los 0,26 s (flojo, 0,78 s); umami y salado, 0,14 s; amargo, nunca | dulce, a los 0,20 s (flojo, 0,12 s); umami y salado, 0,12 s; amargo, nunca |
+| Sin nada en la boca | ninguna deglución en vacío | ninguna | ninguna |
+| **Frío**: 4 h a 0 °C (temperatura central; entre paréntesis, sin respuesta del cerebro) | 37,9 °C (30,9) | 37,0 °C (31,1) | 37,0 °C (32,2) |
+| **Calor**: 4 h a 42 °C | 38,0 °C (43,0) | 38,3 °C (43,1) | 38,1 °C (44,1) |
+| **Fiebre**: una infección sube el punto de ajuste hasta +1,3 °C | 38,5 °C a las 6,7 h (37,3 sin respuesta del cerebro); al curar vuelve a 37,2–37,5 | 38,5 °C a las 3,3 h y 38,4 a las 6,7 h; al curar vuelve a 37,4 | 38,2 °C a las 3,3 h y 38,3 a las 6,7 h; al curar vuelve a 37,2–37,5 |
+
+La mirada es la de un recién nacido: los ojos van hacia una mancha grande y contrastada, a saltos y con desviaciones de 5 a 10°, y un punto pequeño apenas los mueve. No hay seguimiento suave ni integrador que sostenga la posición del ojo, de modo que a oscuras la mirada deriva. La deglución la disparan los sabores apetecibles (el genoma no tiene mecanorreceptores en la faringe), así que lo insípido no se traga solo. Para el frío y el calor el cuerpo se comprime 600 veces (1 s de la red son 10 min del cuerpo). Lo que la retirada, la mirada o la deglución tengan de torpe es lo que el aprendizaje tendría que afinar.
+
+**Las señales sostenidas se apagan, salvo la temperatura.** La homeostasis de la red adulta actúa en decenas de segundos. Una señal del cuerpo que dura sigue excitando su primer relevo, pero sus consecuencias se desvanecen: con el sensor de hambre al máximo las neuronas AgRP pasan de 3,4 a 14 Hz y siguen en 11 dos minutos después, pero la orexina, que sube de 2,3 a 8,0 Hz, en un minuto ha bajado a 4. La defensa de la temperatura es la excepción: sus poblaciones (preóptico medial, dorsomedial, rafe pálido y preganglionares simpáticas) tienen en el genoma una homeostasis 20 veces más lenta que el resto, y con el sensor térmico callado la preóptica cae de 13,8 a 4 Hz y sigue en 4,9 al cabo de dos minutos, con el dorsomedial y el rafe pálido por encima de su reposo todo ese tiempo. Por eso el cuerpo puede sostener un escalofrío o una fiebre durante horas. Con `--homeostasis 0.1` (toda la red diez veces más lenta) también se sostiene la orexina (de 2,7 a 8,8 Hz y todavía 6,9 a los dos minutos) y la red sigue estable. Es un parámetro de ejecución, no del genoma; por omisión no se toca, y el factor se guarda con la sesión. Medido al 5 %.
 
 ## Coste
 
@@ -285,9 +303,10 @@ La interfaz añade unos 3 ms por tic (2,6 ms al 5 %, 3,2 ms al 25 %); el resto e
 - **Curvas de los transductores.** Los umbrales, las constantes de adaptación, el aumento foveal, la sombra de la cabeza y la curva fuerza-frecuencia son valores elegidos.
 - **Firmas de los olores.** Arbitrarias (derivadas del nombre) si el mundo no da las suyas.
 - **Adenosina de la enfermedad.** Es la única señal del cuerpo que no entra por una neurona receptora: se aporta directamente a la química de la red. Hipótesis del modelo.
-- **Deglución refleja.** La completa el cuerpo porque el genoma no tiene mecanorreceptores faríngeos ni generador del patrón.
+- **Deglución.** El genoma no tiene mecanorreceptores de la faringe: su generador de la deglución lo disparan las líneas gustativas de lo apetecible (con el tacto de la boca de refuerzo). Por eso, con `deglucion='voluntaria'`, el agua o un bocado insípido no se tragan solos. Con `'refleja'` (por omisión) el cuerpo completa la deglución de todo, como antes.
+- **Reflejos.** Sus circuitos (retirada, mirada, vestíbulo-ocular, deglución y defensa de la temperatura) siguen la neuroanatomía clásica, abreviada; la base de conocimiento solo sitúa sus centros. Los pesos son valores elegidos (ver [ARQUITECTURA.md](ARQUITECTURA.md)).
 - **Premio por el gusto en los juegos.** Un convenio, no una propiedad de la red.
-- **Lo que no hay:** color, diferencias de tiempo entre oídos, reflejo de retirada, generador de locomoción, vía sudomotora propia (el simpático es una descarga en masa), salida para el vómito, motoneuronas gamma. Añadirlos es cambiar el genoma, y eso obliga a desarrollar de nuevo los cerebros adultos y a regenerar los informes.
+- **Lo que no hay:** color, diferencias de tiempo entre oídos, generador de locomoción, seguimiento suave e integrador de la posición del ojo, mecanorreceptores de la faringe, salida para el vómito, motoneuronas gamma. Añadirlos es cambiar el genoma, y eso obliga a desarrollar de nuevo los cerebros adultos y a regenerar los informes.
 
 ## Pruebas
 
@@ -295,4 +314,4 @@ La interfaz añade unos 3 ms por tic (2,6 ms al 5 %, 3,2 ms al 25 %); el resto e
 python pruebas/prueba_interfaz.py
 ```
 
-40 comprobaciones en un minuto con la red del 5 % (tres con la del 25 %): que ninguna neurona receptora o efectora queda suelta, la codificación de cada sentido, el medio interno por sí solo, los bucles cerrados con el cerebro real, y el protocolo por TCP con guardado y carga.
+45 comprobaciones: que ninguna neurona receptora o efectora queda suelta, la codificación de cada sentido, el medio interno por sí solo, los bucles cerrados con el cerebro real, los reflejos innatos (retirada, deglución, vestíbulo-ocular, mirada y defensa del frío) y el protocolo por TCP con guardado y carga. Con la red del 5 % la de la mirada solo se informa, sin contar: con 2 motoneuronas en el recto medial los ojos no siguen a nada. Tarda unos 8 minutos con la red del 5 % y unos 20 con la del 25 % (medido con 2 y 3 hilos).

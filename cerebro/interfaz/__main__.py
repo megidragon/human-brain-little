@@ -12,7 +12,7 @@ Opciones:
     --dt MS            duración por omisión de un tic, múltiplo de 10 (20)
     --sin-fisiologia   sin medio interno (hambre, sed, temperatura, cansancio, enfermedad)
     --compresion K     segundos del cuerpo por segundo simulado para lo lento (60)
-    --deglucion M      'refleja' (lo que entra en la boca se traga solo) o 'voluntaria'
+    --deglucion M      'refleja' (lo que entra en la boca se traga solo) o 'voluntaria' (lo traga la red)
     --homeostasis F    ritmo de la homeostasis de la red como múltiplo del del adulto (0.1 = diez veces
                        más lenta: las señales sostenidas del cuerpo tardan minutos, no segundos, en
                        dejar de notarse).  Sin la opción se conserva el que tenga el estado cargado

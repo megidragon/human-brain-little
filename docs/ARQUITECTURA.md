@@ -33,8 +33,8 @@ Los identificadores de región son los del atlas 3D (`web/js/data/SCHEMA.md`), d
 | División | Neuronas | % |
 |---|---:|---:|
 | Cerebelo | 6.400.000 | 80,0 |
-| Neocorteza | 1.483.772 | 18,5 |
-| Todo lo demás (tálamo, ganglios basales, límbico, hipotálamo, tronco) | 97.460 | 1,2 |
+| Neocorteza | 1.481.632 | 18,5 |
+| Todo lo demás (tálamo, ganglios basales, límbico, hipotálamo, tronco, interneuronas de la médula) | 99.600 | 1,2 |
 | Entradas (receptoras) | 14.616 | 0,18 |
 | Salidas (efectoras) | 4.152 | 0,05 |
 
@@ -69,13 +69,13 @@ Resultado medido en la red completa (`resultados/desarrollo_1.md`):
 | | |
 |---|---:|
 | Sinapsis al nacer | 0 |
-| Máximo durante la sobreproducción | 208.666.347 |
-| Sinapsis del adulto | 173.397.699 (99 % del objetivo del genoma) |
-| de ellas, en la corteza | 105.849.941 |
-| de ellas, en el cerebelo | 64.431.195 |
+| Máximo durante la sobreproducción | 208.465.886 |
+| Sinapsis del adulto | 173.344.183 (99 % del objetivo del genoma) |
+| de ellas, en la corteza | 105.743.043 |
+| de ellas, en el cerebelo | 64.430.172 |
 | Tiempo simulado | 30 s de desarrollo + 12 s de maduración |
 
-El cableado concreto (qué neurona con cuál) depende de la semilla, de la actividad y de la experiencia; el genoma solo fija la estadística. El resumen de quién puede hablar con quién está en [CONEXIONES.md](CONEXIONES.md), y las 8.947 proyecciones, una por una, en `proyecciones.csv`.
+El cableado concreto (qué neurona con cuál) depende de la semilla, de la actividad y de la experiencia; el genoma solo fija la estadística. El resumen de quién puede hablar con quién está en [CONEXIONES.md](CONEXIONES.md), y las 9.033 proyecciones, una por una, en `proyecciones.csv`.
 
 ## 5. Homeostasis
 
@@ -84,8 +84,9 @@ Ninguna tasa de disparo está impuesta: cada neurona la regula sola hacia la tas
 - **Escalado sináptico** (neuronas gobernadas por sus entradas: piramidales, interneuronas, tálamo, estriado…): un factor multiplicativo sobre toda su excitación.
 - **Excitabilidad intrínseca** (marcapasos: pálido, subtalámico, Purkinje, núcleos moduladores…): una corriente de sesgo.
 - **Plasticidad inhibitoria** (regla de Vogels): las sinapsis GABA sobre una neurona se refuerzan si esta dispara por encima de su objetivo.
+- **Homeostasis lenta.** En el adulto la homeostasis devuelve cada neurona a su tasa objetivo en alrededor de un minuto, y con eso borra cualquier respuesta sostenida. Las poblaciones que defienden la temperatura (preóptico medial, dorsomedial, rafe pálido y preganglionares simpáticas) la tienen 20 veces más lenta (parámetro `homeostasis` de la población), para poder sostener durante horas la respuesta al frío o a la fiebre. Durante el desarrollo todas van al mismo ritmo.
 
-Con eso la red adulta de 8 millones queda, sin estímulos, en: piramidales 3,3 Hz, interneuronas 7,2, tálamo 9,0, estriado ≈ 1, pálido externo 40, subtalámico 20, salida de los ganglios basales 60, dopamina 4,2, serotonina 1,6, locus coeruleus 2,2, Purkinje 40, granulosas 0,3 Hz. La actividad cortical fluctúa (coeficiente de variación 0,47) sin un ritmo dominante —la potencia se reparte sobre todo entre 4 y 13 Hz—, y los dos hemisferios van moderadamente acompasados (correlación +0,18).
+Con eso la red adulta de 8 millones queda, sin estímulos, en: piramidales 3,3 Hz, interneuronas 7,3, tálamo 8,9, estriado ≈ 1, pálido externo 40, subtalámico 20, salida de los ganglios basales 60, dopamina 4,3, serotonina 1,7, locus coeruleus 2,2, Purkinje 40, granulosas 0,3 Hz. La actividad cortical fluctúa (coeficiente de variación 0,48) sin un ritmo dominante —la potencia se reparte sobre todo entre 4 y 13 Hz—, y los dos hemisferios van moderadamente acompasados (correlación +0,25).
 
 ## 6. Reglas de plasticidad
 
@@ -101,7 +102,7 @@ La hebbiana, la cerebelosa y la de tres factores se ponen a prueba en `resultado
 
 ## 7. Cómo se comunican las partes
 
-Las vías largas están en el genoma con su lateralidad real. La batería de `experimentos/estimulos.py` (27 pruebas) las pone a prueba una por una: en la red de 8 millones se cumplen 134 de sus 153 predicciones, otras 17 van en la dirección correcta sin alcanzar la significación y 2 fallan; los 21 controles se quedan quietos (`resultados/estimulos_1.md`; lo que falla está resumido en el [README](../README.md)). Algunas de las vías que se comprueban:
+Las vías largas están en el genoma con su lateralidad real. La batería de `experimentos/estimulos.py` (32 pruebas) las pone a prueba una por una: en la red de 8 millones se cumplen 162 de sus 192 predicciones, otras 27 van en la dirección correcta sin alcanzar la significación y 3 fallan; 24 de los 26 controles se quedan quietos (`resultados/estimulos_1.md`; lo que falla está resumido en el [README](../README.md)). Algunas de las vías que se comprueban:
 
 - **Visión**: retina → cuerpo geniculado lateral → V1, con el cruce parcial del quiasma (cada hemisferio ve el campo visual contrario); reflejo pupilar bilateral por el pretecto; vía retinohipotalámica al núcleo supraquiasmático.
 - **Audición**: tonotopía desde la cóclea; bilateral desde la oliva superior.
@@ -109,8 +110,9 @@ Las vías largas están en el genoma con su lateralidad real. La batería de `ex
 - **Gusto, olfato, vestibular, visceral y humoral** (barorreceptores, CO2, grelina, leptina, osmolaridad, temperatura).
 - **Motor**: corteza motora → tracto corticoespinal (88 % cruzado) → motoneuronas; bucle corteza–puente–cerebelo–tálamo; reflejo vestíbulo-ocular.
 - **Ganglios basales**: vías directa, indirecta e hiperdirecta; cinco bucles corticoestriatales.
-- **Límbico**: vía trisináptica del hipocampo, circuito de Papez, amígdala y sus salidas. La entrada entorrinal recorre la cadena giro dentado → CA3 → CA1 → subículo → cuerpos mamilares → tálamo anterior gracias al componente lento (NMDA) de las vías de avance del hipocampo. Sin él, sus células principales solo respondían a las salvas síncronas de la entorrinal: un aumento sostenido de la tasa no las movía, porque los impulsos sueltos no coinciden en los 5 ms de la sinapsis rápida y la inhibición anticipada, que sí sigue a cada impulso, lo cancelaba. La respuesta pierde fuerza de un eslabón al siguiente y, con 4 ensayos, los últimos quedan cerca del umbral de significación.
-- **Hipotálamo**: hambre y saciedad, sed, temperatura, estrés (eje con cortisol), sueño y vigilia.
+- **Límbico**: vía trisináptica del hipocampo, circuito de Papez, amígdala y sus salidas. La entrada entorrinal recorre la cadena giro dentado → CA3 → CA1 → subículo → cuerpos mamilares → tálamo anterior gracias al componente lento (NMDA) de las vías de avance del hipocampo. Sin él, sus células principales solo respondían a las salvas síncronas de la entorrinal: un aumento sostenido de la tasa no las movía, porque los impulsos sueltos no coinciden en los 5 ms de la sinapsis rápida y la inhibición anticipada, que sí sigue a cada impulso, lo cancelaba. La respuesta pierde fuerza de un eslabón al siguiente: en el cerebro adulto actual, aun con 12 ensayos, solo el giro dentado y CA1 la muestran con significación, y el subículo, los cuerpos mamilares y el tálamo anterior no (activado desde CA3, el circuito sí se recorre entero).
+- **Hipotálamo**: hambre y saciedad, sed, temperatura, estrés (eje con cortisol), sueño y vigilia. La temperatura tiene sus dos defensas: contra el frío, preóptico –| dorsomedial → rafe pálido → simpático de la termogénesis y la vasoconstricción (y TRH); contra el calor, preóptico → simpático de la sudoración.
+- **Reflejos del tronco y la médula**: retirada ante el dolor (interneuronas del asta → flexores del miembro dolorido, inhibición recíproca de sus extensores y extensión cruzada de la otra pierna); orientación de la mirada (colículo superior → neuronas de ráfaga de la formación reticular pontina paramediana del otro lado → abducens y, por el fascículo longitudinal medial, recto medial del ojo contrario, con neuronas omnipausa e inhibidoras de ráfaga); deglución (sabores apetecibles y tacto de la boca → generador del bulbo → faringe de los dos lados, lengua y mandíbula, con una pausa de la respiración). Son reflejos de recién nacido: existen y tienen el signo correcto, pero son toscos.
 
 ## 8. El motor
 
@@ -141,11 +143,12 @@ Esto es una prueba, no un modelo validado. Conviene tener presente:
 - **Vías abreviadas.** Varias cadenas se resumen en un solo salto (por ejemplo, gusto dulce → recompensa, o dolor → habénula); están marcadas como «abreviada» en el genoma y en `CONEXIONES.md`.
 - **Pesos innatos de los relevos.** Las sinapsis «conductoras» de las vías sensoriales tienen un peso fijo elegido para que la señal no se atenúe al atravesar varias estaciones; ese valor es un ajuste del modelo, no un dato.
 - **Escalas globales.** Una escala común de los pesos excitadores (`AJUSTE` en `red.py`) se ajustó a escala reducida para que la red no sea ni silenciosa ni epiléptica.
-- **Componente lento del hipocampo.** Las vías de avance del hipocampo (entorrinal → giro dentado, CA3 y CA1; CA3 → CA1; CA1 → subículo) llevan, junto a su sinapsis rápida, una proyección NMDA de peso fijo (`W_LENTA` y sus contactos, en `cerebro/genoma/subcortical.py`). La base de conocimiento sitúa el receptor NMDA en la vía perforante y en las colaterales de Schaffer; extenderlo a la vía temporoamónica y a CA1 → subículo, el número de contactos y el peso son decisiones del modelo. Hace al hipocampo sensible a sus entradas, y también más variable en reposo: de una ventana de medio segundo a la siguiente, la tasa del subículo cambia un 50 % (un 27 % sin él) y la de CA1 un 38 % (un 24 %). Hay poco margen para subirlo: en la prueba que se hizo con un peso un 50 % mayor, el reposo se volvió biestable (ráfagas y silencios de segundos) y la red completa, al congelar la homeostasis, cayó hacia el sueño. Tiene además un efecto que no se buscaba y cuyo mecanismo no está identificado: la red que madura con él resiste mejor el desequilibrio entre hemisferios que provoca la liberación ipsilateral de los núcleos de la vigilia ([NEUROQUIMICA.md](NEUROQUIMICA.md#lateralidad-un-solo-estado-de-vigilia)).
-- **Homeostasis congelada.** Los experimentos congelan el cableado, el aprendizaje y la homeostasis para medir efectos agudos. Sin la homeostasis, el interruptor sueño-vigilia, que la red viva mantiene en equilibrio, cae en un segundo del lado de la vigilia: el área preóptica ventrolateral baja de 1,8 a 1 Hz y la noradrenalina, la histamina y la serotonina quedan entre un 20 y un 45 % por encima de su nivel tónico. Por eso cada medida se compara con una línea base tomada en ese mismo estado. Congelar conserva además cualquier desequilibrio pasajero que tuviera la red en el instante en que se guardó: el adulto actual quedó con el bucle motor del hemisferio derecho más activo que el del izquierdo (tálamo ventral lateral a 12 Hz frente a 9; motoneuronas izquierdas a 4,7 Hz frente a 2,6), una diferencia que la red viva borra en unos 10 s y la congelada mantiene.
+- **Componente lento del hipocampo.** Las vías de avance del hipocampo (entorrinal → giro dentado, CA3 y CA1; CA3 → CA1; CA1 → subículo) llevan, junto a su sinapsis rápida, una proyección NMDA de peso fijo (`W_LENTA` y sus contactos, en `cerebro/genoma/subcortical.py`). La base de conocimiento sitúa el receptor NMDA en la vía perforante y en las colaterales de Schaffer; extenderlo a la vía temporoamónica y a CA1 → subículo, el número de contactos y el peso son decisiones del modelo. Hace al hipocampo sensible a sus entradas, y también más variable en reposo: de una ventana de medio segundo a la siguiente, la tasa del subículo cambia un 50 % (un 27 % sin él) y la de CA1 un 38 % (un 24 %). Hay poco margen para subirlo: en la prueba que se hizo con un peso un 50 % mayor, el reposo se volvió biestable (ráfagas y silencios de segundos) y la red completa, al congelar la homeostasis, cayó hacia el sueño. En el cerebro adulto anterior pareció además proteger del desequilibrio entre hemisferios que provoca la liberación ipsilateral de los núcleos de la vigilia, pero el actual, que también lo lleva, se desequilibra igual ([NEUROQUIMICA.md](NEUROQUIMICA.md#lateralidad-un-solo-estado-de-vigilia)).
+- **Homeostasis congelada.** Los experimentos congelan el cableado, el aprendizaje y la homeostasis para medir efectos agudos. Sin la homeostasis, el interruptor sueño-vigilia, que la red viva mantiene en equilibrio, cae en un segundo del lado de la vigilia: el área preóptica ventrolateral baja de 1,7 a 1,2 Hz y la noradrenalina, la histamina y la serotonina quedan entre un 15 y un 40 % por encima de su nivel tónico. Por eso cada medida se compara con una línea base tomada en ese mismo estado. Congelar conserva además los desequilibrios pasajeros de la red: con la homeostasis congelada, las tasas de reposo del bucle motor de un lado y del otro difieren entre un 10 y un 40 %, y la diferencia cambia de un momento a otro; con la homeostasis viva, al cabo de 20 s quedan a menos de un 10 %.
 - **Red reducida.** A escala 0,05 las poblaciones del hipocampo tienen entre 30 y 120 neuronas y la vigilia de toda la red oscila más que en la completa (con microepisodios de sueño de uno o dos segundos). El hipocampo amplifica esos vaivenes: viva, su tasa cambia alrededor de un 50 % entre ventanas de 2 s (un 20 % sin el componente lento), y el adulto que se guarda puede quedar por encima o por debajo de su tasa de reposo. Ese ruido alcanza a lo que cuelga del hipocampo, como la dopamina del accumbens.
 - **Sistema de vigilia bilateral.** El locus coeruleus, el tuberomamilar, la orexina y el pedunculopontino liberan por igual en los dos hemisferios. Con liberación solo en su lado, la red caía en una «vigilia de un solo hemisferio» (un lado activo y el otro casi callado); el diagnóstico está en [NEUROQUIMICA.md](NEUROQUIMICA.md#lateralidad-un-solo-estado-de-vigilia).
 - **Tasa de los núcleos lentos.** La homeostasis deja a los núcleos de tasa baja (rafe, locus coeruleus) algo por encima de su objetivo; la química se calibra con la tasa de reposo medida.
 - **No modelado.** Endocannabinoides, óxido nítrico, glicina, sinapsis eléctricas, cotransmisión, glía, y toda la morfología dendrítica.
-- **Sin cuerpo ni tarea.** Las salidas no mueven nada y las entradas no proceden de un mundo: los experimentos estimulan receptores y leen efectores.
+- **Reflejos.** La base de conocimiento sitúa los centros de los reflejos (formación reticular pontina paramediana para la mirada horizontal, columna lateral de la formación reticular para la deglución, dorsomedial para la termogénesis) pero no detalla sus circuitos; los del genoma siguen la neuroanatomía clásica, abreviada, con pesos elegidos.
+- **Cuerpo y tarea.** Los experimentos de este documento estimulan receptores y leen efectores directamente. El cuerpo y el mundo los pone la interfaz ([INTERFAZ.md](INTERFAZ.md)).
 - **Tiempo.** El reloj es de 1 ms y la simulación está pensada para minutos de vida, no para horas.

@@ -25,17 +25,20 @@ SIMPATICO = ['dilatacion_pupilar', 'cardioacelerador', 'vasoconstriccion', 'sudo
 
 
 def poblaciones(G):
-    def sal(nombre, tipo, n, region, via, doc, grupos=None, forma='columna', mni=None):
+    def sal(nombre, tipo, n, region, via, doc, grupos=None, forma='columna', mni=None, **kw):
         G.pob(nombre, tipo, n, region, mni=mni, rol='salida', grupos=grupos,
-              forma=forma if grupos else 'linea', via=via, doc=doc, n_min=4)
+              forma=forma if grupos else 'linea', via=via, doc=doc, n_min=4, **kw)
 
     # ---------------- pares craneales motores ----------------
+    # Las motoneuronas oculares son tónicas (su tasa codifica la posición del ojo): reposan más alto que las
+    # del resto del cuerpo, en el tramo empinado de la curva tasa -> fuerza, para que agonista y antagonista
+    # puedan desequilibrarse en los dos sentidos.  6 Hz es un valor elegido (las reales pasan de 50 Hz).
     sal('sal.ocular.{h}.III', 'MOTO', 120, 'midbrain', 'cn3',
-        'núcleo oculomotor: músculos extraoculares y elevador del párpado', OJO_III)
+        'núcleo oculomotor: músculos extraoculares y elevador del párpado', OJO_III, tasa=6.0)
     sal('sal.ocular.{h}.IV', 'MOTO', 24, 'midbrain', 'cn4',
-        'núcleo troclear: oblicuo superior (el nervio decusa: mueve el ojo contrario)')
+        'núcleo troclear: oblicuo superior (el nervio decusa: mueve el ojo contrario)', tasa=6.0)
     sal('sal.ocular.{h}.VI', 'MOTO', 32, 'pons', 'cn6',
-        'núcleo abducens: recto lateral (abducción del ojo de ese lado)')
+        'núcleo abducens: recto lateral (abducción del ojo de ese lado)', tasa=6.0)
     sal('sal.masticacion.{h}.V', 'MOTO', 80, 'pons', 'cn5',
         'núcleo motor del trigémino: músculos de la masticación',
         ['cierre_mandibula', 'apertura_mandibula'])
@@ -68,7 +71,8 @@ def poblaciones(G):
     sal('sal.auto.{h}.vago_cardiaco', 'PREGANG', 32, 'medulla', 'cn10',
         'neuronas cardioinhibidoras del núcleo ambiguo (bradicardia)')
     sal('sal.auto.{h}.simpatico', 'PREGANG', 144, 'medula_espinal', 'columna intermediolateral',
-        'neuronas preganglionares simpáticas de la médula toracolumbar', SIMPATICO)
+        'neuronas preganglionares simpáticas de la médula toracolumbar', SIMPATICO,
+        homeostasis=0.05)       # sostiene durante horas el tono que le piden (ver LENTA en subcortical.py)
     sal('sal.auto.{h}.sacro', 'PREGANG', 24, 'medula_espinal', 'parasimpático sacro',
         'neuronas preganglionares sacras (micción y defecación)')
     # ---------------- salida neuroendocrina (hipotálamo -> hipófisis) ----------------

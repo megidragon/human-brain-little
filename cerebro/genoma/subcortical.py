@@ -14,6 +14,9 @@ from .corteza import AREAS, granular
 
 W_REL = 0.12     # sinapsis «conductora» innata
 W_INH = 0.12     # inhibición innata
+# Homeostasis de las poblaciones que regulan la temperatura: 20 veces más lenta que la del resto de la red.
+# La homeostasis general (≈ 1 min) borra cualquier respuesta sostenida; un escalofrío o una fiebre duran horas.
+LENTA = 0.05
 W_LENTA = 0.20   # componente lento (NMDA) de las vías de avance del hipocampo; peso fijo
 
 # núcleo talámico: (región del atlas, neuronas por lado, descripción)
@@ -164,12 +167,15 @@ def poblaciones(G):
     G.pob('hpt.scn.{h}.GABA', 'SCN', 80, 'hypothalamus', doc='núcleo supraquiasmático (reloj circadiano)')
     G.pob('hpt.vlpo.{h}.GABA', 'VLPO', 80, 'hypothalamus', doc='preóptico ventrolateral (interruptor del sueño)')
     G.pob('hpt.mnpo.{h}.glu', 'GLU', 80, 'hypothalamus', doc='preóptico mediano: integrador osmótico y térmico')
-    G.pob('hpt.mpo.{h}.GABA', 'GABA', 60, 'hypothalamus', doc='preóptico medial: neuronas sensibles al calor')
+    G.pob('hpt.mpo.{h}.GABA', 'GABA', 60, 'hypothalamus', tasa=15.0, homeostasis=LENTA,
+          doc='preóptico medial: neuronas sensibles al calor (tónicas a 37 °C: frenan la termogénesis)')
+    G.pob('hpt.mpo.{h}.glu', 'GLU', 40, 'hypothalamus', tasa=3.0, homeostasis=LENTA,
+          doc='preóptico medial: neuronas sensibles al calor que ordenan perder calor (sudoración)')
     G.pob('hpt.pvn.{h}.preauto', 'GLU', 80, 'hypothalamus', doc='paraventricular: neuronas preautonómicas')
     G.pob('hpt.arc.{h}.AgRP', 'AGRP', 80, 'hypothalamus', doc='arcuato: AgRP/NPY (hambre)')
     G.pob('hpt.arc.{h}.POMC', 'GLU', 80, 'hypothalamus', doc='arcuato: POMC (saciedad; beta-endorfina)')
     G.pob('hpt.vmh.{h}.glu', 'GLU', 150, 'hypothalamus', doc='ventromedial (saciedad, conducta defensiva)')
-    G.pob('hpt.dmh.{h}.glu', 'GLU', 120, 'hypothalamus', doc='dorsomedial (estrés, termogénesis, ritmo)')
+    G.pob('hpt.dmh.{h}.glu', 'GLU', 120, 'hypothalamus', homeostasis=LENTA, doc='dorsomedial (estrés, termogénesis, ritmo)')
     G.pob('hpt.lh.{h}.ORX', 'ORX', 100, 'hypothalamus', doc='hipotálamo lateral: orexina')
     G.pob('hpt.lh.{h}.MCH', 'GABA', 80, 'hypothalamus', doc='hipotálamo lateral: MCH (promueve el sueño)')
     G.pob('hpt.lh.{h}.glu', 'GLU', 200, 'hypothalamus', doc='hipotálamo lateral: neuronas glutamatérgicas (recompensa, alimentación)')
@@ -571,9 +577,17 @@ def _hipotalamo(G):
     G.con('hpt.mnpo.{h}.glu', 'hpt.pvn.{h}.preauto', 4, w=0.08, **fijo)
     G.con('hpt.mnpo.{h}.glu', 'tal.lm.{h}.TC', 3, w=0.08, via='sed -> corteza', **fijo)
     # ---- termorregulación
-    G.con(hum, 'hpt.mpo.{h}.GABA', 6, o=sensor(TEMP), w=0.12, **fijo)
+    G.con(hum, 'hpt.mpo.{h}.GABA', 10, o=sensor(TEMP), w=0.12, **fijo)
     G.con('hpt.mnpo.{h}.glu', 'hpt.mpo.{h}.GABA', 4, w=0.08, **fijo)
-    G.con('hpt.mpo.{h}.GABA', 'hpt.dmh.{h}.glu', 8, w=W_INH, via='freno de la termogénesis', **fijo)
+    G.con('hpt.mpo.{h}.GABA', 'hpt.dmh.{h}.glu', 14, w=0.35, via='freno de la termogénesis', **fijo)
+    # defensa contra el frío: preóptico -| dorsomedial -> rafe pálido -> simpático (genoma/tronco.py); el
+    # preóptico frena además directamente al rafe.  Defensa contra el calor: vía sudomotora (abreviada).
+    G.con('hpt.mpo.{h}.GABA', 'bul.rafe_palido.{h}.glu', 16, w=0.50, via='freno de la termogénesis', **fijo)
+    G.con('hpt.dmh.{h}.glu', 'bul.rafe_palido.{h}.glu', 10, w=0.15, via='defensa contra el frío', **fijo)
+    G.con('hpt.dmh.{h}.glu', 'sal.endo.{h}.TRH', 4, w=0.08, via='frío -> eje tiroideo', **fijo)
+    G.con(hum, 'hpt.mpo.{h}.glu', 6, o=sensor(TEMP), w=0.12, **fijo)
+    G.con('ent.calor.{h}.piel', 'hpt.mpo.{c}.glu', 3, w=0.10, via='parabraquio-preóptica (abreviada)', **fijo)
+    G.con('hpt.mpo.{h}.glu', 'sal.auto.{h}.simpatico', 8, d=(3 / 6.0, 4 / 6.0), w=0.12, via='vía sudomotora (abreviada)', **fijo)
     # ---- eje del estrés (CRH) y salida autonómica
     G.con('bul.nts.{h}.visceral', 'sal.endo.{h}.CRH', 4, w=0.08, via='haz noradrenérgico ascendente', **fijo)
     G.con('pon.pb.{h}.glu', 'sal.endo.{h}.CRH', 3, w=0.08, **fijo)

@@ -293,7 +293,8 @@ class Cerebro:
     def _homeostasis(self, T):
         r, cfg = self.red, self.cfg
         nk.homeostasis(r.n_fuente, r.n_din, float(T), float(cfg['alfa']), float(cfg['eta_e']),
-                       float(cfg['eta_i']), r.pop_de, r.pp_obj, r.pp_hmodo, r.cuenta, r.cuenta_prev,
+                       float(cfg['eta_i']), r.pop_de, r.pp_obj, r.pp_hmodo,
+                       r.pp_hf if self.fase == 'adulto' else r.pp_hf1, r.cuenta, r.cuenta_prev,
                        r.tasa, r.esc, r.ibias, r.muerta)
         if r.n_pop_gr:
             cu = r.pop_cuenta[r.n_pop_din:]

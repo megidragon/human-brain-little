@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Prueba de la interfaz: ¿el cuerpo y el mundo siguen bien conectados al cerebro?
-(alrededor de un minuto a escala 0.05 y tres a escala 0.25)
+(unos 8 minutos a escala 0.05 y 20 a escala 0.25, medidos con 2 y 3 hilos)
 
     python pruebas/prueba_interfaz.py [escala] [carpeta_del_estado]
 
@@ -13,7 +13,8 @@ márgenes amplios:
   2. la codificación de cada sentido (lado, lugar y cualidad correctos);
   3. el medio interno por sí solo (energía, sed, cansancio, infección y fiebre);
   4. los bucles cerrados con el cerebro real (sabor y dopamina, pupila,
-     respiración, hambre, orden motora cruzada y mando de juego);
+     respiración, hambre, orden motora cruzada y mando de juego) y los reflejos
+     innatos (retirada, deglución, vestíbulo-ocular, mirada y defensa del frío);
   5. el protocolo por TCP y la persistencia.
 
 Termina con código 0 si todo pasa y 1 si algo falla.
@@ -347,10 +348,86 @@ def bucles(escala, carpeta):
         comprobar('un campo de observación mal escrito se rechaza', False)
     except KeyError:
         comprobar('un campo de observación mal escrito se rechaza', True)
+    reflejos(escala, carpeta)
     return cu
 
 
-# =============================================================================== 5
+def reflejos(escala, carpeta):
+    """Los reflejos innatos del tronco y la médula, a través del cuerpo (genoma/tronco.py, _reflejos).
+
+    La retirada y la mirada se leen en la activación de los músculos, no en el ángulo: con la red
+    del 5 % hay solo 2 motoneuronas por músculo del cuerpo y 4 a 6 por músculo ocular, y el ángulo
+    tiembla tanto que no sirve para comprobar nada (el movimiento se mide en docs/INTERFAZ.md)."""
+    c = cargar(escala, carpeta)
+    cu = Cuerpo(c, dt_ms=DT, fisiologia=False, deglucion='voluntaria')
+    brazos = lambda a: [np.mean([a['musculos'][f'{s}_flexor_{lado}'] for s in ('hombro', 'codo', 'muneca')])   # noqa: E731
+                        for lado in ('D', 'I')]
+    base, dolor = np.zeros(2), np.zeros(2)
+    for _ in range(3):
+        correr(cu, 1.0)
+        base += correr(cu, 1.5, None, brazos)[0] / 3
+        dolor += correr(cu, 1.5, {'dolor': [{'parte': 'mano', 'lado': 'D', 'intensidad': 1.0, 'radio': 1.0}]}, brazos)[0] / 3
+    d = dolor - base
+    comprobar('un estímulo nocivo en la mano derecha contrae los flexores de ese brazo y no los del otro (retirada)',
+              d[0] > 0.08 and d[0] > 2 * abs(d[1]),
+              f'flexores del brazo derecho {base[0]:.2f} -> {dolor[0]:.2f}; del izquierdo {base[1]:.2f} -> {dolor[1]:.2f}')
+
+    def traga(sabores, seg=3.0):
+        cu.boca.contenido, cu.boca._en_boca = dict(sabores=sabores, nutrientes=1.0, agua=0.0, volumen=0.1), 0.0
+        for k in range(int(seg * 1000 / DT)):
+            if cu.paso(None)['boca']['tragado']:
+                return (k + 1) * DT
+        cu.boca.contenido = None
+        return None
+    t_dulce, t_amargo = [], []
+    for _ in range(2):
+        correr(cu, 2.0)
+        t_dulce.append(traga({'dulce': 0.9}))
+        correr(cu, 2.0)
+        t_amargo.append(traga({'amargo': 0.9}))
+    texto = lambda ts: ', '.join(f'a los {t} ms' if t else 'no' for t in ts)          # noqa: E731
+    comprobar('con la deglución a cargo de la red, traga los bocados dulces y no los amargos',
+              any(t_dulce) and not any(t_amargo), f'dulce: {texto(t_dulce)}; amargo: {texto(t_amargo)}')
+    az = lambda a: [0.5 * (a['ojos']['I']['azimut'] + a['ojos']['D']['azimut'])]          # noqa: E731
+    correr(cu, 1.0)
+    gi, _, _ = correr(cu, 2.0, {'cabeza': {'giro': [2.0, 0, 0]}}, az)
+    correr(cu, 1.0)
+    gd, _, _ = correr(cu, 2.0, {'cabeza': {'giro': [-2.0, 0, 0]}}, az)
+    comprobar('al girar la cabeza los ojos van en sentido contrario (reflejo vestíbulo-ocular)', gi[0] > gd[0] + 8.0,
+              f'giro a la izquierda: ojos {gi[0]:+.1f}°; a la derecha: {gd[0]:+.1f}° (+ = derecha)')
+
+    def escena(lado):
+        img = np.zeros((48, 96), np.float32)              # mancha de 40° x 60° centrada a 30° del centro
+        if lado:
+            col = 24 if lado == 'I' else 72
+            img[8:40, col - 16:col + 16] = 1.0
+        return {'vista': {'imagen': img, 'proyeccion': 'angular', 'campo': [120, 90]}}
+    m = lambda a: [a['musculos']['ojo_recto_lateral_I'] + a['musculos']['ojo_recto_medial_D']             # noqa: E731
+                   - a['musculos']['ojo_recto_lateral_D'] - a['musculos']['ojo_recto_medial_I']] + az(a)
+    izq, der = np.zeros(2), np.zeros(2)
+    for _ in range(3):
+        correr(cu, 1.0, escena(None))
+        izq += correr(cu, 2.0, escena('I'), m)[0] / 3
+        correr(cu, 1.0, escena(None))
+        der += correr(cu, 2.0, escena('D'), m)[0] / 3
+    nombre = 'una mancha de luz a un lado tira de los músculos que llevan los ojos hacia ella (mirada refleja)'
+    detalle = (f'tirón hacia la izquierda {izq[0]:+.2f} con la mancha a la izquierda y {der[0]:+.2f} a la derecha; '
+               f'ojos {izq[1]:+.1f}° y {der[1]:+.1f}°')
+    n_ocular = int(cu.musculos.neuronas[cu.musculos.idx['ojo_recto_medial_I']])
+    if n_ocular < 5:        # red del 5 %: 2 motoneuronas en el recto medial, la mirada es ruido
+        print(f'  · no se comprueba con {n_ocular} motoneurona(s) por músculo ocular: {nombre}  ({detalle})', flush=True)
+    else:
+        comprobar(nombre, izq[0] > der[0] + 0.1, detalle)
+    c = cargar(escala, carpeta)
+    cu = Cuerpo(c, dt_ms=DT, compresion=600)                       # 1 s de la red = 10 min del cuerpo
+    correr(cu, 4.0)
+    org, a, _ = correr(cu, 12.0, {'ambiente': {'temperatura': 0.0}},
+                       lambda a: [a['organos']['termogenesis'], a['organos']['vasoconstriccion']])
+    T = a['interno']['temperatura']['central']
+    comprobar('a 0 °C el cerebro produce y conserva calor y sostiene la temperatura dos horas (sin respuesta caería a 34 °C)',
+              org[0] > 1.15 and org[1] > 1.15 and T > 36.3, f'termogénesis {org[0]:.2f}, vasoconstricción {org[1]:.2f}, {T:.1f} °C')
+
+
 def protocolo(cu):
     print('5 · Protocolo por TCP y persistencia')
     tmp = tempfile.mkdtemp(prefix='cerebro_interfaz_')

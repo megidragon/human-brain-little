@@ -915,6 +915,15 @@
      "plasticidad": "fija",
      "grupos_origen": "todos",
      "via": "tracto solitario"
+    },
+    {
+     "destino": "bul.deglucion.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dulce, salado, umami",
+     "via": "tracto solitario -> generador"
     }
    ]
   },
@@ -969,6 +978,15 @@
      "plasticidad": "fija",
      "grupos_origen": "todos",
      "via": "tracto solitario"
+    },
+    {
+     "destino": "bul.deglucion.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dulce, salado, umami",
+     "via": "tracto solitario -> generador"
     }
    ]
   },
@@ -1709,6 +1727,15 @@
      "via": "espinorreticular"
     },
     {
+     "destino": "med.asta.I.flexora",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "aferentes nociceptivos (arco medular)"
+    },
+    {
      "destino": "bul.oliva.D.IO",
      "lateralidad": "lado contrario",
      "k": 2.0,
@@ -1824,6 +1851,15 @@
      "plasticidad": "fija",
      "grupos_origen": "todos",
      "via": "espinorreticular"
+    },
+    {
+     "destino": "med.asta.D.flexora",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "aferentes nociceptivos (arco medular)"
     },
     {
      "destino": "bul.oliva.I.IO",
@@ -1973,6 +2009,15 @@
    ],
    "destinos": [
     {
+     "destino": "hpt.mpo.D.glu",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "parabraquio-preóptica (abreviada)"
+    },
+    {
      "destino": "pon.pb.D.glu",
      "lateralidad": "lado contrario",
      "k": 4.0,
@@ -2049,6 +2094,15 @@
     }
    ],
    "destinos": [
+    {
+     "destino": "hpt.mpo.I.glu",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "parabraquio-preóptica (abreviada)"
+    },
     {
      "destino": "pon.pb.I.glu",
      "lateralidad": "lado contrario",
@@ -2553,7 +2607,7 @@
     {
      "destino": "hpt.mpo.I.GABA",
      "lateralidad": "línea media",
-     "k": 6.0,
+     "k": 10.0,
      "peso_max": 0.06,
      "plasticidad": "fija",
      "grupos_origen": "temperatura_central",
@@ -2561,6 +2615,24 @@
     },
     {
      "destino": "hpt.mpo.D.GABA",
+     "lateralidad": "línea media",
+     "k": 10.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "temperatura_central",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.mpo.I.glu",
+     "lateralidad": "línea media",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "temperatura_central",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.mpo.D.glu",
      "lateralidad": "línea media",
      "k": 6.0,
      "peso_max": 0.06,
@@ -2655,7 +2727,7 @@
    "n": 120,
    "indice_ini": 1623528,
    "indice_fin": 1623648,
-   "tasa_reposo_hz": 3.0,
+   "tasa_reposo_hz": 6.0,
    "grupos": [
     {
      "nombre": "recto_superior",
@@ -2685,15 +2757,26 @@
    ],
    "aferencias": [
     {
-     "origen": "pon.frp.D.glu",
+     "origen": "pon.frpp.D.exc",
      "tramo_origen": "todos",
      "lateralidad": "lado contrario",
-     "k": 8.0,
+     "k": 12.0,
      "canal": "exc",
-     "peso_max": 0.05,
+     "peso_max": 0.1,
      "plasticidad": "fija",
      "grupos_destino": "recto_medial",
      "via": "fascículo longitudinal medial"
+    },
+    {
+     "origen": "pon.frpp.I.inh",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_medial",
+     "via": "inhibición del antagonista"
     },
     {
      "origen": "mes.frm.I.glu",
@@ -2721,9 +2804,9 @@
      "origen": "pon.vestibular.I.glu",
      "tramo_origen": "tramo 0–20 % del eje",
      "lateralidad": "mismo lado",
-     "k": 4.0,
+     "k": 10.0,
      "canal": "exc",
-     "peso_max": 0.05,
+     "peso_max": 0.1,
      "plasticidad": "fija",
      "grupos_destino": "recto_medial",
      "via": "reflejo vestíbulo-ocular"
@@ -2752,7 +2835,7 @@
    "n": 120,
    "indice_ini": 1623648,
    "indice_fin": 1623768,
-   "tasa_reposo_hz": 3.0,
+   "tasa_reposo_hz": 6.0,
    "grupos": [
     {
      "nombre": "recto_superior",
@@ -2782,15 +2865,26 @@
    ],
    "aferencias": [
     {
-     "origen": "pon.frp.I.glu",
+     "origen": "pon.frpp.I.exc",
      "tramo_origen": "todos",
      "lateralidad": "lado contrario",
-     "k": 8.0,
+     "k": 12.0,
      "canal": "exc",
-     "peso_max": 0.05,
+     "peso_max": 0.1,
      "plasticidad": "fija",
      "grupos_destino": "recto_medial",
      "via": "fascículo longitudinal medial"
+    },
+    {
+     "origen": "pon.frpp.D.inh",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_medial",
+     "via": "inhibición del antagonista"
     },
     {
      "origen": "mes.frm.D.glu",
@@ -2818,9 +2912,9 @@
      "origen": "pon.vestibular.D.glu",
      "tramo_origen": "tramo 0–20 % del eje",
      "lateralidad": "mismo lado",
-     "k": 4.0,
+     "k": 10.0,
      "canal": "exc",
-     "peso_max": 0.05,
+     "peso_max": 0.1,
      "plasticidad": "fija",
      "grupos_destino": "recto_medial",
      "via": "reflejo vestíbulo-ocular"
@@ -2849,7 +2943,7 @@
    "n": 24,
    "indice_ini": 1623768,
    "indice_fin": 1623792,
-   "tasa_reposo_hz": 3.0,
+   "tasa_reposo_hz": 6.0,
    "grupos": [],
    "aferencias": [
     {
@@ -2887,7 +2981,7 @@
    "n": 24,
    "indice_ini": 1623792,
    "indice_fin": 1623816,
-   "tasa_reposo_hz": 3.0,
+   "tasa_reposo_hz": 6.0,
    "grupos": [],
    "aferencias": [
     {
@@ -2925,27 +3019,38 @@
    "n": 32,
    "indice_ini": 1623816,
    "indice_fin": 1623848,
-   "tasa_reposo_hz": 3.0,
+   "tasa_reposo_hz": 6.0,
    "grupos": [],
    "aferencias": [
     {
-     "origen": "pon.frp.I.glu",
+     "origen": "pon.frpp.I.exc",
      "tramo_origen": "todos",
      "lateralidad": "mismo lado",
-     "k": 10.0,
+     "k": 14.0,
      "canal": "exc",
-     "peso_max": 0.05,
+     "peso_max": 0.1,
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "mirada horizontal"
     },
     {
+     "origen": "pon.frpp.D.inh",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 10.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "inhibición del antagonista"
+    },
+    {
      "origen": "pon.vestibular.D.glu",
      "tramo_origen": "tramo 0–20 % del eje",
      "lateralidad": "lado contrario",
-     "k": 6.0,
+     "k": 12.0,
      "canal": "exc",
-     "peso_max": 0.05,
+     "peso_max": 0.1,
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "reflejo vestíbulo-ocular"
@@ -2963,27 +3068,38 @@
    "n": 32,
    "indice_ini": 1623848,
    "indice_fin": 1623880,
-   "tasa_reposo_hz": 3.0,
+   "tasa_reposo_hz": 6.0,
    "grupos": [],
    "aferencias": [
     {
-     "origen": "pon.frp.D.glu",
+     "origen": "pon.frpp.D.exc",
      "tramo_origen": "todos",
      "lateralidad": "mismo lado",
-     "k": 10.0,
+     "k": 14.0,
      "canal": "exc",
-     "peso_max": 0.05,
+     "peso_max": 0.1,
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "mirada horizontal"
     },
     {
+     "origen": "pon.frpp.I.inh",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 10.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "inhibición del antagonista"
+    },
+    {
      "origen": "pon.vestibular.I.glu",
      "tramo_origen": "tramo 0–20 % del eje",
      "lateralidad": "lado contrario",
-     "k": 6.0,
+     "k": 12.0,
      "canal": "exc",
-     "peso_max": 0.05,
+     "peso_max": 0.1,
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "reflejo vestíbulo-ocular"
@@ -3058,6 +3174,17 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "patrones orofaciales"
+    },
+    {
+     "origen": "bul.deglucion.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cierre_mandibula",
+     "via": "deglución"
     }
    ]
   },
@@ -3129,6 +3256,17 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "patrones orofaciales"
+    },
+    {
+     "origen": "bul.deglucion.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cierre_mandibula",
+     "via": "deglución"
     }
    ]
   },
@@ -3407,6 +3545,28 @@
      "peso_max": 0.03,
      "plasticidad": "fija",
      "grupos_destino": "todos",
+     "via": "patrones orofaciales"
+    },
+    {
+     "origen": "bul.deglucion.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 12.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "faringe",
+     "via": "deglución"
+    },
+    {
+     "origen": "bul.deglucion.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 12.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "faringe",
      "via": "deglución"
     },
     {
@@ -3489,6 +3649,28 @@
      "peso_max": 0.03,
      "plasticidad": "fija",
      "grupos_destino": "todos",
+     "via": "patrones orofaciales"
+    },
+    {
+     "origen": "bul.deglucion.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 12.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "faringe",
+     "via": "deglución"
+    },
+    {
+     "origen": "bul.deglucion.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 12.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "faringe",
      "via": "deglución"
     },
     {
@@ -3736,6 +3918,17 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "patrones orofaciales"
+    },
+    {
+     "origen": "bul.deglucion.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_destino": "retraccion",
+     "via": "deglución"
     }
    ]
   },
@@ -3807,6 +4000,17 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "patrones orofaciales"
+    },
+    {
+     "origen": "bul.deglucion.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_destino": "retraccion",
+     "via": "deglución"
     }
    ]
   },
@@ -4122,6 +4326,61 @@
      "plasticidad": "fija",
      "grupos_destino": "cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor",
      "via": "reticuloespinal bulbar"
+    },
+    {
+     "origen": "med.asta.I.flexora",
+     "tramo_origen": "tramo 0–36 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_flexor, rodilla_flexor, cadera_flexor",
+     "via": "reflejo flexor de retirada"
+    },
+    {
+     "origen": "med.asta.I.inhibidora",
+     "tramo_origen": "tramo 0–36 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_extensor, rodilla_extensor, cadera_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.asta.I.flexora",
+     "tramo_origen": "tramo 64–100 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_flexor, codo_flexor, muneca_flexor",
+     "via": "reflejo flexor de retirada"
+    },
+    {
+     "origen": "med.asta.I.inhibidora",
+     "tramo_origen": "tramo 64–100 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_extensor, codo_extensor, muneca_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.asta.D.flexora",
+     "tramo_origen": "tramo 0–36 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.1,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_extensor, cadera_extensor",
+     "via": "reflejo de extensión cruzada"
     }
    ]
   },
@@ -4437,6 +4696,61 @@
      "plasticidad": "fija",
      "grupos_destino": "cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor",
      "via": "reticuloespinal bulbar"
+    },
+    {
+     "origen": "med.asta.D.flexora",
+     "tramo_origen": "tramo 0–36 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_flexor, rodilla_flexor, cadera_flexor",
+     "via": "reflejo flexor de retirada"
+    },
+    {
+     "origen": "med.asta.D.inhibidora",
+     "tramo_origen": "tramo 0–36 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_extensor, rodilla_extensor, cadera_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.asta.D.flexora",
+     "tramo_origen": "tramo 64–100 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_flexor, codo_flexor, muneca_flexor",
+     "via": "reflejo flexor de retirada"
+    },
+    {
+     "origen": "med.asta.D.inhibidora",
+     "tramo_origen": "tramo 64–100 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_extensor, codo_extensor, muneca_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.asta.I.flexora",
+     "tramo_origen": "tramo 0–36 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.1,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_extensor, cadera_extensor",
+     "via": "reflejo de extensión cruzada"
     }
    ]
   },
@@ -4986,6 +5300,17 @@
    ],
    "aferencias": [
     {
+     "origen": "hpt.mpo.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_destino": "sudoracion",
+     "via": "vía sudomotora (abreviada)"
+    },
+    {
      "origen": "hpt.pvn.I.preauto",
      "tramo_origen": "todos",
      "lateralidad": "mismo lado",
@@ -5006,6 +5331,28 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "bulboespinal"
+    },
+    {
+     "origen": "bul.rafe_palido.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 14.0,
+     "canal": "exc",
+     "peso_max": 0.1,
+     "plasticidad": "fija",
+     "grupos_destino": "termogenesis",
+     "via": "bulboespinal: termogénesis"
+    },
+    {
+     "origen": "bul.rafe_palido.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 12.0,
+     "canal": "exc",
+     "peso_max": 0.09,
+     "plasticidad": "fija",
+     "grupos_destino": "vasoconstriccion",
+     "via": "bulboespinal: vasoconstricción cutánea"
     }
    ]
   },
@@ -5055,6 +5402,17 @@
    ],
    "aferencias": [
     {
+     "origen": "hpt.mpo.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_destino": "sudoracion",
+     "via": "vía sudomotora (abreviada)"
+    },
+    {
      "origen": "hpt.pvn.D.preauto",
      "tramo_origen": "todos",
      "lateralidad": "mismo lado",
@@ -5075,6 +5433,28 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "bulboespinal"
+    },
+    {
+     "origen": "bul.rafe_palido.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 14.0,
+     "canal": "exc",
+     "peso_max": 0.1,
+     "plasticidad": "fija",
+     "grupos_destino": "termogenesis",
+     "via": "bulboespinal: termogénesis"
+    },
+    {
+     "origen": "bul.rafe_palido.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 12.0,
+     "canal": "exc",
+     "peso_max": 0.09,
+     "plasticidad": "fija",
+     "grupos_destino": "vasoconstriccion",
+     "via": "bulboespinal: vasoconstricción cutánea"
     }
    ]
   },
@@ -5331,6 +5711,17 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "—"
+    },
+    {
+     "origen": "hpt.dmh.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "frío -> eje tiroideo"
     }
    ]
   },
@@ -5369,6 +5760,17 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "—"
+    },
+    {
+     "origen": "hpt.dmh.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "frío -> eje tiroideo"
     }
    ]
   },

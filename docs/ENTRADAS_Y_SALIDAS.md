@@ -241,6 +241,7 @@ Aferentes gustativos (cuerda del tímpano, glosofaríngeo y vago), una línea ma
 | Destino | Lateralidad | Entradas por neurona destino (k) | Peso máx. | Plasticidad | Grupos de origen | Vía |
 |---|---|---:|---:|---|---|---|
 | `bul.nts.I.gustativo` | mismo lado | 8 | 0,15 | fija | todos | tracto solitario |
+| `bul.deglucion.I.glu` | mismo lado | 6 | 0,15 | fija | dulce, salado, umami | tracto solitario -> generador |
 
 ### `ent.tacto.{h}.cuerpo` — tacto fino
 
@@ -371,6 +372,7 @@ Nociceptores del hemicuerpo; la población representa la neurona de proyección 
 | `bul.frb.D.glu` | lado contrario | 3 | 0,05 | fija | todos | espinorreticular |
 | `bul.frb.I.glu` | mismo lado | 2 | 0,05 | fija | todos | espinorreticular |
 | `mes.frm.D.glu` | lado contrario | 3 | 0,05 | fija | todos | espinorreticular |
+| `med.asta.I.flexora` | mismo lado | 6 | 0,15 | fija | todos | aferentes nociceptivos (arco medular) |
 | `bul.oliva.D.IO` | lado contrario | 2 | 0,04 | fija | todos | espino-olivar (cruzada) |
 
 ### `ent.dolor.{h}.cara` — dolor
@@ -416,6 +418,7 @@ Termorreceptores de calor de la piel.
 
 | Destino | Lateralidad | Entradas por neurona destino (k) | Peso máx. | Plasticidad | Grupos de origen | Vía |
 |---|---|---:|---:|---|---|---|
+| `hpt.mpo.D.glu` | lado contrario | 3 | 0,05 | fija | todos | parabraquio-preóptica (abreviada) |
 | `pon.pb.D.glu` | lado contrario | 4 | 0,04 | fija | todos | espinoparabraquial |
 | `tal.vpmpc.D.TC` | lado contrario | 3 | 0,05 | fija | todos | tracto espinotalámico |
 | `hpt.mpo.D.GABA` | lado contrario | 3 | 0,05 | fija | todos | parabraquio-preóptica (abreviada) |
@@ -510,8 +513,10 @@ Neuronas sensibles a señales de la sangre: arcuato (grelina, leptina, glucosa),
 | `hpt.mnpo.D.glu` | línea media | 6 | 0,06 | fija | osmolaridad, angiotensina_volemia | lámina terminal |
 | `sal.endo.I.vasopresina` | línea media | 4 | 0,06 | fija | osmolaridad | — |
 | `sal.endo.D.vasopresina` | línea media | 4 | 0,06 | fija | osmolaridad | — |
-| `hpt.mpo.I.GABA` | línea media | 6 | 0,06 | fija | temperatura_central | — |
-| `hpt.mpo.D.GABA` | línea media | 6 | 0,06 | fija | temperatura_central | — |
+| `hpt.mpo.I.GABA` | línea media | 10 | 0,06 | fija | temperatura_central | — |
+| `hpt.mpo.D.GABA` | línea media | 10 | 0,06 | fija | temperatura_central | — |
+| `hpt.mpo.I.glu` | línea media | 6 | 0,06 | fija | temperatura_central | — |
+| `hpt.mpo.D.glu` | línea media | 6 | 0,06 | fija | temperatura_central | — |
 | `bul.nts.I.visceral` | línea media | 4 | 0,06 | fija | toxinas_sangre | área postrema |
 | `bul.nts.D.visceral` | línea media | 4 | 0,06 | fija | toxinas_sangre | área postrema |
 | `bul.prebotzinger.I.ritmo` | línea media | 8 | 0,04 | fija | CO2_pH | quimiorreceptores centrales |
@@ -527,9 +532,9 @@ Su tasa de disparo se interpreta así: en las **motoneuronas**, más disparo = m
 
 | Sistema | Población | Tipo | Nervio o vía de salida | Neuronas (I + D) | Grupos | Tasa de reposo (Hz) |
 |---|---|---|---|---:|---:|---:|
-| Movimientos oculares | `sal.ocular.{h}.III` | motoneurona inferior | cn3 | 240 | 5 | 3 |
-| Movimientos oculares | `sal.ocular.{h}.IV` | motoneurona inferior | cn4 | 48 | 1 | 3 |
-| Movimientos oculares | `sal.ocular.{h}.VI` | motoneurona inferior | cn6 | 64 | 1 | 3 |
+| Movimientos oculares | `sal.ocular.{h}.III` | motoneurona inferior | cn3 | 240 | 5 | 6 |
+| Movimientos oculares | `sal.ocular.{h}.IV` | motoneurona inferior | cn4 | 48 | 1 | 6 |
+| Movimientos oculares | `sal.ocular.{h}.VI` | motoneurona inferior | cn6 | 64 | 1 | 6 |
 | Masticación | `sal.masticacion.{h}.V` | motoneurona inferior | cn5 | 160 | 2 | 3 |
 | Mímica facial | `sal.facial.{h}.VII` | motoneurona inferior | cn7 | 240 | 2 | 3 |
 | Deglución y fonación | `sal.faringe.{h}.ambiguo` | motoneurona inferior | cn9/cn10 | 160 | 2 | 3 |
@@ -561,7 +566,7 @@ Neuronas por sistema: Movimientos oculares 352, Masticación 160, Mímica facial
 Núcleo oculomotor: músculos extraoculares y elevador del párpado.
 
 - **Neuronas**: 120 por población (izquierdo `sal.ocular.I.III`, derecho `sal.ocular.D.III`).
-- **Tipo celular**: `MOTO` — motoneurona inferior (salida). Tasa de reposo que busca la homeostasis: 3 Hz.
+- **Tipo celular**: `MOTO` — motoneurona inferior (salida). Tasa de reposo que busca la homeostasis: 6 Hz.
 - **Nervio o vía de salida**: cn3. **Región del atlas**: `midbrain`.
 - **Disposición**: 5 grupos de 24 neuronas (un grupo por efector).
 
@@ -577,10 +582,11 @@ Núcleo oculomotor: músculos extraoculares y elevador del párpado.
 
 | Origen | Lateralidad | Entradas por neurona (k) | Tipo de sinapsis | Peso máx. | Plasticidad | Grupos de salida que la reciben | Vía |
 |---|---|---:|---|---:|---|---|---|
-| `pon.frp.D.glu` | lado contrario | 8 | excitadora (AMPA+NMDA) | 0,05 | fija | recto_medial | fascículo longitudinal medial |
+| `pon.frpp.D.exc` | lado contrario | 12 | excitadora (AMPA+NMDA) | 0,1 | fija | recto_medial | fascículo longitudinal medial |
+| `pon.frpp.I.inh` | mismo lado | 8 | inhibidora (GABA-A) | 0,2 | fija | recto_medial | inhibición del antagonista |
 | `mes.frm.I.glu` | mismo lado | 5 | excitadora (AMPA+NMDA) | 0,04 | fija | recto_superior, recto_inferior | mirada vertical |
 | `mes.frm.I.glu` | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,04 | fija | oblicuo_inferior, elevador_parpado | mirada vertical y párpado |
-| `pon.vestibular.I.glu` (tramo 0–20 % del eje) | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,05 | fija | recto_medial | reflejo vestíbulo-ocular |
+| `pon.vestibular.I.glu` (tramo 0–20 % del eje) | mismo lado | 10 | excitadora (AMPA+NMDA) | 0,1 | fija | recto_medial | reflejo vestíbulo-ocular |
 | `pon.vestibular.D.glu` (tramo 20–60 % del eje) | lado contrario | 3 | excitadora (AMPA+NMDA) | 0,04 | fija | recto_superior, recto_inferior | reflejo vestíbulo-ocular |
 
 ### `sal.ocular.{h}.IV` — movimientos oculares
@@ -588,7 +594,7 @@ Núcleo oculomotor: músculos extraoculares y elevador del párpado.
 Núcleo troclear: oblicuo superior (el nervio decusa: mueve el ojo contrario).
 
 - **Neuronas**: 24 por población (izquierdo `sal.ocular.I.IV`, derecho `sal.ocular.D.IV`).
-- **Tipo celular**: `MOTO` — motoneurona inferior (salida). Tasa de reposo que busca la homeostasis: 3 Hz.
+- **Tipo celular**: `MOTO` — motoneurona inferior (salida). Tasa de reposo que busca la homeostasis: 6 Hz.
 - **Nervio o vía de salida**: cn4. **Región del atlas**: `midbrain`.
 
 | Grupo | Índices lado I | Índices lado D |
@@ -607,7 +613,7 @@ Núcleo troclear: oblicuo superior (el nervio decusa: mueve el ojo contrario).
 Núcleo abducens: recto lateral (abducción del ojo de ese lado).
 
 - **Neuronas**: 32 por población (izquierdo `sal.ocular.I.VI`, derecho `sal.ocular.D.VI`).
-- **Tipo celular**: `MOTO` — motoneurona inferior (salida). Tasa de reposo que busca la homeostasis: 3 Hz.
+- **Tipo celular**: `MOTO` — motoneurona inferior (salida). Tasa de reposo que busca la homeostasis: 6 Hz.
 - **Nervio o vía de salida**: cn6. **Región del atlas**: `pons`.
 
 | Grupo | Índices lado I | Índices lado D |
@@ -618,8 +624,9 @@ Núcleo abducens: recto lateral (abducción del ojo de ese lado).
 
 | Origen | Lateralidad | Entradas por neurona (k) | Tipo de sinapsis | Peso máx. | Plasticidad | Grupos de salida que la reciben | Vía |
 |---|---|---:|---|---:|---|---|---|
-| `pon.frp.I.glu` | mismo lado | 10 | excitadora (AMPA+NMDA) | 0,05 | fija | todos | mirada horizontal |
-| `pon.vestibular.D.glu` (tramo 0–20 % del eje) | lado contrario | 6 | excitadora (AMPA+NMDA) | 0,05 | fija | todos | reflejo vestíbulo-ocular |
+| `pon.frpp.I.exc` | mismo lado | 14 | excitadora (AMPA+NMDA) | 0,1 | fija | todos | mirada horizontal |
+| `pon.frpp.D.inh` | lado contrario | 10 | inhibidora (GABA-A) | 0,2 | fija | todos | inhibición del antagonista |
+| `pon.vestibular.D.glu` (tramo 0–20 % del eje) | lado contrario | 12 | excitadora (AMPA+NMDA) | 0,1 | fija | todos | reflejo vestíbulo-ocular |
 
 ### `sal.masticacion.{h}.V` — masticación
 
@@ -643,6 +650,7 @@ Núcleo motor del trigémino: músculos de la masticación.
 | `ctx.m1.I.L5_ET` (tramo 82–88 % del eje) | mismo lado | 6 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | corticobulbar (bilateral) |
 | `ctx.m1.D.L5_ET` (tramo 82–88 % del eje) | lado contrario | 6 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | corticobulbar (bilateral) |
 | `bul.frb.I.glu` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,03 | fija | todos | patrones orofaciales |
+| `bul.deglucion.I.glu` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,04 | fija | cierre_mandibula | deglución |
 
 ### `sal.facial.{h}.VII` — mímica facial
 
@@ -691,7 +699,9 @@ Núcleo ambiguo: faringe y laringe (deglución y fonación).
 | `bul.prebotzinger.I.ritmo` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,03 | fija | laringe | — |
 | `ctx.m1.I.L5_ET` (tramo 94–100 % del eje) | mismo lado | 6 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | corticobulbar (bilateral) |
 | `ctx.m1.D.L5_ET` (tramo 94–100 % del eje) | lado contrario | 6 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | corticobulbar (bilateral) |
-| `bul.frb.I.glu` | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,03 | fija | todos | deglución |
+| `bul.frb.I.glu` | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,03 | fija | todos | patrones orofaciales |
+| `bul.deglucion.I.glu` | mismo lado | 12 | excitadora (AMPA+NMDA) | 0,125 | fija | faringe | deglución |
+| `bul.deglucion.D.glu` | lado contrario | 12 | excitadora (AMPA+NMDA) | 0,125 | fija | faringe | deglución |
 | `mes.pag.I.glu` | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,04 | fija | laringe | vocalización |
 
 ### `sal.cuello.{h}.XI` — cuello y hombro
@@ -740,6 +750,7 @@ Núcleo del hipogloso: musculatura de la lengua.
 | `ctx.m1.D.L5_ET` (tramo 88–94 % del eje) | lado contrario | 8 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | corticobulbar (predominio contralateral) |
 | `ctx.m1.I.L5_ET` (tramo 88–94 % del eje) | mismo lado | 2 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | corticobulbar |
 | `bul.frb.I.glu` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,03 | fija | todos | patrones orofaciales |
+| `bul.deglucion.I.glu` | mismo lado | 6 | excitadora (AMPA+NMDA) | 0,075 | fija | retraccion | deglución |
 
 ### `sal.medular.{h}.motoneuronas` — musculatura del cuerpo
 
@@ -795,6 +806,11 @@ Motoneuronas alfa del asta anterior, un par flexor/extensor por segmento corpora
 | `pon.frp.D.glu` | lado contrario | 2 | excitadora (AMPA+NMDA) | 0,03 | fija | cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor | reticuloespinal pontino |
 | `bul.frb.I.glu` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,03 | fija | cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor | reticuloespinal bulbar |
 | `bul.frb.D.glu` | lado contrario | 2 | excitadora (AMPA+NMDA) | 0,03 | fija | cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor | reticuloespinal bulbar |
+| `med.asta.I.flexora` (tramo 0–36 % del eje) | mismo lado | 10 | excitadora (AMPA+NMDA) | 0,125 | fija | tobillo_flexor, rodilla_flexor, cadera_flexor | reflejo flexor de retirada |
+| `med.asta.I.inhibidora` (tramo 0–36 % del eje) | mismo lado | 8 | inhibidora (GABA-A) | 0,2 | fija | tobillo_extensor, rodilla_extensor, cadera_extensor | inhibición recíproca |
+| `med.asta.I.flexora` (tramo 64–100 % del eje) | mismo lado | 10 | excitadora (AMPA+NMDA) | 0,125 | fija | hombro_flexor, codo_flexor, muneca_flexor | reflejo flexor de retirada |
+| `med.asta.I.inhibidora` (tramo 64–100 % del eje) | mismo lado | 8 | inhibidora (GABA-A) | 0,2 | fija | hombro_extensor, codo_extensor, muneca_extensor | inhibición recíproca |
+| `med.asta.D.flexora` (tramo 0–36 % del eje) | lado contrario | 6 | excitadora (AMPA+NMDA) | 0,1 | fija | rodilla_extensor, cadera_extensor | reflejo de extensión cruzada |
 
 ### `sal.respiracion.{h}.frenico` — respiración
 
@@ -906,6 +922,7 @@ Neuronas preganglionares simpáticas de la médula toracolumbar.
 
 - **Neuronas**: 144 por población (izquierdo `sal.auto.I.simpatico`, derecho `sal.auto.D.simpatico`).
 - **Tipo celular**: `PREGANG` — neurona preganglionar autónoma (salida). Tasa de reposo que busca la homeostasis: 3 Hz.
+- **Homeostasis**: 20 veces más lenta que la del resto de la red, para que pueda sostener durante horas el tono que le piden (frío, fiebre).
 - **Nervio o vía de salida**: columna intermediolateral. **Región del atlas**: `medula_espinal`.
 - **Disposición**: 6 grupos de 24 neuronas (un grupo por efector).
 
@@ -922,8 +939,11 @@ Neuronas preganglionares simpáticas de la médula toracolumbar.
 
 | Origen | Lateralidad | Entradas por neurona (k) | Tipo de sinapsis | Peso máx. | Plasticidad | Grupos de salida que la reciben | Vía |
 |---|---|---:|---|---:|---|---|---|
+| `hpt.mpo.I.glu` | mismo lado | 8 | excitadora (AMPA+NMDA) | 0,06 | fija | sudoracion | vía sudomotora (abreviada) |
 | `hpt.pvn.I.preauto` | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,04 | fija | todos | hipotálamo-espinal |
 | `bul.rvlm.I.glu` | mismo lado | 10 | excitadora (AMPA+NMDA) | 0,04 | fija | todos | bulboespinal |
+| `bul.rafe_palido.I.glu` | mismo lado | 14 | excitadora (AMPA+NMDA) | 0,1 | fija | termogenesis | bulboespinal: termogénesis |
+| `bul.rafe_palido.I.glu` | mismo lado | 12 | excitadora (AMPA+NMDA) | 0,09 | fija | vasoconstriccion | bulboespinal: vasoconstricción cutánea |
 
 ### `sal.auto.{h}.sacro` — sistema nervioso autónomo
 
@@ -984,6 +1004,7 @@ Neuronas de TRH (eje tiroideo).
 |---|---|---:|---|---:|---|---|---|
 | `hpt.arc.I.AgRP` | mismo lado | 4 | inhibidora (GABA-A) | 0,12 | fija | todos | — |
 | `hpt.arc.I.POMC` | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,04 | fija | todos | — |
+| `hpt.dmh.I.glu` | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,04 | fija | todos | frío -> eje tiroideo |
 
 ### `sal.endo.{h}.GnRH` — salida neuroendocrina
 

@@ -183,14 +183,21 @@ class Vista:
         luz = float(np.clip(parpado, 0.0, 1.0)) * float(np.clip((pupila / 4.0) ** 2, 0.2, 4.0))
         ic, okc = self._pixel(o['az_c'] + d_az, o['el_c'] + d_el, campo, proyeccion, img.shape)
         isur, oks = self._pixel(o['az_s'] + d_az, o['el_s'] + d_el, campo, proyeccion, img.shape)
-        # lo que queda fuera de la imagen no cuenta (no es negro): cada campo receptor promedia lo que sí ve
-        Lc = ((plano[ic] * okc) @ self._wc) / np.maximum(okc @ self._wc, 1e-6) * luz
-        Ls = ((plano[isur] * oks) @ self._ws) / np.maximum(oks @ self._ws, 1e-6) * luz
-        media = float(Lc.mean())
+        # lo que queda fuera de la imagen no es negro: vale el gris al que está adaptado el ojo (la luminancia
+        # media de lo que sí ve), para que el borde de la imagen no sea un contorno que atraiga la mirada
+        fc, fs = okc @ self._wc, oks @ self._ws
+        Sc, Ss = (plano[ic] * okc) @ self._wc, (plano[isur] * oks) @ self._ws
+        dentro = fc > 0.5
+        if dentro.any():
+            media = float((Sc[dentro] / fc[dentro]).mean()) * luz
+        else:
+            media = o['Lad'] if o['Lad'] is not None else 0.0
+        if o['Lad'] is None:
+            o['Lad'] = media
+        Lc = Sc * luz + (1.0 - fc) * o['Lad']
+        Ls = Ss * luz + (1.0 - fs) * o['Lad']
         if o['Lp'] is None:                              # primera imagen: sin transitorio de encendido
             o['Lp'] = Lc.copy()
-            if o['Lad'] is None:
-                o['Lad'] = media
         o['Lad'] += (1.0 - math.exp(-dt_ms / self.tau_ad)) * (media - o['Lad'])
         norma = 0.5 * Ls + 0.5 * o['Lad'] + self.L0
         d = self.k_esp * (Lc - Ls) / norma + self.k_temp * (Lc - o['Lp']) / norma

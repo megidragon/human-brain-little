@@ -10,6 +10,19 @@ reticular, tabla de neuromoduladores), 04-funcional/03-sistemas-funcionales.md
 (vías visual, auditiva, somatosensorial, gustativa, motora) y
 01-anatomia/06-sustancia-blanca-tractos.md (tracto corticoespinal: 85-90 %
 cruzado; fibras corticopontinas).
+
+Reflejos y generadores de patrón.  La base de conocimiento los sitúa (formación
+reticular pontina paramediana: centro de la mirada horizontal; columna lateral
+de la formación reticular: deglución; dorsomedial: termogénesis; «tronco y
+médula: reflejos y generadores centrales de patrón») pero no detalla sus
+circuitos.  Los de este módulo siguen la neuroanatomía clásica y están
+abreviados: las interneuronas del asta de la médula (reflejo flexor de retirada
+con inhibición recíproca y extensión cruzada), las neuronas de ráfaga y omnipausa
+de la mirada horizontal, el generador de la deglución y el premotor simpático
+térmico del rafe bulbar son una o dos poblaciones cada uno, y sus pesos son
+valores elegidos.  Son reflejos de recién nacido: existen y van en la dirección
+correcta ante estímulos fuertes, pero son toscos (no hay integrador de la posición
+del ojo ni seguimiento suave); afinarlos es cosa del aprendizaje.
 """
 from .salidas import SEGMENTOS
 
@@ -48,7 +61,13 @@ def poblaciones(G):
     G.pob('pon.np.{h}.visaud', 'GLU', 700, 'pons', doc='núcleos pontinos, zona visual-auditiva')
     G.pob('pon.lc.{h}.NA', 'NA', 100, 'locus_coeruleus', doc='locus coeruleus (A6): noradrenalina difusa')
     G.pob('pon.pb.{h}.glu', 'GLU', 250, 'pons', mni=(-8, -34, -28), doc='núcleo parabraquial: relevo visceral, gustativo, del dolor y térmico')
-    G.pob('pon.frp.{h}.glu', 'GLU_R', 400, 'pons', doc='formación reticular pontina (mirada horizontal, sobresalto, tono extensor, micción)')
+    G.pob('pon.frp.{h}.glu', 'GLU_R', 400, 'pons', doc='formación reticular pontina (sobresalto, tono extensor, micción)')
+    G.pob('pon.frpp.{h}.exc', 'GLU_R', 120, 'pons', tasa=2.0,
+          doc='formación reticular pontina paramediana: neuronas excitadoras de ráfaga (mirada horizontal hacia ese lado)')
+    G.pob('pon.frpp.{h}.inh', 'GABA', 60, 'pons', tasa=3.0,
+          doc='formación reticular pontina paramediana: neuronas inhibidoras de ráfaga (frenan a los antagonistas y al centro del otro lado)')
+    G.pob('pon.omnipausa.M.GABA', 'GABA_T', 60, 'pons', mni=(0, -32, -34),
+          doc='neuronas omnipausa (rafe interpósito): frenan tónicamente a las de ráfaga y callan durante la sacada')
     G.pob('pon.trigemino.{h}.principal', 'GLU', 300, 'pons', mni=(-14, -34, -32), doc='núcleo sensitivo principal del trigémino')
     G.pob('pon.coclear.{h}.glu', 'GLU', 400, 'pons', mni=(-18, -38, -40), doc='núcleos cocleares')
     G.pob('pon.oliva_sup.{h}.glu', 'GLU', 200, 'pons', mni=(-10, -34, -38), doc='complejo olivar superior (localización del sonido)')
@@ -66,6 +85,17 @@ def poblaciones(G):
     G.pob('bul.cvlm.{h}.GABA', 'GABA', 60, 'medulla', doc='bulbo caudal ventrolateral (rama inhibidora del barorreflejo)')
     G.pob('bul.prebotzinger.{h}.ritmo', 'RITMO', 80, 'medulla', doc='complejo pre-Bötzinger (ritmo respiratorio)')
     G.pob('bul.rafe_magno.M.5HT', 'SER', 160, 'raphe', mni=(0, -35, -50), doc='rafe magno / caudal (B1-B3): serotonina descendente')
+    G.pob('bul.rafe_palido.{h}.glu', 'GLU_T', 80, 'raphe', mni=(-1, -36, -52), tasa=5.0, homeostasis=0.05,
+          doc='rafe pálido / bulbo rostral medial: premotor simpático de la termogénesis y la vasoconstricción cutánea')
+    G.pob('bul.deglucion.{h}.glu', 'GLU_R', 100, 'medulla', tasa=1.0,
+          doc='generador del patrón de la deglución (columna lateral de la formación reticular, junto al tracto solitario)')
+    G.pob('bul.deglucion.{h}.inh', 'GABA', 40, 'medulla', tasa=3.0,
+          doc='interneuronas inhibidoras del generador de la deglución: terminan la ráfaga y detienen la respiración al tragar')
+    # ---------------- médula espinal (interneuronas de los reflejos) ----------------
+    G.pob('med.asta.{h}.flexora', 'GLU', 400, 'medula_espinal', tasa=2.0,
+          doc='interneuronas excitadoras del asta de la médula: reflejo flexor de retirada (somatotopía pie -> mano)')
+    G.pob('med.asta.{h}.inhibidora', 'GABA', 200, 'medula_espinal', tasa=3.0,
+          doc='interneuronas inhibidoras del asta de la médula: inhibición recíproca de los extensores del miembro que se retira')
 
 
 def conexiones(G):
@@ -75,6 +105,7 @@ def conexiones(G):
     _gusto_y_viscera(G)
     _vestibular(G)
     _motor(G)
+    _reflejos(G)
     _defensa_y_activacion(G)
     _pontinos(G)
 
@@ -94,7 +125,8 @@ def _vision(G):
     G.con('ctx.visual_assoc.{h}.L5_ET', 'mes.pretecto.{h}.glu', 3, sigma=1.0, via='tríada de cerca')
     G.con('ctx.fef.{h}.L5_ET', 'mes.cs.{h}.profundo', 6, sigma=0.3, via='corticotectal')
     G.con('ctx.spl.{h}.L5_ET', 'mes.cs.{h}.profundo', 4, sigma=0.3, via='corticotectal')
-    G.con('mes.cs.{h}.superficial', 'mes.cs.{h}.profundo', 6, sigma=0.1, via='local')
+    G.con('mes.cs.{h}.superficial', 'mes.cs.{h}.profundo', 14, sigma=0.08, regla='fija', w=0.25,
+          via='local: del mapa visual al mapa motor, en registro')
     G.con('mes.cs.{h}.superficial', 'tal.pulvinar.{h}.TC', 5, sigma=0.2, regla='fija', w=0.10, via='tectopulvinar')
     G.con('mes.cs.{h}.superficial', 'tal.lp.{h}.TC', 3, sigma=0.2, regla='fija', w=0.10, via='tectotalámica')
     G.con('mes.cs.{h}.profundo', 'tal.il.{h}.TC', 3, w=0.08, **FIJ)
@@ -102,10 +134,21 @@ def _vision(G):
     G.con('mes.cs.{h}.profundo', 'mes.ppn.{h}.glu', 3, w=0.08, **FIJ)
     G.con('mes.cs.{h}.profundo', 'pon.np.{h}.visaud', 4, w=0.08, via='tectopontina', **FIJ)
     # generadores de la mirada
+    # El colículo de un lado ve el hemicampo contrario y manda la mirada hacia él: excita a las neuronas de
+    # ráfaga de la formación reticular pontina paramediana del otro lado, que contraen el recto lateral de su
+    # lado y (por el fascículo longitudinal medial; las internucleares del abducens se abrevian) el recto
+    # medial del ojo contrario.  Las inhibidoras de ráfaga callan a los antagonistas y al centro opuesto.
     G.con('mes.cs.{h}.profundo', 'pon.frp.{c}.glu', 6, w=0.10, via='tectorreticular (cruzada)', **FIJ)
-    G.con('ctx.fef.{h}.L5_ET', 'pon.frp.{c}.glu', 3, sigma=1.0, via='corticorreticular')
-    G.con('pon.frp.{h}.glu', 'sal.ocular.{h}.VI', 10, w=0.10, via='mirada horizontal', **FIJ)
-    G.con('pon.frp.{h}.glu', 'sal.ocular.{c}.III', 8, d=(0.4, 0.6), w=0.10, via='fascículo longitudinal medial', **FIJ)
+    G.con('mes.cs.{h}.profundo', 'pon.frpp.{c}.exc', 12, w=0.20, via='tectorreticular (cruzada): sacadas', **FIJ)
+    G.con('ctx.fef.{h}.L5_ET', 'pon.frpp.{c}.exc', 4, sigma=1.0, via='corticorreticular: sacadas voluntarias')
+    G.con('pon.omnipausa.M.GABA', 'pon.frpp.{h}.exc', 8, w=0.25, via='compuerta de las sacadas', **FIJ)
+    G.con('pon.frpp.{h}.inh', 'pon.omnipausa.M.GABA', 6, w=0.20, via='pausa durante la sacada', **FIJ)
+    G.con('pon.frpp.{h}.exc', 'sal.ocular.{h}.VI', 14, w=0.20, via='mirada horizontal', **FIJ)
+    G.con('pon.frpp.{h}.exc', 'sal.ocular.{c}.III', 12, d=(0.4, 0.6), w=0.20, via='fascículo longitudinal medial', **FIJ)
+    G.con('pon.frpp.{h}.exc', 'pon.frpp.{h}.inh', 8, w=0.15, via='local', **FIJ)
+    G.con('pon.frpp.{h}.inh', 'sal.ocular.{c}.VI', 10, w=0.20, via='inhibición del antagonista', **FIJ)
+    G.con('pon.frpp.{h}.inh', 'sal.ocular.{h}.III', 8, d=(0.4, 0.6), w=0.20, via='inhibición del antagonista', **FIJ)
+    G.con('pon.frpp.{h}.inh', 'pon.frpp.{c}.exc', 8, via='inhibición mutua de los dos centros de la mirada', **FIJ)
     G.con('mes.frm.{h}.glu', 'sal.ocular.{h}.III', 5, d=(0.0, 0.4), w=0.08, via='mirada vertical', **FIJ)
     G.con('mes.frm.{h}.glu', 'sal.ocular.{h}.III', 4, d=(0.6, 1.0), w=0.08, via='mirada vertical y párpado', **FIJ)
     G.con('mes.frm.{h}.glu', 'sal.ocular.{h}.IV', 5, w=0.08, via='mirada vertical', **FIJ)
@@ -218,8 +261,10 @@ def _vestibular(G):
     horizontal, verticales, otolitos = (0.0, 0.2), (0.2, 0.6), (0.6, 1.0)
     G.con('ent.vestibular.{h}.ganglio', 'pon.vestibular.{h}.glu', 8, sigma=0.05, via='cn8', **REL)
     # reflejo vestíbulo-ocular (arco de tres neuronas)
-    G.con('pon.vestibular.{h}.glu', 'sal.ocular.{c}.VI', 6, o=horizontal, w=0.10, via='reflejo vestíbulo-ocular', **FIJ)
-    G.con('pon.vestibular.{h}.glu', 'sal.ocular.{h}.III', 4, o=horizontal, d=(0.4, 0.6), w=0.10, via='reflejo vestíbulo-ocular', **FIJ)
+    # (con el mismo peso que la vía de la mirada de _vision, que llega a las mismas motoneuronas: más débil,
+    # la mirada le quitaba casi todo el efecto)
+    G.con('pon.vestibular.{h}.glu', 'sal.ocular.{c}.VI', 12, o=horizontal, w=0.20, via='reflejo vestíbulo-ocular', **FIJ)
+    G.con('pon.vestibular.{h}.glu', 'sal.ocular.{h}.III', 10, o=horizontal, d=(0.4, 0.6), w=0.20, via='reflejo vestíbulo-ocular', **FIJ)
     G.con('pon.vestibular.{h}.glu', 'sal.ocular.{c}.III', 3, o=verticales, d=(0.0, 0.4), w=0.08, via='reflejo vestíbulo-ocular', **FIJ)
     G.con('pon.vestibular.{h}.glu', 'sal.ocular.{c}.IV', 3, o=verticales, w=0.08, via='reflejo vestíbulo-ocular', **FIJ)
     # vestibuloespinal lateral: tono extensor antigravitatorio del mismo lado
@@ -276,9 +321,55 @@ def _motor(G):
     G.con('bul.frb.{h}.glu', 'sal.lengua.{h}.XII', 3, w=0.06, via='patrones orofaciales', **FIJ)
     G.con('bul.frb.{h}.glu', 'sal.masticacion.{h}.V', 3, w=0.06, via='patrones orofaciales', **FIJ)
     G.con('bul.frb.{h}.glu', 'sal.facial.{h}.VII', 3, w=0.06, via='patrones orofaciales', **FIJ)
-    G.con('bul.frb.{h}.glu', 'sal.faringe.{h}.ambiguo', 4, w=0.06, via='deglución', **FIJ)
+    G.con('bul.frb.{h}.glu', 'sal.faringe.{h}.ambiguo', 4, w=0.06, via='patrones orofaciales', **FIJ)
     G.con('pon.frp.{h}.glu', 'sal.facial.{h}.VII', 3, d=(0.0, 0.5), w=0.06, via='parpadeo / sobresalto', **FIJ)
     G.con('pon.frp.{h}.glu', 'sal.auto.{h}.sacro', 4, w=0.08, via='centro pontino de la micción', **FIJ)
+
+
+def _reflejos(G):
+    """Reflejos y generadores de patrón que no pasan por el prosencéfalo (ver la cabecera del módulo)."""
+    # ---- reflejo flexor de retirada: nociceptor -> interneuronas del asta -> flexores de ese miembro,
+    #      con inhibición recíproca de sus extensores y extensión cruzada de la pierna contraria.
+    #      Las láminas del dolor y de las motoneuronas comparten somatotopía: pie y pierna ocupan (0, 0.4)
+    #      y brazo y mano (0.6, 1).  El tronco no tiene retirada (por eso las zonas dejan un margen).
+    #      La compuerta opioide, serotoninérgica y noradrenérgica de `ent.dolor.*` (genoma/quimica.py)
+    #      actúa antes del arco, así que la analgesia también lo frena.
+    G.con('ent.dolor.{h}.cuerpo', 'med.asta.{h}.flexora', 6, sigma=0.03, regla='fija', w=0.30,
+          via='aferentes nociceptivos (arco medular)')
+    G.con('med.asta.{h}.flexora', 'med.asta.{h}.inhibidora', 6, sigma=0.04, regla='fija', w=0.20, via='local')
+    miembros = (((0.0, 0.36), ('tobillo', 'rodilla', 'cadera')), ((0.64, 1.0), ('hombro', 'codo', 'muneca')))
+    for zona, segs in miembros:
+        for seg in segs:
+            G.con('med.asta.{h}.flexora', 'sal.medular.{h}.motoneuronas', 10, o=zona, d=musculo(seg, False), w=0.25,
+                  via='reflejo flexor de retirada', **FIJ)
+            G.con('med.asta.{h}.inhibidora', 'sal.medular.{h}.motoneuronas', 8, o=zona, d=musculo(seg, True), w=0.20,
+                  via='inhibición recíproca', **FIJ)
+    for seg in ('rodilla', 'cadera'):
+        G.con('med.asta.{h}.flexora', 'sal.medular.{c}.motoneuronas', 6, o=(0.0, 0.36), d=musculo(seg, True), w=0.20,
+              via='reflejo de extensión cruzada', **FIJ)
+    # ---- deglución: los aferentes del glosofaríngeo y el vago terminan directamente sobre el generador
+    #      (el grupo dorsal, en el núcleo del tracto solitario).  El genoma no tiene mecanorreceptores de la
+    #      faringe: hacen de disparador las líneas gustativas de lo apetecible (dulce, salado y umami; el
+    #      amargo y el ácido no), con el tacto de la boca (V3) de refuerzo.  El generador contrae la faringe
+    #      de los dos lados, retrae la lengua, cierra la mandíbula y detiene un instante la respiración.
+    for sabor in ((0.0, 0.4), (0.8, 1.0)):
+        G.con('ent.gusto.{h}.ganglios', 'bul.deglucion.{h}.glu', 6, o=sabor, via='tracto solitario -> generador', sigma=1.0, **REL)
+    G.con('pon.trigemino.{h}.principal', 'bul.deglucion.{h}.glu', 3, o=(2 / 3.0, 1.0), w=0.08, via='tacto intraoral', **FIJ)
+    G.con('bul.deglucion.{h}.glu', 'bul.deglucion.{h}.glu', 10, w=0.50, via='local: excitación recurrente (ráfaga)', **FIJ)
+    G.con('bul.deglucion.{h}.glu', 'bul.deglucion.{c}.glu', 6, w=0.30, via='comisural: los dos lados tragan a la vez', **FIJ)
+    G.con('bul.deglucion.{h}.glu', 'bul.deglucion.{h}.inh', 8, w=0.15, via='local', **FIJ)
+    G.con('bul.deglucion.{h}.inh', 'bul.deglucion.{h}.glu', 8, w=0.20, via='local: termina la ráfaga', **FIJ)
+    G.con('bul.deglucion.{h}.inh', 'bul.prebotzinger.{h}.ritmo', 3, w=0.15, via='apnea de la deglución', **FIJ)
+    for lado in ('{h}', '{c}'):
+        G.con('bul.deglucion.{h}.glu', 'sal.faringe.' + lado + '.ambiguo', 12, d=(0.0, 0.5), w=0.25, via='deglución', **FIJ)
+    G.con('bul.deglucion.{h}.glu', 'sal.lengua.{h}.XII', 6, d=(0.5, 1.0), w=0.15, via='deglución', **FIJ)
+    G.con('bul.deglucion.{h}.glu', 'sal.masticacion.{h}.V', 3, d=(0.0, 0.5), w=0.08, via='deglución', **FIJ)
+    # ---- premotor simpático térmico: el rafe pálido es tónico; lo frenan las neuronas sensibles al calor
+    #      del preóptico y lo excita el dorsomedial (genoma/subcortical.py).  Sus grupos de destino en la
+    #      columna intermediolateral: vasoconstricción (2/6, 3/6) y termogénesis (5/6, 1).
+    G.con('bul.rafe_palido.{h}.glu', 'sal.auto.{h}.simpatico', 14, d=(5 / 6.0, 1.0), w=0.20, via='bulboespinal: termogénesis', **FIJ)
+    G.con('bul.rafe_palido.{h}.glu', 'sal.auto.{h}.simpatico', 12, d=(2 / 6.0, 3 / 6.0), w=0.18,
+          via='bulboespinal: vasoconstricción cutánea', **FIJ)
 
 
 def _defensa_y_activacion(G):

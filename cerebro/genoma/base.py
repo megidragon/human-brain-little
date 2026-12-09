@@ -206,6 +206,8 @@ class Poblacion:
     cap_i: int = 0
     ajustable: str = ''      # 'corteza' | 'cerebelo' (reciben el resto del presupuesto)
     tasa: float = None       # tasa objetivo propia (si difiere del tipo)
+    homeostasis: float = 1.0  # velocidad de su homeostasis en el adulto (1 = la de la red; <1 = más lenta:
+                              # poblaciones reguladoras que deben sostener una respuesta durante horas)
     doc: str = ''
     via: str = ''            # nervio / tracto de entrada o salida (documentación)
     extra: dict = field(default_factory=dict)

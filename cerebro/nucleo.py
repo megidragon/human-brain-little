@@ -743,7 +743,7 @@ def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca):
 # --------------------------------------------------------------------------
 @njit(parallel=True, fastmath=True, cache=True)
 def homeostasis(n_fuente, n_din, T_ms, alfa, eta_e, eta_i, pop_de, pp_obj,
-                pp_hmodo, cuenta, cuenta_prev, tasa, esc, ibias, muerta):
+                pp_hmodo, pp_hf, cuenta, cuenta_prev, tasa, esc, ibias, muerta):
     f = 1000.0 / T_ms
     for i in prange(n_din):
         c = cuenta[i]
@@ -759,6 +759,7 @@ def homeostasis(n_fuente, n_din, T_ms, alfa, eta_e, eta_i, pop_de, pp_obj,
         err = (obj - tasa[i]) / obj
         if err < -1.5:
             err = -1.5
+        err *= pp_hf[p]
         if pp_hmodo[p] == 0:
             if eta_e > 0.0:
                 e = esc[i] * math.exp(eta_e * err)

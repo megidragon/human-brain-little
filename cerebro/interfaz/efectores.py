@@ -78,9 +78,10 @@ class Musculos:
         self.hz = np.array([reposo[c.partition(':')[0]] for c in self.canales], np.float64)
         self.reposo = self.hz.copy()
         self.act = self._curva(self.hz)
-        self.tono = float(self._curva(np.array([self.reposo.mean()]))[0])
+        self.act0 = self.act.copy()                      # activación con la tasa de reposo de cada núcleo
         # los 40 músculos del cuerpo, por lado, en el orden de las motoneuronas (flexor, extensor por segmento)
         self.cuerpo = {lado: np.array([self.idx[f'{m}_{lado}'] for m in MUSCULOS]) for lado in LADOS}
+        self.tono = float(np.mean([self.act0[k].mean() for k in self.cuerpo.values()]))   # tono de reposo de los músculos del cuerpo
 
     def _curva(self, hz):
         x = np.maximum(hz, 0.0) ** self.n
@@ -94,6 +95,11 @@ class Musculos:
 
     def __getitem__(self, nombre):
         return float(self.act[self.idx[nombre]])
+
+    def sobre_reposo(self, nombre):
+        """Activación de un músculo menos la de su tono de reposo."""
+        k = self.idx[nombre]
+        return float(self.act[k] - self.act0[k])
 
     def par(self, nombres):
         """Media de la activación de un músculo en los dos lados."""
@@ -123,7 +129,8 @@ class Ojos:
     Convenio: azimut + a la derecha, elevación + arriba (grados, respecto de la cabeza).
     La posición sigue a la diferencia de activación entre agonista y antagonista (como
     la tasa de las motoneuronas oculares codifica la posición del ojo) con una
-    constante de tiempo de 150 ms."""
+    constante de tiempo de 150 ms.  El párpado sigue a lo que el elevador y el orbicular
+    se apartan de su tono de reposo."""
     AZ_MAX, EL_MAX, GANANCIA, TAU, TAU_PARPADO = 45.0, 35.0, 2.0, 150.0, 60.0
 
     def __init__(self):
@@ -140,7 +147,8 @@ class Ojos:
                 - m[f'ojo_recto_inferior_{lado}'] - m[f'ojo_oblicuo_superior_{lado}'])
             e['azimut'] += k * (_acota(az, -self.AZ_MAX, self.AZ_MAX) - e['azimut'])
             e['elevacion'] += k * (_acota(el, -self.EL_MAX, self.EL_MAX) - e['elevacion'])
-            ab = 0.85 + 4.0 * (m[f'ojo_elevador_parpado_{lado}'] - m[f'cara_superior_{lado}'])
+            # párpado: lo que el elevador y el orbicular se apartan de su tono de reposo (el del elevador es alto)
+            ab = 0.85 + 4.0 * (m.sobre_reposo(f'ojo_elevador_parpado_{lado}') - m.sobre_reposo(f'cara_superior_{lado}'))
             e['parpado'] += kp * (_acota(ab, 0.0, 1.0) - e['parpado'])
         return self.estado
 
@@ -152,12 +160,15 @@ class Boca:
     o la lengua fuera (rechazar es no abrir); mientras está en la boca se saborea y se
     huele.  Cada `alimento` es un bocado.  Pasa al estómago según `deglucion`:
 
-        'refleja'      (por omisión) solo, `t_oral_ms` después de entrar.  La fase faríngea
-                       de la deglución es un programa del bulbo que dispara el bolo al tocar
-                       la faringe; el genoma no tiene esos mecanorreceptores ni el generador
-                       del patrón, y el cuerpo la completa (decisión del modelo)
+        'refleja'      (por omisión) solo, `t_oral_ms` después de entrar: el cuerpo completa
+                       la deglución con cualquier bocado, también el agua y lo que no sabe a
+                       nada (decisión del modelo)
         'voluntaria'   solo cuando la red contrae la faringe (núcleo ambiguo) por encima de
-                       un umbral: tragar es entonces una conducta que hay que aprender
+                       un umbral.  El generador de la deglución del genoma lo hace por sí
+                       solo con lo dulce, lo salado y el umami (el genoma no tiene
+                       mecanorreceptores en la faringe: dispara por el gusto); lo amargo, lo
+                       ácido y lo insípido se quedan en la boca hasta que la red aprenda a
+                       tragarlos o el mundo los retire
     """
     T_REFRACTARIO = 600.0
 

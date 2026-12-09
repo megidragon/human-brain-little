@@ -18,7 +18,7 @@
 | `CRF` | CRH central (estrés) | 3.000 | `amg.cem.*.GABA` | 400 |
 | `CORT` | cortisol (bucle hipotálamo-hipófiso-adrenal) | 15.000 | `sal.endo.*.CRH` | 80 |
 | `MEL` | melatonina | 10.000 | `sal.endo.M.pineal` | 48 |
-| `ADO` | adenosina (presión de sueño) | 20.000 | `ctx.*.L23_IT` | 427.206 |
+| `ADO` | adenosina (presión de sueño) | 20.000 | `ctx.*.L23_IT` | 426.590 |
 
 ## Inervación: qué núcleo libera sobre qué regiones
 

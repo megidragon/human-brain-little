@@ -6,11 +6,11 @@ La **asimetría** es |I − D| / (I + D) de la tasa del tálamo de relevo, en ve
 
 | Condición | Asimetría media | Asimetría máxima | Tálamo al final, I / D (Hz) | Corteza al final, I / D (Hz) | Noradrenalina al final, I / D | Correlación entre cortezas |
 |---|---:|---:|---:|---:|---:|---:|
-| la red tal como es (núcleos de la vigilia bilaterales) | 0.04 | 0.09 | 10.4 / 11.9 | 2.79 / 3.59 | 1.21 / 1.21 | +0.02 |
-| sin fibras callosas ni comisurales en la corteza | 0.05 | 0.10 | 10.8 / 11.5 | 2.78 / 3.37 | 1.23 / 1.23 | -0.05 |
-| solo el locus coeruleus ipsilateral | 0.07 | 0.17 | 9.8 / 11.2 | 2.84 / 3.66 | 1.13 / 1.21 | +0.05 |
-| los cuatro núcleos de la vigilia ipsilaterales | 0.06 | 0.17 | 11.4 / 11.0 | 2.77 / 3.36 | 1.20 / 1.19 | +0.06 |
-| los cuatro ipsilaterales y sin fibras callosas | 0.07 | 0.23 | 10.1 / 10.1 | 2.75 / 3.17 | 1.10 / 1.22 | -0.03 |
+| la red tal como es (núcleos de la vigilia bilaterales) | 0.04 | 0.10 | 10.0 / 11.4 | 2.68 / 3.51 | 1.20 / 1.20 | +0.06 |
+| sin fibras callosas ni comisurales en la corteza | 0.04 | 0.13 | 9.4 / 10.1 | 2.58 / 3.11 | 1.22 / 1.22 | +0.24 |
+| solo el locus coeruleus ipsilateral | 0.08 | 0.17 | 9.1 / 8.9 | 3.27 / 3.13 | 1.12 / 1.13 | +0.14 |
+| los cuatro núcleos de la vigilia ipsilaterales | 0.19 | 0.40 | 6.4 / 11.8 | 2.18 / 3.12 | 0.96 / 1.26 | +0.09 |
+| los cuatro ipsilaterales y sin fibras callosas | 0.22 | 0.41 | 6.9 / 13.9 | 2.27 / 3.47 | 1.00 / 1.40 | +0.06 |
 
 ![hemisferios](hemisferios_1.png)
 
@@ -18,7 +18,7 @@ La **asimetría** es |I − D| / (I + D) de la tasa del tálamo de relevo, en ve
 
 ## Lectura
 
-- **Núcleos de la vigilia.** Con los cuatro liberando solo en su lado, la asimetría media del tálamo pasa de 0.04 a 0.06 (máxima 0.17) y la correlación entre cortezas de +0.02 a +0.06; con solo el locus coeruleus ipsilateral la asimetría es 0.07. En esta simulación el desequilibrio no llega a distinguirse del de la red sin tocar.
+- **Núcleos de la vigilia.** Con los cuatro liberando solo en su lado, la asimetría media del tálamo pasa de 0.04 a 0.19 (máxima 0.40) y la correlación entre cortezas de +0.06 a +0.09; con solo el locus coeruleus ipsilateral la asimetría es 0.08. En este cerebro, que maduró con la liberación bilateral, el desequilibrio es parcial; en la red que maduró con la liberación ipsilateral llegaba a apagar un hemisferio (`docs/NEUROQUIMICA.md`).
 - **Interpretación.** Con liberación ipsilateral cada hemisferio cierra su propio bucle de realimentación positiva (corteza → locus coeruleus → noradrenalina → tálamo y corteza más excitables), mientras que el freno lento de la red, la adenosina, es común a los dos: estabiliza la suma de los dos hemisferios, no su diferencia.
-- **Fibras callosas.** Cortarlas (2.777.240 sinapsis) deja la asimetría en 0.05 (frente a 0.04) y la correlación entre cortezas en -0.05 (frente a +0.02). No son lo que mantiene equilibrados los hemisferios en esta red; sí aportan parte de su sincronía rápida.
+- **Fibras callosas.** Cortarlas (2.773.346 sinapsis) deja la asimetría en 0.04 (frente a 0.04) y la correlación entre cortezas en +0.24 (frente a +0.06). No son lo que mantiene equilibrados los hemisferios en esta red, y tampoco cambian de forma apreciable su sincronía.
 - La media entre repeticiones de las tasas finales puede ocultar la asimetría (unas veces gana un lado y otras el otro); por eso se da la asimetría en valor absoluto.

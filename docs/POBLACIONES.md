@@ -2,12 +2,12 @@
 
 > Documento generado por `python -m cerebro.documentar` a partir del genoma. Recuentos a escala 1.
 
-**8.000.000 neuronas** en **1042 poblaciones** de 86 regiones (identificadores del atlas 3D del proyecto, `web/js/data/SCHEMA.md`).
+**8.000.000 neuronas** en **1059 poblaciones** de 86 regiones (identificadores del atlas 3D del proyecto, `web/js/data/SCHEMA.md`).
 
 | División | Prefijo | Neuronas | % | Poblaciones |
 |---|---|---:|---:|---:|
 | Entradas (receptores) | `ent.` | 14.616 | 0,18 | 33 |
-| Neocorteza | `ctx.` | 1.483.772 | 18,55 | 648 |
+| Neocorteza | `ctx.` | 1.481.632 | 18,52 | 648 |
 | Sistema olfatorio | `olf.` | 6.400 | 0,08 | 8 |
 | Hipocampo | `hip.` | 12.800 | 0,16 | 14 |
 | Amígdala | `amg.` | 4.600 | 0,06 | 12 |
@@ -16,13 +16,14 @@
 | Ganglios basales, SNc y ATV | `gb.` | 21.500 | 0,27 | 40 |
 | Prosencéfalo basal y septum | `prb.` | 1.980 | 0,02 | 12 |
 | Habénula | `epi.` | 400 | 0,01 | 4 |
-| Hipotálamo | `hpt.` | 3.180 | 0,04 | 28 |
+| Hipotálamo | `hpt.` | 3.260 | 0,04 | 30 |
 | Mesencéfalo | `mes.` | 7.000 | 0,09 | 27 |
-| Protuberancia | `pon.` | 12.300 | 0,15 | 20 |
-| Bulbo raquídeo | `bul.` | 5.100 | 0,06 | 23 |
+| Protuberancia | `pon.` | 12.720 | 0,16 | 25 |
+| Bulbo raquídeo | `bul.` | 5.540 | 0,07 | 29 |
+| Médula espinal (interneuronas) | `med.` | 1.200 | 0,01 | 4 |
 | Cerebelo | `cbl.` | 6.400.000 | 80 | 92 |
 | Salidas (efectores) | `sal.` | 4.152 | 0,05 | 49 |
-| **Total** | | **8.000.000** | 100 | 1042 |
+| **Total** | | **8.000.000** | 100 | 1059 |
 
 El reparto sigue la base de conocimiento (`02-celular/01`): el cerebelo tiene el 80 % de las neuronas (69 de 86 mil millones) y la corteza cerebral el 19 %. Los núcleos pequeños (locus coeruleus, rafe, sustancia negra, hipotálamo, tronco) están **sobrerrepresentados** a propósito: a 1/10 000 de la escala real se quedarían con una o dos neuronas y no podrían funcionar como población. También lo están las células de Purkinje respecto de las granulosas.
 
@@ -30,14 +31,14 @@ El reparto sigue la base de conocimiento (`02-celular/01`): el cerebelo tiene el
 
 | Tipo | Descripción | Signo | Transmisor | a, b, c, d (Izhikevich) | Tasa objetivo (Hz) | Homeostasis | Neuronas |
 |---|---|---|---|---|---:|---|---:|
-| `PIR_IT` | piramidal intratelencefálica (L2/3, L5) | excitadora | glutamato | 0,02, 0,2, -65, 8 | 3 | escalado sináptico | 587.848 |
-| `PIR_ET` | piramidal extratelencefálica de L5 (proyección subcortical) | excitadora | glutamato | 0,02, 0,2, -55, 4 | 4 | escalado sináptico | 84.594 |
-| `ESTRELLADA` | neurona espinosa de L4, receptora talámica | excitadora | glutamato | 0,02, 0,2, -65, 8 | 4 | escalado sináptico | 204.012 |
-| `PIR_CT` | piramidal corticotalámica de L6 | excitadora | glutamato | 0,02, 0,2, -65, 8 | 2 | escalado sináptico | 195.064 |
-| `PV` | interneurona parvalbúmina (inhibición perisomática) | inhibidora | GABA | 0,1, 0,2, -65, 2 | 10 | escalado sináptico | 164.002 |
-| `SST` | interneurona somatostatina (inhibición dendrítica) | inhibidora | GABA | 0,02, 0,25, -65, 2 | 5 | escalado sináptico | 118.708 |
-| `VIP` | interneurona VIP (desinhibición: VIP -| SST) | inhibidora | GABA | 0,02, 0,2, -65, 4 | 5 | escalado sináptico | 89.034 |
-| `LAMP5` | neurogliaforme de L1 (inhibición lenta tipo GABA_B) | inhibidora | GABA | 0,02, 0,2, -65, 8 | 3 | escalado sináptico | 44.510 |
+| `PIR_IT` | piramidal intratelencefálica (L2/3, L5) | excitadora | glutamato | 0,02, 0,2, -65, 8 | 3 | escalado sináptico | 587.004 |
+| `PIR_ET` | piramidal extratelencefálica de L5 (proyección subcortical) | excitadora | glutamato | 0,02, 0,2, -55, 4 | 4 | escalado sináptico | 84.476 |
+| `ESTRELLADA` | neurona espinosa de L4, receptora talámica | excitadora | glutamato | 0,02, 0,2, -65, 8 | 4 | escalado sináptico | 203.720 |
+| `PIR_CT` | piramidal corticotalámica de L6 | excitadora | glutamato | 0,02, 0,2, -65, 8 | 2 | escalado sináptico | 194.780 |
+| `PV` | interneurona parvalbúmina (inhibición perisomática) | inhibidora | GABA | 0,1, 0,2, -65, 2 | 10 | escalado sináptico | 163.782 |
+| `SST` | interneurona somatostatina (inhibición dendrítica) | inhibidora | GABA | 0,02, 0,25, -65, 2 | 5 | escalado sináptico | 118.520 |
+| `VIP` | interneurona VIP (desinhibición: VIP -| SST) | inhibidora | GABA | 0,02, 0,2, -65, 4 | 5 | escalado sináptico | 88.898 |
+| `LAMP5` | neurogliaforme de L1 (inhibición lenta tipo GABA_B) | inhibidora | GABA | 0,02, 0,2, -65, 8 | 3 | escalado sináptico | 44.452 |
 | `TC` | neurona de relevo talamocortical (modo tónico / ráfaga) | excitadora | glutamato | 0,02, 0,25, -65, 0,05 | 8 | escalado sináptico | 19.000 |
 | `TRN` | núcleo reticular del tálamo | inhibidora | GABA | 0,02, 0,25, -65, 2 | 10 | escalado sináptico | 2.400 |
 | `MSN_D1` | espinosa media de la vía directa (D1) | inhibidora | GABA | 0,02, 0,2, -65, 8 | 1 | escalado sináptico | 7.920 |
@@ -56,11 +57,11 @@ El reparto sigue la base de conocimiento (`02-celular/01`): el cerebelo tiene el
 | `ACH_TR` | colinérgica del tronco (Ch5-Ch6, PPN/LDT) | por volumen / efectora | acetilcolina | 0,02, 0,2, -65, 8 | 4 | intrínseca (marcapasos) | 320 |
 | `HIS` | histaminérgica del núcleo tuberomamilar | por volumen / efectora | histamina | 0,02, 0,2, -65, 8 | 3 | intrínseca (marcapasos) | 200 |
 | `ORX` | neurona de orexina/hipocretina del hipotálamo lateral | por volumen / efectora | orexina | 0,02, 0,2, -65, 8 | 3 | intrínseca (marcapasos) | 200 |
-| `GLU` | excitadora subcortical genérica | excitadora | glutamato | 0,02, 0,2, -65, 8 | 5 | escalado sináptico | 21.180 |
-| `GLU_T` | excitadora subcortical tónica | excitadora | glutamato | 0,02, 0,2, -65, 8 | 10 | intrínseca (marcapasos) | 560 |
-| `GLU_R` | excitadora reticular / premotora (ráfagas) | excitadora | glutamato | 0,02, 0,2, -55, 4 | 6 | escalado sináptico | 3.560 |
-| `GABA` | inhibidora subcortical genérica | inhibidora | GABA | 0,1, 0,2, -65, 2 | 8 | escalado sináptico | 3.140 |
-| `GABA_T` | inhibidora subcortical tónica | inhibidora | GABA | 0,1, 0,2, -65, 2 | 15 | intrínseca (marcapasos) | 540 |
+| `GLU` | excitadora subcortical genérica | excitadora | glutamato | 0,02, 0,2, -65, 8 | 5 | escalado sináptico | 22.060 |
+| `GLU_T` | excitadora subcortical tónica | excitadora | glutamato | 0,02, 0,2, -65, 8 | 10 | intrínseca (marcapasos) | 720 |
+| `GLU_R` | excitadora reticular / premotora (ráfagas) | excitadora | glutamato | 0,02, 0,2, -55, 4 | 6 | escalado sináptico | 4.000 |
+| `GABA` | inhibidora subcortical genérica | inhibidora | GABA | 0,1, 0,2, -65, 2 | 8 | escalado sináptico | 3.740 |
+| `GABA_T` | inhibidora subcortical tónica | inhibidora | GABA | 0,1, 0,2, -65, 2 | 15 | intrínseca (marcapasos) | 600 |
 | `GABA_VTA` | GABAérgica del ATV / RMTg (receptores opioides mu) | inhibidora | GABA | 0,1, 0,2, -65, 2 | 15 | intrínseca (marcapasos) | 560 |
 | `VLPO` | GABA/galanina del área preóptica ventrolateral (promotora del sueño) | inhibidora | GABA | 0,1, 0,2, -65, 2 | 4 | intrínseca (marcapasos) | 160 |
 | `AGRP` | AgRP/NPY/GABA del núcleo arcuato (hambre) | inhibidora | GABA | 0,02, 0,2, -65, 8 | 3 | intrínseca (marcapasos) | 160 |
@@ -89,48 +90,58 @@ El reparto sigue la base de conocimiento (`02-celular/01`): el cerebelo tiene el
 | `MAGNO` | neurona magnocelular (oxitocina / vasopresina) | por volumen / efectora | neurohormona | 0,02, 0,2, -55, 4 | 2 | intrínseca (marcapasos) | 192 |
 | `RECEPTOR` | neurona receptora (fuente de Poisson) | excitadora | glutamato | — (fuente de Poisson) | — | — | 14.616 |
 
+**Homeostasis lenta.** En el adulto la homeostasis de la red tarda del orden de un minuto en devolver cada neurona a su tasa objetivo, y con eso borra cualquier respuesta sostenida. Las poblaciones que regulan la temperatura tienen que sostener su respuesta durante horas (un escalofrío, una fiebre), así que la suya es más lenta (parámetro `homeostasis` de la población; valor elegido):
+
+| Población | Qué es | Velocidad de su homeostasis |
+|---|---|---:|
+| `hpt.mpo.{h}.GABA` | preóptico medial: neuronas sensibles al calor (tónicas a 37 °C: frenan la termogénesis) | × 0,05 |
+| `hpt.mpo.{h}.glu` | preóptico medial: neuronas sensibles al calor que ordenan perder calor (sudoración) | × 0,05 |
+| `hpt.dmh.{h}.glu` | dorsomedial (estrés, termogénesis, ritmo) | × 0,05 |
+| `bul.rafe_palido.{h}.glu` | rafe pálido / bulbo rostral medial: premotor simpático de la termogénesis y la vasoconstricción cutánea | × 0,05 |
+| `sal.auto.{h}.simpatico` | neuronas preganglionares simpáticas de la médula toracolumbar | × 0,05 |
+
 ## Neocorteza
 
 36 áreas × 2 hemisferios × 9 poblaciones (microcircuito canónico). Neuronas **por hemisferio**:
 
 | Área (`ctx.<área>.{h}.<población>`) | Descripción | Tipo laminar | Nivel | Red (I / D) | L23_IT | L4 | L5_IT | L5_ET | L6_CT | PV | SST | VIP | LAMP5 | Total |
 |---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `v1` | corteza visual primaria (BA17) | konio | 1 | visual | 9.042 | 7.957 | 2.894 | 1.447 | 4.702 | 3.979 | 2.894 | 2.170 | 1.085 | 36.170 |
-| `v2v3` | V2/V3 (BA18) | gran | 1,5 | visual | 11.253 | 6.430 | 4.019 | 2.009 | 5.225 | 4.421 | 3.215 | 2.411 | 1.206 | 40.189 |
-| `v4` | V4 (vía ventral, color/forma) | gran | 2 | visual | 4.501 | 2.572 | 1.608 | 804 | 2.090 | 1.768 | 1.286 | 965 | 482 | 16.076 |
-| `v5mt` | V5/MT (movimiento) | gran | 2 | dorsal_attention | 1.800 | 1.029 | 643 | 321 | 836 | 707 | 514 | 386 | 193 | 6.429 |
-| `visual_assoc` | asociación visual (BA19) | gran | 2 | visual | 9.002 | 5.144 | 3.215 | 1.608 | 4.180 | 3.537 | 2.572 | 1.929 | 965 | 32.152 |
-| `fusiform` | giro fusiforme (BA37; caras, objetos) | gran | 2,5 | visual | 6.752 | 3.858 | 2.411 | 1.206 | 3.135 | 2.652 | 1.929 | 1.447 | 723 | 24.113 |
-| `itg` | giro temporal inferior (BA20) | gran | 2,5 | default | 9.002 | 5.144 | 3.215 | 1.608 | 4.180 | 3.537 | 2.572 | 1.929 | 965 | 32.152 |
-| `a1` | corteza auditiva primaria (BA41) | konio | 1 | somatomotor | 1.608 | 1.415 | 514 | 257 | 836 | 707 | 514 | 386 | 193 | 6.430 |
-| `stg` | giro temporal superior (BA22) | gran | 2 | somatomotor | 6.752 | 3.858 | 2.411 | 1.206 | 3.135 | 2.652 | 1.929 | 1.447 | 723 | 24.113 |
-| `wernicke` | área de Wernicke / unión temporoparietal (BA22p) | gran | 3 | language / ventral_attention | 3.376 | 1.929 | 1.206 | 603 | 1.567 | 1.326 | 965 | 723 | 362 | 12.057 |
-| `mtg` | giro temporal medio (BA21) | gran | 3 | default | 10.128 | 5.787 | 3.617 | 1.808 | 4.702 | 3.979 | 2.894 | 2.170 | 1.085 | 36.170 |
-| `temporal_pole` | polo temporal (BA38) | disgr | 4 | limbic | 4.983 | 1.286 | 1.929 | 1.125 | 2.251 | 1.768 | 1.286 | 965 | 482 | 16.075 |
-| `s1` | corteza somatosensorial primaria (BA3,1,2) | konio | 1 | somatomotor | 6.028 | 5.305 | 1.929 | 965 | 3.135 | 2.652 | 1.929 | 1.447 | 723 | 24.113 |
-| `operculum` | opérculo parietal / S2 y corteza gustativa (BA43) | gran | 2 | somatomotor | 3.376 | 1.929 | 1.206 | 603 | 1.567 | 1.326 | 965 | 723 | 362 | 12.057 |
-| `spl` | lóbulo parietal superior (BA5,7) | gran | 2,5 | dorsal_attention | 9.002 | 5.144 | 3.215 | 1.608 | 4.180 | 3.537 | 2.572 | 1.929 | 965 | 32.152 |
-| `precuneus` | precúneo (BA7m) | gran | 3 | default | 6.752 | 3.858 | 2.411 | 1.206 | 3.135 | 2.652 | 1.929 | 1.447 | 723 | 24.113 |
-| `smg` | giro supramarginal (BA40) | gran | 3 | frontoparietal / ventral_attention | 6.752 | 3.858 | 2.411 | 1.206 | 3.135 | 2.652 | 1.929 | 1.447 | 723 | 24.113 |
-| `angular` | giro angular (BA39) | gran | 3 | default | 6.752 | 3.858 | 2.411 | 1.206 | 3.135 | 2.652 | 1.929 | 1.447 | 723 | 24.113 |
-| `m1` | corteza motora primaria (BA4) | agran | 1 | somatomotor | 6.631 | 603 | 2.813 | 1.808 | 2.612 | 2.210 | 1.608 | 1.206 | 603 | 20.094 |
-| `premotor` | corteza premotora lateral (BA6) | agran | 2 | dorsal_attention | 7.957 | 723 | 3.376 | 2.170 | 3.135 | 2.652 | 1.929 | 1.447 | 723 | 24.112 |
-| `sma` | área motora suplementaria (BA6 medial) | agran | 2 | somatomotor | 3.979 | 362 | 1.688 | 1.085 | 1.567 | 1.326 | 965 | 723 | 362 | 12.057 |
-| `fef` | campo ocular frontal (BA8) | disgr | 2,5 | dorsal_attention | 2.492 | 643 | 965 | 563 | 1.125 | 884 | 643 | 482 | 241 | 8.038 |
-| `broca` | área de Broca (BA44/45) | gran | 3 | language / ventral_attention | 4.501 | 2.572 | 1.608 | 804 | 2.090 | 1.768 | 1.286 | 965 | 482 | 16.076 |
-| `dlpfc` | prefrontal dorsolateral (BA9/46) | gran | 3 | frontoparietal | 13.503 | 7.716 | 4.823 | 2.411 | 6.269 | 5.305 | 3.858 | 2.894 | 1.447 | 48.226 |
-| `dmpfc` | prefrontal dorsomedial (BA9m) | gran | 3 | default | 6.752 | 3.858 | 2.411 | 1.206 | 3.135 | 2.652 | 1.929 | 1.447 | 723 | 24.113 |
-| `vlpfc` | prefrontal ventrolateral (BA47) | gran | 3 | language / ventral_attention | 4.501 | 2.572 | 1.608 | 804 | 2.090 | 1.768 | 1.286 | 965 | 482 | 16.076 |
-| `frontopolar` | polo frontal (BA10) | gran | 3,5 | frontoparietal | 5.626 | 3.215 | 2.009 | 1.005 | 2.612 | 2.210 | 1.608 | 1.206 | 603 | 20.094 |
-| `ofc` | corteza orbitofrontal (BA11) | disgr | 4 | limbic | 8.721 | 2.251 | 3.376 | 1.969 | 3.938 | 3.095 | 2.251 | 1.688 | 844 | 28.133 |
-| `vmpfc` | prefrontal ventromedial (BA10m/11m) | disgr | 4 | default | 6.229 | 1.608 | 2.411 | 1.407 | 2.813 | 2.210 | 1.608 | 1.206 | 603 | 20.095 |
-| `acc` | cingulada anterior (BA24/32/25) | agran | 4 | salience | 6.631 | 603 | 2.813 | 1.808 | 2.612 | 2.210 | 1.608 | 1.206 | 603 | 20.094 |
-| `pcc` | cingulada posterior (BA23/31) | disgr | 3,5 | default | 4.983 | 1.286 | 1.929 | 1.125 | 2.251 | 1.768 | 1.286 | 965 | 482 | 16.075 |
-| `retrosplenial` | corteza retroesplenial (BA29/30) | disgr | 4 | default | 2.492 | 643 | 965 | 563 | 1.125 | 884 | 643 | 482 | 241 | 8.038 |
-| `parahippocampal` | giro parahipocampal (BA36) | disgr | 4 | default | 3.738 | 965 | 1.447 | 844 | 1.688 | 1.326 | 965 | 723 | 362 | 12.058 |
-| `entorhinal` | corteza entorrinal (BA28), puerta del hipocampo | agran | 5 | default | 2.122 | 193 | 900 | 579 | 836 | 707 | 514 | 386 | 193 | 6.430 |
-| `insula_ant` | ínsula anterior (agranular) | agran | 4 | salience | 3.183 | 289 | 1.350 | 868 | 1.254 | 1.061 | 772 | 579 | 289 | 9.645 |
-| `insula_post` | ínsula posterior (interocepción, vestibular) | gran | 1,5 | somatomotor | 2.701 | 1.543 | 964 | 482 | 1.254 | 1.061 | 772 | 579 | 289 | 9.645 |
+| `v1` | corteza visual primaria (BA17) | konio | 1 | visual | 9.029 | 7.946 | 2.889 | 1.445 | 4.695 | 3.973 | 2.889 | 2.167 | 1.084 | 36.117 |
+| `v2v3` | V2/V3 (BA18) | gran | 1,5 | visual | 11.237 | 6.421 | 4.013 | 2.007 | 5.217 | 4.414 | 3.210 | 2.408 | 1.204 | 40.131 |
+| `v4` | V4 (vía ventral, color/forma) | gran | 2 | visual | 4.495 | 2.568 | 1.605 | 803 | 2.087 | 1.766 | 1.284 | 963 | 482 | 16.053 |
+| `v5mt` | V5/MT (movimiento) | gran | 2 | dorsal_attention | 1.798 | 1.027 | 642 | 321 | 835 | 706 | 514 | 385 | 193 | 6.421 |
+| `visual_assoc` | asociación visual (BA19) | gran | 2 | visual | 8.989 | 5.137 | 3.210 | 1.605 | 4.174 | 3.532 | 2.568 | 1.926 | 963 | 32.104 |
+| `fusiform` | giro fusiforme (BA37; caras, objetos) | gran | 2,5 | visual | 6.742 | 3.853 | 2.408 | 1.204 | 3.130 | 2.649 | 1.926 | 1.445 | 722 | 24.079 |
+| `itg` | giro temporal inferior (BA20) | gran | 2,5 | default | 8.989 | 5.137 | 3.210 | 1.605 | 4.174 | 3.532 | 2.568 | 1.926 | 963 | 32.104 |
+| `a1` | corteza auditiva primaria (BA41) | konio | 1 | somatomotor | 1.605 | 1.413 | 514 | 257 | 835 | 706 | 514 | 385 | 193 | 6.422 |
+| `stg` | giro temporal superior (BA22) | gran | 2 | somatomotor | 6.742 | 3.853 | 2.408 | 1.204 | 3.130 | 2.649 | 1.926 | 1.445 | 722 | 24.079 |
+| `wernicke` | área de Wernicke / unión temporoparietal (BA22p) | gran | 3 | language / ventral_attention | 3.371 | 1.926 | 1.204 | 602 | 1.565 | 1.324 | 963 | 722 | 361 | 12.038 |
+| `mtg` | giro temporal medio (BA21) | gran | 3 | default | 10.113 | 5.779 | 3.612 | 1.806 | 4.695 | 3.973 | 2.889 | 2.167 | 1.084 | 36.118 |
+| `temporal_pole` | polo temporal (BA38) | disgr | 4 | limbic | 4.976 | 1.284 | 1.926 | 1.124 | 2.247 | 1.766 | 1.284 | 963 | 482 | 16.052 |
+| `s1` | corteza somatosensorial primaria (BA3,1,2) | konio | 1 | somatomotor | 6.020 | 5.297 | 1.926 | 963 | 3.130 | 2.649 | 1.926 | 1.445 | 722 | 24.078 |
+| `operculum` | opérculo parietal / S2 y corteza gustativa (BA43) | gran | 2 | somatomotor | 3.371 | 1.926 | 1.204 | 602 | 1.565 | 1.324 | 963 | 722 | 361 | 12.038 |
+| `spl` | lóbulo parietal superior (BA5,7) | gran | 2,5 | dorsal_attention | 8.989 | 5.137 | 3.210 | 1.605 | 4.174 | 3.532 | 2.568 | 1.926 | 963 | 32.104 |
+| `precuneus` | precúneo (BA7m) | gran | 3 | default | 6.742 | 3.853 | 2.408 | 1.204 | 3.130 | 2.649 | 1.926 | 1.445 | 722 | 24.079 |
+| `smg` | giro supramarginal (BA40) | gran | 3 | frontoparietal / ventral_attention | 6.742 | 3.853 | 2.408 | 1.204 | 3.130 | 2.649 | 1.926 | 1.445 | 722 | 24.079 |
+| `angular` | giro angular (BA39) | gran | 3 | default | 6.742 | 3.853 | 2.408 | 1.204 | 3.130 | 2.649 | 1.926 | 1.445 | 722 | 24.079 |
+| `m1` | corteza motora primaria (BA4) | agran | 1 | somatomotor | 6.622 | 602 | 2.809 | 1.806 | 2.609 | 2.207 | 1.605 | 1.204 | 602 | 20.066 |
+| `premotor` | corteza premotora lateral (BA6) | agran | 2 | dorsal_attention | 7.946 | 722 | 3.371 | 2.167 | 3.130 | 2.649 | 1.926 | 1.445 | 722 | 24.078 |
+| `sma` | área motora suplementaria (BA6 medial) | agran | 2 | somatomotor | 3.973 | 361 | 1.686 | 1.084 | 1.565 | 1.324 | 963 | 722 | 361 | 12.039 |
+| `fef` | campo ocular frontal (BA8) | disgr | 2,5 | dorsal_attention | 2.488 | 642 | 963 | 562 | 1.124 | 883 | 642 | 482 | 241 | 8.027 |
+| `broca` | área de Broca (BA44/45) | gran | 3 | language / ventral_attention | 4.495 | 2.568 | 1.605 | 803 | 2.087 | 1.766 | 1.284 | 963 | 482 | 16.053 |
+| `dlpfc` | prefrontal dorsolateral (BA9/46) | gran | 3 | frontoparietal | 13.484 | 7.705 | 4.816 | 2.408 | 6.260 | 5.297 | 3.853 | 2.889 | 1.445 | 48.157 |
+| `dmpfc` | prefrontal dorsomedial (BA9m) | gran | 3 | default | 6.742 | 3.853 | 2.408 | 1.204 | 3.130 | 2.649 | 1.926 | 1.445 | 722 | 24.079 |
+| `vlpfc` | prefrontal ventrolateral (BA47) | gran | 3 | language / ventral_attention | 4.495 | 2.568 | 1.605 | 803 | 2.087 | 1.766 | 1.284 | 963 | 482 | 16.053 |
+| `frontopolar` | polo frontal (BA10) | gran | 3,5 | frontoparietal | 5.618 | 3.210 | 2.007 | 1.003 | 2.609 | 2.207 | 1.605 | 1.204 | 602 | 20.065 |
+| `ofc` | corteza orbitofrontal (BA11) | disgr | 4 | limbic | 8.708 | 2.247 | 3.371 | 1.966 | 3.933 | 3.090 | 2.247 | 1.686 | 843 | 28.091 |
+| `vmpfc` | prefrontal ventromedial (BA10m/11m) | disgr | 4 | default | 6.220 | 1.605 | 2.408 | 1.405 | 2.809 | 2.207 | 1.605 | 1.204 | 602 | 20.065 |
+| `acc` | cingulada anterior (BA24/32/25) | agran | 4 | salience | 6.622 | 602 | 2.809 | 1.806 | 2.609 | 2.207 | 1.605 | 1.204 | 602 | 20.066 |
+| `pcc` | cingulada posterior (BA23/31) | disgr | 3,5 | default | 4.976 | 1.284 | 1.926 | 1.124 | 2.247 | 1.766 | 1.284 | 963 | 482 | 16.052 |
+| `retrosplenial` | corteza retroesplenial (BA29/30) | disgr | 4 | default | 2.488 | 642 | 963 | 562 | 1.124 | 883 | 642 | 482 | 241 | 8.027 |
+| `parahippocampal` | giro parahipocampal (BA36) | disgr | 4 | default | 3.732 | 963 | 1.445 | 843 | 1.685 | 1.324 | 963 | 722 | 361 | 12.038 |
+| `entorhinal` | corteza entorrinal (BA28), puerta del hipocampo | agran | 5 | default | 2.119 | 193 | 899 | 578 | 835 | 706 | 514 | 385 | 193 | 6.422 |
+| `insula_ant` | ínsula anterior (agranular) | agran | 4 | salience | 3.178 | 289 | 1.348 | 867 | 1.252 | 1.059 | 771 | 578 | 289 | 9.631 |
+| `insula_post` | ínsula posterior (interocepción, vestibular) | gran | 1,5 | somatomotor | 2.697 | 1.541 | 963 | 482 | 1.252 | 1.059 | 771 | 578 | 289 | 9.632 |
 
 Tipo laminar: `konio` (koniocorteza sensorial primaria, L4 gruesa), `gran` (granular), `disgr` (disgranular), `agran` (agranular, sin L4 apreciable). Nivel jerárquico de Mesulam: 1 primaria, 2 unimodal, 3 heteromodal, 4 paralímbica, 5 límbica; decide qué conexiones entre áreas son ascendentes o descendentes.
 
@@ -242,7 +253,8 @@ Tipo laminar: `konio` (koniocorteza sensorial primaria, L4 gruesa), `gran` (gran
 | `hpt.scn.{h}.GABA` | `hypothalamus` | `SCN` | 80 | 160 | 6 | núcleo supraquiasmático (reloj circadiano) |
 | `hpt.vlpo.{h}.GABA` | `hypothalamus` | `VLPO` | 80 | 160 | 4 | preóptico ventrolateral (interruptor del sueño) |
 | `hpt.mnpo.{h}.glu` | `hypothalamus` | `GLU` | 80 | 160 | 5 | preóptico mediano: integrador osmótico y térmico |
-| `hpt.mpo.{h}.GABA` | `hypothalamus` | `GABA` | 60 | 120 | 8 | preóptico medial: neuronas sensibles al calor |
+| `hpt.mpo.{h}.GABA` | `hypothalamus` | `GABA` | 60 | 120 | 15 | preóptico medial: neuronas sensibles al calor (tónicas a 37 °C: frenan la termogénesis) |
+| `hpt.mpo.{h}.glu` | `hypothalamus` | `GLU` | 40 | 80 | 3 | preóptico medial: neuronas sensibles al calor que ordenan perder calor (sudoración) |
 | `hpt.pvn.{h}.preauto` | `hypothalamus` | `GLU` | 80 | 160 | 5 | paraventricular: neuronas preautonómicas |
 | `hpt.arc.{h}.AgRP` | `hypothalamus` | `AGRP` | 80 | 160 | 3 | arcuato: AgRP/NPY (hambre) |
 | `hpt.arc.{h}.POMC` | `hypothalamus` | `GLU` | 80 | 160 | 5 | arcuato: POMC (saciedad; beta-endorfina) |
@@ -283,7 +295,10 @@ Tipo laminar: `konio` (koniocorteza sensorial primaria, L4 gruesa), `gran` (gran
 | `pon.np.{h}.visaud` | `pons` | `GLU` | 700 | 1.400 | 5 | núcleos pontinos, zona visual-auditiva |
 | `pon.lc.{h}.NA` | `locus_coeruleus` | `NA` | 100 | 200 | 2 | locus coeruleus (A6): noradrenalina difusa |
 | `pon.pb.{h}.glu` | `pons` | `GLU` | 250 | 500 | 5 | núcleo parabraquial: relevo visceral, gustativo, del dolor y térmico |
-| `pon.frp.{h}.glu` | `pons` | `GLU_R` | 400 | 800 | 6 | formación reticular pontina (mirada horizontal, sobresalto, tono extensor, micción) |
+| `pon.frp.{h}.glu` | `pons` | `GLU_R` | 400 | 800 | 6 | formación reticular pontina (sobresalto, tono extensor, micción) |
+| `pon.frpp.{h}.exc` | `pons` | `GLU_R` | 120 | 240 | 2 | formación reticular pontina paramediana: neuronas excitadoras de ráfaga (mirada horizontal hacia ese lado) |
+| `pon.frpp.{h}.inh` | `pons` | `GABA` | 60 | 120 | 3 | formación reticular pontina paramediana: neuronas inhibidoras de ráfaga (frenan a los antagonistas y al centro del otro lado) |
+| `pon.omnipausa.M.GABA` | `pons` | `GABA_T` | 60 | 60 | 15 | neuronas omnipausa (rafe interpósito): frenan tónicamente a las de ráfaga y callan durante la sacada |
 | `pon.trigemino.{h}.principal` | `pons` | `GLU` | 300 | 600 | 5 | núcleo sensitivo principal del trigémino |
 | `pon.coclear.{h}.glu` | `pons` | `GLU` | 400 | 800 | 5 | núcleos cocleares |
 | `pon.oliva_sup.{h}.glu` | `pons` | `GLU` | 200 | 400 | 5 | complejo olivar superior (localización del sonido) |
@@ -305,6 +320,16 @@ Tipo laminar: `konio` (koniocorteza sensorial primaria, L4 gruesa), `gran` (gran
 | `bul.cvlm.{h}.GABA` | `medulla` | `GABA` | 60 | 120 | 8 | bulbo caudal ventrolateral (rama inhibidora del barorreflejo) |
 | `bul.prebotzinger.{h}.ritmo` | `medulla` | `RITMO` | 80 | 160 | 6 | complejo pre-Bötzinger (ritmo respiratorio) |
 | `bul.rafe_magno.M.5HT` | `raphe` | `SER` | 160 | 160 | 1,5 | rafe magno / caudal (B1-B3): serotonina descendente |
+| `bul.rafe_palido.{h}.glu` | `raphe` | `GLU_T` | 80 | 160 | 5 | rafe pálido / bulbo rostral medial: premotor simpático de la termogénesis y la vasoconstricción cutánea |
+| `bul.deglucion.{h}.glu` | `medulla` | `GLU_R` | 100 | 200 | 1 | generador del patrón de la deglución (columna lateral de la formación reticular, junto al tracto solitario) |
+| `bul.deglucion.{h}.inh` | `medulla` | `GABA` | 40 | 80 | 3 | interneuronas inhibidoras del generador de la deglución: terminan la ráfaga y detienen la respiración al tragar |
+
+## Médula espinal (interneuronas)
+
+| Población | Región del atlas | Tipo | Neuronas por lado | Total | Tasa objetivo (Hz) | Descripción |
+|---|---|---|---:|---:|---:|---|
+| `med.asta.{h}.flexora` | `medula_espinal` | `GLU` | 400 | 800 | 2 | interneuronas excitadoras del asta de la médula: reflejo flexor de retirada (somatotopía pie -> mano) |
+| `med.asta.{h}.inhibidora` | `medula_espinal` | `GABA` | 200 | 400 | 3 | interneuronas inhibidoras del asta de la médula: inhibición recíproca de los extensores del miembro que se retira |
 
 ## Cerebelo
 

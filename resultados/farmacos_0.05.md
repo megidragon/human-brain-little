@@ -1,6 +1,6 @@
 # Reacción a los químicos · escala 0.05
 
-Red de 400.156 neuronas. Cableado, aprendizaje y homeostasis congelados: se mide el efecto agudo.
+Red de 400.148 neuronas. Cableado, aprendizaje y homeostasis congelados: se mide el efecto agudo.
 
 ## A) Matriz fármaco × sistema
 
@@ -10,30 +10,20 @@ Cada fila es una simulación que parte del **mismo cerebro adulto en el mismo in
 
 | Fármaco | Pir. | L5 ET | PV | VIP | Tálamo | TRN | dMSN | iMSN | GPe | GPi/SNr | Hipoc. | Amíg. | N. DA | N. 5-HT | N. NA | N. ACh | N. HIS | N. ORX | Purk. | Moton. | Simp. |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| *línea base (Hz)* | 3.0 | 4.0 | 10.1 | 5.3 | 9.0 | 11.3 | 1.2 | 1.3 | 39.8 | 60.0 | 5.6 | 2.5 | 4.0 | 1.7 | 2.2 | 4.3 | 3.6 | 2.9 | 40.8 | 3.5 | 2.8 |
-| *ruido (placebo, %)* | 5.9 | 3.5 | 5.4 | 5.8 | 9.1 | 5.7 | 10.5 | 10.2 | 0.3 | 0.3 | 16.7 | 17.7 | 3.4 | 15.5 | 10.5 | 7.7 | 7.3 | 17.9 | 1.1 | 7.7 | 18.4 |
-| cocaina | +6 | **+11** | +10 | +13 | +18 | **+24** | **+120** | **-41** | -1 | **-2** | +14 | **+55** | **-14** | -13 | **-34** | -17 | -8 | -20 | -0 | **+34** | -18 |
-| anfetamina | **+35** | **+28** | **+37** | **+34** | **+65** | **+26** | **+252** | -20 | -0 | **-5** | **+99** | **+167** | -10 | **+47** | -4 | +19 | +6 | -10 | +3 | **+36** | -15 |
-| isrs | **-48** | **-33** | **-42** | **-42** | **-51** | +1 | **-65** | **-52** | -1 | +0 | **-79** | **-78** | **-22** | **-56** | **-42** | **-45** | **-25** | -7 | **-5** | -15 | -18 |
-| levodopa | -2 | -1 | -1 | -4 | -2 | -3 | **+62** | **-32** | -0 | -2 | -8 | +9 | -10 | +6 | -7 | -3 | -8 | +6 | -1 | +1 | -21 |
-| reserpina | **-50** | **-51** | **-54** | **-62** | **-77** | **-70** | **-95** | **+55** | -0 | +1 | **-82** | **-86** | **+16** | **-82** | **-33** | **-24** | **-83** | -28 | **-4** | **-81** | +26 |
-| haloperidol | -1 | -1 | +1 | -0 | +7 | -0 | +11 | **+116** | -1 | +0 | +21 | +24 | **+25** | -3 | -6 | +5 | +1 | +0 | -1 | -5 | -2 |
-| agonista_d2 | -4 | -4 | -3 | -4 | -6 | -0 | -23 | -18 | **-3** | **+3** | +0 | +0 | **-16** | -14 | +0 | -3 | -8 | -3 | -0 | -0 | -16 |
-| cafeina | **+41** | **+32** | **+37** | **+36** | **+66** | +16 | **+86** | +29 | +1 | **-2** | **+98** | **+111** | **+14** | +31 | +21 | **+37** | **+32** | +16 | +2 | +21 | -21 |
-| nicotina | -13 | **-19** | -7 | +2 | +12 | -1 | -28 | **-35** | +1 | -0 | -12 | +2 | +8 | -13 | -3 | +2 | -3 | +3 | +0 | **-34** | -4 |
-| escopolamina | **-63** | **-53** | **-57** | **-65** | **-69** | +7 | **-76** | **-92** | +1 | -1 | **-93** | **-97** | **-11** | -27 | -24 | -23 | **-32** | -2 | **-6** | **-63** | -20 |
-| fisostigmina | **+42** | **+26** | **+44** | **+61** | **+90** | +2 | +28 | **+112** | -2 | **+3** | **+139** | **+173** | +8 | +21 | +19 | +13 | +14 | +2 | +2 | **+25** | +4 |
-| morfina | **-29** | **-22** | **-27** | **-32** | **-39** | **-19** | **-79** | **-34** | +0 | **+2** | -34 | **-62** | -0 | -38 | **-49** | -17 | **-30** | -9 | **-4** | **-25** | +4 |
-| naloxona | +4 | +3 | +6 | +8 | +13 | +9 | +10 | +6 | -0 | +1 | +7 | +20 | +5 | +13 | +16 | +6 | +3 | +7 | +1 | -6 | -43 |
-| benzodiacepina | **-72** | **-64** | **-70** | **-81** | **-82** | **-32** | **-97** | **-87** | **-14** | **-17** | **-97** | **-98** | **-48** | **-74** | **-58** | **-48** | **-64** | -25 | **-14** | **-85** | -5 |
-| alcohol | **-65** | **-61** | **-65** | **-75** | **-78** | **-44** | **-94** | **-85** | **-8** | **-10** | **-96** | **-96** | **-43** | **-78** | **-60** | **-42** | **-66** | -25 | **-11** | **-83** | +4 |
-| ketamina | **-30** | **-26** | **-31** | **-34** | **-46** | -17 | **-65** | **-52** | -1 | -1 | **-83** | **-71** | **-17** | -36 | -28 | **-32** | **-41** | -9 | -3 | **-38** | -16 |
-| clonidina | -16 | -10 | -15 | -15 | **-29** | -3 | -25 | -23 | +1 | -0 | -24 | -28 | -9 | -17 | -28 | -16 | -7 | -16 | -0 | **-26** | -23 |
-| propranolol | **-30** | **-23** | **-23** | **-23** | -25 | -7 | **-44** | **-40** | +1 | +0 | -27 | -52 | -5 | -19 | +3 | -2 | -11 | +6 | **-4** | **-29** | -15 |
-| psilocibina | +14 | **+31** | **+17** | +8 | +18 | **+25** | +24 | **+34** | +2 | +1 | +34 | **+64** | +3 | +4 | -3 | +8 | +1 | +8 | +2 | **+65** | -12 |
-| antihistaminico | **-35** | **-27** | **-35** | **-33** | **-50** | **-22** | **-47** | -29 | +0 | +0 | -15 | -51 | **-13** | -29 | -13 | -13 | -15 | +0 | -2 | **-34** | -2 |
-| suvorexant | **-66** | **-63** | **-67** | **-77** | **-82** | **-49** | **-83** | **-82** | +2 | -1 | **-90** | **-86** | **-26** | **-91** | **-63** | **-59** | **-97** | -10 | **-5** | **-78** | +10 |
-| melatonina | +1 | -0 | +1 | -0 | +4 | -1 | +11 | +12 | -0 | -0 | +16 | +15 | +4 | +1 | -1 | +4 | +1 | +9 | +0 | -10 | +1 |
+| *línea base (Hz)* | 3.3 | 4.3 | 10.9 | 5.6 | 9.0 | 10.9 | 0.9 | 1.1 | 40.2 | 60.1 | 3.3 | 2.3 | 4.2 | 2.2 | 2.4 | 4.4 | 3.6 | 3.4 | 40.7 | 2.9 | 2.2 |
+| *ruido (placebo, %)* | 5.0 | 2.1 | 4.1 | 4.4 | 4.7 | 2.9 | 9.2 | 11.8 | 0.5 | 0.2 | 12.6 | 12.5 | 4.6 | 6.5 | 8.4 | 5.2 | 4.1 | 13.0 | 1.4 | 9.4 | 19.2 |
+| cocaina | **+16** | **+20** | **+20** | **+23** | **+42** | **+34** | **+182** | -31 | -1 | -2 | **+53** | **+100** | -9 | +8 | **-29** | -2 | +6 | -8 | +1 | **+55** | -24 |
+| anfetamina | **+26** | **+23** | **+28** | **+25** | **+55** | **+24** | **+312** | **-37** | -0 | **-3** | **+117** | **+148** | **-15** | **+29** | **-27** | +16 | +2 | -10 | +1 | **+51** | -13 |
+| isrs | **-28** | **-14** | **-24** | **-20** | **-33** | +3 | **-43** | **-39** | -0 | -1 | **-45** | **-68** | -13 | **-55** | -25 | **-27** | **-14** | -9 | **-4** | +16 | +3 |
+| reserpina | **-33** | **-36** | **-38** | **-46** | **-65** | **-73** | **-90** | **+130** | -1 | +1 | -27 | **-85** | **+20** | **-52** | -19 | +2 | **-71** | -18 | -4 | **-61** | +56 |
+| haloperidol | +3 | +2 | +2 | +3 | +2 | +0 | +16 | **+138** | -2 | +1 | -1 | +9 | **+32** | +8 | +0 | +2 | -6 | -4 | -0 | +12 | +13 |
+| cafeina | **+32** | **+28** | **+29** | **+27** | **+57** | **+15** | **+81** | +24 | +1 | -1 | **+108** | **+86** | +4 | **+37** | +4 | **+32** | **+36** | +13 | +1 | **+35** | -7 |
+| nicotina | **-16** | **-16** | -8 | -1 | +11 | -1 | **-32** | **-47** | -0 | +0 | **-38** | -17 | +7 | -3 | -15 | -5 | -4 | +8 | -2 | -14 | +9 |
+| morfina | -9 | -4 | -9 | -12 | **-18** | **-10** | **-72** | +2 | -0 | **+2** | -18 | -29 | -9 | **-26** | **-26** | -11 | -8 | -9 | -2 | -2 | +5 |
+| benzodiacepina | **-51** | **-41** | **-53** | **-58** | **-59** | **-30** | **-92** | **-54** | **-15** | **-15** | **-77** | **-88** | **-50** | **-49** | **-44** | **-19** | **-13** | +9 | **-13** | **-55** | +23 |
+| ketamina | **-17** | **-13** | **-18** | **-20** | **-33** | **-11** | **-49** | **-39** | **-2** | -1 | **-71** | **-49** | -6 | **-39** | -19 | **-19** | **-17** | -7 | -3 | -17 | +10 |
+| clonidina | **-27** | **-20** | **-26** | **-28** | **-47** | **-14** | **-40** | **-38** | -0 | -1 | **-50** | **-68** | -8 | **-33** | **-49** | **-24** | -6 | -8 | -3 | -23 | -3 |
+| psilocibina | **+15** | **+35** | **+16** | +5 | +14 | **+29** | **+28** | **+39** | +0 | +1 | -19 | **+51** | +3 | +0 | +4 | -4 | +0 | +3 | +2 | **+95** | -4 |
 
 Pir.: piramidales de la corteza; L5 ET: piramidales de proyección subcortical; N.: neuronas del núcleo modulador (sustancia negra compacta + ATV, rafe, locus coeruleus, prosencéfalo basal + septum + pedunculopontino, tuberomamilar, orexina); Purk.: células de Purkinje; Moton.: motoneuronas medulares; Simp.: preganglionares simpáticas.
 
@@ -41,30 +31,20 @@ Pir.: piramidales de la corteza; L5 ET: piramidales de proyección subcortical; 
 
 | Fármaco | DA estriado | DA accumbens | DA prefrontal | 5-HT corteza | NA corteza | ACh corteza | HIS | ORX | OPI | CV corteza | beta STN |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| *línea base* | 0.99 | 0.88 | 0.88 | 1.16 | 1.14 | 1.01 | 1.14 | 0.94 | 0.86 | 0.32 | 0.50 |
-| *ruido (placebo, %)* | 6.1 | 6.5 | 6.5 | 13.5 | 10.3 | 10.6 | 4.6 | 10.0 | 14.2 | 9.0 | 32.3 |
-| cocaina | **+142** | **+164** | **+164** | **+81** | **+56** | -14 | -3 | -7 | -1 | +10 | +14 |
-| anfetamina | **+290** | **+358** | **+358** | +33 | **+98** | +28 | +10 | +2 | +0 | -16 | +4 |
-| isrs | **-21** | -17 | -17 | **+81** | **-32** | **-47** | -14 | -3 | -3 | **+68** | +36 |
-| levodopa | **+69** | **+86** | **+86** | +4 | -10 | -2 | -4 | +0 | -1 | +26 | +28 |
-| reserpina | **-83** | **-83** | **-83** | **-95** | **-87** | -22 | **-60** | -9 | +3 | **+54** | +10 |
-| haloperidol | **+28** | **+32** | **+32** | +9 | -5 | +5 | +7 | +1 | +0 | +8 | +3 |
-| agonista_d2 | **-22** | -7 | -7 | -0 | +1 | -6 | -5 | -1 | -1 | +19 | +18 |
-| cafeina | +9 | +13 | +13 | +25 | +15 | **+48** | **+33** | +17 | -2 | -23 | +27 |
-| nicotina | +1 | +10 | +10 | -11 | -10 | +1 | -6 | +1 | -1 | +22 | +26 |
-| escopolamina | -17 | -3 | -3 | -14 | -23 | **-34** | **-23** | -0 | -0 | **+50** | +19 |
-| fisostigmina | +5 | +11 | +11 | +13 | +27 | **+276** | +14 | +3 | +0 | **-41** | +50 |
-| morfina | -15 | +6 | +6 | -11 | **-42** | -28 | -14 | -3 | -0 | +22 | +26 |
-| naloxona | +4 | +1 | +1 | +19 | +22 | +9 | +6 | +6 | -3 | -0 | +27 |
-| benzodiacepina | **-54** | **-43** | **-43** | **-67** | **-50** | **-51** | **-45** | -11 | -0 | **+65** | +18 |
-| alcohol | **-47** | **-38** | **-38** | **-73** | **-57** | **-49** | **-45** | -13 | -0 | **+59** | +23 |
-| ketamina | **-20** | -8 | -8 | -23 | -24 | **-34** | **-27** | -5 | -2 | **+49** | +21 |
-| clonidina | -7 | -4 | -4 | +1 | -25 | -13 | +4 | -9 | -1 | +17 | +10 |
-| propranolol | -10 | -2 | -2 | -4 | -4 | -2 | -12 | -0 | -0 | +19 | +16 |
-| psilocibina | -3 | +13 | +13 | +19 | +2 | +5 | -0 | +2 | -0 | -3 | +30 |
-| antihistaminico | -16 | -7 | -7 | -12 | -15 | -26 | -13 | +1 | +1 | **+47** | -4 |
-| suvorexant | **-28** | **-28** | **-28** | **-87** | **-60** | **-65** | **-82** | -3 | +2 | **+123** | +41 |
-| melatonina | -2 | +9 | +9 | -1 | +0 | +2 | +1 | +3 | -1 | +11 | +26 |
+| *línea base* | 0.89 | 0.96 | 0.96 | 1.11 | 1.24 | 1.09 | 1.05 | 1.12 | 0.89 | 0.32 | 0.73 |
+| *ruido (placebo, %)* | 7.8 | 5.7 | 5.7 | 14.8 | 10.3 | 9.6 | 2.8 | 3.3 | 11.9 | 8.9 | 9.1 |
+| cocaina | **+156** | **+171** | **+171** | **+99** | **+86** | -2 | +8 | -7 | +1 | -8 | -21 |
+| anfetamina | **+326** | **+346** | **+346** | +29 | **+70** | +17 | **+13** | -3 | +1 | -15 | +1 |
+| isrs | -12 | -12 | -12 | **+76** | -22 | **-35** | -8 | -5 | -2 | **+45** | -13 |
+| reserpina | **-79** | **-82** | **-82** | **-92** | **-86** | -7 | **-50** | -4 | +3 | +10 | **-34** |
+| haloperidol | **+35** | **+19** | **+19** | +1 | -2 | +1 | +2 | -4 | -0 | +10 | -16 |
+| cafeina | +5 | +3 | +3 | +26 | +4 | **+33** | **+36** | +10 | -1 | **-27** | -6 |
+| nicotina | +14 | +6 | +6 | -2 | -13 | -6 | +2 | +3 | +1 | -9 | -24 |
+| morfina | -12 | -0 | -0 | -9 | -22 | -17 | -1 | -4 | -1 | +18 | -4 |
+| benzodiacepina | **-52** | **-48** | **-48** | -43 | **-41** | **-29** | **-13** | +5 | -0 | +14 | **-32** |
+| ketamina | -11 | -1 | -1 | -16 | -15 | -25 | **-12** | -5 | -1 | +26 | -11 |
+| clonidina | -6 | -8 | -8 | -10 | **-46** | -24 | -5 | -7 | -1 | **+37** | -3 |
+| psilocibina | +1 | +4 | +4 | +7 | +3 | -4 | +5 | -0 | +0 | -2 | -7 |
 
 Niveles: 1 = concentración tónica. «CV corteza»: coeficiente de variación de la tasa poblacional de la corteza en ventanas de 10 ms (sincronía). «beta STN»: fracción de la potencia del núcleo subtalámico entre 13 y 30 Hz. Ese ritmo existe también en la red sana: el subtalámico y el pálido externo oscilan juntos a unos 27 Hz. Esta fracción sale, además, de la serie de 10 ms del registro general, que solo llega a 50 Hz. La medida fina, espiga a espiga y con repeticiones, está en `beta_<escala>.md` (modo «beta»): con la lesión la potencia entre 13 y 30 Hz no aumenta, así que la red no reproduce la «beta» exagerada del parkinsonismo.
 
@@ -75,25 +55,15 @@ Niveles: 1 = concentración tónica. «CV corteza»: coeficiente de variación d
 | cocaina | bloqueo de la recaptación de dopamina, noradrenalina y serotonina |
 | anfetamina | liberación de catecolaminas y bloqueo de su recaptación |
 | isrs | inhibidor selectivo de la recaptación de serotonina |
-| levodopa | precursor de la dopamina: aumenta su síntesis |
 | reserpina | vacía las vesículas de monoaminas |
 | haloperidol | antagonista D2 (antipsicótico típico) |
-| agonista_d2 | agonista D2 (tipo pramipexol) |
 | cafeina | antagonista de los receptores de adenosina |
 | nicotina | agonista nicotínico |
-| escopolamina | antagonista muscarínico |
-| fisostigmina | inhibidor de la acetilcolinesterasa |
 | morfina | agonista opioide mu |
-| naloxona | antagonista opioide |
 | benzodiacepina | modulador positivo del receptor GABA_A |
-| alcohol | potencia GABA_A y frena NMDA |
 | ketamina | antagonista del receptor NMDA |
 | clonidina | agonista alfa-2 |
-| propranolol | antagonista beta |
 | psilocibina | agonista 5-HT2A |
-| antihistaminico | antagonista H1 (sedante) |
-| suvorexant | antagonista de los receptores de orexina |
-| melatonina | agonista de los receptores de melatonina |
 
 ## B1) Lesión de la sustancia negra compacta (parkinsonismo)
 
@@ -101,16 +71,16 @@ Se destruyen 22 neuronas dopaminérgicas (90 % de la SNc de ambos lados). Según
 
 | Lectura | sano | ± (%) | lesión del 90 % de la SNc | lesión + levodopa (dosis 4) | lesión + agonista D2 |
 |---|---:|---:|---:|---:|---:|
-| dopamina en el putamen (nivel) | 0.98 | 2.5 | 0.14 (-86 %) | 0.55 (-44 %) | 0.08 (-92 %) |
-| estriado · vía directa (dMSN) | 1.08 | 8.6 | 0.21 (-81 %) | 0.79 (-26 %) | 0.16 (-85 %) |
-| estriado · vía indirecta (iMSN) | 1.13 | 11.0 | 4.41 (+292 %) | 2.51 (+123 %) | 1.75 (+55 %) |
-| globo pálido externo | 39.66 | 0.3 | 36.98 (-7 %) | 39.26 (-1 %) | 37.90 (-4 %) |
-| núcleo subtalámico | 20.30 | 0.9 | 21.00 (+3 %) | 22.13 (+9 %) | 20.71 (+2 %) |
-| salida: GPi y SNr | 59.90 | 0.0 | 62.44 (+4 %) | 60.40 (+1 %) | 62.21 (+4 %) |
-| tálamo motor (VA/VL) | 8.46 | 1.7 | 7.34 (-13 %) | 9.50 (+12 %) | 6.32 (-25 %) |
-| corteza motora · capa 5 | 4.08 | 1.0 | 4.11 (+1 %) | 4.90 (+20 %) | 3.70 (-9 %) |
-| motoneuronas medulares | 3.29 | 9.7 | 3.37 (+2 %) | 3.83 (+16 %) | 2.62 (-21 %) |
-| potencia beta del subtalámico (13-30 Hz, fracción) | 0.54 | 27.1 | 0.67 (+25 %) | 0.62 (+16 %) | 0.58 (+8 %) |
+| dopamina en el putamen (nivel) | 0.88 | 3.5 | 0.10 (-88 %) | 0.50 (-43 %) | 0.09 (-90 %) |
+| estriado · vía directa (dMSN) | 0.83 | 5.7 | 0.14 (-83 %) | 0.51 (-39 %) | 0.13 (-84 %) |
+| estriado · vía indirecta (iMSN) | 0.96 | 2.4 | 4.68 (+386 %) | 2.04 (+112 %) | 1.46 (+52 %) |
+| globo pálido externo | 40.21 | 0.8 | 36.73 (-9 %) | 40.02 (-0 %) | 38.43 (-4 %) |
+| núcleo subtalámico | 20.25 | 1.0 | 21.08 (+4 %) | 21.69 (+7 %) | 20.99 (+4 %) |
+| salida: GPi y SNr | 60.30 | 0.3 | 62.87 (+4 %) | 60.46 (+0 %) | 62.04 (+3 %) |
+| tálamo motor (VA/VL) | 7.86 | 4.0 | 6.98 (-11 %) | 8.63 (+10 %) | 6.31 (-20 %) |
+| corteza motora · capa 5 | 4.12 | 3.5 | 4.17 (+1 %) | 4.79 (+16 %) | 3.95 (-4 %) |
+| motoneuronas medulares | 2.90 | 9.1 | 3.31 (+14 %) | 3.47 (+20 %) | 2.80 (-4 %) |
+| potencia beta del subtalámico (13-30 Hz, fracción) | 0.72 | 8.1 | 0.62 (-13 %) | 0.64 (-11 %) | 0.64 (-11 %) |
 
 Sobre la última fila: Ese ritmo existe también en la red sana: el subtalámico y el pálido externo oscilan juntos a unos 27 Hz. Esta fracción sale, además, de la serie de 10 ms del registro general, que solo llega a 50 Hz. La medida fina, espiga a espiga y con repeticiones, está en `beta_<escala>.md` (modo «beta»): con la lesión la potencia entre 13 y 30 Hz no aumenta, así que la red no reproduce la «beta» exagerada del parkinsonismo.
 
@@ -120,11 +90,11 @@ Estímulo doloroso en el hemicuerpo izquierdo (4 ensayos por condición). Se ind
 
 | Lectura | sin fármaco | morfina | morfina + naloxona | clonidina |
 |---|---|---|---|---|
-| tálamo VPL derecho | 9.3 → 17.1 (+7.8) | 6.8 → 11.5 (+4.7) | 9.6 → 19.4 (+9.8) | 7.2 → 15.0 (+7.8) |
-| intralaminares derechos | 9.0 → 20.2 (+11.2) | 7.0 → 11.2 (+4.2) | 9.3 → 23.4 (+14.0) | 7.4 → 17.1 (+9.7) |
-| sustancia gris periacueductal derecha | 4.8 → 10.3 (+5.6) | 5.9 → 7.9 (+2.0) | 4.9 → 11.4 (+6.5) | 4.3 → 9.5 (+5.2) |
-| parabraquial derecho | 4.8 → 10.5 (+5.6) | 4.3 → 6.7 (+2.3) | 5.0 → 12.4 (+7.4) | 4.7 → 10.2 (+5.5) |
-| locus coeruleus | 1.9 → 2.6 (+0.6) | 1.9 → 2.1 (+0.2) | 2.8 → 3.2 (+0.4) | 1.7 → 2.9 (+1.2) |
+| tálamo VPL derecho | 9.6 → 18.5 (+8.9) | 7.3 → 12.0 (+4.7) | 9.5 → 20.3 (+10.8) | 7.3 → 15.2 (+7.9) |
+| intralaminares derechos | 9.8 → 20.6 (+10.8) | 6.2 → 11.8 (+5.6) | 9.0 → 23.6 (+14.6) | 7.7 → 16.8 (+9.1) |
+| sustancia gris periacueductal derecha | 4.8 → 10.5 (+5.7) | 5.7 → 8.9 (+3.2) | 4.8 → 11.6 (+6.8) | 4.6 → 9.4 (+4.8) |
+| parabraquial derecho | 5.3 → 11.0 (+5.7) | 4.8 → 7.8 (+3.0) | 5.5 → 12.2 (+6.7) | 5.1 → 10.0 (+4.9) |
+| locus coeruleus | 2.5 → 3.0 (+0.5) | 1.8 → 1.9 (+0.1) | 2.7 → 2.8 (+0.1) | 1.9 → 1.9 (+0.0) |
 
 ## B3) Recompensa bajo fármacos
 
@@ -132,7 +102,7 @@ Sabor dulce (4 ensayos por condición): reposo → durante el estímulo.
 
 | Lectura | sin fármaco | cocaína | haloperidol | reserpina |
 |---|---|---|---|---|
-| ATV · neuronas de dopamina | 3.81 → 5.82 | 3.69 → 5.33 | 4.92 → 7.08 | 5.10 → 6.57 |
-| accumbens · dMSN | 1.86 → 2.73 | 4.74 → 4.19 | 2.20 → 2.57 | 0.23 → 0.27 |
-| accumbens · iMSN | 2.33 → 2.44 | 2.15 → 1.39 | 3.74 → 3.83 | 2.48 → 2.54 |
-| dopamina en el accumbens (nivel) | 0.93 → 1.24 | 2.82 → 3.14 | 1.27 → 1.43 | 0.17 → 0.21 |
+| ATV · neuronas de dopamina | 3.98 → 6.27 | 3.38 → 4.88 | 4.79 → 7.62 | 4.88 → 6.82 |
+| accumbens · dMSN | 1.30 → 1.31 | 3.16 → 3.20 | 0.71 → 1.27 | 0.18 → 0.22 |
+| accumbens · iMSN | 1.37 → 0.82 | 1.48 → 1.03 | 2.14 → 2.16 | 2.80 → 2.69 |
+| dopamina en el accumbens (nivel) | 1.02 → 1.23 | 2.68 → 2.81 | 1.20 → 1.41 | 0.19 → 0.20 |

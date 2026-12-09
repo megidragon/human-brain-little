@@ -48,6 +48,19 @@ def bateria(c):
                ('pulvinar derecho', 'tal.pulvinar.D.TC', None, '+'),
                ('V1 izquierda · capa 4 (control)', 'ctx.v1.I.L4', None, '0'),
            ])
+    prueba('Mirada refleja: luz en el hemicampo izquierdo',
+           'El colículo superior derecho (que ve el campo izquierdo) excita a las neuronas de ráfaga de la formación '
+           'reticular pontina paramediana izquierda: se contraen el recto lateral del ojo izquierdo (VI) y, por el '
+           'fascículo longitudinal medial, el recto medial del derecho (III). Los dos ojos giran a la izquierda.',
+           lambda: E('ent.retina.I.nasal ent.retina.D.temporal', grupo='ON'), R, [
+               ('colículo superior derecho · capas profundas', 'mes.cs.D.profundo', None, '+'),
+               ('FRPP izquierda · neuronas de ráfaga', 'pon.frpp.I.exc', None, '+'),
+               ('FRPP derecha · neuronas de ráfaga', 'pon.frpp.D.exc', None, '-'),
+               ('abducens izquierdo (recto lateral)', 'sal.ocular.I.VI', None, '+'),
+               ('oculomotor derecho · recto medial', 'sal.ocular.D.III', 'recto_medial', '+'),
+               ('abducens derecho (antagonista)', 'sal.ocular.D.VI', None, '-'),
+               ('oculomotor izquierdo · recto medial (antagonista)', 'sal.ocular.I.III', 'recto_medial', '-'),
+           ])
     prueba('Luz en el ojo izquierdo (células con melanopsina)',
            'Reflejo fotomotor directo y consensual (las dos pupilas se contraen) y vía retinohipotalámica: la luz '
            'activa el núcleo supraquiasmático, que frena la pineal (melatonina).',
@@ -106,9 +119,33 @@ def bateria(c):
                ('dopamina en el accumbens (nivel)', 'DA', 'accumbens', '-'),
                ('opioides en la periferia / asta dorsal (nivel)', 'OPI', 'periferia', '+'),
            ])
+    prueba('Reflejo de retirada: dolor en la mano izquierda',
+           'Arco medular: los nociceptores excitan a las interneuronas del asta, que contraen los flexores de ese '
+           'brazo e inhiben a sus extensores. No pasa por el encéfalo; la pierna y el otro brazo no se mueven.',
+           lambda: E('ent.dolor.I.cuerpo', grupo='mano'), R, [
+               ('interneuronas flexoras del asta izquierda', 'med.asta.I.flexora', None, '+'),
+               ('interneuronas inhibidoras del asta izquierda', 'med.asta.I.inhibidora', None, '+'),
+               ('flexor del hombro izquierdo', 'sal.medular.I.motoneuronas', 'hombro_flexor', '+'),
+               ('flexor del codo izquierdo', 'sal.medular.I.motoneuronas', 'codo_flexor', '+'),
+               ('flexor de la muñeca izquierda', 'sal.medular.I.motoneuronas', 'muneca_flexor', '+'),
+               ('extensor del codo izquierdo', 'sal.medular.I.motoneuronas', 'codo_extensor', '-'),
+               ('flexor de la rodilla izquierda (control)', 'sal.medular.I.motoneuronas', 'rodilla_flexor', '0'),
+               ('flexor del codo derecho (control)', 'sal.medular.D.motoneuronas', 'codo_flexor', '0'),
+           ])
+    prueba('Reflejo de retirada: dolor en el pie izquierdo',
+           'La pierna dolorida se flexiona y, por el reflejo de extensión cruzada, la contraria se extiende para '
+           'sostener el cuerpo.',
+           lambda: E('ent.dolor.I.cuerpo', grupo='pie'), R, [
+               ('flexor de la rodilla izquierda', 'sal.medular.I.motoneuronas', 'rodilla_flexor', '+'),
+               ('flexor de la cadera izquierda', 'sal.medular.I.motoneuronas', 'cadera_flexor', '+'),
+               ('extensor de la rodilla izquierda', 'sal.medular.I.motoneuronas', 'rodilla_extensor', '-'),
+               ('extensor de la rodilla derecha (extensión cruzada)', 'sal.medular.D.motoneuronas', 'rodilla_extensor', '+'),
+               ('flexor del codo izquierdo (control)', 'sal.medular.I.motoneuronas', 'codo_flexor', '0'),
+           ])
     prueba('Gusto dulce',
            'El dulce es una recompensa innata: núcleo del tracto solitario → hipotálamo lateral y pedunculopontino '
-           '→ ráfaga de las neuronas de dopamina; además, reflejo salival.',
+           '→ ráfaga de las neuronas de dopamina; además, reflejo salival y deglución (el generador del bulbo '
+           'contrae la faringe).',
            lambda: E('ent.gusto.*.ganglios', grupo='dulce'), R, [
                ('núcleo del tracto solitario (gustativo)', 'bul.nts.*.gustativo', None, '+'),
                ('tálamo gustativo (VPMpc)', 'tal.vpmpc.*.TC', None, '+'),
@@ -117,19 +154,23 @@ def bateria(c):
                ('ATV · neuronas de dopamina', 'gb.vta.*.DA', None, '+'),
                ('SNc · neuronas de dopamina', 'gb.snc.*.DA', None, '+'),
                ('núcleos salivatorios', 'sal.auto.*.salivatorio', None, '+'),
+               ('generador de la deglución', 'bul.deglucion.*.glu', None, '+'),
+               ('núcleo ambiguo · faringe', 'sal.faringe.*.ambiguo', 'faringe', '+'),
+               ('hipogloso · retracción de la lengua', 'sal.lengua.*.XII', 'retraccion', '+'),
            ], quimica=[
                ('dopamina en el accumbens (nivel)', 'DA', 'accumbens', '+'),
                ('dopamina en el putamen (nivel)', 'DA', 'putamen', '+'),
            ])
     prueba('Gusto amargo',
            'El amargo es aversivo: activa la habénula lateral y el núcleo rostromedial tegmental (el «freno» de la '
-           'dopamina).',
+           'dopamina). No dispara la deglución.',
            lambda: E('ent.gusto.*.ganglios', grupo='amargo'), R, [
                ('núcleo del tracto solitario (gustativo)', 'bul.nts.*.gustativo', None, '+'),
                ('habénula lateral', 'epi.habenula.*.lateral', None, '+'),
                ('núcleo rostromedial tegmental', 'mes.rmtg.*.GABA', None, '+'),
                ('amígdala central lateral', 'amg.cel.*.GABA', None, '+'),
                ('ATV · neuronas de dopamina', 'gb.vta.*.DA', None, '-'),
+               ('generador de la deglución (control)', 'bul.deglucion.*.glu', None, '0'),
            ], quimica=[('dopamina en el accumbens (nivel)', 'DA', 'accumbens', '-')])
     prueba('Olfato: fosa nasal izquierda',
            'Única vía sensorial que llega a la corteza sin pasar por el tálamo, y sin cruzar.',
@@ -207,19 +248,50 @@ def bateria(c):
                ('GHRH (control)', 'sal.endo.*.GHRH', None, '0'),
            ])
     prueba('Frío en la piel',
-           'Termorregulación: el frío activa el hipotálamo dorsomedial, que impulsa la salida simpática '
-           '(termogénesis, vasoconstricción).',
+           'Termorregulación: el frío activa el hipotálamo dorsomedial, que excita al rafe pálido (premotor '
+           'simpático de la termogénesis y la vasoconstricción cutánea) y al eje tiroideo.',
            lambda: E('ent.frio.*.piel'), R, [
                ('parabraquial', 'pon.pb.*.glu', None, '+'),
                ('hipotálamo dorsomedial', 'hpt.dmh.*.glu', None, '+'),
+               ('rafe pálido', 'bul.rafe_palido.*.glu', None, '+'),
                ('bulbo ventrolateral rostral', 'bul.rvlm.*.glu', None, '+'),
-               ('preganglionares simpáticas', 'sal.auto.*.simpatico', None, '+'),
+               ('simpático · termogénesis', 'sal.auto.*.simpatico', 'termogenesis', '+'),
+               ('simpático · vasoconstricción', 'sal.auto.*.simpatico', 'vasoconstriccion', '+'),
+               ('simpático · sudoración (control)', 'sal.auto.*.simpatico', 'sudoracion', '0'),
+               ('TRH (eje tiroideo)', 'sal.endo.*.TRH', None, '+'),
            ])
     prueba('Calor en la piel',
-           'El calor activa el área preóptica medial (GABA), que frena el hipotálamo dorsomedial.',
+           'El calor activa el área preóptica medial: sus neuronas GABA frenan el dorsomedial y el rafe pálido '
+           '(menos termogénesis, vasodilatación) y las excitadoras ordenan sudar.',
            lambda: E('ent.calor.*.piel'), R, [
                ('área preóptica medial (GABA)', 'hpt.mpo.*.GABA', None, '+'),
+               ('área preóptica medial (excitadoras)', 'hpt.mpo.*.glu', None, '+'),
                ('hipotálamo dorsomedial', 'hpt.dmh.*.glu', None, '-'),
+               ('rafe pálido', 'bul.rafe_palido.*.glu', None, '-'),
+               ('simpático · termogénesis', 'sal.auto.*.simpatico', 'termogenesis', '-'),
+               ('simpático · vasoconstricción', 'sal.auto.*.simpatico', 'vasoconstriccion', '-'),
+               ('simpático · sudoración', 'sal.auto.*.simpatico', 'sudoracion', '+'),
+           ])
+    prueba('Temperatura central alta',
+           'Los sensores de temperatura del preóptico disparan más: se frena la producción de calor, se dilatan '
+           'los vasos de la piel y se suda.',
+           lambda: E('ent.humoral.M.sensores', grupo='temperatura_central'), R, [
+               ('área preóptica medial (GABA)', 'hpt.mpo.*.GABA', None, '+'),
+               ('rafe pálido', 'bul.rafe_palido.*.glu', None, '-'),
+               ('simpático · termogénesis', 'sal.auto.*.simpatico', 'termogenesis', '-'),
+               ('simpático · vasoconstricción', 'sal.auto.*.simpatico', 'vasoconstriccion', '-'),
+               ('simpático · sudoración', 'sal.auto.*.simpatico', 'sudoracion', '+'),
+           ])
+    prueba('Temperatura central baja, o fiebre',
+           'Los sensores de temperatura callan (el cuerpo está por debajo del punto de ajuste: frío, o fiebre que '
+           'lo ha subido). El preóptico deja de frenar al dorsomedial y al rafe pálido: producir y conservar calor.',
+           lambda: E('ent.humoral.M.sensores', grupo='temperatura_central', hz=0.0), R, [
+               ('área preóptica medial (GABA)', 'hpt.mpo.*.GABA', None, '-'),
+               ('hipotálamo dorsomedial', 'hpt.dmh.*.glu', None, '+'),
+               ('rafe pálido', 'bul.rafe_palido.*.glu', None, '+'),
+               ('simpático · termogénesis', 'sal.auto.*.simpatico', 'termogenesis', '+'),
+               ('simpático · vasoconstricción', 'sal.auto.*.simpatico', 'vasoconstriccion', '+'),
+               ('simpático · sudoración', 'sal.auto.*.simpatico', 'sudoracion', '-'),
            ])
     # ------------------------------------------------------------------ motor
     on, off = inyecta('ctx.m1.I.L5_ET')

@@ -125,7 +125,7 @@ class Cuerpo:
     vista, oido  parámetros de `sentidos.Vista` y `sentidos.Oido`
     olores       {odorante: [16 afinidades]};  sabores: {sustancia: {cualidad: peso}}
     detalle      'completo' | 'minimo' (sin la lista de músculos ni el medio interno en cada acción)
-    deglucion    'refleja' (lo que entra en la boca se traga solo) | 'voluntaria' (hay que contraer la faringe)
+    deglucion    'refleja' (lo que entra en la boca se traga solo) | 'voluntaria' (lo traga la red al contraer la faringe)
     """
 
     def __init__(self, cerebro, dt_ms=20, fisiologia=True, compresion=60.0, vista=None, oido=None, olores=None,

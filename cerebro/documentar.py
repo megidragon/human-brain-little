@@ -48,12 +48,12 @@ PREFIJO = OrderedDict([
     ('hip', 'Hipocampo'), ('amg', 'Amígdala'), ('cla', 'Claustro'), ('tal', 'Tálamo'),
     ('gb', 'Ganglios basales, SNc y ATV'), ('prb', 'Prosencéfalo basal y septum'),
     ('epi', 'Habénula'), ('hpt', 'Hipotálamo'), ('mes', 'Mesencéfalo'), ('pon', 'Protuberancia'),
-    ('bul', 'Bulbo raquídeo'), ('cbl', 'Cerebelo'), ('sal', 'Salidas (efectores)'),
+    ('bul', 'Bulbo raquídeo'), ('med', 'Médula espinal (interneuronas)'), ('cbl', 'Cerebelo'), ('sal', 'Salidas (efectores)'),
 ])
 CORTO = OrderedDict([
     ('ent', 'Entr.'), ('ctx', 'Corteza'), ('olf', 'Olf.'), ('hip', 'Hipoc.'), ('amg', 'Amíg.'),
     ('cla', 'Claus.'), ('tal', 'Tálamo'), ('gb', 'G. bas.'), ('prb', 'Pros. b.'), ('epi', 'Habén.'),
-    ('hpt', 'Hipot.'), ('mes', 'Mesenc.'), ('pon', 'Protub.'), ('bul', 'Bulbo'), ('cbl', 'Cereb.'),
+    ('hpt', 'Hipot.'), ('mes', 'Mesenc.'), ('pon', 'Protub.'), ('bul', 'Bulbo'), ('med', 'Médula'), ('cbl', 'Cereb.'),
     ('sal', 'Salidas'),
 ])
 LADO = {'I': 'izquierdo', 'D': 'derecho', 'M': 'línea media'}
@@ -390,6 +390,9 @@ def entradas_y_salidas(X):
         lados = ', '.join(f'{LADO[q.hemisferio]} `{q.nombre}`' for q in ps)
         w(f'- **Neuronas**: {miles(n)} por población ({lados}).')
         w(f'- **Tipo celular**: `{p.tipo}` — {t.doc}. Tasa de reposo que busca la homeostasis: {num(tasa, 1)} Hz.')
+        if p.homeostasis != 1.0:
+            w(f'- **Homeostasis**: {num(1.0 / p.homeostasis, 0)} veces más lenta que la del resto de la red, para que '
+              'pueda sostener durante horas el tono que le piden (frío, fiebre).')
         w(f'- **Nervio o vía de salida**: {p.via}. **Región del atlas**: `{p.region}`.')
         if p.grupos:
             w(f'- **Disposición**: {g} grupos de {miles(n // g)} neuronas (un grupo por efector).')
@@ -512,6 +515,23 @@ def poblaciones(X):
             abcd, tasa = ', '.join(num(x, 3) for x in t.abcd), num(t.tasa, 1)
         w(f'| `{t.nombre}` | {t.doc} | {signo} | {t.transmisor} | {abcd} | {tasa} | {hom} | {miles(usados[t.nombre])} |')
     w('')
+    lentas = [p for p in pobs if p.homeostasis != 1.0]
+    if lentas:
+        w('**Homeostasis lenta.** En el adulto la homeostasis de la red tarda del orden de un minuto en devolver cada '
+          'neurona a su tasa objetivo, y con eso borra cualquier respuesta sostenida. Las poblaciones que regulan la '
+          'temperatura tienen que sostener su respuesta durante horas (un escalofrío, una fiebre), así que la suya es '
+          'más lenta (parámetro `homeostasis` de la población; valor elegido):')
+        w('')
+        w('| Población | Qué es | Velocidad de su homeostasis |')
+        w('|---|---|---:|')
+        vistos = set()
+        for p in lentas:
+            clave = p.nombre.replace('.I.', '.{h}.').replace('.D.', '.{h}.')
+            if clave in vistos:
+                continue
+            vistos.add(clave)
+            w(f'| `{clave}` | {p.doc} | × {num(p.homeostasis, 2)} |')
+        w('')
     # ---- corteza
     w('## Neocorteza')
     w('')
