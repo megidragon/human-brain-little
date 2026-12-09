@@ -14,6 +14,7 @@ from .corteza import AREAS, granular
 
 W_REL = 0.12     # sinapsis «conductora» innata
 W_INH = 0.12     # inhibición innata
+W_LENTA = 0.20   # componente lento (NMDA) de las vías de avance del hipocampo; peso fijo
 
 # núcleo talámico: (región del atlas, neuronas por lado, descripción)
 NUCLEOS = {
@@ -366,6 +367,27 @@ def _hipocampo(G):
     G.con('hip.ca1.{h}.pir', 'hip.sub.{h}.pir', 15, sigma=0.3, via='CA1-subículo')
     G.con('hip.ca1.{h}.pir', 'hip.ca1.{h}.int', 8, sigma=0.5, w=0.08, via='local')
     G.con('hip.ca1.{h}.int', 'hip.ca1.{h}.pir', 12, regla='inh', w=0.18, sigma=0.5, via='local')
+    # ---- componente lento (NMDA) de las vías de avance: entorrinal -> giro dentado / CA3 / CA1 y CA3 -> CA1 -> subículo
+    # Con solo sus sinapsis rápidas (5 ms) estas células disparan cuando varias aferencias coinciden en pocos
+    # milisegundos: leen las salvas síncronas de la entorrinal, pero no un aumento sostenido de su tasa (los
+    # impulsos sueltos no coinciden), y la inhibición anticipada, que sí sigue a cada impulso, lo cancela.
+    # El receptor NMDA (100 ms, dependiente del voltaje) suma la actividad de la aferencia en el tiempo y deja
+    # pasar esa tasa de un eslabón al siguiente.  La base de conocimiento lo sitúa en la vía perforante y en
+    # las colaterales de Schaffer (02-celular/06, LTP dependiente de NMDA); extenderlo a la vía temporoamónica
+    # y a CA1 -> subículo, y dejar sin él las fibras musgosas y la red recurrente de CA3, es una decisión del
+    # modelo.  Peso fijo: lo que aprende es el componente rápido.  Los contactos se reparten para que cada
+    # célula reciba en reposo unos 20-30 impulsos lentos por segundo (CA1, la mitad por cada una de sus dos
+    # entradas); con más, la cadena deja de seguir a la entorrinal y la amplifica, y el reposo se vuelve
+    # biestable.  Contactos y W_LENTA son valores elegidos, no medidos, y hay poco margen: con W_LENTA = 0,30
+    # la red de 8 millones maduró con el hipocampo biestable y, al congelar la homeostasis, se durmió (el
+    # subículo excita, por los cuerpos mamilares y la formación reticular, a los núcleos de la vigilia).
+    lenta = dict(canal='nmda', regla='fija', w=W_LENTA)
+    G.con(ec + 'L23_IT', 'hip.dg.{h}.granulo', 10, sigma=0.3, via='vía perforante', **lenta)
+    G.con(ec + 'L23_IT', 'hip.ca3.{h}.pir', 6, sigma=0.3, via='vía perforante', **lenta)
+    G.con(ec + 'L23_IT', 'hip.ca1.{h}.pir', 4, sigma=0.3, via='vía temporoamónica', **lenta)
+    G.con('hip.ca3.{h}.pir', 'hip.ca1.{h}.pir', 6, sigma=0.3, via='colaterales de Schaffer', **lenta)
+    G.con('hip.ca3.{h}.pir', 'hip.ca1.{c}.pir', 2, sigma=0.5, via='comisura del fórnix', **lenta)
+    G.con('hip.ca1.{h}.pir', 'hip.sub.{h}.pir', 12, sigma=0.3, via='CA1-subículo', **lenta)
     # ---- retorno a la corteza entorrinal y salida
     G.con('hip.ca1.{h}.pir', ec + 'L5_IT', 8, sigma=0.3, via='CA1-entorrinal')
     G.con('hip.ca1.{h}.pir', ec + 'L6_CT', 3, sigma=0.3, via='CA1-entorrinal')

@@ -10,40 +10,40 @@ Cómo se mide: con las espigas se construye la tasa de disparo de la población 
 
 | Lectura | sano | lesión de la SNc | cambio | por repetición |
 |---|---:|---:|---:|:---:|
-| tasa media (Hz) | 20.18 (19.72 a 20.63) | 20.87 (20.47 a 21.42) | +3 % | ↑ ↑ ↑ ↑ |
-| frecuencia del pico (Hz) | 26.8 (26.4 a 27.8) | 27.5 (25.8 a 30.0) | +0.7 Hz | = ↓ ↓ ↑ |
+| tasa media (Hz) | 20.36 (20.26 a 20.48) | 21.00 (20.69 a 21.61) | **+3 %** | ↑ ↑ ↑ ↑ |
+| frecuencia del pico (Hz) | 27.6 (26.0 a 29.6) | 27.2 (25.0 a 29.8) | -0.4 Hz | ↓ ↓ ↑ ↓ |
 | potencia por debajo de 13 Hz (Hz²) | 0.00 (0.00 a 0.00) | 0.00 (0.00 a 0.00) | +0.0 Hz² | = = = = |
-| potencia entre 13 y 30 Hz (beta) (Hz²) | 106.1 (60.3 a 137.9) | 101.5 (81.5 a 125.3) | -4 % | ↓ ↑ ↑ ↓ |
-| potencia entre 30 y 100 Hz (Hz²) | 42.7 (28.8 a 51.0) | 53.1 (28.4 a 81.1) | +24 % | ↑ ↓ ↓ ↑ |
-| fracción de la potencia entre 13 y 30 Hz | 0.78 (0.62 a 0.90) | 0.72 (0.61 a 0.90) | -7 % | ↓ ↑ ↑ ↓ |
+| potencia entre 13 y 30 Hz (beta) (Hz²) | 101.9 (69.2 a 123.9) | 112.5 (86.8 a 133.3) | +10 % | ↑ ↑ ↓ ↑ |
+| potencia entre 30 y 100 Hz (Hz²) | 48.1 (27.1 a 61.8) | 49.5 (28.5 a 61.3) | +3 % | ↓ ↑ ↑ ↓ |
+| fracción de la potencia entre 13 y 30 Hz | 0.74 (0.59 a 0.90) | 0.75 (0.67 a 0.87) | +2 % | ↑ ↑ ↓ ↑ |
 
 ### globo pálido externo (50 neuronas)
 
 | Lectura | sano | lesión de la SNc | cambio | por repetición |
 |---|---:|---:|---:|:---:|
-| tasa media (Hz) | 40.13 (39.94 a 40.21) | 37.35 (37.20 a 37.56) | **-7 %** | ↓ ↓ ↓ ↓ |
-| frecuencia del pico (Hz) | 26.8 (26.4 a 27.8) | 28.2 (25.8 a 32.8) | +1.4 Hz | = ↓ ↓ ↑ |
+| tasa media (Hz) | 39.69 (39.56 a 39.79) | 36.95 (36.86 a 36.98) | **-7 %** | ↓ ↓ ↓ ↓ |
+| frecuencia del pico (Hz) | 27.6 (26.0 a 29.6) | 28.4 (26.0 a 29.8) | +0.7 Hz | ↑ ↓ ↑ ↓ |
 | potencia por debajo de 13 Hz (Hz²) | 0.00 (0.00 a 0.00) | 0.00 (0.00 a 0.00) | +0.0 Hz² | = = = = |
-| potencia entre 13 y 30 Hz (beta) (Hz²) | 66.2 (34.2 a 89.5) | 67.7 (56.3 a 76.4) | +2 % | ↓ ↑ ↑ ↓ |
-| potencia entre 30 y 100 Hz (Hz²) | 131.1 (119.3 a 148.1) | 139.1 (125.9 a 154.6) | +6 % | ↓ ↓ ↑ ↑ |
-| fracción de la potencia entre 13 y 30 Hz | 0.36 (0.23 a 0.41) | 0.34 (0.28 a 0.38) | -4 % | ↓ ↑ ↓ ↓ |
+| potencia entre 13 y 30 Hz (beta) (Hz²) | 62.1 (32.4 a 82.9) | 63.4 (45.0 a 73.1) | +2 % | ↑ ↑ ↓ ↑ |
+| potencia entre 30 y 100 Hz (Hz²) | 135.4 (120.3 a 147.1) | 146.4 (118.5 a 166.9) | +8 % | ↑ ↑ ↑ ↓ |
+| fracción de la potencia entre 13 y 30 Hz | 0.33 (0.24 a 0.41) | 0.32 (0.23 a 0.37) | -5 % | ↑ ↓ ↓ ↑ |
 
 ### corteza motora · capa 5 (504 neuronas)
 
 | Lectura | sano | lesión de la SNc | cambio | por repetición |
 |---|---:|---:|---:|:---:|
-| tasa media (Hz) | 3.88 (3.70 a 4.00) | 3.77 (3.58 a 3.85) | -3 % | ↓ ↑ ↓ ↓ |
-| frecuencia del pico (Hz) | 19.1 (15.8 a 23.2) | 18.5 (11.2 a 23.4) | -0.6 Hz | ↓ ↓ ↑ ↑ |
-| potencia por debajo de 13 Hz (Hz²) | 1.66 (1.52 a 1.89) | 1.83 (1.74 a 1.94) | +10 % | ↑ ↑ ↓ ↑ |
-| potencia entre 13 y 30 Hz (beta) (Hz²) | 3.57 (3.11 a 4.17) | 2.99 (2.43 a 3.43) | -16 % | ↓ ↑ ↓ ↓ |
-| potencia entre 30 y 100 Hz (Hz²) | 1.76 (1.46 a 2.01) | 1.58 (1.39 a 1.77) | -11 % | ↓ ↓ ↓ ↓ |
-| fracción de la potencia entre 13 y 30 Hz | 0.51 (0.48 a 0.54) | 0.47 (0.44 a 0.49) | -8 % | ↓ ↑ ↓ ↓ |
+| tasa media (Hz) | 4.08 (4.01 a 4.12) | 4.01 (3.88 a 4.13) | -2 % | ↑ ↑ ↓ ↓ |
+| frecuencia del pico (Hz) | 14.3 (5.4 a 23.0) | 18.1 (12.6 a 24.0) | +3.8 Hz | ↓ ↑ ↓ ↑ |
+| potencia por debajo de 13 Hz (Hz²) | 2.21 (1.49 a 2.47) | 2.47 (2.14 a 3.00) | +12 % | ↑ ↓ ↓ ↓ |
+| potencia entre 13 y 30 Hz (beta) (Hz²) | 4.32 (3.89 a 5.38) | 3.98 (3.71 a 4.19) | -8 % | ↑ ↓ ↑ ↓ |
+| potencia entre 30 y 100 Hz (Hz²) | 1.96 (1.68 a 2.24) | 1.83 (1.58 a 2.13) | -7 % | ↑ ↓ ↓ ↓ |
+| fracción de la potencia entre 13 y 30 Hz | 0.51 (0.47 a 0.55) | 0.48 (0.45 a 0.50) | -5 % | ↓ ↓ ↑ ↑ |
 
 ## Lectura
 
-- **El ritmo ya está en la red sana.** El subtalámico y el pálido externo oscilan a la misma frecuencia, 26.8 Hz, y entre 13 y 30 Hz está el 78 % de la potencia del subtalámico (de 1 a 100 Hz). Es un ritmo que la red tiene de por sí, no una consecuencia de la falta de dopamina.
-- **Frecuencia tras la lesión.** El pico del subtalámico pasa de 26.8 a 27.5 Hz, un cambio que no se separa de lo que varía de una repetición a otra.
-- **Potencia entre 13 y 30 Hz tras la lesión.** núcleo subtalámico: de 106.1 a 101.5 Hz² (-4 %), sin separarse de lo que varía de una repetición a otra; globo pálido externo: de 66.2 a 67.7 Hz² (+2 %), sin separarse de lo que varía de una repetición a otra; corteza motora · capa 5: de 3.57 a 2.99 Hz² (-16 %), sin separarse de lo que varía de una repetición a otra.
+- **El ritmo ya está en la red sana.** El subtalámico y el pálido externo oscilan a la misma frecuencia, 27.6 Hz, y entre 13 y 30 Hz está el 74 % de la potencia del subtalámico (de 1 a 100 Hz). Es un ritmo que la red tiene de por sí, no una consecuencia de la falta de dopamina.
+- **Frecuencia tras la lesión.** El pico del subtalámico pasa de 27.6 a 27.2 Hz, un cambio que no se separa de lo que varía de una repetición a otra.
+- **Potencia entre 13 y 30 Hz tras la lesión.** núcleo subtalámico: de 101.9 a 112.5 Hz² (+10 %), sin separarse de lo que varía de una repetición a otra; globo pálido externo: de 62.1 a 63.4 Hz² (+2 %), sin separarse de lo que varía de una repetición a otra; corteza motora · capa 5: de 4.32 a 3.98 Hz² (-8 %), sin separarse de lo que varía de una repetición a otra.
 - **Fuera de esa banda.** En el subtalámico y el pálido externo nada cambia con claridad.
 - **Conclusión.** En ninguna de las tres poblaciones aumenta con claridad la potencia entre 13 y 30 Hz: la red no reproduce la «beta» exagerada del parkinsonismo.
 

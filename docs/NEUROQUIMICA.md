@@ -74,7 +74,9 @@ La causa es un bucle de realimentación positiva —corteza → locus coeruleus 
 | solo del tuberomamilar, de la orexina o del pedunculopontino | 0,35 – 0,37 |
 | liberación bilateral de los cuatro | **0,03** |
 
-Con la liberación bilateral, la red de 8 millones queda acompasada (correlación entre hemisferios de +0,22, pico del espectro en 8 Hz) y estable con todo congelado. El experimento `experimentos/hemisferios.py` repite la prueba al revés sobre esa red: si los cuatro núcleos vuelven a liberar solo en su lado, la asimetría del tálamo pasa de 0,02 a 0,15 en 8 s (12,2 Hz en un lado y 9,7 en el otro); si en cambio se cortan los 2,8 millones de sinapsis callosas y comisurales, se queda en 0,03 (`resultados/hemisferios_1.md`).
+Con la liberación bilateral, la red de 8 millones queda acompasada (correlación entre hemisferios de +0,18; la potencia del espectro se reparte entre 4 y 13 Hz, sin el pico de 0,1 Hz) y ningún hemisferio se apaga al congelarla. El experimento `experimentos/hemisferios.py` repite la prueba al revés sobre esa red: devuelve a los cuatro núcleos su liberación ipsilateral, o corta los 2,8 millones de sinapsis callosas y comisurales (`resultados/hemisferios_1.md`). Cortar las fibras nunca ha cambiado la asimetría del tálamo. Devolver la liberación ipsilateral la subía de 0,02 a 0,15 en 8 s (12,2 Hz en un lado y 9,7 en el otro) en el cerebro adulto anterior; en el actual, de 0,04 a 0,06, que no se distingue de la variación entre repeticiones.
+
+Lo que separa a los dos cerebros es el componente lento (NMDA) que se añadió a las vías de avance del hipocampo. Se comprobó al 25 % de escala con seis cerebros (el original, el actual y cuatro variantes del hipocampo ensayadas durante el diseño): la asimetría provocada queda entre 0,11 y 0,18 en los tres desarrollados sin ese componente y entre 0,05 y 0,09 en los tres desarrollados con él. El mecanismo no está identificado. No es un freno que actúe en el momento: con los cuatro núcleos ipsilaterales, anular las salidas del septum lateral, la comisura del hipocampo, la proyección del subículo a los cuerpos mamilares o las propias proyecciones lentas deja la asimetría donde estaba (entre 0,04 y 0,07). Tampoco es el interruptor del sueño, que en el cerebro nuevo queda más volcado hacia la vigilia al congelar: reactivar el área preóptica ventrolateral no devuelve el desequilibrio, y silenciarla en el cerebro original solo lo reduce de 0,18 a 0,12. La diferencia está, por tanto, en cómo madura la red, y queda sin explicar. En la red del 5 % el desequilibrio sigue apareciendo con el componente lento (de 0,02 a 0,20).
 
 Es una **aproximación**: en el encéfalo real la proyección cortical del locus coeruleus y la talámica del pedunculopontino predominan en su propio lado, y lo que mantiene unidos los hemisferios es que los núcleos de ambos lados descargan en sincronía porque reciben las mismas aferencias. El modelo funde las dos cosas en una.
 
@@ -88,7 +90,7 @@ Es una **aproximación**: en el encéfalo real la proyección cortical del locus
 | Cambiar la liberación | anfetamina y levodopa (más), reserpina (vacía las vesículas) |
 | Agonista de un receptor | morfina (μ), nicotina, clonidina (α2), psilocibina (5-HT2A), agonista D2, melatonina |
 | Antagonista de un receptor | haloperidol (D2), naloxona (μ), cafeína (adenosina), escopolamina (muscarínicos), propranolol (β), antihistamínico (H1), suvorexant (orexina) |
-| Canal iónico (efecto global) | benzodiacepina y alcohol (potencian GABA_A), ketamina y alcohol (frenan NMDA) |
+| Canal iónico (efecto global) | benzodiacepina y alcohol (potencian GABA_A), ketamina y alcohol (frenan NMDA: la parte NMDA de cada sinapsis excitadora y las proyecciones lentas propias del hipocampo) |
 
 También se puede **lesionar** un núcleo (`c.lesionar('gb.snc.*.DA', 0.9)`) o **inyectar** una sustancia en una región (`c.q.inyectar('DA', 2.0, 'putamen')`).
 

@@ -306,8 +306,8 @@ def bateria(c):
            ])
     on, off = inyecta('hip.ca3.I.pir')
     prueba('Hipocampo: salida de CA3 izquierdo por el fórnix',
-           'El hipocampo tiene ráfagas espontáneas que tapan la respuesta a la entrada entorrinal; aquí se estimula '
-           'CA3 directamente: colaterales de Schaffer → CA1 → subículo → fórnix → cuerpos mamilares → tálamo anterior, '
+           'La salida del hipocampo sin pasar por la vía perforante: se estimula CA3 directamente y se sigue la señal '
+           'por las colaterales de Schaffer → CA1 → subículo → fórnix → cuerpos mamilares → tálamo anterior, '
            'septum lateral y, por la comisura del fórnix, el hipocampo contrario.',
            on, off, [
                ('CA1', 'hip.ca1.I.pir', None, '+'),

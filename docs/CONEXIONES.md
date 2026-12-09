@@ -4,22 +4,23 @@
 
 El genoma **no contiene ninguna sinapsis**: solo declara qué poblaciones pueden conectarse, con cuántas entradas por neurona destino (`k`), con qué topografía y con qué regla de plasticidad. Las sinapsis las crea la propia red durante el desarrollo (crecimiento dependiente de la actividad y poda).
 
-- Proyecciones permitidas: **8.935**.
-- Sinapsis del adulto si todas alcanzan su objetivo: **175.040.101** (21,9 por neurona).
+- Proyecciones permitidas: **8.947**.
+- Sinapsis del adulto si todas alcanzan su objetivo: **175.157.701** (21,9 por neurona).
 
 | Regla de plasticidad | Proyecciones | Sinapsis objetivo | % |
 |---|---:|---:|---:|
 | hebbiana (STDP) | 6.262 | 75.875.559 | 43,3 |
-| fija | 1.569 | 55.441.690 | 31,7 |
+| fija | 1.581 | 55.559.290 | 31,7 |
 | inhibitoria homeostática | 760 | 23.633.576 | 13,5 |
 | cerebelosa (error de la oliva) | 20 | 19.200.000 | 11 |
 | tres factores (dopamina) | 324 | 889.276 | 0,5 |
 
 | Tipo de sinapsis | Proyecciones | Sinapsis objetivo | % |
 |---|---:|---:|---:|
-| excitadora (AMPA+NMDA) | 7.286 | 129.151.335 | 73,8 |
+| excitadora (AMPA+NMDA) | 7.286 | 129.151.335 | 73,7 |
 | inhibidora (GABA-A) | 1.413 | 42.350.986 | 24,2 |
 | inhibidora lenta (GABA-B) | 216 | 3.531.380 | 2 |
+| excitadora (NMDA) | 12 | 117.600 | 0,1 |
 | fibra trepadora | 20 | 6.400 | 0 |
 
 ## Quién habla con quién (miles de sinapsis objetivo)
@@ -29,9 +30,9 @@ Filas: origen. Columnas: destino. «·» = sin conexión directa.
 | Origen \ Destino | Corteza | Olf. | Hipoc. | Amíg. | Claus. | Tálamo | G. bas. | Pros. b. | Habén. | Hipot. | Mesenc. | Protub. | Bulbo | Cereb. | Salidas |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Entradas (receptores)** | · | 14 | · | · | · | 69 | · | · | · | 9,8 | 19 | 26 | 39 | 4.248 | 5,8 |
-| **Neocorteza** | 101.363 | · | 92 | 106 | 17 | 268 | 866 | 1,2 | 0,7 | 2,2 | 29 | 109 | 6,6 | · | 49 |
+| **Neocorteza** | 101.363 | · | 166 | 106 | 17 | 268 | 866 | 1,2 | 0,7 | 2,2 | 29 | 109 | 6,6 | · | 49 |
 | **Sistema olfatorio** | 218 | 170 | · | 13 | · | 6,6 | 5,8 | · | · | · | · | · | · | · | · |
-| **Hipocampo** | 97 | · | 284 | 12 | · | 7,4 | 23 | 6,8 | · | 6,6 | · | · | · | · | · |
+| **Hipocampo** | 97 | · | 327 | 12 | · | 7,4 | 23 | 6,8 | · | 6,6 | · | · | · | · | · |
 | **Amígdala** | 295 | · | 10 | 81 | · | 11 | 18 | 7,2 | · | 3,8 | 1,6 | · | 0,5 | · | 0,6 |
 | **Claustro** | 264 | · | · | · | 7,4 | · | · | · | · | · | · | · | · | · | · |
 | **Tálamo** | 4.352 | · | 14 | 31 | · | 209 | 93 | · | · | · | · | · | · | · | · |
@@ -82,32 +83,32 @@ El campo `via` de cada proyección es el identificador del tracto en el atlas (`
 | fat | 22 | 151.873 | broca, sma | broca, sma |
 | piriforme-orbitofrontal | 2 | 139.536 | piriform | ofc |
 | corticoestriatal (callosa) | 104 | 127.660 | acc, angular, dlpfc, dmpfc, entorhinal, fef… (21) | accumbens, caudate, putamen |
+| vía perforante | 10 | 124.000 | entorhinal | hippocampus |
 | corticopontina (internal_capsule) | 56 | 98.760 | a1, acc, angular, broca, dlpfc, dmpfc… (27) | pons |
+| colaterales de Schaffer | 6 | 90.800 | hippocampus | hippocampus |
 | tálamo-estriatal | 24 | 84.640 | th_intralaminar | accumbens, caudate, putamen |
 | tracto olfatorio lateral | 12 | 70.904 | olfactory_bulb | accumbens, amygdala, entorhinal, piriform |
-| colaterales de Schaffer | 4 | 70.400 | hippocampus | hippocampus |
 | células estrelladas y en cesta | 20 | 64.000 | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis |
-| vía perforante | 6 | 62.800 | entorhinal | hippocampus |
 | corticonuclear | 38 | 59.800 | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis | dentate, fastigial, interposed |
 | hipocampo-prefrontal | 4 | 51.840 | hippocampus | vmpfc |
 | vía indirecta | 10 | 48.200 | caudate, gpe, putamen | gpe, gpi, substantia_nigra, subthalamic |
 | fornix | 20 | 44.160 | hippocampus | accumbens, basal_forebrain, hypothalamus, mammillary, septum, th_anterior… (7) |
 | colaterales recurrentes | 2 | 44.000 | hippocampus | hippocampus |
+| vía temporoamónica | 6 | 42.400 | entorhinal | hippocampus |
 | internal_capsule | 74 | 40.800 | acc, angular, broca, dlpfc, dmpfc, entorhinal… (28) | th_intralaminar, th_lp, th_md, th_pulvinar |
 | vía directa | 6 | 40.000 | caudate, putamen | gpi, substantia_nigra |
 | cst (cruzado en la decusación piramidal) | 10 | 35.200 | m1, premotor, s1, sma, spl | medula_espinal |
+| CA1-subículo | 4 | 35.100 | hippocampus | hippocampus |
 | asa lenticular | 6 | 31.000 | gpi | th_intralaminar, th_vavl |
-| vía temporoamónica | 4 | 28.800 | entorhinal | hippocampus |
 | cn2: cruza en el quiasma óptico | 4 | 28.800 | retina | th_lgn |
 | cn2: no cruza | 4 | 28.800 | retina | th_lgn |
+| comisura del fórnix | 6 | 25.800 | hippocampus | hippocampus |
 | sinapsis dendrodendrítica | 4 | 25.600 | olfactory_bulb | olfactory_bulb |
 | nigrotalámica | 4 | 24.400 | substantia_nigra | th_md, th_vavl |
 | nucleo-olivar (cerebellar_peduncles, cruzada) | 6 | 24.000 | dentate, fastigial, interposed | inferior_olive |
 | colaterales musgosas | 16 | 23.600 | medulla, periferia, pons | dentate, fastigial, interposed |
-| CA1-subículo | 2 | 19.500 | hippocampus | hippocampus |
 | CA1-entorrinal | 4 | 19.416 | hippocampus | entorhinal |
 | tálamo-reticular | 26 | 19.200 | th_anterior, th_intralaminar, th_lgn, th_lp, th_md, th_mgn… (9) | th_reticular |
-| comisura del fórnix | 4 | 19.000 | hippocampus | hippocampus |
 | palidotalámica ventral | 2 | 17.600 | basal_forebrain | th_md |
 | amígdalo-estriatal | 4 | 17.520 | amygdala | accumbens |
 | tálamo-amigdalina | 6 | 16.800 | th_lp, th_mgn, th_pulvinar | amygdala |

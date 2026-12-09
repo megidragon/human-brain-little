@@ -4,117 +4,117 @@
   {
    "núcleo subtalámico": {
     "neuronas": 24,
-    "tasa media (Hz)": 20.633333333333333,
-    "frecuencia del pico (Hz)": 27.8,
+    "tasa media (Hz)": 20.3,
+    "frecuencia del pico (Hz)": 26.0,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 137.91943693458268,
-    "potencia entre 30 y 100 Hz": 48.28137769920036,
-    "fracción de la potencia entre 13 y 30 Hz": 0.8160224920707596
+    "potencia entre 13 y 30 Hz (beta)": 69.17052475538563,
+    "potencia entre 30 y 100 Hz": 61.7702292315042,
+    "fracción de la potencia entre 13 y 30 Hz": 0.5857815853447651
    },
    "globo pálido externo": {
     "neuronas": 50,
-    "tasa media (Hz)": 40.168,
-    "frecuencia del pico (Hz)": 27.8,
+    "tasa media (Hz)": 39.66,
+    "frecuencia del pico (Hz)": 26.0,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 89.48955914683759,
-    "potencia entre 30 y 100 Hz": 148.08250826767238,
-    "fracción de la potencia entre 13 y 30 Hz": 0.40693481775027807
+    "potencia entre 13 y 30 Hz (beta)": 32.364094684040154,
+    "potencia entre 30 y 100 Hz": 120.30286145108786,
+    "fracción de la potencia entre 13 y 30 Hz": 0.23703143633256094
    },
    "corteza motora · capa 5": {
     "neuronas": 504,
-    "tasa media (Hz)": 3.968650793650794,
-    "frecuencia del pico (Hz)": 19.200000000000003,
-    "potencia por debajo de 13 Hz": 1.6356739964501839,
-    "potencia entre 13 y 30 Hz (beta)": 3.8993058243630374,
-    "potencia entre 30 y 100 Hz": 2.0112969273567947,
-    "fracción de la potencia entre 13 y 30 Hz": 0.5167191655552025
+    "tasa media (Hz)": 4.078571428571428,
+    "frecuencia del pico (Hz)": 14.4,
+    "potencia por debajo de 13 Hz": 1.485228046648269,
+    "potencia entre 13 y 30 Hz (beta)": 4.080749961274339,
+    "potencia entre 30 y 100 Hz": 1.9202200050907794,
+    "fracción de la potencia entre 13 y 30 Hz": 0.5451031290089711
    }
   },
   {
    "núcleo subtalámico": {
     "neuronas": 24,
-    "tasa media (Hz)": 19.716666666666665,
-    "frecuencia del pico (Hz)": 26.400000000000002,
+    "tasa media (Hz)": 20.48333333333333,
+    "frecuencia del pico (Hz)": 28.0,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 60.3171063920303,
-    "potencia entre 30 y 100 Hz": 51.012783681627624,
-    "fracción de la potencia entre 13 y 30 Hz": 0.6192570777335418
+    "potencia entre 13 y 30 Hz (beta)": 122.07371862239805,
+    "potencia entre 30 y 100 Hz": 58.50578773482056,
+    "fracción de la potencia entre 13 y 30 Hz": 0.7228302071580867
    },
    "globo pálido externo": {
     "neuronas": 50,
-    "tasa media (Hz)": 40.204,
-    "frecuencia del pico (Hz)": 26.400000000000002,
+    "tasa media (Hz)": 39.56,
+    "frecuencia del pico (Hz)": 28.0,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 34.2203214057658,
-    "potencia entre 30 y 100 Hz": 134.07376397345672,
-    "fracción de la potencia entre 13 y 30 Hz": 0.22653556727798002
+    "potencia entre 13 y 30 Hz (beta)": 71.59988494227585,
+    "potencia entre 30 y 100 Hz": 139.91183613181988,
+    "fracción de la potencia entre 13 y 30 Hz": 0.3677336289557395
    },
    "corteza motora · capa 5": {
     "neuronas": 504,
-    "tasa media (Hz)": 3.698412698412699,
-    "frecuencia del pico (Hz)": 18.2,
-    "potencia por debajo de 13 Hz": 1.5192776845343134,
-    "potencia entre 13 y 30 Hz (beta)": 3.107396906702528,
-    "potencia entre 30 y 100 Hz": 1.864839048755997,
-    "fracción de la potencia entre 13 y 30 Hz": 0.478686032107907
+    "tasa media (Hz)": 4.11984126984127,
+    "frecuencia del pico (Hz)": 14.600000000000001,
+    "potencia por debajo de 13 Hz": 2.4674638533813598,
+    "potencia entre 13 y 30 Hz (beta)": 5.381872260288273,
+    "potencia entre 30 y 100 Hz": 2.2371532222599058,
+    "fracción de la potencia entre 13 y 30 Hz": 0.5335723938275792
    }
   },
   {
    "núcleo subtalámico": {
     "neuronas": 24,
-    "tasa media (Hz)": 20.366666666666667,
-    "frecuencia del pico (Hz)": 26.6,
+    "tasa media (Hz)": 20.383333333333333,
+    "frecuencia del pico (Hz)": 27.0,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 104.81898567291533,
-    "potencia entre 30 y 100 Hz": 42.76135566115529,
-    "fracción de la potencia entre 13 y 30 Hz": 0.7822305651740854
+    "potencia entre 13 y 30 Hz (beta)": 123.87869114120873,
+    "potencia entre 30 y 100 Hz": 27.067794947280035,
+    "fracción de la potencia entre 13 y 30 Hz": 0.9015419425464084
    },
    "globo pálido externo": {
     "neuronas": 50,
-    "tasa media (Hz)": 39.94,
-    "frecuencia del pico (Hz)": 26.6,
+    "tasa media (Hz)": 39.748,
+    "frecuencia del pico (Hz)": 27.0,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 69.49241711959417,
-    "potencia entre 30 y 100 Hz": 122.90627394320853,
-    "fracción de la potencia entre 13 y 30 Hz": 0.39606799606379944
+    "potencia entre 13 y 30 Hz (beta)": 82.86575491760696,
+    "potencia entre 30 y 100 Hz": 134.27993496625817,
+    "fracción de la potencia entre 13 y 30 Hz": 0.41205823558948834
    },
    "corteza motora · capa 5": {
     "neuronas": 504,
-    "tasa media (Hz)": 4.001190476190477,
-    "frecuencia del pico (Hz)": 23.200000000000003,
-    "potencia por debajo de 13 Hz": 1.892943736812983,
-    "potencia entre 13 y 30 Hz (beta)": 4.1688165293174295,
-    "potencia entre 30 y 100 Hz": 1.7177141080892713,
-    "fracción de la potencia entre 13 y 30 Hz": 0.5358738044221119
+    "tasa media (Hz)": 4.092063492063493,
+    "frecuencia del pico (Hz)": 23.0,
+    "potencia por debajo de 13 Hz": 2.4657734317747697,
+    "potencia entre 13 y 30 Hz (beta)": 3.8910833150895607,
+    "potencia entre 30 y 100 Hz": 1.99185859098951,
+    "fracción de la potencia entre 13 y 30 Hz": 0.4660697074491249
    }
   },
   {
    "núcleo subtalámico": {
     "neuronas": 24,
-    "tasa media (Hz)": 20.008333333333333,
-    "frecuencia del pico (Hz)": 26.400000000000002,
+    "tasa media (Hz)": 20.258333333333333,
+    "frecuencia del pico (Hz)": 29.6,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 121.4124720675776,
-    "potencia entre 30 y 100 Hz": 28.803639078152173,
-    "fracción de la potencia entre 13 y 30 Hz": 0.896885008281512
+    "potencia entre 13 y 30 Hz (beta)": 92.62123345720873,
+    "potencia entre 30 y 100 Hz": 44.995531126083094,
+    "fracción de la potencia entre 13 y 30 Hz": 0.7485303037537353
    },
    "globo pálido externo": {
     "neuronas": 50,
-    "tasa media (Hz)": 40.208,
-    "frecuencia del pico (Hz)": 26.400000000000002,
+    "tasa media (Hz)": 39.792,
+    "frecuencia del pico (Hz)": 29.6,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 71.76667722254851,
-    "potencia entre 30 y 100 Hz": 119.28213860503328,
-    "fracción de la potencia entre 13 y 30 Hz": 0.41184458831320125
+    "potencia entre 13 y 30 Hz (beta)": 61.6354023305805,
+    "potencia entre 30 y 100 Hz": 147.0581032985562,
+    "fracción de la potencia entre 13 y 30 Hz": 0.3189602075159393
    },
    "corteza motora · capa 5": {
     "neuronas": 504,
-    "tasa media (Hz)": 3.843253968253969,
-    "frecuencia del pico (Hz)": 15.8,
-    "potencia por debajo de 13 Hz": 1.6045877195562024,
-    "potencia entre 13 y 30 Hz (beta)": 3.1129261636713594,
-    "potencia entre 30 y 100 Hz": 1.46329928835129,
-    "fracción de la potencia entre 13 y 30 Hz": 0.5036434652297024
+    "tasa media (Hz)": 4.013888888888889,
+    "frecuencia del pico (Hz)": 5.4,
+    "potencia por debajo de 13 Hz": 2.4142914076162305,
+    "potencia entre 13 y 30 Hz (beta)": 3.913088444290336,
+    "potencia entre 30 y 100 Hz": 1.6790659916723618,
+    "fracción de la potencia entre 13 y 30 Hz": 0.48874226101567714
    }
   }
  ],
@@ -122,117 +122,117 @@
   {
    "núcleo subtalámico": {
     "neuronas": 24,
-    "tasa media (Hz)": 21.424999999999997,
-    "frecuencia del pico (Hz)": 27.8,
+    "tasa media (Hz)": 21.0,
+    "frecuencia del pico (Hz)": 25.0,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 104.04070714502534,
-    "potencia entre 30 y 100 Hz": 81.14713671248012,
-    "fracción de la potencia entre 13 y 30 Hz": 0.6052418235073775
+    "potencia entre 13 y 30 Hz (beta)": 120.03975886616038,
+    "potencia entre 30 y 100 Hz": 53.41419407428597,
+    "fracción de la potencia entre 13 y 30 Hz": 0.7350976759675095
    },
    "globo pálido externo": {
     "neuronas": 50,
-    "tasa media (Hz)": 37.564,
-    "frecuencia del pico (Hz)": 27.8,
+    "tasa media (Hz)": 36.984,
+    "frecuencia del pico (Hz)": 29.400000000000002,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 76.38747980857742,
-    "potencia entre 30 y 100 Hz": 135.94148826831213,
-    "fracción de la potencia entre 13 y 30 Hz": 0.3752536404749252
+    "potencia entre 13 y 30 Hz (beta)": 72.06845861897767,
+    "potencia entre 30 y 100 Hz": 144.5512022547976,
+    "fracción de la potencia entre 13 y 30 Hz": 0.346275644887978
    },
    "corteza motora · capa 5": {
     "neuronas": 504,
-    "tasa media (Hz)": 3.8226190476190482,
-    "frecuencia del pico (Hz)": 11.200000000000001,
-    "potencia por debajo de 13 Hz": 1.8584391456101268,
-    "potencia entre 13 y 30 Hz (beta)": 3.378487109251958,
-    "potencia entre 30 y 100 Hz": 1.6492573460056636,
-    "fracción de la potencia entre 13 y 30 Hz": 0.4906182154112511
+    "tasa media (Hz)": 4.10595238095238,
+    "frecuencia del pico (Hz)": 12.600000000000001,
+    "potencia por debajo de 13 Hz": 3.0012877488363436,
+    "potencia entre 13 y 30 Hz (beta)": 4.189033445163238,
+    "potencia entre 30 y 100 Hz": 2.1337062204328587,
+    "fracción de la potencia entre 13 y 30 Hz": 0.4492729653153029
    }
   },
   {
    "núcleo subtalámico": {
     "neuronas": 24,
-    "tasa media (Hz)": 20.93333333333333,
-    "frecuencia del pico (Hz)": 25.8,
+    "tasa media (Hz)": 21.60833333333333,
+    "frecuencia del pico (Hz)": 26.0,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 95.05418674397094,
-    "potencia entre 30 y 100 Hz": 39.064427138397676,
-    "fracción de la potencia entre 13 y 30 Hz": 0.7796911196813411
+    "potencia entre 13 y 30 Hz (beta)": 133.27740209608191,
+    "potencia entre 30 y 100 Hz": 61.31671545881372,
+    "fracción de la potencia entre 13 y 30 Hz": 0.7380025479996724
    },
    "globo pálido externo": {
     "neuronas": 50,
-    "tasa media (Hz)": 37.196,
-    "frecuencia del pico (Hz)": 25.8,
+    "tasa media (Hz)": 36.956,
+    "frecuencia del pico (Hz)": 26.0,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 61.8790693427471,
-    "potencia entre 30 y 100 Hz": 125.93180689564588,
-    "fracción de la potencia entre 13 y 30 Hz": 0.3490689047030581
+    "potencia entre 13 y 30 Hz (beta)": 73.1090841501041,
+    "potencia entre 30 y 100 Hz": 166.93239317269706,
+    "fracción de la potencia entre 13 y 30 Hz": 0.3184097298712971
    },
    "corteza motora · capa 5": {
     "neuronas": 504,
-    "tasa media (Hz)": 3.846031746031746,
-    "frecuencia del pico (Hz)": 16.0,
-    "potencia por debajo de 13 Hz": 1.9448959373406034,
-    "potencia entre 13 y 30 Hz (beta)": 3.4261846001385554,
-    "potencia entre 30 y 100 Hz": 1.7679051200072913,
-    "fracción de la potencia entre 13 y 30 Hz": 0.47992596771021856
+    "tasa media (Hz)": 4.1345238095238095,
+    "frecuencia del pico (Hz)": 23.0,
+    "potencia por debajo de 13 Hz": 2.34040537704944,
+    "potencia entre 13 y 30 Hz (beta)": 4.122728953419439,
+    "potencia entre 30 y 100 Hz": 2.0023379674692627,
+    "fracción de la potencia entre 13 y 30 Hz": 0.4870051910067173
    }
   },
   {
    "núcleo subtalámico": {
     "neuronas": 24,
-    "tasa media (Hz)": 20.666666666666664,
-    "frecuencia del pico (Hz)": 26.400000000000002,
+    "tasa media (Hz)": 20.691666666666666,
+    "frecuencia del pico (Hz)": 29.8,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 125.30347688589907,
-    "potencia entre 30 y 100 Hz": 28.431779311580044,
-    "fracción de la potencia entre 13 y 30 Hz": 0.8981315881772589
+    "potencia entre 13 y 30 Hz (beta)": 86.8011718856042,
+    "potencia entre 30 y 100 Hz": 54.56898711849199,
+    "fracción de la potencia entre 13 y 30 Hz": 0.6663129163170334
    },
    "globo pálido externo": {
     "neuronas": 50,
-    "tasa media (Hz)": 37.284,
-    "frecuencia del pico (Hz)": 26.400000000000002,
+    "tasa media (Hz)": 36.864,
+    "frecuencia del pico (Hz)": 29.8,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 76.1930402761677,
-    "potencia entre 30 y 100 Hz": 139.97131351040494,
-    "fracción de la potencia entre 13 y 30 Hz": 0.37189459432844246
+    "potencia entre 13 y 30 Hz (beta)": 44.97322712828409,
+    "potencia entre 30 y 100 Hz": 155.5144704529776,
+    "fracción de la potencia entre 13 y 30 Hz": 0.23428529905506543
    },
    "corteza motora · capa 5": {
     "neuronas": 504,
-    "tasa media (Hz)": 3.8222222222222224,
-    "frecuencia del pico (Hz)": 23.400000000000002,
-    "potencia por debajo de 13 Hz": 1.7829591298029221,
-    "potencia entre 13 y 30 Hz (beta)": 2.729723527796054,
-    "potencia entre 30 y 100 Hz": 1.4953078055691384,
-    "fracción de la potencia entre 13 y 30 Hz": 0.45434884501408224
+    "tasa media (Hz)": 3.880952380952382,
+    "frecuencia del pico (Hz)": 13.0,
+    "potencia por debajo de 13 Hz": 2.3838694594913004,
+    "potencia entre 13 y 30 Hz (beta)": 3.897014670023173,
+    "potencia entre 30 y 100 Hz": 1.583113298500539,
+    "fracción de la potencia entre 13 y 30 Hz": 0.4955513662988108
    }
   },
   {
    "núcleo subtalámico": {
     "neuronas": 24,
-    "tasa media (Hz)": 20.466666666666665,
-    "frecuencia del pico (Hz)": 30.0,
+    "tasa media (Hz)": 20.69166666666667,
+    "frecuencia del pico (Hz)": 28.200000000000003,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 81.51057523798339,
-    "potencia entre 30 y 100 Hz": 63.78377211649605,
-    "fracción de la potencia entre 13 y 30 Hz": 0.6143258928888853
+    "potencia entre 13 y 30 Hz (beta)": 109.95164720154847,
+    "potencia entre 30 y 100 Hz": 28.51099270824166,
+    "fracción de la potencia entre 13 y 30 Hz": 0.8727115906014846
    },
    "globo pálido externo": {
     "neuronas": 50,
-    "tasa media (Hz)": 37.34,
-    "frecuencia del pico (Hz)": 32.800000000000004,
+    "tasa media (Hz)": 36.98,
+    "frecuencia del pico (Hz)": 28.200000000000003,
     "potencia por debajo de 13 Hz": 0.0,
-    "potencia entre 13 y 30 Hz (beta)": 56.344052884258154,
-    "potencia entre 30 y 100 Hz": 154.58539949411357,
-    "fracción de la potencia entre 13 y 30 Hz": 0.2824291272506538
+    "potencia entre 13 y 30 Hz (beta)": 63.60703301068736,
+    "potencia entre 30 y 100 Hz": 118.45668836288256,
+    "fracción de la potencia entre 13 y 30 Hz": 0.3690434037616875
    },
    "corteza motora · capa 5": {
     "neuronas": 504,
-    "tasa media (Hz)": 3.576984126984127,
-    "frecuencia del pico (Hz)": 23.200000000000003,
-    "potencia por debajo de 13 Hz": 1.7445003185917305,
-    "potencia entre 13 y 30 Hz (beta)": 2.4344258749888668,
-    "potencia entre 30 y 100 Hz": 1.3901831131135496,
-    "fracción de la potencia entre 13 y 30 Hz": 0.43713020178337186
+    "tasa media (Hz)": 3.933730158730159,
+    "frecuencia del pico (Hz)": 24.0,
+    "potencia por debajo de 13 Hz": 2.135374684458982,
+    "potencia entre 13 y 30 Hz (beta)": 3.705258814048844,
+    "potencia entre 30 y 100 Hz": 1.5951521810162577,
+    "fracción de la potencia entre 13 y 30 Hz": 0.4983009158335498
    }
   }
  ],

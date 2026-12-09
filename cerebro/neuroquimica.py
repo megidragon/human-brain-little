@@ -145,6 +145,7 @@ class Neuroquimica:
         self.q_da = red.lista_da.astype(np.int64)
         self.sig_da = np.where(red.pr_regla[self.q_da] == nk.R_DA_D2, -1.0, 1.0)
         self.q_stdp = np.nonzero(red.pr_regla == nk.R_STDP)[0]
+        self.q_nmda = np.nonzero(red.pr_canal == nk.C_NMDA)[0]      # vías con componente NMDA propio
         self.i_da, self.i_5ht = self.s_idx['DA'], self.s_idx['5HT']
         self.i_ach, self.i_na = self.s_idx['ACh'], self.s_idx['NA']
         self.ref_da = self.C0[self.i_da].copy()
@@ -273,6 +274,7 @@ class Neuroquimica:
             nmda *= max(0.0, 1.0 + (f.get('nmda', 1.0) - 1.0) * dosis)
         red.pp_ginh[:] = gaba
         red.pp_kn[:] = red.kn0 * nmda
+        red.pr_gan[self.q_nmda] = nmda      # el bloqueo alcanza también a las vías declaradas con canal NMDA
         self._dt = None
 
     def a_tonico(self):

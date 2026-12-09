@@ -7654,6 +7654,18 @@ hip.ca1.I.pir,hip.ca1.I.int,hippocampus,hippocampus,mismo lado,8.0,1600,exc,stdp
 hip.ca1.D.pir,hip.ca1.D.int,hippocampus,hippocampus,mismo lado,8.0,1600,exc,stdp,0.04,0.012,0.5,todos,todos,1,0.05,local
 hip.ca1.I.int,hip.ca1.I.pir,hippocampus,hippocampus,mismo lado,12.0,20400,inh,inh,0.18,0.054,0.5,todos,todos,1,0.03,local
 hip.ca1.D.int,hip.ca1.D.pir,hippocampus,hippocampus,mismo lado,12.0,20400,inh,inh,0.18,0.054,0.5,todos,todos,1,0.03,local
+ctx.entorhinal.I.L23_IT,hip.dg.I.granulo,entorhinal,hippocampus,mismo lado,10.0,24000,nmda,fija,0.1,0.1,0.3,todos,todos,3,0.0,vía perforante
+ctx.entorhinal.D.L23_IT,hip.dg.D.granulo,entorhinal,hippocampus,mismo lado,10.0,24000,nmda,fija,0.1,0.1,0.3,todos,todos,3,0.0,vía perforante
+ctx.entorhinal.I.L23_IT,hip.ca3.I.pir,entorhinal,hippocampus,mismo lado,6.0,6600,nmda,fija,0.1,0.1,0.3,todos,todos,3,0.0,vía perforante
+ctx.entorhinal.D.L23_IT,hip.ca3.D.pir,entorhinal,hippocampus,mismo lado,6.0,6600,nmda,fija,0.1,0.1,0.3,todos,todos,3,0.0,vía perforante
+ctx.entorhinal.I.L23_IT,hip.ca1.I.pir,entorhinal,hippocampus,mismo lado,4.0,6800,nmda,fija,0.1,0.1,0.3,todos,todos,4,0.0,vía temporoamónica
+ctx.entorhinal.D.L23_IT,hip.ca1.D.pir,entorhinal,hippocampus,mismo lado,4.0,6800,nmda,fija,0.1,0.1,0.3,todos,todos,4,0.0,vía temporoamónica
+hip.ca3.I.pir,hip.ca1.I.pir,hippocampus,hippocampus,mismo lado,6.0,10200,nmda,fija,0.1,0.1,0.3,todos,todos,2,0.0,colaterales de Schaffer
+hip.ca3.D.pir,hip.ca1.D.pir,hippocampus,hippocampus,mismo lado,6.0,10200,nmda,fija,0.1,0.1,0.3,todos,todos,2,0.0,colaterales de Schaffer
+hip.ca3.I.pir,hip.ca1.D.pir,hippocampus,hippocampus,lado contrario,2.0,3400,nmda,fija,0.1,0.1,0.5,todos,todos,10,0.0,comisura del fórnix
+hip.ca3.D.pir,hip.ca1.I.pir,hippocampus,hippocampus,lado contrario,2.0,3400,nmda,fija,0.1,0.1,0.5,todos,todos,10,0.0,comisura del fórnix
+hip.ca1.I.pir,hip.sub.I.pir,hippocampus,hippocampus,mismo lado,12.0,7800,nmda,fija,0.1,0.1,0.3,todos,todos,2,0.0,CA1-subículo
+hip.ca1.D.pir,hip.sub.D.pir,hippocampus,hippocampus,mismo lado,12.0,7800,nmda,fija,0.1,0.1,0.3,todos,todos,2,0.0,CA1-subículo
 hip.ca1.I.pir,ctx.entorhinal.I.L5_IT,hippocampus,entorhinal,mismo lado,8.0,7200,exc,stdp,0.03,0.009,0.3,todos,todos,4,0.05,CA1-entorrinal
 hip.ca1.D.pir,ctx.entorhinal.D.L5_IT,hippocampus,entorhinal,mismo lado,8.0,7200,exc,stdp,0.03,0.009,0.3,todos,todos,4,0.05,CA1-entorrinal
 hip.ca1.I.pir,ctx.entorhinal.I.L6_CT,hippocampus,entorhinal,mismo lado,3.0,2508,exc,stdp,0.03,0.009,0.3,todos,todos,4,0.05,CA1-entorrinal

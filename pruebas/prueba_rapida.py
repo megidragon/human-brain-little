@@ -162,9 +162,12 @@ def adulto(B):
     m = c.medir(1500)
     x = m.nivel('DA', 'putamen') / base.nivel('DA', 'putamen')
     comprobar('lesionar la sustancia negra vacía de dopamina el putamen', x < 0.5, f'×{x:.2f}')
+    # 16 ensayos: en la red pequeña la dopamina del accumbens varía de un ensayo a otro casi tanto como lo que
+    # la sube el sabor (el accumbens y el hipocampo, que lo excita, siguen los vaivenes de la vigilia), y con
+    # 4 ensayos la t de Student quedaba a merced del azar
     c = B.reponer()
     r = ensayos(c, lambda: c.estimular('ent.gusto.*.ganglios', grupo='dulce'), c.reposo,
-                {'neuronas de dopamina': 'gb.vta.*.DA gb.snc.*.DA'}, n=4, ms_on=400, ms_off=500,
+                {'neuronas de dopamina': 'gb.vta.*.DA gb.snc.*.DA'}, n=16, ms_on=400, ms_off=500,
                 ms_inicio=50, ms_fin=250, quimica={'dopamina': ('DA', 'accumbens')})
     b, v, t = r['dopamina']
     comprobar('un sabor dulce sube la dopamina del accumbens', v > b and t > 2.0, f'{b:.2f} → {v:.2f}, t = {t:+.1f}')
