@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas 3D del Cerebro Humano</title>
+<meta name="description" content="Atlas interactivo en 3D del cerebro humano: lóbulos, áreas funcionales, áreas de Brodmann, redes, núcleos profundos, tractos, neuronas, neuroquímica e irrigación.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Cpath d='M16 7c-3-2-8 0-8 4-3 1-3 6-1 7-1 3 1 6 4 6 1 2 4 2 5 1zM16 7c3-2 8 0 8 4 3 1 3 6 1 7 1 3-1 6-4 6-1 2-4 2-5 1' fill='none' stroke='%236ea8ff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css?v=25">
+
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button class="ibtn" id="btn-explorer" type="button" aria-label="Explorador de estructuras"></button>
+    <a class="brand" id="brand" href="#" title="Vista general">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><b>Atlas 3D del Cerebro Humano</b><i>Neuroanatomía interactiva</i></span>
+    </a>
+    <div id="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar estructura, área, tracto, término…" aria-label="Buscar">
+      <kbd>/</kbd>
+      <div id="search-results" role="listbox"></div>
+    </div>
+    <nav class="top-actions" aria-label="Herramientas">
+      <button class="tbtn" id="btn-tour" type="button"></button>
+      <button class="tbtn" id="btn-quiz" type="button"></button>
+      <button class="tbtn" id="btn-data" type="button"></button>
+      <button class="ibtn" id="btn-help" type="button" aria-label="Ayuda y atajos"></button>
+    </nav>
+  </header>
+
+  <nav id="rail" aria-label="Formas de visualización"></nav>
+
+  <aside id="explorer" aria-label="Explorador"></aside>
+
+  <main id="stage">
+    <div id="viewport"></div>
+    <div id="labels" aria-hidden="true"></div>
+    <section id="modecard"></section>
+    <section id="legend"></section>
+    <div id="gizmo" aria-hidden="true"></div>
+    <div id="toolbar" role="toolbar" aria-label="Controles de la vista"></div>
+    <div id="tour" hidden></div>
+    <div id="quiz" hidden></div>
+    <div id="toast" role="status"></div>
+    <div id="tooltip"></div>
+    <button class="ibtn" id="btn-info" type="button" aria-label="Mostrar u ocultar la ficha"></button>
+  </main>
+
+  <aside id="info" aria-label="Ficha de información"></aside>
+</div>
+
+<div id="modal" hidden></div>
+
+<div id="loading">
+  <div class="loading-box">
+    <div class="loading-mark" aria-hidden="true"></div>
+    <h1>Atlas 3D del Cerebro Humano</h1>
+    <p id="loading-msg">Cargando el motor 3D…</p>
+    <div class="bar"><i id="loading-bar"></i></div>
+    <small id="loading-note">El modelo se genera en tu navegador a partir de la base de conocimiento del proyecto.</small>
+  </div>
+</div>
+
+<script src="js/sdf.js?v=25"></script>
+<script src="js/data/julich.js?v=25"></script>
+<script src="js/anatomy.js?v=25"></script>
+<script src="js/data/info-cortex.js?v=25"></script>
+<script src="js/data/info-brodmann-networks.js?v=25"></script>
+<script src="js/data/info-deep.js?v=25"></script>
+<script src="js/data/info-brainstem-systems.js?v=25"></script>
+<script src="js/data/info-tracts.js?v=25"></script>
+<script src="js/data/extras.js?v=25"></script>
+<script src="js/app.js?v=25"></script>
+<script src="js/ui.js?v=25"></script>
+<script src="js/ui-extras.js?v=25"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/three-mesh-bvh.umd.js"></script>
+<script>
+  // Bibliotecas locales (web/vendor): la web funciona sin conexión y abriendo el archivo directamente.
+  (async function () {
+    try {
+      if (!window.THREE || !window.THREE_OrbitControls) throw new Error('No se han podido cargar las bibliotecas de web/vendor');
+      // índice espacial para clic y etiquetas (opcional: sin él todo funciona, más lento)
+      await window.BrainUI.start({ THREE: window.THREE, OrbitControls: window.THREE_OrbitControls, BVH: window.MeshBVHLib || null });
+    } catch (err) {
+      console.error(err);
+      window.BrainUI.fail(err);
+    }
+  })();
+</script>
+</body>
+</html>

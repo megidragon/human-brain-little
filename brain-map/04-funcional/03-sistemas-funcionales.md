@@ -1,0 +1,173 @@
+# Sistemas funcionales del cerebro humano
+
+> Última revisión: 2026-12-07. Síntesis de nivel de manual avanzado; las afirmaciones ligadas a estudios específicos llevan cita en "Referencias".
+
+## 1. Sistemas sensoriales
+
+### 1.1 Visión
+
+**Vía retinogeniculoestriada**: retina (conos/bastones → bipolares → células ganglionares) → nervio óptico → quiasma (decusación de fibras nasales) → tracto óptico → **núcleo geniculado lateral (NGL)** del tálamo (capas magnocelulares, parvocelulares, koniocelulares) → radiaciones ópticas → **V1** (corteza estriada, área 17 de Brodmann, surco calcarino). Vías accesorias: colículo superior (orientación ocular), pretectum (reflejo pupilar), núcleo supraquiasmático (ritmos circadianos, vía células ganglionares con melanopsina).
+
+| Área | Localización | Propiedades principales |
+|---|---|---|
+| V1 | Surco calcarino | Mapa retinotópico; selectividad a orientación, frecuencia espacial, disparidad; columnas de dominancia ocular; *blobs* (color) |
+| V2 | Rodea V1 | Contornos ilusorios, bordes de figura-fondo; bandas finas/gruesas/pálidas en tinción citocromo-oxidasa |
+| V3 / V3A | Dorsal y ventral a V2 | Forma dinámica, profundidad |
+| V4 | Occipital ventral | Color, forma de complejidad intermedia; modulación atencional fuerte |
+| V5/MT (hMT+) | Unión temporo-occipital lateral | Movimiento y dirección; lesión → **acinetopsia** |
+| Áreas ventrales especializadas | Fusiforme y occipitotemporal | FFA (caras), PPA (lugares), EBA (cuerpos), VWFA (palabras escritas) |
+
+**Dos corrientes corticales**:
+
+| Corriente | Trayecto | Modelo original (Ungerleider & Mishkin, 1982) | Reformulación (Goodale & Milner, 1992) | Déficits por lesión |
+|---|---|---|---|---|
+| **Ventral** | V1 → V2 → V4 → corteza temporal inferior | "Qué" (reconocimiento de objetos) | **Visión para la percepción** | Agnosia visual de objetos, prosopagnosia, acromatopsia |
+| **Dorsal** | V1 → V2 → V3/V5 → parietal posterior | "Dónde" (localización espacial) | **Visión para la acción** (control visuomotor: alcance, agarre) | Ataxia óptica, síndrome de Bálint, acinetopsia |
+
+Caso clave: la paciente D.F. (agnosia visual de forma por lesión ventral) podía ajustar la mano a la orientación de una ranura sin poder describirla, apoyando la disociación percepción/acción.
+
+### 1.2 Audición
+
+Cóclea (células ciliadas internas; tonotopía en la membrana basilar) → nervio coclear → **núcleos cocleares** → complejo olivar superior (primer sitio binaural: diferencias interaurales de tiempo e intensidad) → lemnisco lateral → **colículo inferior** → **geniculado medial** → **corteza auditiva primaria** (giro de Heschl, A1; tonotópica) → cinturón y paracinturón → giro temporal superior. Existe también una propuesta de corrientes ventral ("qué": identificación de sonidos) y dorsal ("dónde"/sensoriomotora) en audición, base del modelo de lenguaje de Hickok & Poeppel.
+
+### 1.3 Sistema somatosensorial
+
+| Vía | Modalidades | Trayecto | Decusación |
+|---|---|---|---|
+| **Columna dorsal–lemnisco medial** | Tacto fino, vibración, propiocepción consciente | Fascículos grácil/cuneiforme → núcleos grácil/cuneiforme (bulbo) → lemnisco medial → VPL del tálamo → S1 | Bulbo |
+| **Espinotalámica (anterolateral)** | Dolor, temperatura, tacto grosero | Asta dorsal → cruza en médula → VPL / núcleos intralaminares → S1, S2, ínsula, cíngulo | Médula (segmentaria) |
+| **Trigeminal** | Cara | Núcleos trigeminales → VPM → S1 | Tronco |
+| **Espinocerebelosas** | Propiocepción inconsciente | → cerebelo | Variable |
+
+**S1** (giro poscentral; áreas 3a, 3b, 1, 2) posee un mapa somatotópico (homúnculo de Penfield) con magnificación de mano y cara. **S2** (opérculo parietal) y la corteza parietal posterior integran. El dolor tiene una matriz distribuida (S1/S2, ínsula, cíngulo anterior) que separa componentes sensorial-discriminativo y afectivo.
+
+### 1.4 Olfato
+
+Neuronas receptoras olfatorias (cada una expresa un tipo de receptor; familia génica descubierta por Buck & Axel, 1991) → **bulbo olfatorio** (glomérulos) → tracto olfatorio → **corteza piriforme**, núcleo olfatorio anterior, amígdala cortical, corteza entorrinal → orbitofrontal (vía directa y vía tálamo mediodorsal). Es el **único sentido cuya vía principal no hace relevo obligatorio en el tálamo** antes de la corteza primaria; tiene acceso directo a estructuras límbicas (emoción, memoria).
+
+### 1.5 Gusto
+
+Células receptoras de botones gustativos (dulce, salado, ácido, amargo, umami) → nervios VII, IX, X → **núcleo del tracto solitario** (bulbo) → **VPM** del tálamo (porción parvocelular) → **corteza gustativa primaria** (ínsula anterior y opérculo frontal) → orbitofrontal (valor hedónico, integración con olfato → sabor).
+
+## 2. Sistema motor
+
+| Componente | Función | Organización clave | Lesión típica |
+|---|---|---|---|
+| **M1** (área 4, giro precentral) | Ejecución; codifica fuerza y dirección de movimiento | Somatotopía (homúnculo motor) con representaciones solapadas; células de Betz; tracto corticoespinal (decusación piramidal en bulbo) | Paresia contralateral, espasticidad, Babinski |
+| **Premotora y AMS** (área 6) | Planificación, selección, secuencias, movimientos guiados internamente (AMS) vs. externamente (premotora lateral) | Neuronas espejo en premotora ventral (descritas en macaco) | Apraxias, mutismo acinético (AMS bilateral) |
+| **Parietal posterior** | Transformaciones sensoriomotoras (alcance, agarre) | Corriente visual dorsal | Ataxia óptica, apraxia |
+| **Ganglios basales** | Selección/inhibición de acciones, aprendizaje por refuerzo, hábitos | Bucles córtico-estriado-tálamo-corticales; vía **directa** (D1, facilita) vs. **indirecta** (D2, inhibe); dopamina nigroestriatal; núcleo subtalámico (vía hiperdirecta) | Parkinson (hipocinesia, por pérdida dopaminérgica de la sustancia negra compacta), Huntington (corea) |
+| **Cerebelo** | Coordinación, temporización, calibración y aprendizaje motor por error; también funciones cognitivas | Circuito: fibras musgosas → granulares → fibras paralelas → **Purkinje** (única salida cortical, inhibitoria) → núcleos profundos; fibras trepadoras (oliva inferior) como señal de error | Ataxia ipsilateral, dismetría, temblor intencional; síndrome cerebeloso cognitivo-afectivo |
+| **Tronco y médula** | Reflejos, patrones motores rítmicos (generadores centrales de patrón), postura | Vías rubroespinal, reticuloespinal, vestibuloespinal, tectoespinal | — |
+
+## 3. Lenguaje
+
+**Modelo clásico (Wernicke-Lichtheim-Geschwind)**: área de Broca (giro frontal inferior, BA44/45) para producción, área de Wernicke (temporal superior posterior) para comprensión, unidas por el fascículo arqueado. Útil clínicamente pero insuficiente.
+
+**Modelo de doble vía (Hickok & Poeppel 2007)**:
+
+| Componente | Anatomía | Función | Lateralización |
+|---|---|---|---|
+| Análisis espectrotemporal | Giro temporal superior dorsal (bilateral) | Procesamiento acústico temprano | Bilateral |
+| Red fonológica | Surco temporal superior (STS) medio-posterior | Representaciones fonológicas | Bilateral |
+| **Corriente ventral** | Temporal medio e inferior posterior (interfaz léxica), temporal anterior (red combinatoria) | Mapea sonido → significado (**comprensión**) | En gran medida **bilateral** |
+| **Corriente dorsal** | Área **Spt** (Sylviana parieto-temporal), frontal inferior posterior, premotora | Mapea sonido → articulación (integración **sensoriomotora**, repetición, aprendizaje de palabras nuevas) | Fuertemente **izquierda** |
+
+Predicciones: la comprensión es robusta frente a lesiones unilaterales (por bilateralidad ventral); la **afasia de conducción** (fallo de repetición) se explica por daño de la interfaz dorsal (Spt) más que por desconexión pura del fascículo arqueado. Otros modelos relacionados: corrientes dorsal/ventral con distintos tractos de sustancia blanca (fascículo arqueado/longitudinal superior vs. fascículo frontooccipital inferior/uncinado; Friederici, Saur et al.).
+
+## 4. Memoria
+
+### 4.1 Caso H.M.
+
+Henry Molaison (H.M.) recibió en 1953 una resección bilateral del lóbulo temporal medial (hipocampo anterior, amígdala, corteza entorrinal/parahipocampal) por epilepsia intratable. Scoville & Milner (1957) mostraron que, en sus pacientes, solo cuando hipocampo y giro hipocampal se dañaban bilateralmente aparecía déficit mnésico, con amnesia anterógrada grave y algo de retrógrada, preservando memorias antiguas y habilidades técnicas. Más tarde se demostró que H.M. podía aprender habilidades motoras (dibujo en espejo) sin recordar haberlas practicado: disociación declarativo/procedimental. Milner subrayó que la pérdida no era atribuible solo al hipocampo, pues también se extirparon amígdala y uncus.
+
+### 4.2 Taxonomía de sistemas (Squire)
+
+| Sistema | Subtipo | Estructuras clave | Características |
+|---|---|---|---|
+| **Declarativa (explícita)** | Episódica (eventos) | Hipocampo, corteza entorrinal/perirrinal/parahipocampal, prefrontal, diencéfalo (tálamo mediodorsal/anterior, cuerpos mamilares) | Acceso consciente; rápida; flexible; contexto espaciotemporal |
+| | Semántica (hechos) | Lóbulo temporal medial para adquisición; neocorteza temporal (polo temporal anterior como "hub") para almacenamiento | Demencia semántica afecta al polo temporal |
+| **No declarativa (implícita)** | Procedimental (habilidades, hábitos) | Estriado, cerebelo, corteza motora | Lenta, incremental; preservada en H.M. |
+| | *Priming* y aprendizaje perceptivo | Neocorteza | — |
+| | Condicionamiento clásico simple | Amígdala (respuestas emocionales), cerebelo (respuestas musculares, p. ej. parpadeo) | — |
+| | Aprendizaje no asociativo | Vías reflejas | Habituación, sensibilización |
+
+**Memoria de trabajo**: mantenimiento activo a corto plazo (modelo de Baddeley); depende de prefrontal lateral y parietal posterior (red frontoparietal).
+
+**Consolidación**: modelo estándar de consolidación sistémica (transferencia gradual hipocampo → neocorteza) vs. teoría de huella múltiple / transformación (las memorias episódicas detalladas siguen dependiendo del hipocampo). El sueño (ondas lentas, husos, *sharp-wave ripples* hipocampales) participa en la reactivación y consolidación.
+
+## 5. Emoción
+
+| Estructura | Papel |
+|---|---|
+| **Amígdala** | Detección de relevancia/amenaza, condicionamiento de miedo (núcleo lateral recibe; núcleo central produce respuestas autonómicas y conductuales), modulación de memoria emocional |
+| **Hipotálamo** | Respuestas autonómicas y endocrinas (eje HPA), conductas motivadas |
+| **Corteza prefrontal ventromedial / orbitofrontal** | Valoración, regulación emocional, toma de decisiones (caso Phineas Gage; hipótesis del marcador somático de Damasio) |
+| **Ínsula anterior** | Interocepción, conciencia de estados corporales, asco |
+| **Cíngulo anterior** | Componente afectivo del dolor, monitorización de conflicto |
+| **Estriado ventral / núcleo accumbens + VTA** | Recompensa; las neuronas dopaminérgicas codifican **error de predicción de recompensa** |
+| **Sustancia gris periacueductal** | Respuestas defensivas, modulación del dolor |
+
+El concepto histórico de "sistema límbico" (Papez 1937, MacLean) es hoy considerado demasiado amplio; se prefieren circuitos específicos.
+
+## 6. Funciones ejecutivas
+
+- Conjunto de procesos de control: **inhibición**, **actualización/memoria de trabajo** y **flexibilidad (cambio de tarea)** (modelo de unidad y diversidad de Miyake), más planificación y toma de decisiones.
+- Sustrato: **corteza prefrontal lateral** (dorsolateral, ventrolateral), cíngulo anterior (detección de conflicto/errores), parietal posterior, y bucles con ganglios basales y tálamo mediodorsal. A nivel de redes: control frontoparietal + cíngulo-opercular/saliencia.
+- Organización rostrocaudal propuesta en prefrontal lateral: regiones más anteriores (frontopolar) para control más abstracto/temporalmente extendido.
+- Lesiones prefrontales: síndrome disejecutivo, perseveración (p. ej. en Wisconsin Card Sorting Test), desinhibición.
+
+## 7. Sueño y vigilia
+
+| Elemento | Función |
+|---|---|
+| **Sistema activador ascendente** | Neuronas colinérgicas (tegmento pedunculopontino/laterodorsal, prosencéfalo basal), monoaminérgicas (locus coeruleus–noradrenalina, rafe–serotonina, tuberomamilar–histamina, dopamina) y glutamatérgicas (parabraquial) → tálamo y corteza |
+| **Núcleo preóptico ventrolateral (VLPO)** | Neuronas GABA/galanina activas en el sueño que inhiben los sistemas activadores |
+| **Interruptor "flip-flop"** (Saper et al. 2010) | Inhibición mutua VLPO ↔ sistemas activadores → transiciones rápidas y completas entre estados |
+| **Orexina/hipocretina** (hipotálamo lateral) | Estabiliza el interruptor; su pérdida causa **narcolepsia** tipo 1 |
+| **Núcleo supraquiasmático** | Reloj circadiano maestro (proceso C); la presión homeostática (proceso S, adenosina) se acumula con la vigilia — modelo de dos procesos de Borbély |
+| **Sueño NREM** | Ondas lentas, husos (tálamo reticular), *K-complexes*; consolidación de memoria |
+| **Sueño REM** | Activación cortical, atonía muscular (circuitos pontinos-bulbares), sueños vívidos; su fallo de atonía → trastorno de conducta del sueño REM (precursor frecuente de sinucleinopatías) |
+
+## 8. Conciencia
+
+### 8.1 Conceptos
+
+- **Nivel de conciencia** (vigilia, sueño, anestesia, coma, estados vegetativos) vs. **contenido** (qué se experimenta).
+- **Correlatos neurales de la conciencia (NCC)**: mínimo mecanismo neural suficiente para una experiencia consciente específica.
+- Paradigmas: enmascaramiento, rivalidad binocular, ceguera por falta de atención, comparación de ensayos vistos/no vistos con estímulos cerca del umbral.
+
+### 8.2 Teorías principales
+
+| Teoría | Proponentes | Afirmación central | Sustrato predicho | Firma empírica esperada |
+|---|---|---|---|---|
+| **Espacio de trabajo global neuronal (GNWT)** | Baars (GWT cognitiva); Dehaene, Changeux, Naccache, Mashour | Un contenido es consciente cuando entra en un "espacio de trabajo" que lo **difunde globalmente** a múltiples procesadores | Red frontoparietal con neuronas de axón largo (prefrontal clave) | **Ignición**: activación no lineal, súbita y sostenida, tardía (~300 ms; P3b), en onset y offset del estímulo; representación del contenido en prefrontal |
+| **Teoría de la información integrada (IIT)** | Tononi; Koch, Massimini, Boly | La conciencia **es** información integrada (Φ) intrínseca a un sistema; parte de axiomas fenomenológicos y deriva postulados físicos | "Zona caliente" posterior (corteza parieto-temporo-occipital) | Sincronización/conectividad sostenida en corteza posterior mientras dura la experiencia |
+| Otras | Recurrent Processing Theory (Lamme), Higher-Order Theories (Lau, Rosenthal), procesamiento predictivo, Attention Schema (Graziano) | — | — | — |
+
+### 8.3 La colaboración adversarial (Cogitate) 2023–2025
+
+- **Diseño**: el consorcio Cogitate (financiado por la Templeton World Charity Foundation) reunió a proponentes de GNWT e IIT que **preregistraron** conjuntamente predicciones divergentes, protocolo e interpretación (Melloni et al. 2023, *PLOS ONE*).
+- **Datos**: 256 participantes vieron estímulos supraumbral de distinta duración, registrados con **fMRI, MEG e EEG intracraneal (iEEG)** en varios laboratorios.
+- **Hitos**: resultados preliminares presentados en junio de 2023 (congreso ASSC, Nueva York), con amplia cobertura mediática; publicación definitiva en *Nature* el 30 de abril de 2025.
+- **Resultados (Cogitate Consortium et al. 2025)**: alineados con algunas predicciones de ambas teorías pero **desafiando principios clave de las dos**:
+  - Contra **IIT**: falta de sincronización sostenida dentro de la corteza posterior, lo que contradice la afirmación de que la conectividad de la red especifica la conciencia.
+  - Contra **GNWT**: ausencia general de ignición al *offset* del estímulo y representación limitada en prefrontal de ciertas dimensiones del contenido consciente.
+  - Datos abiertos bajo licencia CC BY 4.0.
+- **Controversia**: en septiembre de 2023 una carta en PsyArXiv firmada por más de un centenar de investigadores calificó la IIT de "pseudociencia", lo que generó un fuerte debate. En marzo de 2025, *Nature Neuroscience* publicó el comentario "What makes a theory of consciousness unscientific?" (firmado colectivamente como "IIT-Concerned"), argumentando que los postulados centrales de IIT son intestables incluso en principio, junto con una respuesta de Tononi y colaboradores que califica la etiqueta de prematura.
+
+## Referencias
+
+- Ungerleider L.G., Mishkin M. (1982). Two cortical visual systems. En Ingle D.J., Goodale M.A., Mansfield R.J.W. (eds.), *Analysis of Visual Behavior*, pp. 549–586. MIT Press.
+- Goodale M.A., Milner A.D. (1992). Separate visual pathways for perception and action. *Trends in Neurosciences* 15(1):20–25. https://doi.org/10.1016/0166-2236(92)90344-8
+- Hickok G., Poeppel D. (2007). The cortical organization of speech processing. *Nature Reviews Neuroscience* 8:393–402. https://doi.org/10.1038/nrn2113
+- Scoville W.B., Milner B. (1957). Loss of recent memory after bilateral hippocampal lesions. *Journal of Neurology, Neurosurgery & Psychiatry* 20(1):11–21. https://doi.org/10.1136/jnnp.20.1.11
+- Squire L.R., Zola S.M. (1996). Structure and function of declarative and nondeclarative memory systems. *PNAS* 93(24):13515–13522. https://doi.org/10.1073/pnas.93.24.13515
+- Squire L.R. (2009). Memory and brain systems: 1969–2009. *Journal of Neuroscience* 29(41):12711–12716. https://doi.org/10.1523/JNEUROSCI.3575-09.2009
+- Saper C.B., Fuller P.M., Pedersen N.P., Lu J., Scammell T.E. (2010). Sleep state switching. *Neuron* 68(6):1023–1042. https://doi.org/10.1016/j.neuron.2010.11.032
+- Mashour G.A., Roelfsema P., Changeux J.-P., Dehaene S. (2020). Conscious processing and the global neuronal workspace hypothesis. *Neuron* 105(5):776–798. https://doi.org/10.1016/j.neuron.2020.01.026
+- Tononi G., Boly M., Massimini M., Koch C. (2016). Integrated information theory: from consciousness to its physical substrate. *Nature Reviews Neuroscience* 17(7):450–461. https://doi.org/10.1038/nrn.2016.44
+- Melloni L., Mudrik L., Pitts M. et al. (2023). An adversarial collaboration protocol for testing contrasting predictions of global neuronal workspace and integrated information theory. *PLOS ONE* 18(2):e0268577. https://doi.org/10.1371/journal.pone.0268577
+- Cogitate Consortium, Ferrante O. et al. (2025). Adversarial testing of global neuronal workspace and integrated information theories of consciousness. *Nature* 642(8066):133–142. https://doi.org/10.1038/s41586-025-08888-1
+- IIT-Concerned, Klincewicz M. et al. (2025). What makes a theory of consciousness unscientific? *Nature Neuroscience* 28:689–693. https://doi.org/10.1038/s41593-025-01881-x
+- Lenharo M. (2023). Consciousness theory slammed as 'pseudoscience' — sparking uproar. *Nature* (news). https://www.nature.com/articles/d41586-023-02971-1
