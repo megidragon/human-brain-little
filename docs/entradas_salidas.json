@@ -1,0 +1,5780 @@
+{
+ "escala": 1.0,
+ "n_total": 8000000,
+ "n_entradas": 14616,
+ "n_salidas": 4152,
+ "entradas": [
+  {
+   "nombre": "ent.olfato.I.orn",
+   "modalidad": "Olfato",
+   "lado": "I",
+   "descripcion": "neuronas receptoras olfativas de la mucosa nasal; cada grupo es una clase de receptor que converge en un glomérulo del bulbo",
+   "via": "cn1",
+   "region": "olfactory_bulb",
+   "n": 800,
+   "indice_ini": 0,
+   "indice_fin": 800,
+   "forma": "columna",
+   "filas": 50,
+   "columnas": 16,
+   "tasa_basal_hz": 3.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "g01",
+     "indice_ini": 0,
+     "indice_fin": 50
+    },
+    {
+     "nombre": "g02",
+     "indice_ini": 50,
+     "indice_fin": 100
+    },
+    {
+     "nombre": "g03",
+     "indice_ini": 100,
+     "indice_fin": 150
+    },
+    {
+     "nombre": "g04",
+     "indice_ini": 150,
+     "indice_fin": 200
+    },
+    {
+     "nombre": "g05",
+     "indice_ini": 200,
+     "indice_fin": 250
+    },
+    {
+     "nombre": "g06",
+     "indice_ini": 250,
+     "indice_fin": 300
+    },
+    {
+     "nombre": "g07",
+     "indice_ini": 300,
+     "indice_fin": 350
+    },
+    {
+     "nombre": "g08",
+     "indice_ini": 350,
+     "indice_fin": 400
+    },
+    {
+     "nombre": "g09",
+     "indice_ini": 400,
+     "indice_fin": 450
+    },
+    {
+     "nombre": "g10",
+     "indice_ini": 450,
+     "indice_fin": 500
+    },
+    {
+     "nombre": "g11",
+     "indice_ini": 500,
+     "indice_fin": 550
+    },
+    {
+     "nombre": "g12",
+     "indice_ini": 550,
+     "indice_fin": 600
+    },
+    {
+     "nombre": "g13",
+     "indice_ini": 600,
+     "indice_fin": 650
+    },
+    {
+     "nombre": "g14",
+     "indice_ini": 650,
+     "indice_fin": 700
+    },
+    {
+     "nombre": "g15",
+     "indice_ini": 700,
+     "indice_fin": 750
+    },
+    {
+     "nombre": "g16",
+     "indice_ini": 750,
+     "indice_fin": 800
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "olf.bulbo.I.mitral",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn1"
+    },
+    {
+     "destino": "olf.bulbo.I.granulo",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn1"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.olfato.D.orn",
+   "modalidad": "Olfato",
+   "lado": "D",
+   "descripcion": "neuronas receptoras olfativas de la mucosa nasal; cada grupo es una clase de receptor que converge en un glomérulo del bulbo",
+   "via": "cn1",
+   "region": "olfactory_bulb",
+   "n": 800,
+   "indice_ini": 800,
+   "indice_fin": 1600,
+   "forma": "columna",
+   "filas": 50,
+   "columnas": 16,
+   "tasa_basal_hz": 3.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "g01",
+     "indice_ini": 800,
+     "indice_fin": 850
+    },
+    {
+     "nombre": "g02",
+     "indice_ini": 850,
+     "indice_fin": 900
+    },
+    {
+     "nombre": "g03",
+     "indice_ini": 900,
+     "indice_fin": 950
+    },
+    {
+     "nombre": "g04",
+     "indice_ini": 950,
+     "indice_fin": 1000
+    },
+    {
+     "nombre": "g05",
+     "indice_ini": 1000,
+     "indice_fin": 1050
+    },
+    {
+     "nombre": "g06",
+     "indice_ini": 1050,
+     "indice_fin": 1100
+    },
+    {
+     "nombre": "g07",
+     "indice_ini": 1100,
+     "indice_fin": 1150
+    },
+    {
+     "nombre": "g08",
+     "indice_ini": 1150,
+     "indice_fin": 1200
+    },
+    {
+     "nombre": "g09",
+     "indice_ini": 1200,
+     "indice_fin": 1250
+    },
+    {
+     "nombre": "g10",
+     "indice_ini": 1250,
+     "indice_fin": 1300
+    },
+    {
+     "nombre": "g11",
+     "indice_ini": 1300,
+     "indice_fin": 1350
+    },
+    {
+     "nombre": "g12",
+     "indice_ini": 1350,
+     "indice_fin": 1400
+    },
+    {
+     "nombre": "g13",
+     "indice_ini": 1400,
+     "indice_fin": 1450
+    },
+    {
+     "nombre": "g14",
+     "indice_ini": 1450,
+     "indice_fin": 1500
+    },
+    {
+     "nombre": "g15",
+     "indice_ini": 1500,
+     "indice_fin": 1550
+    },
+    {
+     "nombre": "g16",
+     "indice_ini": 1550,
+     "indice_fin": 1600
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "olf.bulbo.D.mitral",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn1"
+    },
+    {
+     "destino": "olf.bulbo.D.granulo",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn1"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.retina.I.nasal",
+   "modalidad": "Visión",
+   "lado": "I",
+   "descripcion": "células ganglionares de la hemirretina nasal del ojo de ese lado (ve el hemicampo temporal); sus axones CRUZAN en el quiasma. Grupos ON / OFF, cada uno una lámina retinotópica",
+   "via": "cn2",
+   "region": "retina",
+   "n": 1200,
+   "indice_ini": 1600,
+   "indice_fin": 2800,
+   "forma": "hoja",
+   "filas": 24,
+   "columnas": 50,
+   "tasa_basal_hz": 8.0,
+   "tasa_activa_hz": 32.0,
+   "grupos": [
+    {
+     "nombre": "ON",
+     "indice_ini": 1600,
+     "indice_fin": 2200
+    },
+    {
+     "nombre": "OFF",
+     "indice_ini": 2200,
+     "indice_fin": 2800
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "tal.lgn.D.TC",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "ON, OFF",
+     "via": "cn2: cruza en el quiasma óptico"
+    },
+    {
+     "destino": "mes.cs.D.superficial",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "ON, OFF",
+     "via": "vía retinotectal"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.retina.D.nasal",
+   "modalidad": "Visión",
+   "lado": "D",
+   "descripcion": "células ganglionares de la hemirretina nasal del ojo de ese lado (ve el hemicampo temporal); sus axones CRUZAN en el quiasma. Grupos ON / OFF, cada uno una lámina retinotópica",
+   "via": "cn2",
+   "region": "retina",
+   "n": 1200,
+   "indice_ini": 2800,
+   "indice_fin": 4000,
+   "forma": "hoja",
+   "filas": 24,
+   "columnas": 50,
+   "tasa_basal_hz": 8.0,
+   "tasa_activa_hz": 32.0,
+   "grupos": [
+    {
+     "nombre": "ON",
+     "indice_ini": 2800,
+     "indice_fin": 3400
+    },
+    {
+     "nombre": "OFF",
+     "indice_ini": 3400,
+     "indice_fin": 4000
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "tal.lgn.I.TC",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "ON, OFF",
+     "via": "cn2: cruza en el quiasma óptico"
+    },
+    {
+     "destino": "mes.cs.I.superficial",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "ON, OFF",
+     "via": "vía retinotectal"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.retina.I.temporal",
+   "modalidad": "Visión",
+   "lado": "I",
+   "descripcion": "células ganglionares de la hemirretina temporal (ve el hemicampo nasal); sus axones NO cruzan. Grupos ON / OFF retinotópicos",
+   "via": "cn2",
+   "region": "retina",
+   "n": 1200,
+   "indice_ini": 4000,
+   "indice_fin": 5200,
+   "forma": "hoja",
+   "filas": 24,
+   "columnas": 50,
+   "tasa_basal_hz": 8.0,
+   "tasa_activa_hz": 32.0,
+   "grupos": [
+    {
+     "nombre": "ON",
+     "indice_ini": 4000,
+     "indice_fin": 4600
+    },
+    {
+     "nombre": "OFF",
+     "indice_ini": 4600,
+     "indice_fin": 5200
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "tal.lgn.I.TC",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "ON, OFF",
+     "via": "cn2: no cruza"
+    },
+    {
+     "destino": "mes.cs.I.superficial",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "ON, OFF",
+     "via": "vía retinotectal"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.retina.D.temporal",
+   "modalidad": "Visión",
+   "lado": "D",
+   "descripcion": "células ganglionares de la hemirretina temporal (ve el hemicampo nasal); sus axones NO cruzan. Grupos ON / OFF retinotópicos",
+   "via": "cn2",
+   "region": "retina",
+   "n": 1200,
+   "indice_ini": 5200,
+   "indice_fin": 6400,
+   "forma": "hoja",
+   "filas": 24,
+   "columnas": 50,
+   "tasa_basal_hz": 8.0,
+   "tasa_activa_hz": 32.0,
+   "grupos": [
+    {
+     "nombre": "ON",
+     "indice_ini": 5200,
+     "indice_fin": 5800
+    },
+    {
+     "nombre": "OFF",
+     "indice_ini": 5800,
+     "indice_fin": 6400
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "tal.lgn.D.TC",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "ON, OFF",
+     "via": "cn2: no cruza"
+    },
+    {
+     "destino": "mes.cs.D.superficial",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "ON, OFF",
+     "via": "vía retinotectal"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.retina.I.iprgc",
+   "modalidad": "Visión",
+   "lado": "I",
+   "descripcion": "células ganglionares con melanopsina (luminancia ambiental): reflejo pupilar y sincronización circadiana",
+   "via": "cn2",
+   "region": "retina",
+   "n": 64,
+   "indice_ini": 6400,
+   "indice_fin": 6464,
+   "forma": "linea",
+   "filas": 1,
+   "columnas": 64,
+   "tasa_basal_hz": 2.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [],
+   "destinos": [
+    {
+     "destino": "hpt.scn.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto retinohipotalámico"
+    },
+    {
+     "destino": "hpt.scn.D.GABA",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto retinohipotalámico"
+    },
+    {
+     "destino": "mes.pretecto.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 5.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn2 -> pretecto"
+    },
+    {
+     "destino": "mes.pretecto.D.glu",
+     "lateralidad": "lado contrario",
+     "k": 5.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn2 -> pretecto"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.retina.D.iprgc",
+   "modalidad": "Visión",
+   "lado": "D",
+   "descripcion": "células ganglionares con melanopsina (luminancia ambiental): reflejo pupilar y sincronización circadiana",
+   "via": "cn2",
+   "region": "retina",
+   "n": 64,
+   "indice_ini": 6464,
+   "indice_fin": 6528,
+   "forma": "linea",
+   "filas": 1,
+   "columnas": 64,
+   "tasa_basal_hz": 2.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [],
+   "destinos": [
+    {
+     "destino": "hpt.scn.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto retinohipotalámico"
+    },
+    {
+     "destino": "hpt.scn.I.GABA",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto retinohipotalámico"
+    },
+    {
+     "destino": "mes.pretecto.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 5.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn2 -> pretecto"
+    },
+    {
+     "destino": "mes.pretecto.I.glu",
+     "lateralidad": "lado contrario",
+     "k": 5.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn2 -> pretecto"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.coclea.I.ganglio_espiral",
+   "modalidad": "Audición",
+   "lado": "I",
+   "descripcion": "neuronas del ganglio espiral (nervio coclear), ordenadas tonotópicamente",
+   "via": "cn8",
+   "region": "coclea",
+   "n": 600,
+   "indice_ini": 6528,
+   "indice_fin": 7128,
+   "forma": "columna",
+   "filas": 50,
+   "columnas": 12,
+   "tasa_basal_hz": 10.0,
+   "tasa_activa_hz": 40.0,
+   "grupos": [
+    {
+     "nombre": "f01",
+     "indice_ini": 6528,
+     "indice_fin": 6578
+    },
+    {
+     "nombre": "f02",
+     "indice_ini": 6578,
+     "indice_fin": 6628
+    },
+    {
+     "nombre": "f03",
+     "indice_ini": 6628,
+     "indice_fin": 6678
+    },
+    {
+     "nombre": "f04",
+     "indice_ini": 6678,
+     "indice_fin": 6728
+    },
+    {
+     "nombre": "f05",
+     "indice_ini": 6728,
+     "indice_fin": 6778
+    },
+    {
+     "nombre": "f06",
+     "indice_ini": 6778,
+     "indice_fin": 6828
+    },
+    {
+     "nombre": "f07",
+     "indice_ini": 6828,
+     "indice_fin": 6878
+    },
+    {
+     "nombre": "f08",
+     "indice_ini": 6878,
+     "indice_fin": 6928
+    },
+    {
+     "nombre": "f09",
+     "indice_ini": 6928,
+     "indice_fin": 6978
+    },
+    {
+     "nombre": "f10",
+     "indice_ini": 6978,
+     "indice_fin": 7028
+    },
+    {
+     "nombre": "f11",
+     "indice_ini": 7028,
+     "indice_fin": 7078
+    },
+    {
+     "nombre": "f12",
+     "indice_ini": 7078,
+     "indice_fin": 7128
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.coclear.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn8"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.coclea.D.ganglio_espiral",
+   "modalidad": "Audición",
+   "lado": "D",
+   "descripcion": "neuronas del ganglio espiral (nervio coclear), ordenadas tonotópicamente",
+   "via": "cn8",
+   "region": "coclea",
+   "n": 600,
+   "indice_ini": 7128,
+   "indice_fin": 7728,
+   "forma": "columna",
+   "filas": 50,
+   "columnas": 12,
+   "tasa_basal_hz": 10.0,
+   "tasa_activa_hz": 40.0,
+   "grupos": [
+    {
+     "nombre": "f01",
+     "indice_ini": 7128,
+     "indice_fin": 7178
+    },
+    {
+     "nombre": "f02",
+     "indice_ini": 7178,
+     "indice_fin": 7228
+    },
+    {
+     "nombre": "f03",
+     "indice_ini": 7228,
+     "indice_fin": 7278
+    },
+    {
+     "nombre": "f04",
+     "indice_ini": 7278,
+     "indice_fin": 7328
+    },
+    {
+     "nombre": "f05",
+     "indice_ini": 7328,
+     "indice_fin": 7378
+    },
+    {
+     "nombre": "f06",
+     "indice_ini": 7378,
+     "indice_fin": 7428
+    },
+    {
+     "nombre": "f07",
+     "indice_ini": 7428,
+     "indice_fin": 7478
+    },
+    {
+     "nombre": "f08",
+     "indice_ini": 7478,
+     "indice_fin": 7528
+    },
+    {
+     "nombre": "f09",
+     "indice_ini": 7528,
+     "indice_fin": 7578
+    },
+    {
+     "nombre": "f10",
+     "indice_ini": 7578,
+     "indice_fin": 7628
+    },
+    {
+     "nombre": "f11",
+     "indice_ini": 7628,
+     "indice_fin": 7678
+    },
+    {
+     "nombre": "f12",
+     "indice_ini": 7678,
+     "indice_fin": 7728
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.coclear.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn8"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.vestibular.I.ganglio",
+   "modalidad": "Equilibrio",
+   "lado": "I",
+   "descripcion": "neuronas del ganglio vestibular (canales semicirculares y órganos otolíticos)",
+   "via": "cn8",
+   "region": "coclea",
+   "n": 200,
+   "indice_ini": 7728,
+   "indice_fin": 7928,
+   "forma": "columna",
+   "filas": 40,
+   "columnas": 5,
+   "tasa_basal_hz": 30.0,
+   "tasa_activa_hz": 80.0,
+   "grupos": [
+    {
+     "nombre": "canal_horizontal",
+     "indice_ini": 7728,
+     "indice_fin": 7768
+    },
+    {
+     "nombre": "canal_anterior",
+     "indice_ini": 7768,
+     "indice_fin": 7808
+    },
+    {
+     "nombre": "canal_posterior",
+     "indice_ini": 7808,
+     "indice_fin": 7848
+    },
+    {
+     "nombre": "utriculo",
+     "indice_ini": 7848,
+     "indice_fin": 7888
+    },
+    {
+     "nombre": "saculo",
+     "indice_ini": 7888,
+     "indice_fin": 7928
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.vestibular.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn8"
+    },
+    {
+     "destino": "cbl.X.I.granulo",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: vestibulocerebelosa primaria (cn8)"
+    },
+    {
+     "destino": "cbl.X.I.golgi",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: vestibulocerebelosa primaria (cn8)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.vestibular.D.ganglio",
+   "modalidad": "Equilibrio",
+   "lado": "D",
+   "descripcion": "neuronas del ganglio vestibular (canales semicirculares y órganos otolíticos)",
+   "via": "cn8",
+   "region": "coclea",
+   "n": 200,
+   "indice_ini": 7928,
+   "indice_fin": 8128,
+   "forma": "columna",
+   "filas": 40,
+   "columnas": 5,
+   "tasa_basal_hz": 30.0,
+   "tasa_activa_hz": 80.0,
+   "grupos": [
+    {
+     "nombre": "canal_horizontal",
+     "indice_ini": 7928,
+     "indice_fin": 7968
+    },
+    {
+     "nombre": "canal_anterior",
+     "indice_ini": 7968,
+     "indice_fin": 8008
+    },
+    {
+     "nombre": "canal_posterior",
+     "indice_ini": 8008,
+     "indice_fin": 8048
+    },
+    {
+     "nombre": "utriculo",
+     "indice_ini": 8048,
+     "indice_fin": 8088
+    },
+    {
+     "nombre": "saculo",
+     "indice_ini": 8088,
+     "indice_fin": 8128
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.vestibular.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn8"
+    },
+    {
+     "destino": "cbl.X.D.granulo",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: vestibulocerebelosa primaria (cn8)"
+    },
+    {
+     "destino": "cbl.X.D.golgi",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: vestibulocerebelosa primaria (cn8)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.gusto.I.ganglios",
+   "modalidad": "Gusto",
+   "lado": "I",
+   "descripcion": "aferentes gustativos (cuerda del tímpano, glosofaríngeo y vago), una línea marcada por cualidad",
+   "via": "cn7/cn9/cn10",
+   "region": "periferia",
+   "n": 200,
+   "indice_ini": 8128,
+   "indice_fin": 8328,
+   "forma": "columna",
+   "filas": 40,
+   "columnas": 5,
+   "tasa_basal_hz": 3.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "dulce",
+     "indice_ini": 8128,
+     "indice_fin": 8168
+    },
+    {
+     "nombre": "salado",
+     "indice_ini": 8168,
+     "indice_fin": 8208
+    },
+    {
+     "nombre": "acido",
+     "indice_ini": 8208,
+     "indice_fin": 8248
+    },
+    {
+     "nombre": "amargo",
+     "indice_ini": 8248,
+     "indice_fin": 8288
+    },
+    {
+     "nombre": "umami",
+     "indice_ini": 8288,
+     "indice_fin": 8328
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.nts.I.gustativo",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto solitario"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.gusto.D.ganglios",
+   "modalidad": "Gusto",
+   "lado": "D",
+   "descripcion": "aferentes gustativos (cuerda del tímpano, glosofaríngeo y vago), una línea marcada por cualidad",
+   "via": "cn7/cn9/cn10",
+   "region": "periferia",
+   "n": 200,
+   "indice_ini": 8328,
+   "indice_fin": 8528,
+   "forma": "columna",
+   "filas": 40,
+   "columnas": 5,
+   "tasa_basal_hz": 3.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "dulce",
+     "indice_ini": 8328,
+     "indice_fin": 8368
+    },
+    {
+     "nombre": "salado",
+     "indice_ini": 8368,
+     "indice_fin": 8408
+    },
+    {
+     "nombre": "acido",
+     "indice_ini": 8408,
+     "indice_fin": 8448
+    },
+    {
+     "nombre": "amargo",
+     "indice_ini": 8448,
+     "indice_fin": 8488
+    },
+    {
+     "nombre": "umami",
+     "indice_ini": 8488,
+     "indice_fin": 8528
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.nts.D.gustativo",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto solitario"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.tacto.I.cuerpo",
+   "modalidad": "Tacto fino",
+   "lado": "I",
+   "descripcion": "mecanorreceptores cutáneos (neuronas del ganglio de la raíz dorsal) del hemicuerpo de ese lado, con somatotopía",
+   "via": "columna dorsal",
+   "region": "periferia",
+   "n": 1000,
+   "indice_ini": 8528,
+   "indice_fin": 9528,
+   "forma": "hoja",
+   "filas": 10,
+   "columnas": 100,
+   "tasa_basal_hz": 2.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 8528,
+     "indice_fin": 8728
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 8728,
+     "indice_fin": 8928
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 8928,
+     "indice_fin": 9128
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 9128,
+     "indice_fin": 9328
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 9328,
+     "indice_fin": 9528
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.gracil.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "pie, pierna, tronco (parcial)",
+     "via": "fascículo grácil"
+    },
+    {
+     "destino": "bul.cuneiforme.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco (parcial), brazo, mano",
+     "via": "fascículo cuneiforme"
+    },
+    {
+     "destino": "bul.oliva.D.IO",
+     "lateralidad": "lado contrario",
+     "k": 2.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espino-olivar (cruzada)"
+    },
+    {
+     "destino": "bul.lrn.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.tacto.D.cuerpo",
+   "modalidad": "Tacto fino",
+   "lado": "D",
+   "descripcion": "mecanorreceptores cutáneos (neuronas del ganglio de la raíz dorsal) del hemicuerpo de ese lado, con somatotopía",
+   "via": "columna dorsal",
+   "region": "periferia",
+   "n": 1000,
+   "indice_ini": 9528,
+   "indice_fin": 10528,
+   "forma": "hoja",
+   "filas": 10,
+   "columnas": 100,
+   "tasa_basal_hz": 2.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 9528,
+     "indice_fin": 9728
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 9728,
+     "indice_fin": 9928
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 9928,
+     "indice_fin": 10128
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 10128,
+     "indice_fin": 10328
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 10328,
+     "indice_fin": 10528
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.gracil.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "pie, pierna, tronco (parcial)",
+     "via": "fascículo grácil"
+    },
+    {
+     "destino": "bul.cuneiforme.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco (parcial), brazo, mano",
+     "via": "fascículo cuneiforme"
+    },
+    {
+     "destino": "bul.oliva.I.IO",
+     "lateralidad": "lado contrario",
+     "k": 2.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espino-olivar (cruzada)"
+    },
+    {
+     "destino": "bul.lrn.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.tacto.I.cara",
+   "modalidad": "Tacto fino",
+   "lado": "I",
+   "descripcion": "mecanorreceptores de la cara (ganglio del trigémino), tres ramas",
+   "via": "cn5",
+   "region": "periferia",
+   "n": 450,
+   "indice_ini": 10528,
+   "indice_fin": 10978,
+   "forma": "hoja",
+   "filas": 10,
+   "columnas": 45,
+   "tasa_basal_hz": 2.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "V1_oftalmica",
+     "indice_ini": 10528,
+     "indice_fin": 10678
+    },
+    {
+     "nombre": "V2_maxilar",
+     "indice_ini": 10678,
+     "indice_fin": 10828
+    },
+    {
+     "nombre": "V3_mandibular",
+     "indice_ini": 10828,
+     "indice_fin": 10978
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.trigemino.I.principal",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn5"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.tacto.D.cara",
+   "modalidad": "Tacto fino",
+   "lado": "D",
+   "descripcion": "mecanorreceptores de la cara (ganglio del trigémino), tres ramas",
+   "via": "cn5",
+   "region": "periferia",
+   "n": 450,
+   "indice_ini": 10978,
+   "indice_fin": 11428,
+   "forma": "hoja",
+   "filas": 10,
+   "columnas": 45,
+   "tasa_basal_hz": 2.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "V1_oftalmica",
+     "indice_ini": 10978,
+     "indice_fin": 11128
+    },
+    {
+     "nombre": "V2_maxilar",
+     "indice_ini": 11128,
+     "indice_fin": 11278
+    },
+    {
+     "nombre": "V3_mandibular",
+     "indice_ini": 11278,
+     "indice_fin": 11428
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.trigemino.D.principal",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn5"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.propio.I.cuerpo",
+   "modalidad": "Propiocepción",
+   "lado": "I",
+   "descripcion": "husos musculares y órganos tendinosos; llegan al tálamo por la columna dorsal y al cerebelo por los tractos espinocerebelosos",
+   "via": "columna dorsal / espinocerebeloso",
+   "region": "periferia",
+   "n": 400,
+   "indice_ini": 11428,
+   "indice_fin": 11828,
+   "forma": "hoja",
+   "filas": 8,
+   "columnas": 50,
+   "tasa_basal_hz": 10.0,
+   "tasa_activa_hz": 40.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 11428,
+     "indice_fin": 11508
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 11508,
+     "indice_fin": 11588
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 11588,
+     "indice_fin": 11668
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 11668,
+     "indice_fin": 11748
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 11748,
+     "indice_fin": 11828
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.gracil.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "pie, pierna, tronco (parcial)",
+     "via": "fascículo grácil"
+    },
+    {
+     "destino": "bul.cuneiforme.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco (parcial), brazo, mano",
+     "via": "fascículo cuneiforme"
+    },
+    {
+     "destino": "sal.medular.I.motoneuronas",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "reflejo miotático (arco medular)"
+    },
+    {
+     "destino": "cbl.ant.I.granulo",
+     "lateralidad": "mismo lado",
+     "k": 1.5,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.VIII.I.granulo",
+     "lateralidad": "mismo lado",
+     "k": 1.5,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.verm_ant.I.granulo",
+     "lateralidad": "mismo lado",
+     "k": 2.5,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.verm_ant.I.golgi",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.verm_post.I.granulo",
+     "lateralidad": "mismo lado",
+     "k": 1.0,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.interpuesto.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "colaterales musgosas"
+    },
+    {
+     "destino": "cbl.fastigio.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "colaterales musgosas"
+    },
+    {
+     "destino": "bul.oliva.D.IO",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espino-olivar (cruzada)"
+    },
+    {
+     "destino": "bul.lrn.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.propio.D.cuerpo",
+   "modalidad": "Propiocepción",
+   "lado": "D",
+   "descripcion": "husos musculares y órganos tendinosos; llegan al tálamo por la columna dorsal y al cerebelo por los tractos espinocerebelosos",
+   "via": "columna dorsal / espinocerebeloso",
+   "region": "periferia",
+   "n": 400,
+   "indice_ini": 11828,
+   "indice_fin": 12228,
+   "forma": "hoja",
+   "filas": 8,
+   "columnas": 50,
+   "tasa_basal_hz": 10.0,
+   "tasa_activa_hz": 40.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 11828,
+     "indice_fin": 11908
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 11908,
+     "indice_fin": 11988
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 11988,
+     "indice_fin": 12068
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 12068,
+     "indice_fin": 12148
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 12148,
+     "indice_fin": 12228
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.gracil.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "pie, pierna, tronco (parcial)",
+     "via": "fascículo grácil"
+    },
+    {
+     "destino": "bul.cuneiforme.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco (parcial), brazo, mano",
+     "via": "fascículo cuneiforme"
+    },
+    {
+     "destino": "sal.medular.D.motoneuronas",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "reflejo miotático (arco medular)"
+    },
+    {
+     "destino": "cbl.ant.D.granulo",
+     "lateralidad": "mismo lado",
+     "k": 1.5,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.VIII.D.granulo",
+     "lateralidad": "mismo lado",
+     "k": 1.5,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.verm_ant.D.granulo",
+     "lateralidad": "mismo lado",
+     "k": 2.5,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.verm_ant.D.golgi",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.verm_post.D.granulo",
+     "lateralidad": "mismo lado",
+     "k": 1.0,
+     "peso_max": 0.42,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral)"
+    },
+    {
+     "destino": "cbl.interpuesto.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "colaterales musgosas"
+    },
+    {
+     "destino": "cbl.fastigio.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "colaterales musgosas"
+    },
+    {
+     "destino": "bul.oliva.I.IO",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espino-olivar (cruzada)"
+    },
+    {
+     "destino": "bul.lrn.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.propio.I.mandibula",
+   "modalidad": "Propiocepción",
+   "lado": "I",
+   "descripcion": "propioceptores de los músculos masticadores (núcleo mesencefálico del V)",
+   "via": "cn5",
+   "region": "periferia",
+   "n": 60,
+   "indice_ini": 12228,
+   "indice_fin": 12288,
+   "forma": "linea",
+   "filas": 1,
+   "columnas": 60,
+   "tasa_basal_hz": 10.0,
+   "tasa_activa_hz": 40.0,
+   "grupos": [],
+   "destinos": [
+    {
+     "destino": "pon.trigemino.I.principal",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn5"
+    },
+    {
+     "destino": "sal.masticacion.I.V",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "reflejo mandibular (monosináptico)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.propio.D.mandibula",
+   "modalidad": "Propiocepción",
+   "lado": "D",
+   "descripcion": "propioceptores de los músculos masticadores (núcleo mesencefálico del V)",
+   "via": "cn5",
+   "region": "periferia",
+   "n": 60,
+   "indice_ini": 12288,
+   "indice_fin": 12348,
+   "forma": "linea",
+   "filas": 1,
+   "columnas": 60,
+   "tasa_basal_hz": 10.0,
+   "tasa_activa_hz": 40.0,
+   "grupos": [],
+   "destinos": [
+    {
+     "destino": "pon.trigemino.D.principal",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn5"
+    },
+    {
+     "destino": "sal.masticacion.D.V",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "reflejo mandibular (monosináptico)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.dolor.I.cuerpo",
+   "modalidad": "Dolor",
+   "lado": "I",
+   "descripcion": "nociceptores del hemicuerpo; la población representa la neurona de proyección del asta dorsal, cuyo axón cruza en la médula",
+   "via": "espinotalámico",
+   "region": "periferia",
+   "n": 300,
+   "indice_ini": 12348,
+   "indice_fin": 12648,
+   "forma": "hoja",
+   "filas": 6,
+   "columnas": 50,
+   "tasa_basal_hz": 0.5,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 12348,
+     "indice_fin": 12408
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 12408,
+     "indice_fin": 12468
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 12468,
+     "indice_fin": 12528
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 12528,
+     "indice_fin": 12588
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 12588,
+     "indice_fin": 12648
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "tal.vpl.D.TC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico"
+    },
+    {
+     "destino": "tal.il.D.TC",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico (medial)"
+    },
+    {
+     "destino": "mes.pag.D.glu",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinomesencefálico"
+    },
+    {
+     "destino": "pon.pb.D.glu",
+     "lateralidad": "lado contrario",
+     "k": 5.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinoparabraquial"
+    },
+    {
+     "destino": "bul.frb.D.glu",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    },
+    {
+     "destino": "bul.frb.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    },
+    {
+     "destino": "mes.frm.D.glu",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    },
+    {
+     "destino": "bul.oliva.D.IO",
+     "lateralidad": "lado contrario",
+     "k": 2.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espino-olivar (cruzada)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.dolor.D.cuerpo",
+   "modalidad": "Dolor",
+   "lado": "D",
+   "descripcion": "nociceptores del hemicuerpo; la población representa la neurona de proyección del asta dorsal, cuyo axón cruza en la médula",
+   "via": "espinotalámico",
+   "region": "periferia",
+   "n": 300,
+   "indice_ini": 12648,
+   "indice_fin": 12948,
+   "forma": "hoja",
+   "filas": 6,
+   "columnas": 50,
+   "tasa_basal_hz": 0.5,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 12648,
+     "indice_fin": 12708
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 12708,
+     "indice_fin": 12768
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 12768,
+     "indice_fin": 12828
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 12828,
+     "indice_fin": 12888
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 12888,
+     "indice_fin": 12948
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "tal.vpl.I.TC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico"
+    },
+    {
+     "destino": "tal.il.I.TC",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico (medial)"
+    },
+    {
+     "destino": "mes.pag.I.glu",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinomesencefálico"
+    },
+    {
+     "destino": "pon.pb.I.glu",
+     "lateralidad": "lado contrario",
+     "k": 5.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinoparabraquial"
+    },
+    {
+     "destino": "bul.frb.I.glu",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    },
+    {
+     "destino": "bul.frb.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    },
+    {
+     "destino": "mes.frm.I.glu",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinorreticular"
+    },
+    {
+     "destino": "bul.oliva.I.IO",
+     "lateralidad": "lado contrario",
+     "k": 2.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espino-olivar (cruzada)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.dolor.I.cara",
+   "modalidad": "Dolor",
+   "lado": "I",
+   "descripcion": "nociceptores de la cara (núcleo espinal del trigémino)",
+   "via": "cn5",
+   "region": "periferia",
+   "n": 90,
+   "indice_ini": 12948,
+   "indice_fin": 13038,
+   "forma": "hoja",
+   "filas": 5,
+   "columnas": 18,
+   "tasa_basal_hz": 0.5,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "V1_oftalmica",
+     "indice_ini": 12948,
+     "indice_fin": 12978
+    },
+    {
+     "nombre": "V2_maxilar",
+     "indice_ini": 12978,
+     "indice_fin": 13008
+    },
+    {
+     "nombre": "V3_mandibular",
+     "indice_ini": 13008,
+     "indice_fin": 13038
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.trigemino.I.espinal",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn5 (tracto espinal)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.dolor.D.cara",
+   "modalidad": "Dolor",
+   "lado": "D",
+   "descripcion": "nociceptores de la cara (núcleo espinal del trigémino)",
+   "via": "cn5",
+   "region": "periferia",
+   "n": 90,
+   "indice_ini": 13038,
+   "indice_fin": 13128,
+   "forma": "hoja",
+   "filas": 5,
+   "columnas": 18,
+   "tasa_basal_hz": 0.5,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "V1_oftalmica",
+     "indice_ini": 13038,
+     "indice_fin": 13068
+    },
+    {
+     "nombre": "V2_maxilar",
+     "indice_ini": 13068,
+     "indice_fin": 13098
+    },
+    {
+     "nombre": "V3_mandibular",
+     "indice_ini": 13098,
+     "indice_fin": 13128
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.trigemino.D.espinal",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "cn5 (tracto espinal)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.calor.I.piel",
+   "modalidad": "Temperatura (calor)",
+   "lado": "I",
+   "descripcion": "termorreceptores de calor de la piel",
+   "via": "espinotalámico",
+   "region": "periferia",
+   "n": 180,
+   "indice_ini": 13128,
+   "indice_fin": 13308,
+   "forma": "hoja",
+   "filas": 5,
+   "columnas": 36,
+   "tasa_basal_hz": 3.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 13128,
+     "indice_fin": 13158
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 13158,
+     "indice_fin": 13188
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 13188,
+     "indice_fin": 13218
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 13218,
+     "indice_fin": 13248
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 13248,
+     "indice_fin": 13278
+    },
+    {
+     "nombre": "cara",
+     "indice_ini": 13278,
+     "indice_fin": 13308
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.pb.D.glu",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinoparabraquial"
+    },
+    {
+     "destino": "tal.vpmpc.D.TC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico"
+    },
+    {
+     "destino": "hpt.mpo.D.GABA",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "parabraquio-preóptica (abreviada)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.calor.D.piel",
+   "modalidad": "Temperatura (calor)",
+   "lado": "D",
+   "descripcion": "termorreceptores de calor de la piel",
+   "via": "espinotalámico",
+   "region": "periferia",
+   "n": 180,
+   "indice_ini": 13308,
+   "indice_fin": 13488,
+   "forma": "hoja",
+   "filas": 5,
+   "columnas": 36,
+   "tasa_basal_hz": 3.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 13308,
+     "indice_fin": 13338
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 13338,
+     "indice_fin": 13368
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 13368,
+     "indice_fin": 13398
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 13398,
+     "indice_fin": 13428
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 13428,
+     "indice_fin": 13458
+    },
+    {
+     "nombre": "cara",
+     "indice_ini": 13458,
+     "indice_fin": 13488
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.pb.I.glu",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinoparabraquial"
+    },
+    {
+     "destino": "tal.vpmpc.I.TC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico"
+    },
+    {
+     "destino": "hpt.mpo.I.GABA",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "parabraquio-preóptica (abreviada)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.frio.I.piel",
+   "modalidad": "Temperatura (frío)",
+   "lado": "I",
+   "descripcion": "termorreceptores de frío de la piel",
+   "via": "espinotalámico",
+   "region": "periferia",
+   "n": 180,
+   "indice_ini": 13488,
+   "indice_fin": 13668,
+   "forma": "hoja",
+   "filas": 5,
+   "columnas": 36,
+   "tasa_basal_hz": 3.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 13488,
+     "indice_fin": 13518
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 13518,
+     "indice_fin": 13548
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 13548,
+     "indice_fin": 13578
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 13578,
+     "indice_fin": 13608
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 13608,
+     "indice_fin": 13638
+    },
+    {
+     "nombre": "cara",
+     "indice_ini": 13638,
+     "indice_fin": 13668
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.pb.D.glu",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinoparabraquial"
+    },
+    {
+     "destino": "tal.vpmpc.D.TC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico"
+    },
+    {
+     "destino": "hpt.dmh.D.glu",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "parabraquio-hipotalámica (abreviada)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.frio.D.piel",
+   "modalidad": "Temperatura (frío)",
+   "lado": "D",
+   "descripcion": "termorreceptores de frío de la piel",
+   "via": "espinotalámico",
+   "region": "periferia",
+   "n": 180,
+   "indice_ini": 13668,
+   "indice_fin": 13848,
+   "forma": "hoja",
+   "filas": 5,
+   "columnas": 36,
+   "tasa_basal_hz": 3.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pie",
+     "indice_ini": 13668,
+     "indice_fin": 13698
+    },
+    {
+     "nombre": "pierna",
+     "indice_ini": 13698,
+     "indice_fin": 13728
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 13728,
+     "indice_fin": 13758
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 13758,
+     "indice_fin": 13788
+    },
+    {
+     "nombre": "mano",
+     "indice_ini": 13788,
+     "indice_fin": 13818
+    },
+    {
+     "nombre": "cara",
+     "indice_ini": 13818,
+     "indice_fin": 13848
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "pon.pb.I.glu",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "espinoparabraquial"
+    },
+    {
+     "destino": "tal.vpmpc.I.TC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico"
+    },
+    {
+     "destino": "hpt.dmh.I.glu",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "parabraquio-hipotalámica (abreviada)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.visceral.I.vago",
+   "modalidad": "Sensibilidad visceral",
+   "lado": "I",
+   "descripcion": "aferentes viscerales generales: presión arterial, oxígeno, distensión gástrica y malestar visceral",
+   "via": "cn9/cn10",
+   "region": "periferia",
+   "n": 192,
+   "indice_ini": 13848,
+   "indice_fin": 14040,
+   "forma": "columna",
+   "filas": 48,
+   "columnas": 4,
+   "tasa_basal_hz": 4.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "barorreceptores",
+     "indice_ini": 13848,
+     "indice_fin": 13896
+    },
+    {
+     "nombre": "quimiorreceptores_O2",
+     "indice_ini": 13896,
+     "indice_fin": 13944
+    },
+    {
+     "nombre": "distension_gastrica",
+     "indice_ini": 13944,
+     "indice_fin": 13992
+    },
+    {
+     "nombre": "nausea_visceral",
+     "indice_ini": 13992,
+     "indice_fin": 14040
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.nts.I.visceral",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto solitario"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.visceral.D.vago",
+   "modalidad": "Sensibilidad visceral",
+   "lado": "D",
+   "descripcion": "aferentes viscerales generales: presión arterial, oxígeno, distensión gástrica y malestar visceral",
+   "via": "cn9/cn10",
+   "region": "periferia",
+   "n": 192,
+   "indice_ini": 14040,
+   "indice_fin": 14232,
+   "forma": "columna",
+   "filas": 48,
+   "columnas": 4,
+   "tasa_basal_hz": 4.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "barorreceptores",
+     "indice_ini": 14040,
+     "indice_fin": 14088
+    },
+    {
+     "nombre": "quimiorreceptores_O2",
+     "indice_ini": 14088,
+     "indice_fin": 14136
+    },
+    {
+     "nombre": "distension_gastrica",
+     "indice_ini": 14136,
+     "indice_fin": 14184
+    },
+    {
+     "nombre": "nausea_visceral",
+     "indice_ini": 14184,
+     "indice_fin": 14232
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "bul.nts.D.visceral",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto solitario"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.humoral.M.sensores",
+   "modalidad": "Sensores humorales",
+   "lado": "M",
+   "descripcion": "neuronas sensibles a señales de la sangre: arcuato (grelina, leptina, glucosa), OVLT y órgano subfornical (osmolaridad, angiotensina), área preóptica (temperatura), área postrema (toxinas) y quimiorreceptores centrales del bulbo (CO2/pH)",
+   "via": "sangre / LCR",
+   "region": "hypothalamus",
+   "n": 384,
+   "indice_ini": 14232,
+   "indice_fin": 14616,
+   "forma": "columna",
+   "filas": 48,
+   "columnas": 8,
+   "tasa_basal_hz": 5.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "grelina_hambre",
+     "indice_ini": 14232,
+     "indice_fin": 14280
+    },
+    {
+     "nombre": "leptina_saciedad",
+     "indice_ini": 14280,
+     "indice_fin": 14328
+    },
+    {
+     "nombre": "glucosa",
+     "indice_ini": 14328,
+     "indice_fin": 14376
+    },
+    {
+     "nombre": "osmolaridad",
+     "indice_ini": 14376,
+     "indice_fin": 14424
+    },
+    {
+     "nombre": "angiotensina_volemia",
+     "indice_ini": 14424,
+     "indice_fin": 14472
+    },
+    {
+     "nombre": "temperatura_central",
+     "indice_ini": 14472,
+     "indice_fin": 14520
+    },
+    {
+     "nombre": "toxinas_sangre",
+     "indice_ini": 14520,
+     "indice_fin": 14568
+    },
+    {
+     "nombre": "CO2_pH",
+     "indice_ini": 14568,
+     "indice_fin": 14616
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "hpt.arc.I.AgRP",
+     "lateralidad": "línea media",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "grelina_hambre",
+     "via": "eminencia media"
+    },
+    {
+     "destino": "hpt.arc.D.AgRP",
+     "lateralidad": "línea media",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "grelina_hambre",
+     "via": "eminencia media"
+    },
+    {
+     "destino": "hpt.lh.I.ORX",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "grelina_hambre",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.lh.D.ORX",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "grelina_hambre",
+     "via": "—"
+    },
+    {
+     "destino": "sal.endo.I.GHRH",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "grelina_hambre",
+     "via": "—"
+    },
+    {
+     "destino": "sal.endo.D.GHRH",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "grelina_hambre",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.arc.I.POMC",
+     "lateralidad": "línea media",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "leptina_saciedad",
+     "via": "eminencia media"
+    },
+    {
+     "destino": "hpt.arc.D.POMC",
+     "lateralidad": "línea media",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "leptina_saciedad",
+     "via": "eminencia media"
+    },
+    {
+     "destino": "hpt.arc.I.POMC",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "glucosa",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.arc.D.POMC",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "glucosa",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.vmh.I.glu",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "glucosa",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.vmh.D.glu",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "glucosa",
+     "via": "—"
+    },
+    {
+     "destino": "sal.endo.I.somatostatina",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "glucosa",
+     "via": "—"
+    },
+    {
+     "destino": "sal.endo.D.somatostatina",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "glucosa",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.mnpo.I.glu",
+     "lateralidad": "línea media",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "osmolaridad, angiotensina_volemia",
+     "via": "lámina terminal"
+    },
+    {
+     "destino": "hpt.mnpo.D.glu",
+     "lateralidad": "línea media",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "osmolaridad, angiotensina_volemia",
+     "via": "lámina terminal"
+    },
+    {
+     "destino": "sal.endo.I.vasopresina",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "osmolaridad",
+     "via": "—"
+    },
+    {
+     "destino": "sal.endo.D.vasopresina",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "osmolaridad",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.mpo.I.GABA",
+     "lateralidad": "línea media",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "temperatura_central",
+     "via": "—"
+    },
+    {
+     "destino": "hpt.mpo.D.GABA",
+     "lateralidad": "línea media",
+     "k": 6.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "temperatura_central",
+     "via": "—"
+    },
+    {
+     "destino": "bul.nts.I.visceral",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "toxinas_sangre",
+     "via": "área postrema"
+    },
+    {
+     "destino": "bul.nts.D.visceral",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "toxinas_sangre",
+     "via": "área postrema"
+    },
+    {
+     "destino": "bul.prebotzinger.I.ritmo",
+     "lateralidad": "línea media",
+     "k": 8.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "CO2_pH",
+     "via": "quimiorreceptores centrales"
+    },
+    {
+     "destino": "bul.prebotzinger.D.ritmo",
+     "lateralidad": "línea media",
+     "k": 8.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "CO2_pH",
+     "via": "quimiorreceptores centrales"
+    },
+    {
+     "destino": "bul.rvlm.I.glu",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "CO2_pH",
+     "via": "—"
+    },
+    {
+     "destino": "bul.rvlm.D.glu",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "CO2_pH",
+     "via": "—"
+    },
+    {
+     "destino": "pon.lc.I.NA",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "CO2_pH",
+     "via": "—"
+    },
+    {
+     "destino": "pon.lc.D.NA",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "CO2_pH",
+     "via": "—"
+    }
+   ]
+  }
+ ],
+ "salidas": [
+  {
+   "nombre": "sal.ocular.I.III",
+   "sistema": "Movimientos oculares",
+   "lado": "I",
+   "descripcion": "núcleo oculomotor: músculos extraoculares y elevador del párpado",
+   "via": "cn3",
+   "region": "midbrain",
+   "tipo": "MOTO",
+   "n": 120,
+   "indice_ini": 1623528,
+   "indice_fin": 1623648,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "recto_superior",
+     "indice_ini": 1623528,
+     "indice_fin": 1623552
+    },
+    {
+     "nombre": "recto_inferior",
+     "indice_ini": 1623552,
+     "indice_fin": 1623576
+    },
+    {
+     "nombre": "recto_medial",
+     "indice_ini": 1623576,
+     "indice_fin": 1623600
+    },
+    {
+     "nombre": "oblicuo_inferior",
+     "indice_ini": 1623600,
+     "indice_fin": 1623624
+    },
+    {
+     "nombre": "elevador_parpado",
+     "indice_ini": 1623624,
+     "indice_fin": 1623648
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "pon.frp.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_medial",
+     "via": "fascículo longitudinal medial"
+    },
+    {
+     "origen": "mes.frm.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 5.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_superior, recto_inferior",
+     "via": "mirada vertical"
+    },
+    {
+     "origen": "mes.frm.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "oblicuo_inferior, elevador_parpado",
+     "via": "mirada vertical y párpado"
+    },
+    {
+     "origen": "pon.vestibular.I.glu",
+     "tramo_origen": "tramo 0–20 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_medial",
+     "via": "reflejo vestíbulo-ocular"
+    },
+    {
+     "origen": "pon.vestibular.D.glu",
+     "tramo_origen": "tramo 20–60 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_superior, recto_inferior",
+     "via": "reflejo vestíbulo-ocular"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.ocular.D.III",
+   "sistema": "Movimientos oculares",
+   "lado": "D",
+   "descripcion": "núcleo oculomotor: músculos extraoculares y elevador del párpado",
+   "via": "cn3",
+   "region": "midbrain",
+   "tipo": "MOTO",
+   "n": 120,
+   "indice_ini": 1623648,
+   "indice_fin": 1623768,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "recto_superior",
+     "indice_ini": 1623648,
+     "indice_fin": 1623672
+    },
+    {
+     "nombre": "recto_inferior",
+     "indice_ini": 1623672,
+     "indice_fin": 1623696
+    },
+    {
+     "nombre": "recto_medial",
+     "indice_ini": 1623696,
+     "indice_fin": 1623720
+    },
+    {
+     "nombre": "oblicuo_inferior",
+     "indice_ini": 1623720,
+     "indice_fin": 1623744
+    },
+    {
+     "nombre": "elevador_parpado",
+     "indice_ini": 1623744,
+     "indice_fin": 1623768
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "pon.frp.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_medial",
+     "via": "fascículo longitudinal medial"
+    },
+    {
+     "origen": "mes.frm.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 5.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_superior, recto_inferior",
+     "via": "mirada vertical"
+    },
+    {
+     "origen": "mes.frm.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "oblicuo_inferior, elevador_parpado",
+     "via": "mirada vertical y párpado"
+    },
+    {
+     "origen": "pon.vestibular.D.glu",
+     "tramo_origen": "tramo 0–20 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_medial",
+     "via": "reflejo vestíbulo-ocular"
+    },
+    {
+     "origen": "pon.vestibular.I.glu",
+     "tramo_origen": "tramo 20–60 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "recto_superior, recto_inferior",
+     "via": "reflejo vestíbulo-ocular"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.ocular.I.IV",
+   "sistema": "Movimientos oculares",
+   "lado": "I",
+   "descripcion": "núcleo troclear: oblicuo superior (el nervio decusa: mueve el ojo contrario)",
+   "via": "cn4",
+   "region": "midbrain",
+   "tipo": "MOTO",
+   "n": 24,
+   "indice_ini": 1623768,
+   "indice_fin": 1623792,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "mes.frm.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 5.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "mirada vertical"
+    },
+    {
+     "origen": "pon.vestibular.D.glu",
+     "tramo_origen": "tramo 20–60 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo vestíbulo-ocular"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.ocular.D.IV",
+   "sistema": "Movimientos oculares",
+   "lado": "D",
+   "descripcion": "núcleo troclear: oblicuo superior (el nervio decusa: mueve el ojo contrario)",
+   "via": "cn4",
+   "region": "midbrain",
+   "tipo": "MOTO",
+   "n": 24,
+   "indice_ini": 1623792,
+   "indice_fin": 1623816,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "mes.frm.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 5.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "mirada vertical"
+    },
+    {
+     "origen": "pon.vestibular.I.glu",
+     "tramo_origen": "tramo 20–60 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo vestíbulo-ocular"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.ocular.I.VI",
+   "sistema": "Movimientos oculares",
+   "lado": "I",
+   "descripcion": "núcleo abducens: recto lateral (abducción del ojo de ese lado)",
+   "via": "cn6",
+   "region": "pons",
+   "tipo": "MOTO",
+   "n": 32,
+   "indice_ini": 1623816,
+   "indice_fin": 1623848,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "pon.frp.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "mirada horizontal"
+    },
+    {
+     "origen": "pon.vestibular.D.glu",
+     "tramo_origen": "tramo 0–20 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo vestíbulo-ocular"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.ocular.D.VI",
+   "sistema": "Movimientos oculares",
+   "lado": "D",
+   "descripcion": "núcleo abducens: recto lateral (abducción del ojo de ese lado)",
+   "via": "cn6",
+   "region": "pons",
+   "tipo": "MOTO",
+   "n": 32,
+   "indice_ini": 1623848,
+   "indice_fin": 1623880,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "pon.frp.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "mirada horizontal"
+    },
+    {
+     "origen": "pon.vestibular.I.glu",
+     "tramo_origen": "tramo 0–20 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo vestíbulo-ocular"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.masticacion.I.V",
+   "sistema": "Masticación",
+   "lado": "I",
+   "descripcion": "núcleo motor del trigémino: músculos de la masticación",
+   "via": "cn5",
+   "region": "pons",
+   "tipo": "MOTO",
+   "n": 80,
+   "indice_ini": 1623880,
+   "indice_fin": 1623960,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "cierre_mandibula",
+     "indice_ini": 1623880,
+     "indice_fin": 1623920
+    },
+    {
+     "nombre": "apertura_mandibula",
+     "indice_ini": 1623920,
+     "indice_fin": 1623960
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "ent.propio.I.mandibula",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cierre_mandibula",
+     "via": "reflejo mandibular (monosináptico)"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 82–88 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (bilateral)"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 82–88 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (bilateral)"
+    },
+    {
+     "origen": "bul.frb.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "patrones orofaciales"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.masticacion.D.V",
+   "sistema": "Masticación",
+   "lado": "D",
+   "descripcion": "núcleo motor del trigémino: músculos de la masticación",
+   "via": "cn5",
+   "region": "pons",
+   "tipo": "MOTO",
+   "n": 80,
+   "indice_ini": 1623960,
+   "indice_fin": 1624040,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "cierre_mandibula",
+     "indice_ini": 1623960,
+     "indice_fin": 1624000
+    },
+    {
+     "nombre": "apertura_mandibula",
+     "indice_ini": 1624000,
+     "indice_fin": 1624040
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "ent.propio.D.mandibula",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cierre_mandibula",
+     "via": "reflejo mandibular (monosináptico)"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 82–88 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (bilateral)"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 82–88 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (bilateral)"
+    },
+    {
+     "origen": "bul.frb.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "patrones orofaciales"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.facial.I.VII",
+   "sistema": "Mímica facial",
+   "lado": "I",
+   "descripcion": "núcleo motor del facial: mímica (la mitad superior recibe corteza bilateral)",
+   "via": "cn7",
+   "region": "pons",
+   "tipo": "MOTO",
+   "n": 120,
+   "indice_ini": 1624040,
+   "indice_fin": 1624160,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "cara_superior",
+     "indice_ini": 1624040,
+     "indice_fin": 1624100
+    },
+    {
+     "nombre": "cara_inferior",
+     "indice_ini": 1624100,
+     "indice_fin": 1624160
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "bul.trigemino.I.espinal",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cara_superior",
+     "via": "reflejo corneal"
+    },
+    {
+     "origen": "bul.trigemino.D.espinal",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cara_superior",
+     "via": "reflejo corneal (consensual)"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 70–82 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "cara_inferior",
+     "via": "corticobulbar (cara inferior: solo contralateral)"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 70–82 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "cara_superior",
+     "via": "corticobulbar (cara superior: bilateral)"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 70–82 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "cara_superior",
+     "via": "corticobulbar (cara superior: bilateral)"
+    },
+    {
+     "origen": "bul.frb.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "patrones orofaciales"
+    },
+    {
+     "origen": "pon.frp.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cara_superior",
+     "via": "parpadeo / sobresalto"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.facial.D.VII",
+   "sistema": "Mímica facial",
+   "lado": "D",
+   "descripcion": "núcleo motor del facial: mímica (la mitad superior recibe corteza bilateral)",
+   "via": "cn7",
+   "region": "pons",
+   "tipo": "MOTO",
+   "n": 120,
+   "indice_ini": 1624160,
+   "indice_fin": 1624280,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "cara_superior",
+     "indice_ini": 1624160,
+     "indice_fin": 1624220
+    },
+    {
+     "nombre": "cara_inferior",
+     "indice_ini": 1624220,
+     "indice_fin": 1624280
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "bul.trigemino.D.espinal",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cara_superior",
+     "via": "reflejo corneal"
+    },
+    {
+     "origen": "bul.trigemino.I.espinal",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cara_superior",
+     "via": "reflejo corneal (consensual)"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 70–82 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "cara_inferior",
+     "via": "corticobulbar (cara inferior: solo contralateral)"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 70–82 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "cara_superior",
+     "via": "corticobulbar (cara superior: bilateral)"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 70–82 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "cara_superior",
+     "via": "corticobulbar (cara superior: bilateral)"
+    },
+    {
+     "origen": "bul.frb.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "patrones orofaciales"
+    },
+    {
+     "origen": "pon.frp.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cara_superior",
+     "via": "parpadeo / sobresalto"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.faringe.I.ambiguo",
+   "sistema": "Deglución y fonación",
+   "lado": "I",
+   "descripcion": "núcleo ambiguo: faringe y laringe (deglución y fonación)",
+   "via": "cn9/cn10",
+   "region": "medulla",
+   "tipo": "MOTO",
+   "n": 80,
+   "indice_ini": 1624280,
+   "indice_fin": 1624360,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "faringe",
+     "indice_ini": 1624280,
+     "indice_fin": 1624320
+    },
+    {
+     "nombre": "laringe",
+     "indice_ini": 1624320,
+     "indice_fin": 1624360
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "bul.prebotzinger.I.ritmo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "laringe",
+     "via": "—"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 94–100 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (bilateral)"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 94–100 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (bilateral)"
+    },
+    {
+     "origen": "bul.frb.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "deglución"
+    },
+    {
+     "origen": "mes.pag.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "laringe",
+     "via": "vocalización"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.faringe.D.ambiguo",
+   "sistema": "Deglución y fonación",
+   "lado": "D",
+   "descripcion": "núcleo ambiguo: faringe y laringe (deglución y fonación)",
+   "via": "cn9/cn10",
+   "region": "medulla",
+   "tipo": "MOTO",
+   "n": 80,
+   "indice_ini": 1624360,
+   "indice_fin": 1624440,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "faringe",
+     "indice_ini": 1624360,
+     "indice_fin": 1624400
+    },
+    {
+     "nombre": "laringe",
+     "indice_ini": 1624400,
+     "indice_fin": 1624440
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "bul.prebotzinger.D.ritmo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "laringe",
+     "via": "—"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 94–100 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (bilateral)"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 94–100 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (bilateral)"
+    },
+    {
+     "origen": "bul.frb.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "deglución"
+    },
+    {
+     "origen": "mes.pag.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "laringe",
+     "via": "vocalización"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.cuello.I.XI",
+   "sistema": "Cuello y hombro",
+   "lado": "I",
+   "descripcion": "núcleo del accesorio: esternocleidomastoideo y trapecio",
+   "via": "cn11",
+   "region": "medula_espinal",
+   "tipo": "MOTO",
+   "n": 60,
+   "indice_ini": 1624440,
+   "indice_fin": 1624500,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "esternocleidomastoideo",
+     "indice_ini": 1624440,
+     "indice_fin": 1624470
+    },
+    {
+     "nombre": "trapecio",
+     "indice_ini": 1624470,
+     "indice_fin": 1624500
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "mes.cs.D.profundo",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "tectoespinal (cruzado)"
+    },
+    {
+     "origen": "pon.vestibular.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "vestibuloespinal medial"
+    },
+    {
+     "origen": "pon.vestibular.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "vestibuloespinal medial"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 35–42 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 5.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 35–42 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.cuello.D.XI",
+   "sistema": "Cuello y hombro",
+   "lado": "D",
+   "descripcion": "núcleo del accesorio: esternocleidomastoideo y trapecio",
+   "via": "cn11",
+   "region": "medula_espinal",
+   "tipo": "MOTO",
+   "n": 60,
+   "indice_ini": 1624500,
+   "indice_fin": 1624560,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "esternocleidomastoideo",
+     "indice_ini": 1624500,
+     "indice_fin": 1624530
+    },
+    {
+     "nombre": "trapecio",
+     "indice_ini": 1624530,
+     "indice_fin": 1624560
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "mes.cs.I.profundo",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "tectoespinal (cruzado)"
+    },
+    {
+     "origen": "pon.vestibular.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "vestibuloespinal medial"
+    },
+    {
+     "origen": "pon.vestibular.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "vestibuloespinal medial"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 35–42 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 5.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 35–42 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.lengua.I.XII",
+   "sistema": "Lengua",
+   "lado": "I",
+   "descripcion": "núcleo del hipogloso: musculatura de la lengua",
+   "via": "cn12",
+   "region": "medulla",
+   "tipo": "MOTO",
+   "n": 80,
+   "indice_ini": 1624560,
+   "indice_fin": 1624640,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "protrusion",
+     "indice_ini": 1624560,
+     "indice_fin": 1624600
+    },
+    {
+     "nombre": "retraccion",
+     "indice_ini": 1624600,
+     "indice_fin": 1624640
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "bul.prebotzinger.I.ritmo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "protrusion",
+     "via": "—"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 88–94 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (predominio contralateral)"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 88–94 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar"
+    },
+    {
+     "origen": "bul.frb.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "patrones orofaciales"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.lengua.D.XII",
+   "sistema": "Lengua",
+   "lado": "D",
+   "descripcion": "núcleo del hipogloso: musculatura de la lengua",
+   "via": "cn12",
+   "region": "medulla",
+   "tipo": "MOTO",
+   "n": 80,
+   "indice_ini": 1624640,
+   "indice_fin": 1624720,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "protrusion",
+     "indice_ini": 1624640,
+     "indice_fin": 1624680
+    },
+    {
+     "nombre": "retraccion",
+     "indice_ini": 1624680,
+     "indice_fin": 1624720
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "bul.prebotzinger.D.ritmo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "protrusion",
+     "via": "—"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 88–94 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar (predominio contralateral)"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 88–94 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "corticobulbar"
+    },
+    {
+     "origen": "bul.frb.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "patrones orofaciales"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.medular.I.motoneuronas",
+   "sistema": "Musculatura del cuerpo",
+   "lado": "I",
+   "descripcion": "motoneuronas alfa del asta anterior, un par flexor/extensor por segmento corporal, en orden somatotópico",
+   "via": "cst",
+   "region": "medula_espinal",
+   "tipo": "MOTO",
+   "n": 800,
+   "indice_ini": 1624720,
+   "indice_fin": 1625520,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "dedos_pie_flexor",
+     "indice_ini": 1624720,
+     "indice_fin": 1624760
+    },
+    {
+     "nombre": "dedos_pie_extensor",
+     "indice_ini": 1624760,
+     "indice_fin": 1624800
+    },
+    {
+     "nombre": "tobillo_flexor",
+     "indice_ini": 1624800,
+     "indice_fin": 1624840
+    },
+    {
+     "nombre": "tobillo_extensor",
+     "indice_ini": 1624840,
+     "indice_fin": 1624880
+    },
+    {
+     "nombre": "rodilla_flexor",
+     "indice_ini": 1624880,
+     "indice_fin": 1624920
+    },
+    {
+     "nombre": "rodilla_extensor",
+     "indice_ini": 1624920,
+     "indice_fin": 1624960
+    },
+    {
+     "nombre": "cadera_flexor",
+     "indice_ini": 1624960,
+     "indice_fin": 1625000
+    },
+    {
+     "nombre": "cadera_extensor",
+     "indice_ini": 1625000,
+     "indice_fin": 1625040
+    },
+    {
+     "nombre": "tronco_flexor",
+     "indice_ini": 1625040,
+     "indice_fin": 1625080
+    },
+    {
+     "nombre": "tronco_extensor",
+     "indice_ini": 1625080,
+     "indice_fin": 1625120
+    },
+    {
+     "nombre": "cuello_flexor",
+     "indice_ini": 1625120,
+     "indice_fin": 1625160
+    },
+    {
+     "nombre": "cuello_extensor",
+     "indice_ini": 1625160,
+     "indice_fin": 1625200
+    },
+    {
+     "nombre": "hombro_flexor",
+     "indice_ini": 1625200,
+     "indice_fin": 1625240
+    },
+    {
+     "nombre": "hombro_extensor",
+     "indice_ini": 1625240,
+     "indice_fin": 1625280
+    },
+    {
+     "nombre": "codo_flexor",
+     "indice_ini": 1625280,
+     "indice_fin": 1625320
+    },
+    {
+     "nombre": "codo_extensor",
+     "indice_ini": 1625320,
+     "indice_fin": 1625360
+    },
+    {
+     "nombre": "muneca_flexor",
+     "indice_ini": 1625360,
+     "indice_fin": 1625400
+    },
+    {
+     "nombre": "muneca_extensor",
+     "indice_ini": 1625400,
+     "indice_fin": 1625440
+    },
+    {
+     "nombre": "dedos_mano_flexor",
+     "indice_ini": 1625440,
+     "indice_fin": 1625480
+    },
+    {
+     "nombre": "dedos_mano_extensor",
+     "indice_ini": 1625480,
+     "indice_fin": 1625520
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "mes.cs.D.profundo",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_flexor, cuello_extensor",
+     "via": "tectoespinal (cruzado)"
+    },
+    {
+     "origen": "ent.propio.I.cuerpo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo miotático (arco medular)"
+    },
+    {
+     "origen": "pon.vestibular.I.glu",
+     "tramo_origen": "tramo 60–100 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_extensor, tobillo_extensor, rodilla_extensor, cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor, codo_extensor, muneca_extensor, dedos_mano_extensor",
+     "via": "vestibuloespinal lateral"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 12.32,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 1.68,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "ctx.premotor.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.52,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.premotor.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 0.48,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "ctx.sma.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.52,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.sma.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 0.48,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "ctx.s1.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 1.76,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.s1.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 0.24,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "ctx.spl.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 0.88,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.spl.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 0.12,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "mes.rojo.D.magno",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_flexor, muneca_flexor, dedos_mano_flexor",
+     "via": "rubroespinal (cruzado)"
+    },
+    {
+     "origen": "pon.frp.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor",
+     "via": "reticuloespinal pontino"
+    },
+    {
+     "origen": "pon.frp.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor",
+     "via": "reticuloespinal pontino"
+    },
+    {
+     "origen": "bul.frb.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor",
+     "via": "reticuloespinal bulbar"
+    },
+    {
+     "origen": "bul.frb.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor",
+     "via": "reticuloespinal bulbar"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.medular.D.motoneuronas",
+   "sistema": "Musculatura del cuerpo",
+   "lado": "D",
+   "descripcion": "motoneuronas alfa del asta anterior, un par flexor/extensor por segmento corporal, en orden somatotópico",
+   "via": "cst",
+   "region": "medula_espinal",
+   "tipo": "MOTO",
+   "n": 800,
+   "indice_ini": 1625520,
+   "indice_fin": 1626320,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "dedos_pie_flexor",
+     "indice_ini": 1625520,
+     "indice_fin": 1625560
+    },
+    {
+     "nombre": "dedos_pie_extensor",
+     "indice_ini": 1625560,
+     "indice_fin": 1625600
+    },
+    {
+     "nombre": "tobillo_flexor",
+     "indice_ini": 1625600,
+     "indice_fin": 1625640
+    },
+    {
+     "nombre": "tobillo_extensor",
+     "indice_ini": 1625640,
+     "indice_fin": 1625680
+    },
+    {
+     "nombre": "rodilla_flexor",
+     "indice_ini": 1625680,
+     "indice_fin": 1625720
+    },
+    {
+     "nombre": "rodilla_extensor",
+     "indice_ini": 1625720,
+     "indice_fin": 1625760
+    },
+    {
+     "nombre": "cadera_flexor",
+     "indice_ini": 1625760,
+     "indice_fin": 1625800
+    },
+    {
+     "nombre": "cadera_extensor",
+     "indice_ini": 1625800,
+     "indice_fin": 1625840
+    },
+    {
+     "nombre": "tronco_flexor",
+     "indice_ini": 1625840,
+     "indice_fin": 1625880
+    },
+    {
+     "nombre": "tronco_extensor",
+     "indice_ini": 1625880,
+     "indice_fin": 1625920
+    },
+    {
+     "nombre": "cuello_flexor",
+     "indice_ini": 1625920,
+     "indice_fin": 1625960
+    },
+    {
+     "nombre": "cuello_extensor",
+     "indice_ini": 1625960,
+     "indice_fin": 1626000
+    },
+    {
+     "nombre": "hombro_flexor",
+     "indice_ini": 1626000,
+     "indice_fin": 1626040
+    },
+    {
+     "nombre": "hombro_extensor",
+     "indice_ini": 1626040,
+     "indice_fin": 1626080
+    },
+    {
+     "nombre": "codo_flexor",
+     "indice_ini": 1626080,
+     "indice_fin": 1626120
+    },
+    {
+     "nombre": "codo_extensor",
+     "indice_ini": 1626120,
+     "indice_fin": 1626160
+    },
+    {
+     "nombre": "muneca_flexor",
+     "indice_ini": 1626160,
+     "indice_fin": 1626200
+    },
+    {
+     "nombre": "muneca_extensor",
+     "indice_ini": 1626200,
+     "indice_fin": 1626240
+    },
+    {
+     "nombre": "dedos_mano_flexor",
+     "indice_ini": 1626240,
+     "indice_fin": 1626280
+    },
+    {
+     "nombre": "dedos_mano_extensor",
+     "indice_ini": 1626280,
+     "indice_fin": 1626320
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "mes.cs.I.profundo",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_flexor, cuello_extensor",
+     "via": "tectoespinal (cruzado)"
+    },
+    {
+     "origen": "ent.propio.D.cuerpo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo miotático (arco medular)"
+    },
+    {
+     "origen": "pon.vestibular.D.glu",
+     "tramo_origen": "tramo 60–100 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_extensor, tobillo_extensor, rodilla_extensor, cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor, codo_extensor, muneca_extensor, dedos_mano_extensor",
+     "via": "vestibuloespinal lateral"
+    },
+    {
+     "origen": "ctx.m1.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 12.32,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.m1.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 1.68,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "ctx.premotor.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.52,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.premotor.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 0.48,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "ctx.sma.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 3.52,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.sma.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 0.48,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "ctx.s1.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 1.76,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.s1.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 0.24,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "ctx.spl.I.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "lado contrario",
+     "k": 0.88,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (cruzado en la decusación piramidal)"
+    },
+    {
+     "origen": "ctx.spl.D.L5_ET",
+     "tramo_origen": "tramo 0–70 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 0.12,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "stdp",
+     "grupos_destino": "todos",
+     "via": "cst (directo, no cruzado)"
+    },
+    {
+     "origen": "mes.rojo.I.magno",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_flexor, muneca_flexor, dedos_mano_flexor",
+     "via": "rubroespinal (cruzado)"
+    },
+    {
+     "origen": "pon.frp.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor",
+     "via": "reticuloespinal pontino"
+    },
+    {
+     "origen": "pon.frp.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor",
+     "via": "reticuloespinal pontino"
+    },
+    {
+     "origen": "bul.frb.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor",
+     "via": "reticuloespinal bulbar"
+    },
+    {
+     "origen": "bul.frb.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor",
+     "via": "reticuloespinal bulbar"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.respiracion.I.frenico",
+   "sistema": "Respiración",
+   "lado": "I",
+   "descripcion": "motoneuronas frénicas (diafragma)",
+   "via": "nervio frénico",
+   "region": "medula_espinal",
+   "tipo": "MOTO",
+   "n": 40,
+   "indice_ini": 1626320,
+   "indice_fin": 1626360,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "bul.prebotzinger.I.ritmo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "bulboespinal respiratoria"
+    },
+    {
+     "origen": "bul.prebotzinger.D.ritmo",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "bulboespinal respiratoria"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.respiracion.D.frenico",
+   "sistema": "Respiración",
+   "lado": "D",
+   "descripcion": "motoneuronas frénicas (diafragma)",
+   "via": "nervio frénico",
+   "region": "medula_espinal",
+   "tipo": "MOTO",
+   "n": 40,
+   "indice_ini": 1626360,
+   "indice_fin": 1626400,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "bul.prebotzinger.D.ritmo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "bulboespinal respiratoria"
+    },
+    {
+     "origen": "bul.prebotzinger.I.ritmo",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "bulboespinal respiratoria"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.I.edinger_westphal",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "I",
+   "descripcion": "núcleo de Edinger-Westphal (parasimpático): pupila y cristalino",
+   "via": "cn3",
+   "region": "midbrain",
+   "tipo": "PREGANG",
+   "n": 32,
+   "indice_ini": 1626400,
+   "indice_fin": 1626432,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "constriccion_pupilar",
+     "indice_ini": 1626400,
+     "indice_fin": 1626416
+    },
+    {
+     "nombre": "acomodacion",
+     "indice_ini": 1626416,
+     "indice_fin": 1626432
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "mes.pretecto.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo fotomotor (directo y consensual)"
+    },
+    {
+     "origen": "mes.pretecto.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo fotomotor (directo y consensual)"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.D.edinger_westphal",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "D",
+   "descripcion": "núcleo de Edinger-Westphal (parasimpático): pupila y cristalino",
+   "via": "cn3",
+   "region": "midbrain",
+   "tipo": "PREGANG",
+   "n": 32,
+   "indice_ini": 1626432,
+   "indice_fin": 1626464,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "constriccion_pupilar",
+     "indice_ini": 1626432,
+     "indice_fin": 1626448
+    },
+    {
+     "nombre": "acomodacion",
+     "indice_ini": 1626448,
+     "indice_fin": 1626464
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "mes.pretecto.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo fotomotor (directo y consensual)"
+    },
+    {
+     "origen": "mes.pretecto.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo fotomotor (directo y consensual)"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.I.salivatorio",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "I",
+   "descripcion": "núcleos salivatorios superior e inferior (parasimpático)",
+   "via": "cn7/cn9",
+   "region": "pons",
+   "tipo": "PREGANG",
+   "n": 48,
+   "indice_ini": 1626464,
+   "indice_fin": 1626512,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "lagrimal",
+     "indice_ini": 1626464,
+     "indice_fin": 1626480
+    },
+    {
+     "nombre": "salival_submandibular",
+     "indice_ini": 1626480,
+     "indice_fin": 1626496
+    },
+    {
+     "nombre": "salival_parotida",
+     "indice_ini": 1626496,
+     "indice_fin": 1626512
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "hpt.lh.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "bul.trigemino.I.espinal",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "lagrimal",
+     "via": "lagrimeo reflejo"
+    },
+    {
+     "origen": "bul.nts.I.gustativo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "salival_submandibular, salival_parotida",
+     "via": "reflejo salival"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.D.salivatorio",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "D",
+   "descripcion": "núcleos salivatorios superior e inferior (parasimpático)",
+   "via": "cn7/cn9",
+   "region": "pons",
+   "tipo": "PREGANG",
+   "n": 48,
+   "indice_ini": 1626512,
+   "indice_fin": 1626560,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "lagrimal",
+     "indice_ini": 1626512,
+     "indice_fin": 1626528
+    },
+    {
+     "nombre": "salival_submandibular",
+     "indice_ini": 1626528,
+     "indice_fin": 1626544
+    },
+    {
+     "nombre": "salival_parotida",
+     "indice_ini": 1626544,
+     "indice_fin": 1626560
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "hpt.lh.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "bul.trigemino.D.espinal",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "lagrimal",
+     "via": "lagrimeo reflejo"
+    },
+    {
+     "origen": "bul.nts.D.gustativo",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "salival_submandibular, salival_parotida",
+     "via": "reflejo salival"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.I.vago_dorsal",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "I",
+   "descripcion": "núcleo motor dorsal del vago (parasimpático visceral)",
+   "via": "cn10",
+   "region": "medulla",
+   "tipo": "PREGANG",
+   "n": 80,
+   "indice_ini": 1626560,
+   "indice_fin": 1626640,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "motilidad_gastrica",
+     "indice_ini": 1626560,
+     "indice_fin": 1626600
+    },
+    {
+     "nombre": "secrecion_digestiva",
+     "indice_ini": 1626600,
+     "indice_fin": 1626640
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "amg.cem.I.GABA",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "inh",
+     "peso_max": 0.08,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.lh.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "fase cefálica"
+    },
+    {
+     "origen": "hpt.pvn.I.preauto",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "bul.nts.I.visceral",
+     "tramo_origen": "tramo 50–75 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo vago-vagal"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.D.vago_dorsal",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "D",
+   "descripcion": "núcleo motor dorsal del vago (parasimpático visceral)",
+   "via": "cn10",
+   "region": "medulla",
+   "tipo": "PREGANG",
+   "n": 80,
+   "indice_ini": 1626640,
+   "indice_fin": 1626720,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "motilidad_gastrica",
+     "indice_ini": 1626640,
+     "indice_fin": 1626680
+    },
+    {
+     "nombre": "secrecion_digestiva",
+     "indice_ini": 1626680,
+     "indice_fin": 1626720
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "amg.cem.D.GABA",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "inh",
+     "peso_max": 0.08,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.lh.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "fase cefálica"
+    },
+    {
+     "origen": "hpt.pvn.D.preauto",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "bul.nts.D.visceral",
+     "tramo_origen": "tramo 50–75 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "reflejo vago-vagal"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.I.vago_cardiaco",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "I",
+   "descripcion": "neuronas cardioinhibidoras del núcleo ambiguo (bradicardia)",
+   "via": "cn10",
+   "region": "medulla",
+   "tipo": "PREGANG",
+   "n": 32,
+   "indice_ini": 1626720,
+   "indice_fin": 1626752,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "bul.nts.I.visceral",
+     "tramo_origen": "tramo 0–25 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "barorreflejo"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.D.vago_cardiaco",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "D",
+   "descripcion": "neuronas cardioinhibidoras del núcleo ambiguo (bradicardia)",
+   "via": "cn10",
+   "region": "medulla",
+   "tipo": "PREGANG",
+   "n": 32,
+   "indice_ini": 1626752,
+   "indice_fin": 1626784,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "bul.nts.D.visceral",
+     "tramo_origen": "tramo 0–25 % del eje",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "barorreflejo"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.I.simpatico",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "I",
+   "descripcion": "neuronas preganglionares simpáticas de la médula toracolumbar",
+   "via": "columna intermediolateral",
+   "region": "medula_espinal",
+   "tipo": "PREGANG",
+   "n": 144,
+   "indice_ini": 1626784,
+   "indice_fin": 1626928,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "dilatacion_pupilar",
+     "indice_ini": 1626784,
+     "indice_fin": 1626808
+    },
+    {
+     "nombre": "cardioacelerador",
+     "indice_ini": 1626808,
+     "indice_fin": 1626832
+    },
+    {
+     "nombre": "vasoconstriccion",
+     "indice_ini": 1626832,
+     "indice_fin": 1626856
+    },
+    {
+     "nombre": "sudoracion",
+     "indice_ini": 1626856,
+     "indice_fin": 1626880
+    },
+    {
+     "nombre": "medula_adrenal",
+     "indice_ini": 1626880,
+     "indice_fin": 1626904
+    },
+    {
+     "nombre": "termogenesis",
+     "indice_ini": 1626904,
+     "indice_fin": 1626928
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "hpt.pvn.I.preauto",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "hipotálamo-espinal"
+    },
+    {
+     "origen": "bul.rvlm.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "bulboespinal"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.D.simpatico",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "D",
+   "descripcion": "neuronas preganglionares simpáticas de la médula toracolumbar",
+   "via": "columna intermediolateral",
+   "region": "medula_espinal",
+   "tipo": "PREGANG",
+   "n": 144,
+   "indice_ini": 1626928,
+   "indice_fin": 1627072,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [
+    {
+     "nombre": "dilatacion_pupilar",
+     "indice_ini": 1626928,
+     "indice_fin": 1626952
+    },
+    {
+     "nombre": "cardioacelerador",
+     "indice_ini": 1626952,
+     "indice_fin": 1626976
+    },
+    {
+     "nombre": "vasoconstriccion",
+     "indice_ini": 1626976,
+     "indice_fin": 1627000
+    },
+    {
+     "nombre": "sudoracion",
+     "indice_ini": 1627000,
+     "indice_fin": 1627024
+    },
+    {
+     "nombre": "medula_adrenal",
+     "indice_ini": 1627024,
+     "indice_fin": 1627048
+    },
+    {
+     "nombre": "termogenesis",
+     "indice_ini": 1627048,
+     "indice_fin": 1627072
+    }
+   ],
+   "aferencias": [
+    {
+     "origen": "hpt.pvn.D.preauto",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "hipotálamo-espinal"
+    },
+    {
+     "origen": "bul.rvlm.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 10.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "bulboespinal"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.I.sacro",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "I",
+   "descripcion": "neuronas preganglionares sacras (micción y defecación)",
+   "via": "parasimpático sacro",
+   "region": "medula_espinal",
+   "tipo": "PREGANG",
+   "n": 24,
+   "indice_ini": 1627072,
+   "indice_fin": 1627096,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "pon.frp.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "centro pontino de la micción"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.auto.D.sacro",
+   "sistema": "Sistema nervioso autónomo",
+   "lado": "D",
+   "descripcion": "neuronas preganglionares sacras (micción y defecación)",
+   "via": "parasimpático sacro",
+   "region": "medula_espinal",
+   "tipo": "PREGANG",
+   "n": 24,
+   "indice_ini": 1627096,
+   "indice_fin": 1627120,
+   "tasa_reposo_hz": 3.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "pon.frp.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "centro pontino de la micción"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.I.CRH",
+   "sistema": "Salida neuroendocrina",
+   "lado": "I",
+   "descripcion": "neuronas parvocelulares de CRH del núcleo paraventricular: eje hipotálamo-hipófiso-adrenal (cortisol)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "CRH",
+   "n": 40,
+   "indice_ini": 1627120,
+   "indice_fin": 1627160,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "prb.bnst.I.GABA",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.12,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "estría terminal"
+    },
+    {
+     "origen": "hpt.arc.I.POMC",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "bul.nts.I.visceral",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "haz noradrenérgico ascendente"
+    },
+    {
+     "origen": "pon.pb.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.dmh.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.mnpo.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.D.CRH",
+   "sistema": "Salida neuroendocrina",
+   "lado": "D",
+   "descripcion": "neuronas parvocelulares de CRH del núcleo paraventricular: eje hipotálamo-hipófiso-adrenal (cortisol)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "CRH",
+   "n": 40,
+   "indice_ini": 1627160,
+   "indice_fin": 1627200,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "prb.bnst.D.GABA",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.12,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "estría terminal"
+    },
+    {
+     "origen": "hpt.arc.D.POMC",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "bul.nts.D.visceral",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "haz noradrenérgico ascendente"
+    },
+    {
+     "origen": "pon.pb.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.dmh.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.mnpo.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.I.TRH",
+   "sistema": "Salida neuroendocrina",
+   "lado": "I",
+   "descripcion": "neuronas de TRH (eje tiroideo)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627200,
+   "indice_fin": 1627224,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "hpt.arc.I.AgRP",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "inh",
+     "peso_max": 0.12,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.arc.I.POMC",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.D.TRH",
+   "sistema": "Salida neuroendocrina",
+   "lado": "D",
+   "descripcion": "neuronas de TRH (eje tiroideo)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627224,
+   "indice_fin": 1627248,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "hpt.arc.D.AgRP",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "inh",
+     "peso_max": 0.12,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.arc.D.POMC",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.I.GnRH",
+   "sistema": "Salida neuroendocrina",
+   "lado": "I",
+   "descripcion": "neuronas de GnRH del área preóptica (eje gonadal)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627248,
+   "indice_fin": 1627272,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "amg.come.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.arc.I.AgRP",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "inh",
+     "peso_max": 0.12,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.D.GnRH",
+   "sistema": "Salida neuroendocrina",
+   "lado": "D",
+   "descripcion": "neuronas de GnRH del área preóptica (eje gonadal)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627272,
+   "indice_fin": 1627296,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "amg.come.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.arc.D.AgRP",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "inh",
+     "peso_max": 0.12,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.I.GHRH",
+   "sistema": "Salida neuroendocrina",
+   "lado": "I",
+   "descripcion": "neuronas de GHRH del arcuato (hormona del crecimiento)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627296,
+   "indice_fin": 1627320,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "ent.humoral.M.sensores",
+     "tramo_origen": "grelina_hambre",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.D.GHRH",
+   "sistema": "Salida neuroendocrina",
+   "lado": "D",
+   "descripcion": "neuronas de GHRH del arcuato (hormona del crecimiento)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627320,
+   "indice_fin": 1627344,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "ent.humoral.M.sensores",
+     "tramo_origen": "grelina_hambre",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.I.somatostatina",
+   "sistema": "Salida neuroendocrina",
+   "lado": "I",
+   "descripcion": "neuronas de somatostatina periventriculares (frenan la GH)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627344,
+   "indice_fin": 1627368,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "ent.humoral.M.sensores",
+     "tramo_origen": "glucosa",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.D.somatostatina",
+   "sistema": "Salida neuroendocrina",
+   "lado": "D",
+   "descripcion": "neuronas de somatostatina periventriculares (frenan la GH)",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627368,
+   "indice_fin": 1627392,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "ent.humoral.M.sensores",
+     "tramo_origen": "glucosa",
+     "lateralidad": "línea media",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.I.TIDA",
+   "sistema": "Salida neuroendocrina",
+   "lado": "I",
+   "descripcion": "neuronas dopaminérgicas tuberoinfundibulares (A12): inhiben la prolactina",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627392,
+   "indice_fin": 1627416,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": []
+  },
+  {
+   "nombre": "sal.endo.D.TIDA",
+   "sistema": "Salida neuroendocrina",
+   "lado": "D",
+   "descripcion": "neuronas dopaminérgicas tuberoinfundibulares (A12): inhiben la prolactina",
+   "via": "eminencia media",
+   "region": "hypothalamus",
+   "tipo": "NEUROEND",
+   "n": 24,
+   "indice_ini": 1627416,
+   "indice_fin": 1627440,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": []
+  },
+  {
+   "nombre": "sal.endo.I.vasopresina",
+   "sistema": "Salida neuroendocrina",
+   "lado": "I",
+   "descripcion": "neuronas magnocelulares de vasopresina (supraóptico y paraventricular)",
+   "via": "neurohipófisis",
+   "region": "hypothalamus",
+   "tipo": "MAGNO",
+   "n": 48,
+   "indice_ini": 1627440,
+   "indice_fin": 1627488,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "ent.humoral.M.sensores",
+     "tramo_origen": "osmolaridad",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.mnpo.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.D.vasopresina",
+   "sistema": "Salida neuroendocrina",
+   "lado": "D",
+   "descripcion": "neuronas magnocelulares de vasopresina (supraóptico y paraventricular)",
+   "via": "neurohipófisis",
+   "region": "hypothalamus",
+   "tipo": "MAGNO",
+   "n": 48,
+   "indice_ini": 1627488,
+   "indice_fin": 1627536,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "ent.humoral.M.sensores",
+     "tramo_origen": "osmolaridad",
+     "lateralidad": "línea media",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "hpt.mnpo.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 8.0,
+     "canal": "exc",
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.I.oxitocina",
+   "sistema": "Salida neuroendocrina",
+   "lado": "I",
+   "descripcion": "neuronas magnocelulares de oxitocina (supraóptico y paraventricular)",
+   "via": "neurohipófisis",
+   "region": "hypothalamus",
+   "tipo": "MAGNO",
+   "n": 48,
+   "indice_ini": 1627536,
+   "indice_fin": 1627584,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "hpt.mnpo.I.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "bul.nts.I.visceral",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.D.oxitocina",
+   "sistema": "Salida neuroendocrina",
+   "lado": "D",
+   "descripcion": "neuronas magnocelulares de oxitocina (supraóptico y paraventricular)",
+   "via": "neurohipófisis",
+   "region": "hypothalamus",
+   "tipo": "MAGNO",
+   "n": 48,
+   "indice_ini": 1627584,
+   "indice_fin": 1627632,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "hpt.mnpo.D.glu",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    },
+    {
+     "origen": "bul.nts.D.visceral",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 3.0,
+     "canal": "exc",
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "—"
+    }
+   ]
+  },
+  {
+   "nombre": "sal.endo.M.pineal",
+   "sistema": "Salida neuroendocrina",
+   "lado": "M",
+   "descripcion": "salida pineal (melatonina); activa en oscuridad",
+   "via": "glándula pineal",
+   "region": "pineal",
+   "tipo": "NEUROEND",
+   "n": 48,
+   "indice_ini": 1627632,
+   "indice_fin": 1627680,
+   "tasa_reposo_hz": 2.0,
+   "grupos": [],
+   "aferencias": [
+    {
+     "origen": "hpt.scn.I.GABA",
+     "tramo_origen": "todos",
+     "lateralidad": "línea media",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "SCN-PVN-simpático-pineal (abreviada)"
+    },
+    {
+     "origen": "hpt.scn.D.GABA",
+     "tramo_origen": "todos",
+     "lateralidad": "línea media",
+     "k": 8.0,
+     "canal": "inh",
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "SCN-PVN-simpático-pineal (abreviada)"
+    }
+   ]
+  }
+ ]
+}

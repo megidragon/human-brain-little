@@ -1,0 +1,13 @@
+# Cerebros adultos guardados (2,4 GB a escala completa). No se versionan:
+# se regeneran con `python experimentos/desarrollo.py <escala>` o los crea
+# el primer experimento que los necesite.
+resultados/estado_adulto_*/
+
+# Registros de ejecución
+resultados/log_*.txt
+
+# Python y caché de numba
+__pycache__/
+*.pyc
+*.nbi
+*.nbc

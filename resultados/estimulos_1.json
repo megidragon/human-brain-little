@@ -1,0 +1,1364 @@
+{
+ "escala": 1.0,
+ "ensayos": 4,
+ "resumen": {
+  "si": 123,
+  "debil": 20,
+  "no": 10
+ },
+ "controles": {
+  "si": 20,
+  "no": 1
+ },
+ "pruebas": {
+  "Visión: hemicampo visual izquierdo": {
+   "geniculado lateral derecho": {
+    "base": 10.270833333333334,
+    "estimulo": 26.38791666666667,
+    "t": 37.919237231193584,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "geniculado lateral izquierdo (control)": {
+    "base": 10.006597222222222,
+    "estimulo": 9.96875,
+    "t": -0.06504583181243719,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "colículo superior derecho": {
+    "base": 4.953333333333333,
+    "estimulo": 15.623000000000001,
+    "t": 138.75444742966468,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "V1 derecha · capa 4": {
+    "base": 5.261823970508148,
+    "estimulo": 9.566670855850194,
+    "t": 17.450213821263535,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "V1 derecha · capas 2/3": {
+    "base": 3.598438767234388,
+    "estimulo": 4.988885202388852,
+    "t": 11.62513222759856,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "V1 derecha · interneuronas PV": {
+    "base": 11.658394068861522,
+    "estimulo": 16.62741894948479,
+    "t": 11.972294263951326,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "V2/V3 derecha · capa 4": {
+    "base": 5.200751684810783,
+    "estimulo": 6.126982892690513,
+    "t": 3.0178392967146714,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "V4 derecha · capa 4": {
+    "base": 4.985743908761016,
+    "estimulo": 4.954315707620529,
+    "t": -0.11820672423881819,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "V5/MT derecha · capa 4": {
+    "base": 4.850583090379009,
+    "estimulo": 5.814868804664723,
+    "t": 4.668850914008477,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "pulvinar derecho": {
+    "base": 10.439583333333333,
+    "estimulo": 13.859642857142859,
+    "t": 6.51132314195816,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "V1 izquierda · capa 4 (control)": {
+    "base": 4.936429139960621,
+    "estimulo": 4.853965062209375,
+    "t": -0.3377096330162931,
+    "predicho": "0",
+    "veredicto": "si"
+   }
+  },
+  "Luz en el ojo izquierdo (células con melanopsina)": {
+   "pretecto izquierdo": {
+    "base": 4.934027777777778,
+    "estimulo": 13.3625,
+    "t": 59.05517561666532,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "pretecto derecho": {
+    "base": 4.635416666666666,
+    "estimulo": 13.375,
+    "t": 42.51470837204523,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "Edinger-Westphal izquierdo (pupila)": {
+    "base": 2.9036458333333335,
+    "estimulo": 8.375,
+    "t": 26.98992544805805,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "Edinger-Westphal derecho (consensual)": {
+    "base": 2.8255208333333335,
+    "estimulo": 8.1875,
+    "t": 28.587114111675422,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "núcleo supraquiasmático": {
+    "base": 5.833333333333333,
+    "estimulo": 14.3375,
+    "t": 40.5598986374038,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "pineal (melatonina)": {
+    "base": 1.9444444444444446,
+    "estimulo": 0.2916666666666667,
+    "t": -17.60148332192996,
+    "predicho": "-",
+    "veredicto": "si"
+   }
+  },
+  "Audición: oído izquierdo": {
+   "núcleo coclear izquierdo": {
+    "base": 5.029166666666667,
+    "estimulo": 13.51375,
+    "t": 377.5027692851573,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "núcleo coclear derecho (control)": {
+    "base": 5.072916666666667,
+    "estimulo": 5.047499999999999,
+    "t": -0.6366035762302883,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "oliva superior izquierda": {
+    "base": 5.0875,
+    "estimulo": 8.399999999999999,
+    "t": 44.15848992556788,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "oliva superior derecha": {
+    "base": 5.0375000000000005,
+    "estimulo": 8.3,
+    "t": 60.03688017598207,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "colículo inferior derecho": {
+    "base": 5.025,
+    "estimulo": 9.236428571428572,
+    "t": 35.553978332686434,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "colículo inferior izquierdo": {
+    "base": 5.117857142857143,
+    "estimulo": 6.689285714285714,
+    "t": 13.14801906758096,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "geniculado medial derecho": {
+    "base": 10.049999999999999,
+    "estimulo": 13.330714285714286,
+    "t": 10.842047710910716,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "A1 derecha · capa 4": {
+    "base": 4.837455830388692,
+    "estimulo": 5.982332155477032,
+    "t": 8.663553529570937,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "A1 izquierda · capa 4": {
+    "base": 5.017667844522968,
+    "estimulo": 5.503180212014134,
+    "t": 2.09628753647764,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "giro temporal superior derecho · capa 4": {
+    "base": 4.411396232935891,
+    "estimulo": 4.887895282529808,
+    "t": 1.2976115762922196,
+    "predicho": "+",
+    "veredicto": "debil"
+   }
+  },
+  "Tacto: mano izquierda": {
+   "núcleo cuneiforme izquierdo": {
+    "base": 4.875,
+    "estimulo": 8.988000000000001,
+    "t": 195.59448962643478,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "núcleo grácil izquierdo (pierna; control)": {
+    "base": 4.975,
+    "estimulo": 5.02,
+    "t": 0.30795028869798613,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "VPL derecho · mitad del brazo y la mano": {
+    "base": 10.348148148148148,
+    "estimulo": 12.738888888888889,
+    "t": 7.75409640191431,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "VPL derecho · mitad de la pierna (control)": {
+    "base": 10.12962962962963,
+    "estimulo": 9.646666666666667,
+    "t": -1.3666325718489065,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "VPL izquierdo (control)": {
+    "base": 10.429166666666667,
+    "estimulo": 10.006666666666668,
+    "t": -1.806650072745537,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "S1 derecha · capa 4 · zona de la mano": {
+    "base": 5.025114155251141,
+    "estimulo": 6.392237442922374,
+    "t": 3.1124012637574596,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "S1 derecha · capas 2/3 · zona de la mano": {
+    "base": 3.0041399572649565,
+    "estimulo": 3.9707532051282053,
+    "t": 3.127936693549445,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "S1 derecha · capa 4 · zona de la pierna (control)": {
+    "base": 4.728247082699138,
+    "estimulo": 4.529680365296803,
+    "t": -0.532299068767573,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "S1 izquierda · capa 4 (control)": {
+    "base": 5.11019478479422,
+    "estimulo": 4.887087653157399,
+    "t": -1.4029265411939464,
+    "predicho": "0",
+    "veredicto": "si"
+   }
+  },
+  "Dolor: hemicuerpo izquierdo": {
+   "VPL derecho": {
+    "base": 10.381018518518518,
+    "estimulo": 16.776111111111113,
+    "t": 24.599199906280635,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "intralaminares derechos": {
+    "base": 9.814166666666667,
+    "estimulo": 21.177,
+    "t": 23.902470000312988,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "sustancia gris periacueductal derecha": {
+    "base": 5.019444444444444,
+    "estimulo": 11.048333333333334,
+    "t": 46.83477905758774,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "parabraquial derecho": {
+    "base": 4.983333333333333,
+    "estimulo": 10.104000000000001,
+    "t": 53.38621064014478,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "locus coeruleus (noradrenalina)": {
+    "base": 2.489583333333333,
+    "estimulo": 3.32,
+    "t": 2.921091248841646,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "habénula lateral derecha": {
+    "base": 9.552083333333332,
+    "estimulo": 11.154166666666665,
+    "t": 2.7686195048558644,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "amígdala central lateral derecha": {
+    "base": 5.76875,
+    "estimulo": 10.3975,
+    "t": 11.081178688865903,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "ATV · neuronas de dopamina (derecha)": {
+    "base": 4.81875,
+    "estimulo": 4.065,
+    "t": -1.1724072031794663,
+    "predicho": "-",
+    "veredicto": "debil"
+   },
+   "neuronas de CRH (eje del estrés)": {
+    "base": 1.8854166666666665,
+    "estimulo": 2.31875,
+    "t": 1.8967704416817928,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "preganglionares simpáticas": {
+    "base": 2.9181134259259256,
+    "estimulo": 2.5416666666666665,
+    "t": -1.817018431045615,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "noradrenalina en la corteza (nivel)": {
+    "base": 1.3098532488761732,
+    "estimulo": 1.5904747211243913,
+    "t": 14.826934644015688,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "dopamina en el accumbens (nivel)": {
+    "base": 1.2024083720066625,
+    "estimulo": 1.1220554984924354,
+    "t": -2.3514059659353976,
+    "predicho": "-",
+    "veredicto": "debil"
+   },
+   "opioides en la periferia / asta dorsal (nivel)": {
+    "base": 1.0699763828055318,
+    "estimulo": 1.1445815766415108,
+    "t": 4.356117152964149,
+    "predicho": "+",
+    "veredicto": "si"
+   }
+  },
+  "Gusto dulce": {
+   "núcleo del tracto solitario (gustativo)": {
+    "base": 4.813888888888889,
+    "estimulo": 7.211666666666666,
+    "t": 25.952638555515872,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "tálamo gustativo (VPMpc)": {
+    "base": 10.765277777777778,
+    "estimulo": 13.065,
+    "t": 8.923970383350257,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "ínsula posterior · capa 4": {
+    "base": 5.076150356448477,
+    "estimulo": 5.7355800388852884,
+    "t": 2.8285083158567392,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "hipotálamo lateral": {
+    "base": 4.977083333333334,
+    "estimulo": 8.61375,
+    "t": 28.809307859738347,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "ATV · neuronas de dopamina": {
+    "base": 4.389583333333333,
+    "estimulo": 7.0337499999999995,
+    "t": 8.487710110820109,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "SNc · neuronas de dopamina": {
+    "base": 4.229166666666667,
+    "estimulo": 6.385,
+    "t": 8.328303930258413,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "núcleos salivatorios": {
+    "base": 2.7604166666666665,
+    "estimulo": 3.697916666666667,
+    "t": 9.962489211366274,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "dopamina en el accumbens (nivel)": {
+    "base": 1.1988900160679796,
+    "estimulo": 1.609085552215721,
+    "t": 14.42617679170149,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "dopamina en el putamen (nivel)": {
+    "base": 1.1168248573960586,
+    "estimulo": 1.4417289936375743,
+    "t": 17.937690576459453,
+    "predicho": "+",
+    "veredicto": "si"
+   }
+  },
+  "Gusto amargo": {
+   "núcleo del tracto solitario (gustativo)": {
+    "base": 4.968055555555556,
+    "estimulo": 7.055,
+    "t": 24.237880033742567,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "habénula lateral": {
+    "base": 9.95138888888889,
+    "estimulo": 19.310416666666665,
+    "t": 38.29285578494873,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "núcleo rostromedial tegmental": {
+    "base": 14.401041666666666,
+    "estimulo": 28.5375,
+    "t": 36.11928169870783,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "amígdala central lateral": {
+    "base": 6.023958333333333,
+    "estimulo": 14.5,
+    "t": 53.938159657821856,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "ATV · neuronas de dopamina": {
+    "base": 4.4375,
+    "estimulo": 2.37,
+    "t": -6.361012232567128,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "dopamina en el accumbens (nivel)": {
+    "base": 1.1172793887335652,
+    "estimulo": 0.810326307484047,
+    "t": -9.888411770673223,
+    "predicho": "-",
+    "veredicto": "si"
+   }
+  },
+  "Olfato: fosa nasal izquierda": {
+   "bulbo olfatorio izquierdo (mitrales)": {
+    "base": 5.78125,
+    "estimulo": 17.17,
+    "t": 133.8465322172226,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "bulbo olfatorio derecho (control)": {
+    "base": 5.763541666666667,
+    "estimulo": 5.813750000000001,
+    "t": 0.8179774599457847,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "corteza piriforme izquierda": {
+    "base": 3.369010416666667,
+    "estimulo": 7.39125,
+    "t": 43.57527179532384,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "amígdala corticomedial izquierda": {
+    "base": 5.072222222222223,
+    "estimulo": 8.28,
+    "t": 20.2354566055293,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "corteza entorrinal izquierda · capas 2/3": {
+    "base": 2.7943371033616087,
+    "estimulo": 3.561498586239397,
+    "t": 1.1805422538503392,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "corteza orbitofrontal izquierda · capas 2/3": {
+    "base": 2.796602071627871,
+    "estimulo": 3.437564499484004,
+    "t": 1.8641525342614738,
+    "predicho": "+",
+    "veredicto": "debil"
+   }
+  },
+  "Equilibrio: canal semicircular horizontal izquierdo": {
+   "núcleos vestibulares izquierdos": {
+    "base": 5.003125,
+    "estimulo": 5.24625,
+    "t": 4.176718986287738,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "abducens derecho (recto lateral)": {
+    "base": 3.4765625,
+    "estimulo": 4.71875,
+    "t": 2.5045323236653405,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "oculomotor izquierdo · recto medial": {
+    "base": 4.375,
+    "estimulo": 5.062499999999999,
+    "t": 5.2298783835742,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "abducens izquierdo (control)": {
+    "base": 3.5677083333333335,
+    "estimulo": 3.703125,
+    "t": 0.1642655030302363,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "oculomotor izquierdo · recto superior (control)": {
+    "base": 3.9756944444444446,
+    "estimulo": 3.8749999999999996,
+    "t": -0.15913021981393669,
+    "predicho": "0",
+    "veredicto": "si"
+   }
+  },
+  "Equilibrio: órganos otolíticos izquierdos": {
+   "núcleos vestibulares izquierdos": {
+    "base": 5.117708333333334,
+    "estimulo": 5.532500000000001,
+    "t": 3.4343056317351204,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "motoneuronas izquierdas · extensor de la rodilla": {
+    "base": 2.78125,
+    "estimulo": 2.7750000000000004,
+    "t": -0.009947909852847072,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "motoneuronas izquierdas · flexor de la rodilla (control)": {
+    "base": 2.65625,
+    "estimulo": 2.625,
+    "t": -0.05285503261315171,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "motoneuronas derechas · extensor de la rodilla (control)": {
+    "base": 4.697916666666667,
+    "estimulo": 4.0625,
+    "t": -2.6954585626341605,
+    "predicho": "0",
+    "veredicto": "si"
+   }
+  },
+  "Barorreceptores (presión arterial alta)": {
+   "núcleo del tracto solitario (visceral)": {
+    "base": 5.048333333333334,
+    "estimulo": 6.727,
+    "t": 59.67394322600408,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "vago cardiaco (cardioinhibidor)": {
+    "base": 2.890625,
+    "estimulo": 6.46875,
+    "t": 43.47869051276661,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "bulbo ventrolateral caudal (GABA)": {
+    "base": 8.197916666666668,
+    "estimulo": 20.129166666666666,
+    "t": 74.53322652066565,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "bulbo ventrolateral rostral (presor)": {
+    "base": 10.013020833333334,
+    "estimulo": 7.975000000000001,
+    "t": -14.911996713752536,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "preganglionares simpáticas": {
+    "base": 3.0815972222222223,
+    "estimulo": 2.295138888888889,
+    "t": -3.484642113289877,
+    "predicho": "-",
+    "veredicto": "si"
+   }
+  },
+  "CO2 alto en sangre": {
+   "complejo pre-Bötzinger": {
+    "base": 5.575520833333333,
+    "estimulo": 16.446875,
+    "t": 8.881544689128136,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "motoneuronas frénicas (diafragma)": {
+    "base": 3.2916666666666665,
+    "estimulo": 8.0125,
+    "t": 8.9778900359132,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "bulbo ventrolateral rostral": {
+    "base": 10.018229166666666,
+    "estimulo": 12.084375,
+    "t": 8.980454637628867,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "locus coeruleus": {
+    "base": 2.0541666666666667,
+    "estimulo": 4.3625,
+    "t": 13.860977620979625,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "preganglionares simpáticas": {
+    "base": 2.9542824074074074,
+    "estimulo": 3.3993055555555554,
+    "t": 2.0937466086989085,
+    "predicho": "+",
+    "veredicto": "debil"
+   }
+  },
+  "Hambre (grelina)": {
+   "arcuato · AgRP": {
+    "base": 2.8437499999999996,
+    "estimulo": 10.99375,
+    "t": 26.296522901595036,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "arcuato · POMC": {
+    "base": 4.888020833333333,
+    "estimulo": 3.809375,
+    "t": -4.406944938270088,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "orexina": {
+    "base": 2.972916666666667,
+    "estimulo": 6.7225,
+    "t": 25.156278192094973,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "GHRH": {
+    "base": 1.8576388888888888,
+    "estimulo": 7.989583333333334,
+    "t": 22.276634291231783,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "TRH (eje tiroideo)": {
+    "base": 1.909722222222222,
+    "estimulo": 1.1875,
+    "t": -3.4949346260917378,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "paraventricular preautonómico": {
+    "base": 4.890625,
+    "estimulo": 3.9843750000000004,
+    "t": -12.05006183718933,
+    "predicho": "-",
+    "veredicto": "si"
+   }
+  },
+  "Saciedad (leptina)": {
+   "arcuato · POMC": {
+    "base": 5.033854166666667,
+    "estimulo": 11.587499999999999,
+    "t": 61.99123921940725,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "arcuato · AgRP (control)": {
+    "base": 2.9921874999999996,
+    "estimulo": 2.78125,
+    "t": -1.1337778919909705,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "TRH (eje tiroideo)": {
+    "base": 2.135416666666667,
+    "estimulo": 3.989583333333334,
+    "t": 22.538802645728257,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "paraventricular preautonómico": {
+    "base": 4.802083333333333,
+    "estimulo": 6.203125,
+    "t": 11.661313978468614,
+    "predicho": "+",
+    "veredicto": "si"
+   }
+  },
+  "Sed (osmolaridad alta)": {
+   "preóptico mediano": {
+    "base": 4.934895833333333,
+    "estimulo": 10.887500000000001,
+    "t": 54.70258096792784,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "vasopresina": {
+    "base": 1.8706597222222223,
+    "estimulo": 12.109375,
+    "t": 135.98254725039436,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "oxitocina": {
+    "base": 1.7881944444444444,
+    "estimulo": 3.0520833333333335,
+    "t": 9.64767461986443,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "GHRH (control)": {
+    "base": 2.0833333333333335,
+    "estimulo": 2.0104166666666665,
+    "t": -0.2530487831545898,
+    "predicho": "0",
+    "veredicto": "si"
+   }
+  },
+  "Frío en la piel": {
+   "parabraquial": {
+    "base": 5.075,
+    "estimulo": 8.358,
+    "t": 55.8542427516233,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "hipotálamo dorsomedial": {
+    "base": 4.907986111111112,
+    "estimulo": 11.51875,
+    "t": 36.24110196950498,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "bulbo ventrolateral rostral": {
+    "base": 9.890625,
+    "estimulo": 11.271874999999998,
+    "t": 6.356563162589674,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "preganglionares simpáticas": {
+    "base": 2.728587962962963,
+    "estimulo": 3.598958333333333,
+    "t": 2.6527017208789867,
+    "predicho": "+",
+    "veredicto": "si"
+   }
+  },
+  "Calor en la piel": {
+   "área preóptica medial (GABA)": {
+    "base": 7.520833333333333,
+    "estimulo": 19.291666666666664,
+    "t": 15.525650041533925,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "hipotálamo dorsomedial": {
+    "base": 4.954861111111111,
+    "estimulo": 3.5,
+    "t": -16.763934398295728,
+    "predicho": "-",
+    "veredicto": "si"
+   }
+  },
+  "Orden motora: corteza motora primaria izquierda": {
+   "M1 izquierda · capa 5 (estimulada)": {
+    "base": 4.546460176991151,
+    "estimulo": 14.276272123893804,
+    "t": 36.19818577173134,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "motoneuronas medulares derechas": {
+    "base": 4.315104166666666,
+    "estimulo": 8.133125,
+    "t": 9.791044699441969,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "motoneuronas medulares izquierdas": {
+    "base": 3.5885416666666665,
+    "estimulo": 3.3862499999999995,
+    "t": -0.17401583193416706,
+    "predicho": "?",
+    "veredicto": ""
+   },
+   "núcleos pontinos izquierdos (motores)": {
+    "base": 5.511388888888889,
+    "estimulo": 7.212,
+    "t": 8.69839782351715,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "células de Golgi del cerebelo derecho (lóbulo anterior)": {
+    "base": 7.571614583333334,
+    "estimulo": 8.45,
+    "t": 1.68662629087172,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "células de Golgi del cerebelo izquierdo (control)": {
+    "base": 6.5703125,
+    "estimulo": 6.3734375,
+    "t": -0.19694549784981832,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "núcleo interpuesto derecho": {
+    "base": 24.777083333333334,
+    "estimulo": 25.900000000000002,
+    "t": 2.253917324103389,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "putamen izquierdo · vía directa": {
+    "base": 1.1905405405405405,
+    "estimulo": 1.7351351351351352,
+    "t": 3.97484982422886,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "subtalámico izquierdo": {
+    "base": 21.506666666666664,
+    "estimulo": 23.914,
+    "t": 9.278097226777447,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "núcleo rojo izquierdo": {
+    "base": 7.057291666666667,
+    "estimulo": 7.35,
+    "t": 0.3195733839407755,
+    "predicho": "?",
+    "veredicto": ""
+   },
+   "M1 derecha · capas 2/3 (cuerpo calloso)": {
+    "base": 3.3372291760920927,
+    "estimulo": 3.195219423917961,
+    "t": -0.1896510256783974,
+    "predicho": "?",
+    "veredicto": ""
+   }
+  },
+  "Ganglios basales: vía directa": {
+   "estriado dorsal izquierdo · dMSN (estimulado)": {
+    "base": 1.1851135190918471,
+    "estimulo": 12.355263157894736,
+    "t": 72.7956559844023,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "globo pálido interno izquierdo": {
+    "base": 60.345,
+    "estimulo": 31.804,
+    "t": -80.84500222755067,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "sustancia negra reticulada izquierda": {
+    "base": 60.61785714285714,
+    "estimulo": 38.989999999999995,
+    "t": -49.1136750258984,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "tálamo ventral lateral izquierdo": {
+    "base": 11.080833333333334,
+    "estimulo": 26.916999999999998,
+    "t": 26.690937601086816,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "tálamo ventral anterior izquierdo": {
+    "base": 10.64107142857143,
+    "estimulo": 55.572857142857146,
+    "t": 140.15845094660597,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "tálamo mediodorsal izquierdo": {
+    "base": 10.578787878787878,
+    "estimulo": 21.89590909090909,
+    "t": 10.976925114461364,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "colículo superior izquierdo (capas profundas)": {
+    "base": 5.9625,
+    "estimulo": 12.078000000000001,
+    "t": 76.58420561569304,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "tálamo ventral lateral derecho (control)": {
+    "base": 7.71125,
+    "estimulo": 10.5435,
+    "t": 3.051853414522273,
+    "predicho": "0",
+    "veredicto": "no"
+   }
+  },
+  "Ganglios basales: vía indirecta": {
+   "putamen izquierdo · iMSN (estimulado)": {
+    "base": 0.9398648648648649,
+    "estimulo": 10.795405405405406,
+    "t": 79.32651760491271,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "globo pálido externo izquierdo": {
+    "base": 40.160833333333336,
+    "estimulo": 31.445000000000004,
+    "t": -26.938808639693274,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "subtalámico izquierdo": {
+    "base": 21.04,
+    "estimulo": 26.067999999999998,
+    "t": 14.273632952620279,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "globo pálido interno izquierdo": {
+    "base": 60.41,
+    "estimulo": 68.646,
+    "t": 38.35302217248618,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "tálamo ventral lateral izquierdo": {
+    "base": 9.584999999999999,
+    "estimulo": 7.688000000000001,
+    "t": -1.717485952858452,
+    "predicho": "-",
+    "veredicto": "debil"
+   }
+  },
+  "Cerebelo: fibras musgosas (núcleos pontinos izquierdos)": {
+   "granulosas · lóbulo anterior derecho": {
+    "base": 0.34926839832274587,
+    "estimulo": 0.6810878926356492,
+    "t": 7.0073728318931225,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "granulosas · lóbulo anterior izquierdo (control)": {
+    "base": 0.3571135264184264,
+    "estimulo": 0.37262880709066715,
+    "t": 0.4493557423967981,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "células de Golgi derechas": {
+    "base": 7.279947916666667,
+    "estimulo": 12.076562499999998,
+    "t": 6.574752968815227,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "células de Golgi izquierdas (control)": {
+    "base": 6.170572916666667,
+    "estimulo": 6.0046875,
+    "t": -0.3110225627591133,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "interneuronas moleculares derechas": {
+    "base": 12.611328125,
+    "estimulo": 15.346875,
+    "t": 4.780182010755439,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "células de Purkinje derechas": {
+    "base": 41.005208333333336,
+    "estimulo": 44.9640625,
+    "t": 4.998180402951974,
+    "predicho": "?",
+    "veredicto": ""
+   },
+   "núcleo interpuesto derecho (colaterales musgosas)": {
+    "base": 24.897916666666667,
+    "estimulo": 25.04,
+    "t": 0.09877030304847804,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "núcleo interpuesto izquierdo (control)": {
+    "base": 23.789583333333333,
+    "estimulo": 23.942500000000003,
+    "t": 0.3602129884284342,
+    "predicho": "0",
+    "veredicto": "si"
+   }
+  },
+  "Cerebelo: fibras trepadoras (oliva inferior izquierda)": {
+   "oliva inferior izquierda (estimulada)": {
+    "base": 1.8716666666666666,
+    "estimulo": 8.753,
+    "t": 26.723048052647574,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "células de Purkinje derechas": {
+    "base": 42.371744791666664,
+    "estimulo": 51.9609375,
+    "t": 13.22076335743851,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "células de Purkinje izquierdas (control)": {
+    "base": 41.709375,
+    "estimulo": 40.589687500000004,
+    "t": -1.2928166000674768,
+    "predicho": "0",
+    "veredicto": "si"
+   },
+   "núcleos profundos derechos (nucleo-olivares)": {
+    "base": 10.342105263157896,
+    "estimulo": 6.023684210526316,
+    "t": -5.946897052814084,
+    "predicho": "?",
+    "veredicto": ""
+   }
+  },
+  "Hipocampo y circuito de Papez (corteza entorrinal izquierda)": {
+   "giro dentado": {
+    "base": 0.7657986111111111,
+    "estimulo": 0.5791666666666667,
+    "t": -1.4609356871139,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "CA3": {
+    "base": 1.850378787878788,
+    "estimulo": 1.7740909090909092,
+    "t": -0.27001566069891775,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "CA1": {
+    "base": 2.2338235294117643,
+    "estimulo": 2.3573529411764707,
+    "t": 0.36635251109268996,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "subículo": {
+    "base": 4.809615384615385,
+    "estimulo": 4.224615384615385,
+    "t": -1.0840476434955133,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "cuerpos mamilares": {
+    "base": 5.395833333333334,
+    "estimulo": 5.031666666666666,
+    "t": -0.6407771839370148,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "tálamo anterior": {
+    "base": 10.449166666666667,
+    "estimulo": 10.059000000000001,
+    "t": -0.4261855717318496,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "cingulada posterior · capa 4": {
+    "base": 4.280391394504925,
+    "estimulo": 4.5291601866251945,
+    "t": 0.9935527905129242,
+    "predicho": "?",
+    "veredicto": ""
+   },
+   "CA1 derecho (control)": {
+    "base": 2.2642156862745098,
+    "estimulo": 2.293823529411765,
+    "t": 0.04240989280863484,
+    "predicho": "?",
+    "veredicto": ""
+   }
+  },
+  "Hipocampo: salida de CA3 izquierdo por el fórnix": {
+   "CA1": {
+    "base": 1.9308823529411763,
+    "estimulo": 4.223823529411765,
+    "t": 18.318625684208037,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "subículo": {
+    "base": 4.165384615384616,
+    "estimulo": 4.377692307692308,
+    "t": 0.585430167473619,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "cuerpos mamilares": {
+    "base": 4.813888888888889,
+    "estimulo": 4.791666666666666,
+    "t": -0.04762685557146341,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "tálamo anterior": {
+    "base": 9.415833333333333,
+    "estimulo": 9.674999999999999,
+    "t": 0.4793253292712688,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "septum lateral": {
+    "base": 7.822916666666667,
+    "estimulo": 19.5225,
+    "t": 108.1618836990895,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "CA1 derecho (comisura del fórnix)": {
+    "base": 1.987009803921569,
+    "estimulo": 3.0667647058823526,
+    "t": 5.894883911753575,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "cingulada posterior · capa 4": {
+    "base": 5.122472783825817,
+    "estimulo": 4.114307931570762,
+    "t": -1.1242288595128942,
+    "predicho": "?",
+    "veredicto": ""
+   }
+  },
+  "Amígdala basolateral izquierda": {
+   "amígdala central lateral": {
+    "base": 6.195833333333333,
+    "estimulo": 8.3175,
+    "t": 3.6627495215758397,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "amígdala central medial (recibe excitación e inhibición)": {
+    "base": 3.8333333333333335,
+    "estimulo": 4.757499999999999,
+    "t": 7.276708641648641,
+    "predicho": "?",
+    "veredicto": ""
+   },
+   "accumbens · vía directa": {
+    "base": 0.8915525114155252,
+    "estimulo": 1.9705479452054795,
+    "t": 4.3064892650902475,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "hipotálamo ventromedial": {
+    "base": 5.016666666666667,
+    "estimulo": 5.323333333333333,
+    "t": 2.4970815161356765,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "sustancia gris periacueductal": {
+    "base": 4.781944444444444,
+    "estimulo": 4.871666666666666,
+    "t": 0.613926815208643,
+    "predicho": "?",
+    "veredicto": ""
+   },
+   "orexina": {
+    "base": 3.075,
+    "estimulo": 3.4749999999999996,
+    "t": 2.4254388170879047,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "prefrontal ventromedial · capas 2/3": {
+    "base": 3.400224755177396,
+    "estimulo": 3.1790014448547117,
+    "t": -0.4969958304345984,
+    "predicho": "+",
+    "veredicto": "no"
+   },
+   "tálamo mediodorsal": {
+    "base": 9.240909090909092,
+    "estimulo": 13.263636363636364,
+    "t": 3.943107999906616,
+    "predicho": "+",
+    "veredicto": "si"
+   }
+  },
+  "Vigilia: neuronas de orexina": {
+   "locus coeruleus (noradrenalina)": {
+    "base": 2.3933333333333335,
+    "estimulo": 3.6083333333333334,
+    "t": 3.898395721925135,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "rafe dorsal (serotonina)": {
+    "base": 2.5972222222222223,
+    "estimulo": 4.3125,
+    "t": 5.909090909090913,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "tuberomamilar (histamina)": {
+    "base": 4.198333333333333,
+    "estimulo": 6.795,
+    "t": 5.564285714285716,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "ATV (dopamina)": {
+    "base": 4.793333333333333,
+    "estimulo": 6.369166666666667,
+    "t": 3.394973070017956,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "núcleo basal de Meynert (acetilcolina)": {
+    "base": 4.6425,
+    "estimulo": 6.7716666666666665,
+    "t": 4.670932358318096,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "corteza · piramidales": {
+    "base": 3.018084955962106,
+    "estimulo": 3.199159722317246,
+    "t": 1.0861402086817344,
+    "predicho": "+",
+    "veredicto": "debil"
+   },
+   "orexina (nivel medio)": {
+    "base": 1.2510655890335305,
+    "estimulo": 3.029452337055128,
+    "t": 15.037514494795644,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "noradrenalina en la corteza (nivel)": {
+    "base": 1.2931972551914894,
+    "estimulo": 1.7956851147875947,
+    "t": 4.625334960507153,
+    "predicho": "+",
+    "veredicto": "si"
+   },
+   "acetilcolina en la corteza (nivel)": {
+    "base": 1.1797767867489226,
+    "estimulo": 1.6763743043097898,
+    "t": 4.1156483793455765,
+    "predicho": "+",
+    "veredicto": "si"
+   }
+  },
+  "Sueño: área preóptica ventrolateral": {
+   "tuberomamilar (histamina)": {
+    "base": 4.066666666666666,
+    "estimulo": 0.0,
+    "t": -6.740331491712707,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "locus coeruleus (noradrenalina)": {
+    "base": 2.3233333333333333,
+    "estimulo": 0.005,
+    "t": -12.30973451327433,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "rafe dorsal (serotonina)": {
+    "base": 2.165277777777778,
+    "estimulo": 0.0,
+    "t": -3.738609112709832,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "orexina": {
+    "base": 3.2366666666666664,
+    "estimulo": 0.05333333333333333,
+    "t": -6.241830065359477,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "corteza · piramidales": {
+    "base": 3.0696852351044277,
+    "estimulo": 0.021039440255789237,
+    "t": -13.893691764840387,
+    "predicho": "-",
+    "veredicto": "si"
+   },
+   "tálamo · relevo": {
+    "base": 9.926385964912281,
+    "estimulo": 0.1610877192982456,
+    "t": -3.1927383274062184,
+    "predicho": "?",
+    "veredicto": ""
+   },
+   "histamina (nivel medio)": {
+    "base": 1.192811005634997,
+    "estimulo": 0.31082358788098036,
+    "t": -1.6737476881464015,
+    "predicho": "-",
+    "veredicto": "debil"
+   },
+   "noradrenalina en la corteza (nivel)": {
+    "base": 1.0957982420428378,
+    "estimulo": 0.04276239069014688,
+    "t": -3.6414975869577204,
+    "predicho": "-",
+    "veredicto": "si"
+   }
+  }
+ }
+}

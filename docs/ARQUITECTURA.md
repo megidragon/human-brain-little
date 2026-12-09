@@ -1,0 +1,148 @@
+# Arquitectura de la red
+
+Este documento explica **cómo está hecha** la red: de dónde sale cada parte, cómo se cablea sola, cómo se simula y qué es una aproximación. La química y el aprendizaje modulado están en [NEUROQUIMICA.md](NEUROQUIMICA.md); el listado de neuronas de entrada y de salida, en [ENTRADAS_Y_SALIDAS.md](ENTRADAS_Y_SALIDAS.md).
+
+## 1. La idea
+
+Una red de **8.000.000 de neuronas de impulsos** (1/10.750 de un encéfalo humano) con la organización general del encéfalo documentado en este proyecto: las mismas grandes divisiones, los mismos núcleos, las mismas vías entre ellos con sus cruces, los mismos sistemas neuromoduladores. No pretende reproducir el detalle interno de cada región (como hace el conectoma de la mosca): es una red **genérica con forma humana**, pensada para ver cómo se comporta.
+
+Tres decisiones de diseño lo determinan todo:
+
+1. **El «genoma» no contiene ninguna sinapsis.** Solo declara qué poblaciones existen y qué proyecciones están permitidas (quién puede conectarse con quién, con cuántas entradas, con qué topografía y con qué regla de plasticidad). La red nace con cero sinapsis y **se cablea sola**.
+2. **Las reglas de aprendizaje son locales y biológicas.** Cada sinapsis cambia con su propia actividad pre y postsináptica y con las sustancias que difunden por su región. No hay retropropagación ni función de coste.
+3. **La química es un sistema aparte, por volumen.** Las neuronas moduladoras no hacen sinapsis rápidas: liberan su transmisor en las regiones que inervan y los receptores de cada tipo celular lo convierten en cambios de excitabilidad y de plasticidad.
+
+## 2. Del conocimiento documentado al genoma
+
+El genoma está en `cerebro/genoma/`. Cada módulo cita en su cabecera los documentos de la base de conocimiento de los que sale.
+
+| Módulo | Contenido | Fuente en el proyecto |
+|---|---|---|
+| `base.py` | tipos celulares (parámetros de Izhikevich, signo, transmisor, tasa de reposo), estructuras `Poblacion` y `Proyeccion` | `02-celular/02` (tipos de neuronas) |
+| `corteza.py` | 36 áreas × 2 hemisferios × 9 poblaciones laminares; microcircuito canónico; fascículos de asociación; comisuras | `02-celular/05`, `01-anatomia/06`, `04-funcional/02` |
+| `subcortical.py` | tálamo (13 núcleos + reticular), ganglios basales, hipocampo, sistema olfatorio, amígdala, claustro, prosencéfalo basal, habénula, hipotálamo | `01-anatomia/04`, `04-funcional/03` |
+| `tronco.py` | mesencéfalo, protuberancia y bulbo; relevos sensoriales; vías motoras; núcleos moduladores; conexión de entradas y salidas | `01-anatomia/05`, `01-anatomia/06`, `04-funcional/03` |
+| `cerebelo.py` | 10 bloques por hemisferio (lóbulos), 3 núcleos profundos, oliva inferior | `01-anatomia/05` |
+| `entradas.py`, `salidas.py` | neuronas receptoras y efectoras | `01-anatomia/05`, `04-funcional/03`, `01-anatomia/01` |
+| `quimica.py` | sustancias, núcleos que las liberan, receptores, fármacos | `02-celular/04`, `01-anatomia/05` |
+
+Los identificadores de región son los del atlas 3D (`web/js/data/SCHEMA.md`), de modo que cada población se puede situar en el modelo anatómico. Las coordenadas MNI de cada región fijan además los retardos de conducción.
+
+### Reparto de las neuronas
+
+| División | Neuronas | % |
+|---|---:|---:|
+| Cerebelo | 6.400.000 | 80,0 |
+| Neocorteza | 1.483.772 | 18,5 |
+| Todo lo demás (tálamo, ganglios basales, límbico, hipotálamo, tronco) | 97.460 | 1,2 |
+| Entradas (receptoras) | 14.616 | 0,18 |
+| Salidas (efectoras) | 4.152 | 0,05 |
+
+El reparto sigue la base de conocimiento (el cerebelo tiene 69 de los 86 mil millones de neuronas; la corteza, 16). La tabla completa, población por población, está en [POBLACIONES.md](POBLACIONES.md).
+
+## 3. Tres clases de neurona
+
+| Clase | Cuántas | Modelo |
+|---|---:|---|
+| **Dinámicas** | 1.613.064 | Izhikevich (`v' = 0,04v² + 5v + 140 − u + I`, `u' = a(bv − u)`), paso de 1 ms, sinapsis de conductancia. Más de 50 tipos celulares con sus parámetros (disparo regular, ráfagas, disparo rápido, umbral bajo, talamocortical, marcapasos…) |
+| **Por eventos** | 6.372.320 | Células granulosas del cerebelo: integrador con fuga (τ = 8 ms) que solo se actualiza cuando le llega una espiga. Cada una admite 4 entradas excitadoras (sus ~4 dendritas) y dispara cuando coinciden unas 3 |
+| **Fuentes** | 14.616 | Neuronas receptoras: procesos de Poisson cuya tasa fija el exterior |
+
+Simular las granulosas por eventos es lo que permite llegar a 8 millones: son el 80 % de las neuronas, disparan a 0,3 Hz y casi nunca hay que tocarlas.
+
+Cuatro canales sinápticos: AMPA (τ = 5 ms), NMDA (100 ms, proporción fijada por tipo celular), GABA_A (6 ms) y GABA_B (150 ms), más la fibra trepadora del cerebelo. Los retardos axonales salen de la distancia entre regiones (6 mm/ms, máximo 40 ms). Cada neurona dinámica recibe además un bombardeo de fondo (200 eventos/s de conductancia pequeña) que mantiene la actividad espontánea.
+
+## 4. La red se cablea sola
+
+Al nacer hay **0 sinapsis**. Cada 200 ms de desarrollo (`nucleo.crecer`):
+
+1. Cada neurona de origen con huecos libres lanza intentos de contacto hacia las poblaciones que el genoma le permite.
+2. El punto de destino se elige con una **topografía gaussiana** alrededor de la posición correspondiente (retinotopía, somatotopía, tonotopía…), o al azar si la vía no tiene mapa.
+3. El contacto se acepta si la neurona de destino tiene sitio (cada tipo celular tiene un número máximo de entradas excitadoras e inhibidoras) y, en las vías con crecimiento hebbiano, con cuatro veces más probabilidad si **las dos neuronas han disparado en los últimos 150 ms** («las que disparan juntas se conectan»).
+
+Y cada segundo (`nucleo.podar`): se eliminan las sinapsis cuyo peso ha caído por debajo de un umbral, hay un recambio aleatorio lento y, cuando una vía tiene más sinapsis que su objetivo, se retira el exceso **empezando por las débiles**.
+
+Durante la primera parte del desarrollo el objetivo de cada vía plástica se infla un 35 % (**sobreproducción**) y después vuelve a su valor (**poda**), como en el desarrollo real. Mientras tanto la «experiencia» son parches aleatorios de receptores que se encienden y se apagan, la plasticidad está acelerada y el ruido espontáneo decae.
+
+Resultado medido en la red completa (`resultados/desarrollo_1.md`):
+
+| | |
+|---|---:|
+| Sinapsis al nacer | 0 |
+| Máximo durante la sobreproducción | 208.495.946 |
+| Sinapsis del adulto | 173.299.658 (99 % del objetivo del genoma) |
+| de ellas, en la corteza | 105.752.827 |
+| de ellas, en el cerebelo | 64.430.235 |
+| Tiempo simulado | 30 s de desarrollo + 12 s de maduración |
+
+El cableado concreto (qué neurona con cuál) depende de la semilla, de la actividad y de la experiencia; el genoma solo fija la estadística. El resumen de quién puede hablar con quién está en [CONEXIONES.md](CONEXIONES.md), y las 8.935 proyecciones, una por una, en `proyecciones.csv`.
+
+## 5. Homeostasis
+
+Ninguna tasa de disparo está impuesta: cada neurona la regula sola hacia la tasa de reposo de su tipo celular.
+
+- **Escalado sináptico** (neuronas gobernadas por sus entradas: piramidales, interneuronas, tálamo, estriado…): un factor multiplicativo sobre toda su excitación.
+- **Excitabilidad intrínseca** (marcapasos: pálido, subtalámico, Purkinje, núcleos moduladores…): una corriente de sesgo.
+- **Plasticidad inhibitoria** (regla de Vogels): las sinapsis GABA sobre una neurona se refuerzan si esta dispara por encima de su objetivo.
+
+Con eso la red adulta de 8 millones queda, sin estímulos, en: piramidales 3,3 Hz, interneuronas 7,3, tálamo 9,2, estriado ≈ 1, pálido externo 40, subtalámico 21, salida de los ganglios basales 60, dopamina 4,3, serotonina 1,7, locus coeruleus 2,2, Purkinje 40, granulosas 0,3 Hz. La actividad cortical fluctúa (coeficiente de variación 0,51) con un pico espectral en 8 Hz, y los dos hemisferios van moderadamente acompasados (correlación +0,22).
+
+## 6. Reglas de plasticidad
+
+| Regla | Sinapsis (adulto) | Dónde | Qué hace |
+|---|---:|---|---|
+| Hebbiana (STDP) | 74,6 M | corteza, tálamo-corteza, hipocampo, amígdala | pre antes que post potencia (τ = 17 ms); post antes que pre deprime (τ = 34 ms). Su velocidad la abren la acetilcolina y la noradrenalina |
+| Fija | 55,1 M | relevos sensoriales, tronco, ganglios basales internos, fibras musgosas | vías innatas |
+| Inhibitoria homeostática | 23,5 M | interneuronas → principales | equilibra excitación e inhibición |
+| Cerebelosa | 19,2 M | fibra paralela → Purkinje | se deprime si la fibra trepadora (error) llega poco después |
+| Tres factores (dopamina) | 0,87 M | corteza, hipocampo, amígdala y bulbo olfatorio → estriado | la coincidencia deja una traza de elegibilidad; la dopamina decide el signo |
+
+La hebbiana, la cerebelosa y la de tres factores se ponen a prueba en `resultados/aprendizaje_1.md`.
+
+## 7. Cómo se comunican las partes
+
+Las vías largas están en el genoma con su lateralidad real. La batería de `experimentos/estimulos.py` (27 pruebas) las pone a prueba una por una: en la red de 8 millones se cumplen 123 de sus 153 predicciones, otras 20 van en la dirección correcta sin alcanzar la significación y 10 fallan; 20 de los 21 controles se quedan quietos (`resultados/estimulos_1.md`; lo que falla está resumido en el [README](../README.md)). Algunas de las vías que se comprueban:
+
+- **Visión**: retina → cuerpo geniculado lateral → V1, con el cruce parcial del quiasma (cada hemisferio ve el campo visual contrario); reflejo pupilar bilateral por el pretecto; vía retinohipotalámica al núcleo supraquiasmático.
+- **Audición**: tonotopía desde la cóclea; bilateral desde la oliva superior.
+- **Tacto y dolor**: columna dorsal–lemnisco medial y vía espinotalámica, cruzadas, con somatotopía hasta S1.
+- **Gusto, olfato, vestibular, visceral y humoral** (barorreceptores, CO2, grelina, leptina, osmolaridad, temperatura).
+- **Motor**: corteza motora → tracto corticoespinal (88 % cruzado) → motoneuronas; bucle corteza–puente–cerebelo–tálamo; reflejo vestíbulo-ocular.
+- **Ganglios basales**: vías directa, indirecta e hiperdirecta; cinco bucles corticoestriatales.
+- **Límbico**: vía trisináptica del hipocampo, circuito de Papez, amígdala y sus salidas. Es la parte que peor funciona: las ráfagas espontáneas de CA3 tapan la entrada entorrinal y, estimulando CA3, la señal llega a CA1 y al septum pero apenas mueve el subículo.
+- **Hipotálamo**: hambre y saciedad, sed, temperatura, estrés (eje con cortisol), sueño y vigilia.
+
+## 8. El motor
+
+`cerebro/nucleo.py`, en Python compilado con **numba** (CPU, varios hilos).
+
+- Las sinapsis se guardan por proyección, en filas de capacidad fija por neurona de origen. Cada espiga presináptica se visita dos veces: al llegar (entrega su conductancia) y unos milisegundos después (plasticidad, leyendo la historia de espigas de 64 ms de la neurona destino).
+- El reparto se hace en paralelo por grupos de poblaciones destino disjuntas, sin carreras de escritura.
+- El azar no tiene estado: es una función de (neurona, instante, semilla), así que el resultado no depende del número de hilos.
+
+Medido en un PC de 12 hilos: **≈ 14 s reales por segundo simulado** en la red completa (2,3 GB de memoria); la red al 5 % (400.000 neuronas) va casi en tiempo real.
+
+| Archivo | Qué es |
+|---|---|
+| `cerebro/genoma/` | el genoma (sección 2) |
+| `cerebro/red.py` | construye los arreglos de la red a partir del genoma, a la escala pedida |
+| `cerebro/nucleo.py` | motor numérico |
+| `cerebro/neuroquimica.py` | química por volumen, fármacos y señales de aprendizaje |
+| `cerebro/simulador.py` | la clase `Cerebro`: estimular, avanzar, medir, lesionar, fármacos, guardar |
+| `cerebro/documentar.py` | genera la documentación de `docs/` a partir del genoma |
+| `experimentos/` | desarrollo, estímulos, fármacos, aprendizaje y equilibrio entre hemisferios |
+| `pruebas/prueba_rapida.py` | comprobación de regresión en dos minutos |
+
+## 9. Qué es aproximado
+
+Esto es una prueba, no un modelo validado. Conviene tener presente:
+
+- **Escala.** 8 millones frente a 86.000 millones. Los núcleos pequeños (locus coeruleus, rafe, sustancia negra, hipotálamo, tronco) están **sobrerrepresentados** a propósito: a 1/10.750 tendrían una o dos neuronas. También las células de Purkinje respecto de las granulosas (1 por cada 1.000 en lugar de 1 por cada varios miles) y el número de sinapsis por neurona es mucho menor que el real (22 de media frente a miles).
+- **Vías abreviadas.** Varias cadenas se resumen en un solo salto (por ejemplo, gusto dulce → recompensa, o dolor → habénula); están marcadas como «abreviada» en el genoma y en `CONEXIONES.md`.
+- **Pesos innatos de los relevos.** Las sinapsis «conductoras» de las vías sensoriales tienen un peso fijo elegido para que la señal no se atenúe al atravesar varias estaciones; ese valor es un ajuste del modelo, no un dato.
+- **Escalas globales.** Una escala común de los pesos excitadores (`AJUSTE` en `red.py`) se ajustó a escala reducida para que la red no sea ni silenciosa ni epiléptica.
+- **Sistema de vigilia bilateral.** El locus coeruleus, el tuberomamilar, la orexina y el pedunculopontino liberan por igual en los dos hemisferios. Con liberación solo en su lado, la red caía en una «vigilia de un solo hemisferio» (un lado activo y el otro casi callado); el diagnóstico está en [NEUROQUIMICA.md](NEUROQUIMICA.md#lateralidad-un-solo-estado-de-vigilia).
+- **Tasa de los núcleos lentos.** La homeostasis deja a los núcleos de tasa baja (rafe, locus coeruleus) algo por encima de su objetivo; la química se calibra con la tasa de reposo medida.
+- **No modelado.** Endocannabinoides, óxido nítrico, glicina, sinapsis eléctricas, cotransmisión, glía, y toda la morfología dendrítica.
+- **Sin cuerpo ni tarea.** Las salidas no mueven nada y las entradas no proceden de un mundo: los experimentos estimulan receptores y leen efectores.
+- **Tiempo.** El reloj es de 1 ms y la simulación está pensada para minutos de vida, no para horas.
