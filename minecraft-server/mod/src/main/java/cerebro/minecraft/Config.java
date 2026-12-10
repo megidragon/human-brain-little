@@ -52,13 +52,46 @@ public final class Config {
 		public int puerto = 8771;
 		/** Hilos de cálculo del cerebro. */
 		public int hilos = 2;
+		/**
+		 * Dónde corre la red: "cpu" o "gpu" (una tarjeta NVIDIA con CUDA).  El estado guardado vale en
+		 * los dos, así que se puede cambiar entre sesiones.
+		 */
+		public String dispositivo = "cpu";
 		/** true: el mod arranca y detiene el proceso del cerebro; false: se conecta a uno ya en marcha. */
 		public boolean lanzar = true;
 		/** 'refleja' (se traga solo lo que entra en la boca) o 'voluntaria' (lo traga la red). */
 		public String deglucion = "refleja";
 		/** Color de la camiseta (índice de la paleta de la marioneta). */
 		public int color = 0;
+		/**
+		 * Factor global de la plasticidad sináptica (null: el del estado guardado; 1 es el adulto,
+		 * el desarrollo usa 3).  Un valor mayor que 1 es un «período crítico» para un aprendizaje
+		 * más intensivo.
+		 */
+		public Double plasticidad = null;
 	}
+
+	/** La casa de los bots, si se construyó con /cerebro casa (posiciones absolutas del mundo). */
+	public Casa casa = null;
+
+	public static final class Casa {
+		/** Esquina noroeste del suelo de la casa. */
+		public int x, y, z;
+		/** Sitios de cada bot {x, y, z, yaw}: de pie junto a su mesa (patio) y cara a cara (juego). */
+		public double[][] patio, juego;
+		/** Bloques: la mesa de cada bot, los dos escalones del banco y el pie de las dos camas. */
+		public int[][] mesas, sillas, camas;
+	}
+
+	/** Si el cuidador está activo (vuelve a estarlo al arrancar el servidor). */
+	public boolean cuidar = false;
+
+	/**
+	 * Si la Madre cría a los bots (con el cuidador activo y la casa hecha): ella los lleva en brazos
+	 * a cada sitio, les da el biberón, los consuela, los pasea, juega con ellos y los acuesta; el
+	 * cuidador se queda con las lecciones de construir y la caricia entre los dos.
+	 */
+	public boolean madre = true;
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 

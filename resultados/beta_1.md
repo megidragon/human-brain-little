@@ -10,41 +10,41 @@ Cómo se mide: con las espigas se construye la tasa de disparo de la población 
 
 | Lectura | sano | lesión de la SNc | cambio | por repetición |
 |---|---:|---:|---:|:---:|
-| tasa media (Hz) | 20.54 (20.37 a 20.68) | 21.02 (20.83 a 21.19) | **+2 %** | ↑ ↑ ↑ ↑ |
-| frecuencia del pico (Hz) | 27.0 (26.4 a 27.6) | 27.6 (27.2 a 28.0) | +0.6 Hz | ↓ ↑ ↑ ↑ |
-| potencia por debajo de 13 Hz (Hz²) | 2.02 (1.10 a 3.18) | 8.37 (7.15 a 9.65) | **+315 %** | ↑ ↑ ↑ ↑ |
-| potencia entre 13 y 30 Hz (beta) (Hz²) | 77.7 (49.2 a 94.4) | 89.9 (78.1 a 101.9) | +16 % | ↓ ↑ ↑ ↑ |
-| potencia entre 30 y 100 Hz (Hz²) | 18.9 (16.3 a 22.5) | 23.6 (19.6 a 28.6) | +25 % | ↑ ↑ ↑ ↑ |
-| fracción de la potencia entre 13 y 30 Hz | 0.78 (0.67 a 0.84) | 0.74 (0.70 a 0.78) | -5 % | ↓ ↑ ↓ ↓ |
+| tasa media (Hz) | 21.90 (21.44 a 22.16) | 22.28 (21.92 a 22.51) | +2 % | ↑ ↓ ↑ ↑ |
+| frecuencia del pico (Hz) | 27.2 (26.8 a 27.4) | 27.8 (27.4 a 28.2) | +0.6 Hz | ↑ ↑ ↑ ↑ |
+| potencia por debajo de 13 Hz (Hz²) | 2.60 (1.81 a 3.36) | 9.69 (8.58 a 10.5) | **+272 %** | ↑ ↑ ↑ ↑ |
+| potencia entre 13 y 30 Hz (beta) (Hz²) | 124.7 (77.0 a 234.5) | 110.9 (87.3 a 128.8) | -11 % | ↑ ↓ ↑ ↑ |
+| potencia entre 30 y 100 Hz (Hz²) | 30.4 (24.7 a 35.7) | 32.4 (23.2 a 39.4) | +7 % | ↑ ↓ ↑ ↑ |
+| fracción de la potencia entre 13 y 30 Hz | 0.77 (0.67 a 0.86) | 0.72 (0.69 a 0.76) | -5 % | ↓ ↓ ↓ ↑ |
 
 ### globo pálido externo (1.000 neuronas)
 
 | Lectura | sano | lesión de la SNc | cambio | por repetición |
 |---|---:|---:|---:|:---:|
-| tasa media (Hz) | 40.52 (40.32 a 40.76) | 37.64 (37.46 a 37.89) | **-7 %** | ↓ ↓ ↓ ↓ |
-| frecuencia del pico (Hz) | 27.1 (26.4 a 27.6) | 27.7 (27.2 a 28.2) | +0.7 Hz | ↓ ↑ ↑ ↑ |
-| potencia por debajo de 13 Hz (Hz²) | 0.22 (0.00 a 0.66) | 8.89 (5.54 a 10.5) | **+8.7 Hz²** | ↑ ↑ ↑ ↑ |
-| potencia entre 13 y 30 Hz (beta) (Hz²) | 50.4 (29.2 a 63.6) | 57.0 (49.4 a 65.3) | +13 % | ↓ ↑ ↑ ↑ |
-| potencia entre 30 y 100 Hz (Hz²) | 25.0 (22.6 a 27.5) | 36.7 (32.6 a 39.5) | **+47 %** | ↑ ↑ ↑ ↑ |
-| fracción de la potencia entre 13 y 30 Hz | 0.66 (0.52 a 0.74) | 0.55 (0.51 a 0.59) | -16 % | ↓ ↓ ↓ ↓ |
+| tasa media (Hz) | 39.65 (39.43 a 40.01) | 36.46 (36.26 a 36.64) | **-8 %** | ↓ ↓ ↓ ↓ |
+| frecuencia del pico (Hz) | 27.4 (27.2 a 27.6) | 28.0 (27.6 a 28.2) | +0.6 Hz | ↑ ↑ ↑ ↑ |
+| potencia por debajo de 13 Hz (Hz²) | 0.94 (0.46 a 1.13) | 12.4 (9.53 a 14.3) | **+11.4 Hz²** | ↑ ↑ ↑ ↑ |
+| potencia entre 13 y 30 Hz (beta) (Hz²) | 78.9 (49.1 a 150.0) | 78.6 (60.0 a 93.0) | -0 % | ↑ ↓ ↑ ↑ |
+| potencia entre 30 y 100 Hz (Hz²) | 39.3 (33.8 a 48.5) | 46.7 (31.9 a 54.2) | +19 % | ↑ ↓ ↑ ↑ |
+| fracción de la potencia entre 13 y 30 Hz | 0.63 (0.50 a 0.80) | 0.57 (0.50 a 0.63) | -9 % | ↓ ↓ ↓ ↑ |
 
-### corteza motora · capa 5 (10.114 neuronas)
+### corteza motora · capa 5 (10.108 neuronas)
 
 | Lectura | sano | lesión de la SNc | cambio | por repetición |
 |---|---:|---:|---:|:---:|
-| tasa media (Hz) | 4.17 (4.06 a 4.30) | 4.18 (4.06 a 4.26) | +0 % | ↑ ↑ ↓ ↑ |
-| frecuencia del pico (Hz) | 17.6 (15.0 a 24.0) | 12.1 (8.0 a 24.2) | -5.5 Hz | ↓ ↓ ↑ ↓ |
-| potencia por debajo de 13 Hz (Hz²) | 3.41 (2.13 a 5.05) | 5.04 (3.99 a 5.98) | +48 % | ↑ ↑ ↓ ↑ |
-| potencia entre 13 y 30 Hz (beta) (Hz²) | 7.86 (5.73 a 11.8) | 8.53 (7.42 a 10.1) | +9 % | ↑ ↑ ↓ ↑ |
-| potencia entre 30 y 100 Hz (Hz²) | 2.58 (1.64 a 3.83) | 3.24 (2.54 a 3.71) | +26 % | ↑ ↑ ↓ ↑ |
-| fracción de la potencia entre 13 y 30 Hz | 0.57 (0.49 a 0.63) | 0.51 (0.47 a 0.53) | -11 % | ↓ ↑ ↓ ↓ |
+| tasa media (Hz) | 4.38 (4.26 a 4.55) | 4.29 (4.18 a 4.44) | -2 % | ↓ ↓ ↑ ↓ |
+| frecuencia del pico (Hz) | 15.7 (15.4 a 15.8) | 18.1 (8.4 a 24.2) | +2.4 Hz | ↑ ↑ ↓ ↑ |
+| potencia por debajo de 13 Hz (Hz²) | 4.16 (3.80 a 4.33) | 5.77 (4.52 a 7.07) | **+39 %** | ↑ ↑ ↑ ↑ |
+| potencia entre 13 y 30 Hz (beta) (Hz²) | 11.1 (8.93 a 13.3) | 10.8 (8.51 a 11.6) | -3 % | ↓ ↓ ↑ ↓ |
+| potencia entre 30 y 100 Hz (Hz²) | 3.53 (2.55 a 4.43) | 4.40 (3.12 a 5.44) | +25 % | ↓ ↑ ↑ ↑ |
+| fracción de la potencia entre 13 y 30 Hz | 0.59 (0.56 a 0.62) | 0.52 (0.48 a 0.55) | **-12 %** | ↓ ↓ ↓ ↓ |
 
 ## Lectura
 
-- **El ritmo ya está en la red sana.** El subtalámico oscila a 27.0 Hz y el pálido externo a 27.1 Hz, y entre 13 y 30 Hz está el 78 % de la potencia del subtalámico (de 1 a 100 Hz). Es un ritmo que la red tiene de por sí, no una consecuencia de la falta de dopamina.
-- **Frecuencia tras la lesión.** El pico del subtalámico pasa de 27.0 a 27.6 Hz, un cambio que no se separa de lo que varía de una repetición a otra.
-- **Potencia entre 13 y 30 Hz tras la lesión.** núcleo subtalámico: de 77.7 a 89.9 Hz² (+16 %), sin separarse de lo que varía de una repetición a otra; globo pálido externo: de 50.4 a 57.0 Hz² (+13 %), sin separarse de lo que varía de una repetición a otra; corteza motora · capa 5: de 7.86 a 8.53 Hz² (+9 %), sin separarse de lo que varía de una repetición a otra.
-- **Fuera de esa banda.** Cambia con claridad: núcleo subtalámico, por debajo de 13 Hz: de 2.02 a 8.37 Hz²; globo pálido externo, por debajo de 13 Hz: de 0.22 a 8.89 Hz²; globo pálido externo, entre 30 y 100 Hz: de 25.0 a 36.7 Hz².
+- **El ritmo ya está en la red sana.** El subtalámico oscila a 27.2 Hz y el pálido externo a 27.4 Hz, y entre 13 y 30 Hz está el 77 % de la potencia del subtalámico (de 1 a 100 Hz). Es un ritmo que la red tiene de por sí, no una consecuencia de la falta de dopamina.
+- **Frecuencia tras la lesión.** El pico del subtalámico pasa de 27.2 a 27.8 Hz, un cambio que no se separa de lo que varía de una repetición a otra.
+- **Potencia entre 13 y 30 Hz tras la lesión.** núcleo subtalámico: de 124.7 a 110.9 Hz² (-11 %), sin separarse de lo que varía de una repetición a otra; globo pálido externo: de 78.9 a 78.6 Hz² (-0 %), sin separarse de lo que varía de una repetición a otra; corteza motora · capa 5: de 11.1 a 10.8 Hz² (-3 %), sin separarse de lo que varía de una repetición a otra.
+- **Fuera de esa banda.** Cambia con claridad: núcleo subtalámico, por debajo de 13 Hz: de 2.60 a 9.69 Hz²; globo pálido externo, por debajo de 13 Hz: de 0.94 a 12.4 Hz².
 - **Conclusión.** En ninguna de las tres poblaciones aumenta con claridad la potencia entre 13 y 30 Hz: la red no reproduce la «beta» exagerada del parkinsonismo.
 
 La última fila de la prueba B1 de `farmacos_<escala>.md` es esta misma fracción, pero calculada con la serie de 10 ms del registro general, que solo llega a 50 Hz y no descuenta el ruido de disparo; por eso sus cifras no coinciden con las de aquí, que son la medida fina.

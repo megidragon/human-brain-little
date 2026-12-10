@@ -26,6 +26,8 @@ RUIDO_W = 0.03           # conductancia de cada evento de fondo
 VENTANA_INH = 0.032      # s, integral de la ventana de coincidencia de la regla inhibitoria
 ALFA_CB = 0.05           # potenciación basal de la sinapsis paralela-Purkinje
 GR_THETA = 1.0           # umbral de la célula granulosa
+PREC_AZAR = 0.002        # recambio al azar de una sinapsis plástica en cada poda (1 s) durante el desarrollo;
+                         # en las inhibitorias, la mitad.  El del adulto lo fija Cerebro._recambio
 # Escalas globales (ajustadas a escala reducida; ver docs/ARQUITECTURA.md)
 AJUSTE = dict(
     g_exc=0.5,           # pesos excitadores sobre neuronas dinámicas
@@ -253,9 +255,9 @@ class Red:
                 pr_alfa[q] = self.pp_obj[T] * VENTANA_INH
             if pr.regla in ('stdp', 'da'):
                 pr_wpoda[q] = 0.06 * pr_wmax[q]
-                pr_prec[q] = 0.002
+                pr_prec[q] = PREC_AZAR
             elif pr.regla == 'inh':
-                pr_prec[q] = 0.001
+                pr_prec[q] = 0.5 * PREC_AZAR
             if pr.retardo is not None:
                 ret = int(pr.retardo)
             else:

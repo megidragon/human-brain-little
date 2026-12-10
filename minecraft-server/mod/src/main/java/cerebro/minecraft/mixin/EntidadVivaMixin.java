@@ -34,10 +34,10 @@ public abstract class EntidadVivaMixin {
 		}
 	}
 
-	/** Un bot en brazos de otro no se deja empujar (si no, los dos se apartarían sin parar)... */
+	/** Un bot en brazos de otro (o sentado o tumbado) no se deja empujar (si no, los dos se apartarían sin parar)... */
 	@Inject(method = "isPushable", at = @At("HEAD"), cancellable = true)
 	private void cerebro$noEmpujable(CallbackInfoReturnable<Boolean> cir) {
-		if (Ganchos.enBrazos((LivingEntity) (Object) this)) {
+		if (Ganchos.sinEmpujes((LivingEntity) (Object) this)) {
 			cir.setReturnValue(false);
 		}
 	}
@@ -45,7 +45,7 @@ public abstract class EntidadVivaMixin {
 	/** ...ni empuja a quien lo sostiene. */
 	@Inject(method = "pushEntities", at = @At("HEAD"), cancellable = true)
 	private void cerebro$noEmpuja(CallbackInfo ci) {
-		if (Ganchos.enBrazos((LivingEntity) (Object) this)) {
+		if (Ganchos.sinEmpujes((LivingEntity) (Object) this)) {
 			ci.cancel();
 		}
 	}

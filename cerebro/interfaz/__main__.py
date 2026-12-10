@@ -24,7 +24,15 @@ Opciones:
     --guardar-en C     carpeta donde el mundo puede pedir que se guarde el estado
     --guardar-cada S   además, guardar ahí cada S segundos simulados
     --congelado        sin plasticidad ni homeostasis (para pruebas repetibles; no aprende)
+    --plasticidad F    factor global de la plasticidad sináptica (1 = adulto; el desarrollo usa 3).  Un
+                       valor > 1 es un «período crítico» para un aprendizaje más intensivo; se guarda
+                       con el estado
     --hilos N          hilos de cálculo
+    --dispositivo D    dónde corre la red: 'cpu' o 'gpu' (una tarjeta NVIDIA con CUDA; hace falta numba-cuda).
+                       Por omisión, el de la variable de entorno CEREBRO_DISPOSITIVO, o 'cpu'.  La química,
+                       los sentidos y el resto siguen en la CPU, y el estado guardado es el mismo: se puede
+                       cambiar de uno a otro entre sesiones.  Si la GPU no se puede usar, corre en la CPU
+    --sin-panel       sin la lectura en vivo para el panel de control (UDP en el mismo puerto; ver panel.py)
 """
 import argparse
 import os
@@ -48,22 +56,35 @@ def carpeta_adulto(escala, semilla=1):
     return os.path.join(RAIZ, 'resultados', f'estado_adulto_{escala:g}{sufijo}')
 
 
-def cerebro_adulto(escala=None, carpeta=None, hilos=None, verbose=True, homeostasis=None, semilla=None):
+def cerebro_adulto(escala=None, carpeta=None, hilos=None, verbose=True, homeostasis=None, semilla=None,
+                   dispositivo=None):
     """Carga el cerebro adulto de esa escala y esa semilla; si no existe lo desarrolla y lo guarda.
     Con `carpeta` y sin escala o semilla, se toman las del estado guardado en ella.
     `homeostasis`: ritmo de la homeostasis como múltiplo del del adulto (parámetro de ejecución, no del
     genoma).  El factor se guarda con el estado, así que repetirlo al reanudar una sesión no lo acumula;
-    None conserva el que tenga el estado."""
+    None conserva el que tenga el estado.
+    `dispositivo`: 'cpu', 'gpu' o None (ver Cerebro); el estado guardado vale en los dos.  Si se pide la
+    GPU y no se puede usar, se dice por qué y el cerebro corre en la CPU: un bot sin cerebro es peor."""
     from .. import Cerebro
+    from ..gpu import disponible, normalizar
+    dispositivo = normalizar(dispositivo)
+    if dispositivo == 'gpu':
+        ok, motivo = disponible()
+        if not ok:
+            print(f'ojo: se pidió la GPU pero no se puede usar ({motivo}); el cerebro corre en la CPU', flush=True)
+            dispositivo = 'cpu'
     meta = leer_meta(carpeta)
     escala = float(escala if escala is not None else meta.get('escala', 0.05))
     semilla = int(semilla if semilla is not None else meta.get('semilla', 1))
     carpeta = carpeta or carpeta_adulto(escala, semilla)
-    c = Cerebro(escala=escala, semilla=semilla, hilos=hilos, verbose=False)
+    c = Cerebro(escala=escala, semilla=semilla, hilos=hilos, verbose=False, dispositivo=dispositivo)
+    if verbose and c.gpu is not None:
+        print(c.gpu.resumen(), flush=True)
     if os.path.exists(os.path.join(carpeta, 'cerebro.json')):
         c.cargar(carpeta)
         if verbose:
-            print(f'cerebro adulto de {c.red.N:,} neuronas cargado de {carpeta}', flush=True)
+            print(f'cerebro adulto de {c.red.N:,} neuronas cargado de {carpeta} ({c.dispositivo.upper()})',
+                  flush=True)
     else:
         if verbose:
             print(f'no hay cerebro adulto en {carpeta}: se desarrolla uno (escala {escala:g}, semilla {semilla}; '
@@ -102,14 +123,23 @@ def main(argv=None):
     p.add_argument('--guardar-en')
     p.add_argument('--guardar-cada', type=float, default=0.0)
     p.add_argument('--congelado', action='store_true')
+    p.add_argument('--plasticidad', type=float)
     p.add_argument('--hilos', type=int)
+    p.add_argument('--dispositivo', type=str.lower, choices=('cpu', 'gpu'))
+    p.add_argument('--sin-panel', action='store_true')
     a = p.parse_args(argv)
 
     from .cuerpo import Cuerpo
     from .protocolo import Servidor
-    c = cerebro_adulto(a.escala, a.estado, a.hilos, homeostasis=a.homeostasis, semilla=a.semilla)
+    c = cerebro_adulto(a.escala, a.estado, a.hilos, homeostasis=a.homeostasis, semilla=a.semilla,
+                       dispositivo=a.dispositivo)
     if a.congelado:
         c.congelar(estructura=True, aprendizaje=True, homeostasis=True)
+    if a.plasticidad is not None:
+        if a.plasticidad < 0:
+            raise ValueError('la plasticidad no puede ser negativa')
+        c.q.plast = float(a.plasticidad)
+        print(f'plasticidad global ×{a.plasticidad:g}', flush=True)
     cuerpo = Cuerpo(c, dt_ms=a.dt, fisiologia=not a.sin_fisiologia, compresion=a.compresion, deglucion=a.deglucion)
     if a.estado and os.path.exists(os.path.join(a.estado, 'cuerpo.json')):
         cuerpo.cargar(a.estado, cerebro=False)           # el cerebro ya está cargado: no pisar las opciones
@@ -117,7 +147,8 @@ def main(argv=None):
     print(f"cuerpo listo: {m['red']['receptoras']} neuronas receptoras, {m['red']['efectoras']} efectoras, "
           f"{len(m['efectores']['musculos'])} músculos; tic de {a.dt} ms; "
           f"{'aprende' if c.aprendizaje else 'congelado'}", flush=True)
-    s = Servidor(cuerpo, a.host, a.puerto, carpeta=a.guardar_en, tiempo_real=a.tiempo_real, guardar_cada_s=a.guardar_cada)
+    s = Servidor(cuerpo, a.host, a.puerto, carpeta=a.guardar_en, tiempo_real=a.tiempo_real, guardar_cada_s=a.guardar_cada,
+                 panel=not a.sin_panel)
     try:
         s.atender()
     except KeyboardInterrupt:

@@ -2,6 +2,8 @@
 *
 !.gitignore
 !start.ps1
+!analizar_registros.py
+!versiones.py
 # server.properties no se versiona: contiene management-server-secret.
 
 # El código del mod sí se versiona (sin lo que genera Gradle).
@@ -16,3 +18,12 @@ mod/*
 !mod/gradlew.bat
 !mod/gradle/
 !mod/gradle/**
+
+# El panel de control (Rust), sin lo que compila cargo (target/).
+!panel/
+panel/*
+!panel/src/
+!panel/src/**
+!panel/Cargo.toml
+!panel/Cargo.lock
+!panel/rustfmt.toml

@@ -14,9 +14,16 @@ from .corteza import AREAS, granular
 
 W_REL = 0.12     # sinapsis «conductora» innata
 W_INH = 0.12     # inhibición innata
-# Homeostasis de las poblaciones que regulan la temperatura: 20 veces más lenta que la del resto de la red.
-# La homeostasis general (≈ 1 min) borra cualquier respuesta sostenida; un escalofrío o una fiebre duran horas.
+# Homeostasis lenta (la de la necesidad social): 20 veces más lenta que la del resto de la red.  La
+# homeostasis general (≈ 1 min) borra cualquier respuesta sostenida; una soledad dura horas.
 LENTA = 0.05
+# El termostato (preóptico sensible al calor, dorsomedial, rafe pálido y la salida simpática) no tiene
+# homeostasis en el adulto: el desarrollo calibra su punto de trabajo y después se queda así.  Con la
+# homeostasis lenta se acostumbraba a una cama caliente: subía su punto de consigna, el cuerpo dejaba
+# de sudar y se recalentaba (una retroalimentación positiva).  El punto de consigna real es estable, y
+# la aclimatación al calor tarda días y va en sentido contrario: se empieza a sudar antes, con menos
+# temperatura central (Périard 2015).
+TERMOSTATO = 0.0
 W_LENTA = 0.20   # componente lento (NMDA) de las vías de avance del hipocampo; peso fijo
 
 # núcleo talámico: (región del atlas, neuronas por lado, descripción)
@@ -167,15 +174,22 @@ def poblaciones(G):
     G.pob('hpt.scn.{h}.GABA', 'SCN', 80, 'hypothalamus', doc='núcleo supraquiasmático (reloj circadiano)')
     G.pob('hpt.vlpo.{h}.GABA', 'VLPO', 80, 'hypothalamus', doc='preóptico ventrolateral (interruptor del sueño)')
     G.pob('hpt.mnpo.{h}.glu', 'GLU', 80, 'hypothalamus', doc='preóptico mediano: integrador osmótico y térmico')
-    G.pob('hpt.mpo.{h}.GABA', 'GABA', 60, 'hypothalamus', tasa=15.0, homeostasis=LENTA,
+    G.pob('hpt.mpo.{h}.GABA', 'GABA', 60, 'hypothalamus', tasa=15.0, homeostasis=TERMOSTATO,
           doc='preóptico medial: neuronas sensibles al calor (tónicas a 37 °C: frenan la termogénesis)')
-    G.pob('hpt.mpo.{h}.glu', 'GLU', 40, 'hypothalamus', tasa=3.0, homeostasis=LENTA,
+    G.pob('hpt.mpo.{h}.glu', 'GLU', 40, 'hypothalamus', tasa=3.0, homeostasis=TERMOSTATO,
           doc='preóptico medial: neuronas sensibles al calor que ordenan perder calor (sudoración)')
+    # necesidad social (Liu 2025): unas neuronas preópticas se activan con el aislamiento y empujan a
+    # buscar a los demás; el contacto con otros las calma.  Homeostasis lenta, como la termorregulación:
+    # una soledad dura horas y no debe dejar de notarse en un minuto.
+    G.pob('hpt.mpo.{h}.social', 'SOCIAL', 40, 'hypothalamus', homeostasis=LENTA,
+          doc='preóptico medial: neuronas de la necesidad social (tónicas en soledad)')
+    G.pob('hpt.mpo.{h}.compania', 'GABA_SOC', 40, 'hypothalamus', homeostasis=LENTA,
+          doc='preóptico medial: neuronas de la compañía (las enciende el contacto; frenan la necesidad social)')
     G.pob('hpt.pvn.{h}.preauto', 'GLU', 80, 'hypothalamus', doc='paraventricular: neuronas preautonómicas')
     G.pob('hpt.arc.{h}.AgRP', 'AGRP', 80, 'hypothalamus', doc='arcuato: AgRP/NPY (hambre)')
     G.pob('hpt.arc.{h}.POMC', 'GLU', 80, 'hypothalamus', doc='arcuato: POMC (saciedad; beta-endorfina)')
     G.pob('hpt.vmh.{h}.glu', 'GLU', 150, 'hypothalamus', doc='ventromedial (saciedad, conducta defensiva)')
-    G.pob('hpt.dmh.{h}.glu', 'GLU', 120, 'hypothalamus', homeostasis=LENTA, doc='dorsomedial (estrés, termogénesis, ritmo)')
+    G.pob('hpt.dmh.{h}.glu', 'GLU', 120, 'hypothalamus', homeostasis=TERMOSTATO, doc='dorsomedial (estrés, termogénesis, ritmo)')
     G.pob('hpt.lh.{h}.ORX', 'ORX', 100, 'hypothalamus', doc='hipotálamo lateral: orexina')
     G.pob('hpt.lh.{h}.MCH', 'GABA', 80, 'hypothalamus', doc='hipotálamo lateral: MCH (promueve el sueño)')
     G.pob('hpt.lh.{h}.glu', 'GLU', 200, 'hypothalamus', doc='hipotálamo lateral: neuronas glutamatérgicas (recompensa, alimentación)')
@@ -588,6 +602,14 @@ def _hipotalamo(G):
     G.con(hum, 'hpt.mpo.{h}.glu', 6, o=sensor(TEMP), w=0.12, **fijo)
     G.con('ent.calor.{h}.piel', 'hpt.mpo.{c}.glu', 3, w=0.10, via='parabraquio-preóptica (abreviada)', **fijo)
     G.con('hpt.mpo.{h}.glu', 'sal.auto.{h}.simpatico', 8, d=(3 / 6.0, 4 / 6.0), w=0.12, via='vía sudomotora (abreviada)', **fijo)
+    # ---- necesidad social: la compañía la calma; si no, llama (SGPA -> vocalización), estresa (CRH) y
+    # desagrada (habénula lateral).  Que el olor o la figura de los demás calmen se aprende (STDP).
+    G.con('hpt.mpo.{h}.compania', 'hpt.mpo.{h}.social', 10, w=W_INH, via='la compañía calma la necesidad social', **fijo)
+    G.con('amg.come.{h}.glu', 'hpt.mpo.{h}.compania', 3, sigma=1.0, via='estría terminal (olor de los demás; aprendida)')
+    G.con('amg.bla.{h}.pir', 'hpt.mpo.{h}.compania', 2, sigma=1.0, via='vía amigdalofugal (contexto social; aprendida)')
+    G.con('hpt.mpo.{h}.social', 'mes.pag.{h}.glu', 3, w=0.06, via='llamada de separación', **fijo)
+    G.con('hpt.mpo.{h}.social', 'sal.endo.{h}.CRH', 2, w=0.06, via='estrés del aislamiento', **fijo)
+    G.con('hpt.mpo.{h}.social', 'epi.habenula.{h}.lateral', 3, w=0.08, via='la soledad desagrada (abreviada)', **fijo)
     # ---- eje del estrés (CRH) y salida autonómica
     G.con('bul.nts.{h}.visceral', 'sal.endo.{h}.CRH', 4, w=0.08, via='haz noradrenérgico ascendente', **fijo)
     G.con('pon.pb.{h}.glu', 'sal.endo.{h}.CRH', 3, w=0.08, **fijo)

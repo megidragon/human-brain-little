@@ -389,26 +389,44 @@ def parte_y_grupo(parte):
 
 
 class Piel:
-    """Piel de todo el cuerpo: tacto, dolor y temperatura.
+    """Piel de todo el cuerpo: tacto, tacto afectivo, dolor y temperatura.
 
     Regiones: pie, pierna, tronco, brazo y mano de cada lado, y las tres ramas del
     trigémino de cada lado de la cara (V1 frente y ojo, V2 mejilla y labio superior,
     V3 mandíbula y labio inferior).  Cada región es una lámina (u, v) en [0,1]²:
-    u sigue el orden del homúnculo (del pie hacia la mano), v rodea el miembro.
+    u sigue el orden del homúnculo (del pie hacia la mano), v rodea el miembro
+    (0,5 = cara dorsal: espalda, nalgas, dorso del brazo; 0 y 1 = cara ventral).
 
     tacto        presión de cada contacto: 0-1 inocua; el exceso sobre `umbral_dolor` duele
-    temperatura  de la piel de cada región en °C (neutra a 33 °C)
+    temperatura  de la piel de cada región en °C (neutra a 33 °C).  Un contacto con
+                 `efusividad` (W·s^½/m²·K) y `temperatura` (la del objeto) fija la de la piel
+                 bajo él con la fórmula de contacto de dos sólidos semiinfinitos
+                     T = (e_piel·T_piel + e·T_objeto) / (e_piel + e),   e_piel ≈ 1100,
+                 y solo en su mancha (u, v, radio): por eso la piedra (≈ 2000) y el hierro
+                 (≈ 14000) se notan fríos y la lana (≈ 60) o la madera (≈ 400) no, aunque
+                 estén a la misma temperatura.  Sin `efusividad`, `temperatura` es la de la
+                 piel bajo el contacto (convenio anterior).
+    tacto afectivo  aferentes C táctiles de la piel con vello (pierna, tronco, brazo y cara;
+                 no las hay en la mano ni en el pie): un contacto con `deslizamiento` (cm/s)
+                 las activa con una U invertida que culmina hacia 3 cm/s (Löken 2009: 1-10
+                 cm/s), mejor cuanto más suave y más cerca de la temperatura de la piel
+                 (Ackerley 2014).  Un contacto quieto apenas las mueve.  Se fatigan con la
+                 caricia repetida (adaptación de unos segundos).
     dolor        mecánico (presión excesiva), térmico (> 45 °C o < 10 °C) y el que
                  mantiene el tejido dañado; la sensibilización baja los umbrales.
     La analgesia endógena no está aquí: la pone la red (compuerta opioide de las
-    vías `ent.dolor.*`)."""
+    vías `ent.dolor.*`).  Las curvas (U invertida, ajuste a la temperatura) son
+    parámetros elegidos a partir de esos trabajos."""
     T_NEUTRA = 33.0
+    E_PIEL = 1100.0
+    CT_PARTES = ('pierna', 'tronco', 'brazo', 'cara')
+    CT_OPTIMA = 3.0          # cm/s
 
     def __init__(self, nervios, umbral_dolor=1.0):
         self.N = nervios
         self.umbral_dolor = float(umbral_dolor)
-        self.tacto, self.dolor, self.calor, self.frio = {}, {}, {}, {}
-        self.adapta = {}
+        self.tacto, self.dolor, self.calor, self.frio, self.ct = {}, {}, {}, {}, {}
+        self.adapta, self.adapta_ct = {}, {}
         for lado in LADOS:
             for zona in ('cuerpo', 'cara'):
                 t = nervios.ent[f'ent.tacto.{lado}.{zona}']
@@ -417,7 +435,32 @@ class Piel:
                 self.adapta[lado, zona] = Adaptacion(t.n, 60.0, 0.35, apagado=0.3)
             self.calor[lado] = nervios.ent[f'ent.calor.{lado}.piel']
             self.frio[lado] = nervios.ent[f'ent.frio.{lado}.piel']
+            h = nervios.ent.get(f'ent.tacto_afectivo.{lado}.piel')      # los genomas anteriores no las tienen
+            if h is not None:
+                self.ct[lado] = h
+                self.adapta_ct[lado] = Adaptacion(h.n, 3000.0, 0.6)
         self.regiones = [f'{p}_{lado}' for lado in LADOS for p in CUERPO + CARA]
+        self.ultimo_ct = 0.0
+
+    @classmethod
+    def temperatura_contacto(cls, t_piel, t_objeto, efusividad):
+        """°C de la superficie de contacto entre la piel y un objeto (dos sólidos semiinfinitos)."""
+        e = max(0.0, float(efusividad))
+        return (cls.E_PIEL * t_piel + e * t_objeto) / (cls.E_PIEL + e)
+
+    @classmethod
+    def caricia(cls, deslizamiento, presion, t_contacto):
+        """Respuesta (0-1) de las fibras C táctiles a un contacto: U invertida en la velocidad,
+        mejor con presión suave y a la temperatura de la piel."""
+        v = max(0.0, float(deslizamiento))
+        if v < 0.05:
+            f_v = 0.12                                        # contacto quieto: casi nada
+        else:
+            f_v = 0.12 + 0.88 * math.exp(-math.log(v / cls.CT_OPTIMA) ** 2 / (2.0 * 0.8 ** 2))
+        p = max(0.0, float(presion))
+        f_p = min(1.0, p / 0.15) * (1.0 if p <= 0.7 else max(0.3, 1.0 - 1.2 * (p - 0.7)))
+        f_t = math.exp(-((float(t_contacto) - 32.0) / 6.0) ** 2)
+        return f_v * f_p * f_t
 
     @staticmethod
     def _mancha(h, grupo, c):
@@ -430,17 +473,21 @@ class Piel:
         return a, b, np.exp(-d2 / (2.0 * max(1e-3, float(radio)) ** 2))
 
     def sentir(self, dt_ms, contactos=(), temperatura=None, dolor=(), dano=None, sensibilizacion=0.0):
-        """contactos   [{'parte', 'lado', 'u', 'v', 'radio', 'presion', 'temperatura', 'vibracion'}]
+        """contactos   [{'parte', 'lado', 'u', 'v', 'radio', 'presion', 'temperatura', 'efusividad',
+                      'deslizamiento', 'vibracion'}]
         temperatura {región: °C} de la piel (lo que falte, neutra)
         dolor       [{'parte', 'lado', 'intensidad', 'u', 'v', 'radio'}] estímulos nocivos directos
         dano        {región: 0-1} tejido dañado: dolor sordo y sostenido en toda la región
         sensibilizacion  0-1: hiperalgesia (baja el umbral del dolor mecánico y térmico)"""
         P = {k: np.zeros(h.n) for k, h in self.tacto.items()}
         D = {k: np.zeros(h.n) for k, h in self.dolor.items()}
+        C = {lado: np.zeros(h.n) for lado, h in self.ct.items()}
         temp = dict(temperatura or {})
+        termicos = []                                    # (lado, grupo térmico, contacto, °C bajo él)
         umbral = self.umbral_dolor * (1.0 - 0.5 * float(np.clip(sensibilizacion, 0.0, 1.0)))
         for c in contactos:
             zona, grupo = parte_y_grupo(c['parte'])
+            gt = 'cara' if zona == 'cara' else grupo
             for lado in (LADOS if c.get('lado') in (None, 'ambos') else (c['lado'],)):
                 p = float(c.get('presion', 0.5))
                 a, b, m = self._mancha(self.tacto[lado, zona], grupo, c)
@@ -448,9 +495,16 @@ class Piel:
                 if p > umbral:
                     a, b, m = self._mancha(self.dolor[lado, zona], grupo, c)
                     D[lado, zona][a:b] += m * (p - umbral)
+                t_piel = float(temp.get(f'{gt}_{lado}', self.T_NEUTRA))
+                t_c = t_piel
                 if c.get('temperatura') is not None:
-                    region = ('cara' if zona == 'cara' else grupo) + '_' + lado
-                    temp[region] = float(c['temperatura'])
+                    t_c = float(c['temperatura'])
+                    if c.get('efusividad') is not None:
+                        t_c = self.temperatura_contacto(t_piel, t_c, c['efusividad'])
+                    termicos.append((lado, gt, c, t_c))
+                if lado in self.ct and gt in self.CT_PARTES and c.get('deslizamiento') is not None:
+                    a, b, m = self._mancha(self.ct[lado], gt, c)
+                    C[lado][a:b] += m * self.caricia(c['deslizamiento'], p, t_c)
         for c in dolor:
             zona, grupo = parte_y_grupo(c['parte'])
             for lado in (LADOS if c.get('lado') in (None, 'ambos') else (c['lado'],)):
@@ -461,25 +515,41 @@ class Piel:
             zona, grupo = parte_y_grupo(parte)
             a, b = self.dolor[lado, zona].local(grupo)
             D[lado, zona][a:b] += float(d) * (1.0 + float(sensibilizacion))
-        # temperatura: una región por parte del cuerpo y una para toda la cara
+        # temperatura: la de cada región (parte del cuerpo o toda la cara) y, encima, la de cada
+        # contacto en su mancha
         for lado in LADOS:
             hc, hf = self.calor[lado], self.frio[lado]
-            rc, rf = np.zeros(hc.n), np.zeros(hf.n)
+            Tc, Tf = np.empty(hc.n), np.empty(hf.n)
             for g in hc.orden:
                 T = float(temp.get(f'{g}_{lado}', self.T_NEUTRA))
-                cal, fri = (T - self.T_NEUTRA) / 10.0, (self.T_NEUTRA - T) / 15.0
                 a, b = hc.local(g)
-                rc[a:b] = cal
+                Tc[a:b] = T
                 a, b = hf.local(g)
-                rf[a:b] = fri
-                quema = max(0.0, (T - (45.0 - 5.0 * sensibilizacion)) / 8.0) + max(0.0, (10.0 - T) / 10.0)
+                Tf[a:b] = T
+            for l2, g, c, t_c in termicos:
+                if l2 != lado:
+                    continue
+                a, b, m = self._mancha(hc, g, c)
+                Tc[a:b] += m * (t_c - Tc[a:b])
+                a, b, m = self._mancha(hf, g, c)
+                Tf[a:b] += m * (t_c - Tf[a:b])
+            for g in hc.orden:                           # quemadura o congelación: duele el punto más extremo
+                a, b = hc.local(g)
+                T_alta, T_baja = float(Tc[a:b].max()), float(Tc[a:b].min())
+                quema = max(0.0, (T_alta - (45.0 - 5.0 * sensibilizacion)) / 8.0) + max(0.0, (10.0 - T_baja) / 10.0)
                 if quema > 0.0:
                     for zona, grupos in (('cara', CARA),) if g == 'cara' else (('cuerpo', [g]),):
                         for gg in grupos:
                             a, b = self.dolor[lado, zona].local(gg)
                             D[lado, zona][a:b] += quema
-            self.N.fijar(hc.nombre, tasa(hc, rc))
-            self.N.fijar(hf.nombre, tasa(hf, rf))
+            self.N.fijar(hc.nombre, tasa(hc, (Tc - self.T_NEUTRA) / 10.0))
+            self.N.fijar(hf.nombre, tasa(hf, (self.T_NEUTRA - Tf) / 15.0))
+        ct = 0.0
+        for lado, h in self.ct.items():
+            r = self.adapta_ct[lado](np.clip(C[lado], 0.0, 1.2), dt_ms)
+            self.N.fijar(h.nombre, tasa(h, r))
+            ct += float(np.clip(r, 0.0, 1.0).mean())
+        self.ultimo_ct = ct / max(1, len(self.ct))
         total = 0.0
         for k, h in self.tacto.items():
             s = np.log1p(9.0 * np.clip(P[k], 0.0, 1.5)) / math.log(10.0)        # compresión logarítmica
@@ -492,9 +562,14 @@ class Piel:
     def descripcion(self):
         t = self.tacto['I', 'cuerpo']
         c = self.tacto['I', 'cara']
-        return dict(regiones=self.regiones, tactiles_por_region_del_cuerpo=[t.ancho, t.alto],
-                    tactiles_por_rama_de_la_cara=[c.ancho, c.alto],
-                    nociceptores_por_region=[self.dolor['I', 'cuerpo'].ancho, self.dolor['I', 'cuerpo'].alto])
+        d = dict(regiones=self.regiones, tactiles_por_region_del_cuerpo=[t.ancho, t.alto],
+                 tactiles_por_rama_de_la_cara=[c.ancho, c.alto],
+                 nociceptores_por_region=[self.dolor['I', 'cuerpo'].ancho, self.dolor['I', 'cuerpo'].alto])
+        if self.ct:
+            h = self.ct['I']
+            d['tacto_afectivo'] = dict(partes=list(self.CT_PARTES), fibras_C_por_lado=h.n,
+                                       velocidad_optima_cm_s=self.CT_OPTIMA)
+        return d
 
 
 # =============================================================================== PROPIOCEPCIÓN

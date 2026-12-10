@@ -18,7 +18,7 @@
 | `CRF` | CRH central (estrés) | 3.000 | `amg.cem.*.GABA` | 400 |
 | `CORT` | cortisol (bucle hipotálamo-hipófiso-adrenal) | 15.000 | `sal.endo.*.CRH` | 80 |
 | `MEL` | melatonina | 10.000 | `sal.endo.M.pineal` | 48 |
-| `ADO` | adenosina (presión de sueño) | 20.000 | `ctx.*.L23_IT` | 426.590 |
+| `ADO` | adenosina (presión de sueño) | 20.000 | `ctx.*.L23_IT` | 426.470 |
 
 ## Inervación: qué núcleo libera sobre qué regiones
 
@@ -42,7 +42,7 @@ Densidad 1 = inervación máxima. `ipsi`: cada hemisferio inerva su propio lado;
 | `ORX` | `hpt.lh.*.ORX` | bi | locus_coeruleus 1, HIPOTALAMO 1, raphe 0,8, vta 0,8, basal_forebrain 0,8, ppn 0,8, th_intralaminar 0,5, septum 0,4, CORTEZA 0,3 |
 | `OPI` | `hpt.arc.*.POMC` | ipsi | midbrain 0,8, vta 0,8, HIPOTALAMO 0,6, accumbens 0,5, locus_coeruleus 0,5, amygdala 0,4, TALAMO 0,3 |
 | `OPI` | `mes.pag.*.glu` | bi | medula_espinal 0,8, periferia 0,8, medulla 0,6, raphe 0,5 |
-| `OXT` | `sal.endo.*.oxitocina` | ipsi | amygdala 0,8, septum 0,6, accumbens 0,6, HIPOTALAMO 0,5, basal_forebrain 0,4, medulla 0,3 |
+| `OXT` | `sal.endo.*.oxitocina` | ipsi | amygdala 0,8, septum 0,6, accumbens 0,6, HIPOTALAMO 0,5, vta 0,5, basal_forebrain 0,4, medulla 0,3 |
 | `AVP` | `sal.endo.*.vasopresina` | ipsi | amygdala 0,8, septum 0,7, HIPOTALAMO 0,5, basal_forebrain 0,4 |
 | `CRF` | `amg.cem.*.GABA` | ipsi | locus_coeruleus 1, raphe 0,5, basal_forebrain 0,5, HIPOTALAMO 0,4 |
 | `CORT` | `sal.endo.*.CRH` | bi | TODO 1 |
@@ -101,7 +101,7 @@ Grupos de regiones: **CORTEZA** = v1, v2v3, v4, v5mt, visual_assoc, fusiform, it
 | `gpe` | `GPE`, `VP` | D2 0,3, 5HT1A 0,2 |
 | `gpi` | `GPI`, `SNR` | D1 0,2, 5HT1A 0,2 |
 | `stn` | `STN` | D1 0,3, 5HT2A 0,2, M1 0,3 |
-| `da` | `DA` | D2 0,8, N 0,8, OX 0,8, A1 0,4, 5HT2A 0,2 |
+| `da` | `DA` | D2 0,8, N 0,8, OX 0,8, A1 0,4, 5HT2A 0,2, OXTR 0,5 |
 | `gaba_vta` | `GABA_VTA` | MOR 1, N 0,4 |
 | `5ht` | `SER` | 5HT1A 1, A1 1, OX 0,8, H1 0,5, CRF1 0,4 |
 | `na` | `NA` | A2 1, OX 1, 5HT1A 0,4, MOR 0,6, H1 0,4, CRF1 1 |
@@ -112,6 +112,8 @@ Grupos de regiones: **CORTEZA** = v1, v2v3, v4, v5mt, visual_assoc, fusiform, it
 | `pept` | `PEPT` | — |
 | `vlpo` | `VLPO` | A2 1, 5HT1A 0,6, M2 0,5, AD2A 1 |
 | `agrp` | `AGRP` | MOR 0,3 |
+| `social` | `SOCIAL` | MOR 1, A1 0,3 |
+| `compania` | `GABA_SOC` | OXTR 1, A1 0,2 |
 | `scn` | `SCN` | MT 1, 5HT1A 0,3 |
 | `glu` | `GLU`, `GLU_T`, `GLU_R`, `RITMO` | A1 0,3, 5HT1A 0,3, M1 0,3 |
 | `gaba` | `GABA`, `GABA_T`, `GRANULO_OB`, `GOLGI`, `MLI`, `DCN_NO` | A1 0,2 |

@@ -3,264 +3,264 @@
  "ensayos": 6,
  "A": {
   "pesos_iniciales": {
-   "inmediata · dMSN": 0.334309458732605,
-   "inmediata · iMSN": 0.6257251501083374,
-   "retrasada · dMSN": 0.33199965953826904,
-   "retrasada · iMSN": 0.6486719846725464,
-   "vecina · dMSN": 0.38739317655563354,
-   "vecina · iMSN": 0.48509481549263,
-   "lejana · dMSN": 0.37484267354011536,
-   "lejana · iMSN": 0.5126528143882751
+   "inmediata · dMSN": 0.36069628596305847,
+   "inmediata · iMSN": 0.5928338170051575,
+   "retrasada · dMSN": 0.335548996925354,
+   "retrasada · iMSN": 0.6369637846946716,
+   "vecina · dMSN": 0.3988339304924011,
+   "vecina · iMSN": 0.4905674159526825,
+   "lejana · dMSN": 0.38546645641326904,
+   "lejana · iMSN": 0.5122014284133911
   },
   "sondeo_inicial": {
-   "putamen derecho · dMSN": 0.4967391304347828,
-   "putamen derecho · iMSN": 0.6195652173913045,
-   "putamen izquierdo · dMSN": 0.8739130434782613,
-   "putamen izquierdo · iMSN": 1.4152173913043478
+   "putamen derecho · dMSN": 0.7793478260869562,
+   "putamen derecho · iMSN": 1.3695652173913047,
+   "putamen izquierdo · dMSN": 0.01630434782608714,
+   "putamen izquierdo · iMSN": 0.357608695652174
   },
   "condiciones": {
    "recompensa (dulce)": {
-    "d_da": -0.03513607164118906,
-    "s5ht": 1.437015262873925,
-    "tau_e": 862.209157724355,
+    "d_da": -0.004095783296897758,
+    "s5ht": 1.3668246930018173,
+    "tau_e": 820.0948158010904,
     "cambio": {
-     "inmediata · dMSN": -3.493093509428607,
-     "inmediata · iMSN": 9.453600644546361,
-     "retrasada · dMSN": 0.8939449159160723,
-     "retrasada · iMSN": 1.8925912278976855,
-     "vecina · dMSN": 0.5819248269719307,
-     "vecina · iMSN": 2.261388267343512,
-     "lejana · dMSN": 0.6647276160784784,
-     "lejana · iMSN": 2.3068667220020447
+     "inmediata · dMSN": -0.2288613883596565,
+     "inmediata · iMSN": 4.153778450470189,
+     "retrasada · dMSN": 2.5853269996436676,
+     "retrasada · iMSN": 0.5219773510058833,
+     "vecina · dMSN": 1.180820295179294,
+     "vecina · iMSN": 2.1207042636250644,
+     "lejana · dMSN": 0.9551953640714922,
+     "lejana · iMSN": 2.359799723366329
     },
     "sondeo": {
-     "putamen derecho · dMSN": 0.43260869565217386,
-     "putamen derecho · iMSN": 1.2880434782608696,
-     "putamen izquierdo · dMSN": 0.8402173913043476,
-     "putamen izquierdo · iMSN": 1.2043478260869565
+     "putamen derecho · dMSN": 0.31739130434782625,
+     "putamen derecho · iMSN": 1.4923913043478263,
+     "putamen izquierdo · dMSN": 0.49565217391304395,
+     "putamen izquierdo · iMSN": 1.0576086956521744
     }
    },
    "sin consecuencia": {
-    "d_da": -0.18709751200576274,
-    "s5ht": 1.3419828858041267,
-    "tau_e": 805.1897314824761,
+    "d_da": -0.14157808824508544,
+    "s5ht": 1.2065041298565675,
+    "tau_e": 723.9024779139405,
     "cambio": {
-     "inmediata · dMSN": -3.2566250569196664,
-     "inmediata · iMSN": 9.455848707639966,
-     "retrasada · dMSN": -2.4164142742498695,
-     "retrasada · iMSN": 5.202303428035332,
-     "vecina · dMSN": -0.0009693233768949311,
-     "vecina · iMSN": 2.6799215412149144,
-     "lejana · dMSN": -0.27595017281868534,
-     "lejana · iMSN": 2.868611109528587
+     "inmediata · dMSN": -0.8144454591641598,
+     "inmediata · iMSN": 3.724685683364768,
+     "retrasada · dMSN": -0.7411212705463891,
+     "retrasada · iMSN": 2.9407908816365054,
+     "vecina · dMSN": 0.37814644428314104,
+     "vecina · iMSN": 1.9513677143107608,
+     "lejana · dMSN": 0.4813474574357969,
+     "lejana · iMSN": 2.6179539116108175
     },
     "sondeo": {
-     "putamen derecho · dMSN": 0.49565217391304356,
-     "putamen derecho · iMSN": 1.126086956521739,
-     "putamen izquierdo · dMSN": 0.46086956521739175,
-     "putamen izquierdo · iMSN": 1.0065217391304353
+     "putamen derecho · dMSN": 0.4391304347826088,
+     "putamen derecho · iMSN": 1.2619565217391302,
+     "putamen izquierdo · dMSN": 0.49021739130434794,
+     "putamen izquierdo · iMSN": 1.3456521739130438
     }
    },
    "castigo (amargo)": {
-    "d_da": -0.20646270925586122,
-    "s5ht": 1.36951866281949,
-    "tau_e": 821.711197691694,
+    "d_da": -0.21056956158069887,
+    "s5ht": 1.2306601554182557,
+    "tau_e": 738.3960932509534,
     "cambio": {
-     "inmediata · dMSN": -3.7685900432571633,
-     "inmediata · iMSN": 11.610112321233737,
-     "retrasada · dMSN": -1.940267826205604,
-     "retrasada · iMSN": 4.237515517448918,
-     "vecina · dMSN": 0.29669757679926034,
-     "vecina · iMSN": 2.325060617441174,
-     "lejana · dMSN": 0.21436465827870793,
-     "lejana · iMSN": 3.4268209778828624
+     "inmediata · dMSN": -3.968021373946652,
+     "inmediata · iMSN": 8.99792793175939,
+     "retrasada · dMSN": 0.6497467483353104,
+     "retrasada · iMSN": 2.5827028715445004,
+     "vecina · dMSN": 0.0027871917108171283,
+     "vecina · iMSN": 2.360851848987568,
+     "lejana · dMSN": -0.2555645893787187,
+     "lejana · iMSN": 3.6964319004286357
     },
     "sondeo": {
-     "putamen derecho · dMSN": 0.016304347826086918,
-     "putamen derecho · iMSN": 0.41630434782608705,
-     "putamen izquierdo · dMSN": 0.5195652173913048,
-     "putamen izquierdo · iMSN": 0.8510869565217392
+     "putamen derecho · dMSN": 0.23804347826086958,
+     "putamen derecho · iMSN": 1.546739130434783,
+     "putamen izquierdo · dMSN": 0.7978260869565221,
+     "putamen izquierdo · iMSN": 1.4967391304347823
     }
    },
    "ráfaga de serotonina (estimulación del rafe dorsal)": {
-    "d_da": -0.6583124681233771,
-    "s5ht": 2.6113527183431935,
-    "tau_e": 1566.811631005916,
+    "d_da": -0.6603819039632393,
+    "s5ht": 2.620887406679793,
+    "tau_e": 1572.532444007876,
     "cambio": {
-     "inmediata · dMSN": -6.157718378072102,
-     "inmediata · iMSN": 26.960125266647907,
-     "retrasada · dMSN": -10.522124656420162,
-     "retrasada · iMSN": 16.95937943068536,
-     "vecina · dMSN": -2.0135846824750487,
-     "vecina · iMSN": 4.974042950329976,
-     "lejana · dMSN": -1.2421097037892583,
-     "lejana · iMSN": 9.34171091888546
+     "inmediata · dMSN": -13.183073659920685,
+     "inmediata · iMSN": 33.420473007462924,
+     "retrasada · dMSN": -4.622993055607365,
+     "retrasada · iMSN": 13.700153249727997,
+     "vecina · dMSN": -2.381756193805022,
+     "vecina · iMSN": 6.689340454370409,
+     "lejana · dMSN": -1.7535573384728194,
+     "lejana · iMSN": 10.41395671099648
     }
    },
    "recompensa, sin neuronas de dopamina": {
-    "d_da": -0.757951310143454,
-    "s5ht": 1.4330047540115667,
-    "tau_e": 859.80285240694,
+    "d_da": -0.712407664338373,
+    "s5ht": 1.249353309152348,
+    "tau_e": 749.6119854914089,
     "cambio": {
-     "inmediata · dMSN": -2.7109361711687137,
-     "inmediata · iMSN": 36.610717202616975,
-     "retrasada · dMSN": -4.51430243643212,
-     "retrasada · iMSN": 31.830080373723572,
-     "vecina · dMSN": -0.6183667701175759,
-     "vecina · iMSN": 7.049931127085993,
-     "lejana · dMSN": -0.3709760016053895,
-     "lejana · iMSN": 21.23413550253596
+     "inmediata · dMSN": -5.761343155834867,
+     "inmediata · iMSN": 45.131061910591896,
+     "retrasada · dMSN": -3.7090435553073426,
+     "retrasada · iMSN": 30.32892311864366,
+     "vecina · dMSN": -1.5348310042722493,
+     "vecina · iMSN": 7.086394992294076,
+     "lejana · dMSN": -0.9420595529278092,
+     "lejana · iMSN": 17.745086470714327
     }
    },
    "recompensa, traza de elegibilidad corta": {
-    "d_da": 0.017292811251704645,
-    "s5ht": 1.4076878190422073,
+    "d_da": 0.03469579651504564,
+    "s5ht": 1.259161544153448,
     "tau_e": 180.0,
     "cambio": {
-     "inmediata · dMSN": -0.6620332186203707,
-     "inmediata · iMSN": 1.924380110890475,
-     "retrasada · dMSN": 1.6272084710495276,
-     "retrasada · iMSN": -0.3930198816309241,
-     "vecina · dMSN": 0.46989104651382846,
-     "vecina · iMSN": 0.5779537498154614,
-     "lejana · dMSN": 0.3305947947439713,
-     "lejana · iMSN": 0.5762661455731252
+     "inmediata · dMSN": 1.2314261330638234,
+     "inmediata · iMSN": 0.43582907513205427,
+     "retrasada · dMSN": 2.1332771301863125,
+     "retrasada · iMSN": -0.7672686204689122,
+     "vecina · dMSN": 0.7693695252792311,
+     "vecina · iMSN": 0.3354593856851019,
+     "lejana · dMSN": 0.9342662052922397,
+     "lejana · iMSN": 0.09972869605369943
     }
    },
    "sin consecuencia, traza de elegibilidad corta": {
-    "d_da": -0.1647465656809495,
-    "s5ht": 1.2837759911567888,
+    "d_da": -0.10230079682682698,
+    "s5ht": 1.2229099687679275,
     "tau_e": 180.0,
     "cambio": {
-     "inmediata · dMSN": -0.9768252715117115,
-     "inmediata · iMSN": 2.202234993845451,
-     "retrasada · dMSN": 0.32963915813738887,
-     "retrasada · iMSN": 0.8970394866814115,
-     "vecina · dMSN": 0.22932960210506265,
-     "vecina · iMSN": 0.44670785873707947,
-     "lejana · dMSN": 0.06806527110466651,
-     "lejana · iMSN": 0.7249484849643996
+     "inmediata · dMSN": 0.42148370493529724,
+     "inmediata · iMSN": 0.22045824791041232,
+     "retrasada · dMSN": 1.524963327624202,
+     "retrasada · iMSN": 0.1171948216058816,
+     "vecina · dMSN": 0.63428413185255,
+     "vecina · iMSN": 0.31264141627904163,
+     "lejana · dMSN": 0.5482094319917539,
+     "lejana · iMSN": 0.39572625881004697
     }
    },
    "recompensa, sin rafe dorsal": {
-    "d_da": 0.19688058262011007,
-    "s5ht": 0.008754571031831493,
+    "d_da": 0.20963906285543676,
+    "s5ht": 0.008168309486977386,
     "tau_e": 180.0,
     "cambio": {
-     "inmediata · dMSN": 2.841383387694512,
-     "inmediata · iMSN": -1.5572504511843577,
-     "retrasada · dMSN": 6.846471203925293,
-     "retrasada · iMSN": -3.8836395780172768,
-     "vecina · dMSN": 2.496661604131718,
-     "vecina · iMSN": -0.4641741353993385,
-     "lejana · dMSN": 1.9329789635299424,
-     "lejana · iMSN": -0.4857173451993963
+     "inmediata · dMSN": 4.334039303942118,
+     "inmediata · iMSN": -3.0936343799444628,
+     "retrasada · dMSN": 5.9793291788478635,
+     "retrasada · iMSN": -3.3918936255805114,
+     "vecina · dMSN": 2.511237314354725,
+     "vecina · iMSN": -0.6542730748386264,
+     "lejana · dMSN": 2.8655165087534447,
+     "lejana · iMSN": -1.0522599313838643
     }
    },
    "sin consecuencia, sin rafe dorsal": {
-    "d_da": 0.049588969419510985,
-    "s5ht": 0.008754571031831493,
+    "d_da": 0.09114931248593484,
+    "s5ht": 0.008168309486977386,
     "tau_e": 180.0,
     "cambio": {
-     "inmediata · dMSN": 0.8349762925355273,
-     "inmediata · iMSN": 0.11062185044931733,
-     "retrasada · dMSN": 5.386281581966345,
-     "retrasada · iMSN": -2.9269285512790235,
-     "vecina · dMSN": 1.549801911844193,
-     "vecina · iMSN": 0.07289390524013489,
-     "lejana · dMSN": 1.2948779790283276,
-     "lejana · iMSN": -0.010917478627495049
+     "inmediata · dMSN": 3.1834033313671477,
+     "inmediata · iMSN": -2.4423741524442595,
+     "retrasada · dMSN": 3.7480695711117247,
+     "retrasada · iMSN": -1.6893590489439974,
+     "vecina · dMSN": 1.8121528433166356,
+     "vecina · iMSN": -0.2644478722699159,
+     "lejana · dMSN": 1.8661201839353745,
+     "lejana · iMSN": -0.4988296715330081
     }
    }
   },
   "paciencia": {
    "rafe intacto": {
-    "inmediata": -0.23646845250894044,
-    "retrasada": 3.3103591901659417,
-    "fraccion": NaN
+    "inmediata": 0.5855840708045033,
+    "retrasada": 3.3264482701900566,
+    "fraccion": 5.680564817311413
    },
    "rafe intacto, traza acortada a 180 ms (contrafactual)": {
-    "inmediata": 0.3147920528913408,
-    "retrasada": 1.2975693129121386,
-    "fraccion": 4.121988789088111
+    "inmediata": 0.8099424281285261,
+    "retrasada": 0.6083138025621104,
+    "fraccion": 0.7510580770138144
    },
    "sin rafe dorsal (lesión)": {
-    "inmediata": 2.006407095158985,
-    "retrasada": 1.460189621958948,
-    "fraccion": 0.7277633863447062
+    "inmediata": 1.1506359725749706,
+    "retrasada": 2.231259607736139,
+    "fraccion": 1.9391533559852783
    }
   }
  },
  "B": {
-  "tasa_oliva_estimulada": 9.386666666666667,
+  "tasa_oliva_estimulada": 9.973333333333334,
   "lados": {
    "derecho (contexto + error)": {
-    "sinapsis": 170264,
-    "w_antes": 0.3884419798851013,
-    "w_despues": 0.2438167780637741,
-    "deprimidas": 0.8192277874359818,
-    "potenciadas": 8.80984823568106e-05,
+    "sinapsis": 170309,
+    "w_antes": 0.393869012594223,
+    "w_despues": 0.26591092348098755,
+    "deprimidas": 0.7509996535708624,
+    "potenciadas": 0.0015970970412602975,
     "sondeo_antes": {
      "granulosas": [
-      0.25880106711304074,
-      2.0462590015867206
+      0.19447132569615175,
+      1.5200955519520147
      ],
      "Purkinje": [
-      39.22149122807017,
-      58.63157894736842
+      38.95833333333333,
+      56.01754385964912
      ],
      "núcleo dentado": [
-      25.924999999999997,
-      24.240000000000002
+      26.099999999999998,
+      22.56
      ]
     },
     "sondeo_despues": {
      "granulosas": [
-      0.2721508779271503,
-      2.0278809436627085
+      0.2418876741469198,
+      1.79053547453401
      ],
      "Purkinje": [
-      38.00438596491228,
-      47.31578947368421
+      37.280701754385966,
+      47.70175438596491
      ],
      "núcleo dentado": [
-      27.475,
-      30.2
+      28.0,
+      31.68
      ]
     }
    },
    "izquierdo (contexto sin error)": {
-    "sinapsis": 170256,
-    "w_antes": 0.3748857080936432,
-    "w_despues": 0.28847891092300415,
-    "deprimidas": 0.6063633587068884,
-    "potenciadas": 0.007570951978197538,
+    "sinapsis": 170292,
+    "w_antes": 0.3880869746208191,
+    "w_despues": 0.3810666799545288,
+    "deprimidas": 0.1899678199797994,
+    "potenciadas": 0.0831336762736946,
     "sondeo_antes": {
      "granulosas": [
-      0.3150991264319715,
-      2.073738906034768
+      0.22804746211923071,
+      1.791389862426113
      ],
      "Purkinje": [
-      40.953947368421055,
-      56.719298245614034
+      38.91447368421052,
+      53.19298245614035
      ],
      "núcleo dentado": [
-      25.225,
-      25.04
+      25.075,
+      23.560000000000002
      ]
     },
     "sondeo_despues": {
      "granulosas": [
-      0.3015313595229377,
-      2.2692368049380134
+      0.2738618332723056,
+      1.8171261181147669
      ],
      "Purkinje": [
-      39.50657894736842,
-      52.87719298245614
+      39.95614035087719,
+      53.98245614035088
      ],
      "núcleo dentado": [
-      24.4,
-      25.2
+      25.000000000000004,
+      25.48
      ]
     }
    }
@@ -268,77 +268,77 @@
  },
  "C": {
   "control": {
-   "sinapsis": 13250,
-   "ach": 1.123561426271057,
-   "na": 1.3129417163743324,
-   "puerta": 1.1993135423123673,
-   "tasa_talamo": 10.293650793650793,
-   "tasa_corteza": 3.779033270558694,
-   "cambio_abs": 0.02754564769566059,
-   "cambio_neto": -0.0011221114546060562
+   "sinapsis": 13253,
+   "ach": 1.2198624613468976,
+   "na": 1.1428332431478778,
+   "puerta": 1.1890507740672895,
+   "tasa_talamo": 10.063492063492063,
+   "tasa_corteza": 3.818267419962335,
+   "cambio_abs": 0.027788227424025536,
+   "cambio_neto": 0.0011575563112273812
   },
   "fisostigmina (más acetilcolina)": {
-   "sinapsis": 13250,
-   "ach": 3.581619320879142,
-   "na": 1.3188721640916656,
-   "puerta": 2.6427638558388904,
-   "tasa_talamo": 14.83333333333333,
-   "tasa_corteza": 4.872881355932203,
-   "cambio_abs": 0.06594489514827728,
-   "cambio_neto": -0.003771332325413823,
+   "sinapsis": 13253,
+   "ach": 4.3475488427666695,
+   "na": 1.5073712095308338,
+   "puerta": 2.9650486729183108,
+   "tasa_talamo": 17.626984126984127,
+   "tasa_corteza": 5.034526051475204,
+   "cambio_abs": 0.07225676625967026,
+   "cambio_neto": -0.00926152616739273,
    "sin_puerta": {
-    "sinapsis": 13250,
-    "ach": 3.5719168319568753,
-    "na": 1.4924663242378033,
+    "sinapsis": 13253,
+    "ach": 4.539537032168808,
+    "na": 1.4015532462784328,
     "puerta": 1.0,
-    "tasa_talamo": 16.00793650793651,
-    "tasa_corteza": 5.13339610797238,
-    "cambio_abs": 0.03093576803803444,
-    "cambio_neto": -0.005255470052361488
+    "tasa_talamo": 17.325396825396826,
+    "tasa_corteza": 5.200878844946642,
+    "cambio_abs": 0.03277809917926788,
+    "cambio_neto": -0.006169776897877455
    },
-   "efecto_puerta": 2.1316715029412023
+   "efecto_puerta": 2.2044221010037273
   },
   "sin núcleo basal de Meynert (sin acetilcolina cortical)": {
-   "sinapsis": 13250,
-   "ach": 9.312175070404624e-07,
-   "na": 1.0704028073954066,
-   "puerta": 0.4281616816886669,
-   "tasa_talamo": 8.666666666666666,
-   "tasa_corteza": 2.7338355304457003,
-   "cambio_abs": 0.008560962975025177,
-   "cambio_neto": 0.0021428647451102734,
+   "sinapsis": 13253,
+   "ach": 1.4609751290263376e-06,
+   "na": 1.0910736513607109,
+   "puerta": 0.43643033712936186,
+   "tasa_talamo": 9.928571428571429,
+   "tasa_corteza": 2.725988700564972,
+   "cambio_abs": 0.008733551017940044,
+   "cambio_neto": 0.0020814642775803804,
    "sin_puerta": {
-    "sinapsis": 13250,
-    "ach": 9.312175070404624e-07,
-    "na": 1.2503221974372114,
+    "sinapsis": 13253,
+    "ach": 1.4609751290263376e-06,
+    "na": 1.1993831383042577,
     "puerta": 1.0,
-    "tasa_talamo": 9.222222222222223,
-    "tasa_corteza": 2.8562460765850592,
-    "cambio_abs": 0.01843157224357128,
-    "cambio_neto": 0.0043144309893250465
+    "tasa_talamo": 9.96825396825397,
+    "tasa_corteza": 2.7338355304456994,
+    "cambio_abs": 0.019417792558670044,
+    "cambio_neto": 0.004112964030355215
    },
-   "efecto_puerta": 0.4644727461061354
+   "efecto_puerta": 0.4497705386208029
   },
   "sin locus coeruleus (sin noradrenalina)": {
-   "sinapsis": 13250,
-   "ach": 0.7825079629971005,
-   "na": 0.012220000313605291,
-   "puerta": 0.47439277792370244,
-   "tasa_talamo": 4.8809523809523805,
-   "tasa_corteza": 2.2426239799121155,
-   "cambio_abs": 0.008492558263242245,
-   "cambio_neto": 0.0023576971143484116,
+   "sinapsis": 13253,
+   "ach": 0.9409934202604799,
+   "na": 0.014530336068508403,
+   "puerta": 0.5736679583891245,
+   "tasa_talamo": 5.325396825396825,
+   "tasa_corteza": 2.5156936597614563,
+   "cambio_abs": 0.010792338289320469,
+   "cambio_neto": 0.003153570694848895,
    "sin_puerta": {
-    "sinapsis": 13250,
-    "ach": 0.8283867401551103,
-    "na": 0.012220000313605291,
+    "sinapsis": 13253,
+    "ach": 0.9185648745108926,
+    "na": 0.014530336068508403,
     "puerta": 1.0,
-    "tasa_talamo": 5.2063492063492065,
-    "tasa_corteza": 2.606716886377903,
-    "cambio_abs": 0.0175572969019413,
-    "cambio_neto": 0.004723798017948866
+    "tasa_talamo": 5.436507936507936,
+    "tasa_corteza": 2.575329566854991,
+    "cambio_abs": 0.017451751977205276,
+    "cambio_neto": 0.005155783612281084
    },
-   "efecto_puerta": 0.4837053397612264
+   "efecto_puerta": 0.6184100200035477
   }
  }
 }

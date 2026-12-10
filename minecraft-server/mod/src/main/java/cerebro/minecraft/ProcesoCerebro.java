@@ -30,12 +30,16 @@ final class ProcesoCerebro {
 		List<String> orden = new ArrayList<>(List.of(cfg.python, "-m", "cerebro.interfaz",
 			"--puerto", Integer.toString(b.puerto), "--dt", Integer.toString(cfg.dtMs),
 			"--compresion", Double.toString(cfg.compresion),
-			"--deglucion", b.deglucion, "--guardar-en", dir.toString(), "--hilos", Integer.toString(b.hilos)));
+			"--deglucion", b.deglucion, "--guardar-en", dir.toString(), "--hilos", Integer.toString(b.hilos),
+			"--dispositivo", b.dispositivo == null ? "cpu" : b.dispositivo));
 		Path ultimo = dir.resolve("ultimo");
 		if (Files.exists(ultimo.resolve("meta.txt"))) {
 			orden.addAll(List.of("--estado", ultimo.toString()));
 		} else {
 			orden.addAll(List.of("--escala", Double.toString(b.escala), "--semilla", Integer.toString(b.semilla)));
+		}
+		if (b.plasticidad != null) {
+			orden.addAll(List.of("--plasticidad", Double.toString(b.plasticidad)));
 		}
 		Path registro = servidor.resolve("logs").resolve("cerebro-" + b.nombre + ".log").toAbsolutePath();
 		Files.createDirectories(registro.getParent());

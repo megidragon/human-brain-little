@@ -4,7 +4,7 @@
 
 La red se comunica con el exterior **solo** por estas neuronas:
 
-- **14.616 neuronas de entrada (receptoras)** en 33 poblaciones. Son fuentes de Poisson: no integran nada; el exterior fija su tasa de disparo.
+- **14.856 neuronas de entrada (receptoras)** en 35 poblaciones. Son fuentes de Poisson: no integran nada; el exterior fija su tasa de disparo.
 - **4.152 neuronas de salida (efectoras)** en 49 poblaciones. Son neuronas dinámicas normales cuyo axón «sale» del sistema nervioso central; su tasa de disparo es la salida de la red.
 
 Todo lo demás (1,6 millones de neuronas dinámicas y 6,4 millones de células granulosas del cerebelo) es interno.
@@ -18,8 +18,8 @@ Todo lo demás (1,6 millones de neuronas dinámicas y 6,4 millones de células g
 
 | Bloque | Índices globales | Neuronas |
 |---|---|---:|
-| Entradas (fuentes de Poisson) | 0 – 14.615 | 14.616 |
-| Neuronas dinámicas (Izhikevich) | 14.616 – 1.627.679 | 1.613.064 |
+| Entradas (fuentes de Poisson) | 0 – 14.855 | 14.856 |
+| Neuronas dinámicas (Izhikevich) | 14.856 – 1.627.679 | 1.612.824 |
 | &nbsp;&nbsp;de ellas, salidas | 1.623.528 – 1.627.679 | 4.152 |
 | Células granulosas del cerebelo (por eventos) | 1.627.680 – 7.999.999 | 6.372.320 |
 
@@ -59,11 +59,12 @@ La **tasa basal** es la que tiene cada receptor en reposo; la **tasa activa** es
 | Dolor | `ent.dolor.{h}.cara` | nociceptores de la cara | cn5 | 180 | 3 | 0,5 | 25 |
 | Temperatura (calor) | `ent.calor.{h}.piel` | termorreceptores de calor de la piel | espinotalámico | 360 | 6 | 3 | 25 |
 | Temperatura (frío) | `ent.frio.{h}.piel` | termorreceptores de frío de la piel | espinotalámico | 360 | 6 | 3 | 25 |
+| Tacto afectivo (fibras C) | `ent.tacto_afectivo.{h}.piel` | aferentes C táctiles | espinotalámico (lámina I) | 240 | 4 | 1 | 25 |
 | Sensibilidad visceral | `ent.visceral.{h}.vago` | aferentes viscerales generales | cn9/cn10 | 384 | 4 | 4 | 25 |
 | Sensores humorales | `ent.humoral.M.sensores` | neuronas sensibles a señales de la sangre | sangre / LCR | 384 | 8 | 5 | 25 |
-| | | | **Total** | **14.616** | | | |
+| | | | **Total** | **14.856** | | | |
 
-Neuronas por modalidad: Olfato 1.600, Visión 4.928, Audición 1.200, Equilibrio 400, Gusto 400, Tacto fino 2.900, Propiocepción 920, Dolor 780, Temperatura (calor) 360, Temperatura (frío) 360, Sensibilidad visceral 384, Sensores humorales 384.
+Neuronas por modalidad: Olfato 1.600, Visión 4.928, Audición 1.200, Equilibrio 400, Gusto 400, Tacto fino 2.900, Propiocepción 920, Dolor 780, Temperatura (calor) 360, Temperatura (frío) 360, Tacto afectivo (fibras C) 240, Sensibilidad visceral 384, Sensores humorales 384.
 
 ### `ent.olfato.{h}.orn` — olfato
 
@@ -445,9 +446,35 @@ Termorreceptores de frío de la piel.
 
 | Destino | Lateralidad | Entradas por neurona destino (k) | Peso máx. | Plasticidad | Grupos de origen | Vía |
 |---|---|---:|---:|---|---|---|
-| `pon.pb.D.glu` | lado contrario | 4 | 0,04 | fija | todos | espinoparabraquial |
+| `pon.pb.D.glu` | lado contrario | 5 | 0,06 | fija | todos | espinoparabraquial |
 | `tal.vpmpc.D.TC` | lado contrario | 3 | 0,05 | fija | todos | tracto espinotalámico |
 | `hpt.dmh.D.glu` | lado contrario | 3 | 0,05 | fija | todos | parabraquio-hipotalámica (abreviada) |
+
+### `ent.tacto_afectivo.{h}.piel` — tacto afectivo (fibras c)
+
+Aferentes C táctiles (CT) de la piel con vello: responden a la caricia lenta (1-10 cm/s) y suave, mejor a la temperatura de la piel; no las hay en la palma ni en la planta.
+
+- **Neuronas**: 120 por población (izquierdo `ent.tacto_afectivo.I.piel`, derecho `ent.tacto_afectivo.D.piel`).
+- **Nervio o vía de entrada**: espinotalámico (lámina I). **Región del atlas**: `periferia`.
+- **Tasa basal** 1 Hz · **tasa activa** 25 Hz.
+- **Disposición**: 4 grupos de 30 neuronas; cada grupo es una lámina de 6 columnas × 5 filas con topografía (`centro=(x, y)` de `estimular` se refiere a esa lámina).
+
+| Grupo | Índices lado I | Índices lado D |
+|---|---|---|
+| pierna | 13.848 – 13.877 | 13.968 – 13.997 |
+| tronco | 13.878 – 13.907 | 13.998 – 14.027 |
+| brazo | 13.908 – 13.937 | 14.028 – 14.057 |
+| cara | 13.938 – 13.967 | 14.058 – 14.087 |
+
+**Primeras sinapsis centrales** (qué poblaciones pueden recibir de estas neuronas; lateralidad respecto del lado del receptor):
+
+| Destino | Lateralidad | Entradas por neurona destino (k) | Peso máx. | Plasticidad | Grupos de origen | Vía |
+|---|---|---:|---:|---|---|---|
+| `tal.vpmpc.D.TC` | lado contrario | 3 | 0,05 | fija | todos | tracto espinotalámico (lámina I -> VMpo -> ínsula posterior) |
+| `gb.vta.D.DA` | lado contrario | 4 | 0,05 | fija | todos | caricia -> dopamina (abreviada) |
+| `sal.endo.D.oxitocina` | lado contrario | 4 | 0,06 | fija | todos | caricia -> oxitocina del paraventricular (abreviada) |
+| `hpt.arc.D.POMC` | lado contrario | 3 | 0,04 | fija | todos | caricia -> opioides endógenos (abreviada) |
+| `hpt.mpo.D.compania` | lado contrario | 4 | 0,05 | fija | todos | el contacto sacia la necesidad social (abreviada) |
 
 ### `ent.visceral.{h}.vago` — sensibilidad visceral
 
@@ -460,10 +487,10 @@ Aferentes viscerales generales: presión arterial, oxígeno, distensión gástri
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| barorreceptores | 13.848 – 13.895 | 14.040 – 14.087 |
-| quimiorreceptores_O2 | 13.896 – 13.943 | 14.088 – 14.135 |
-| distension_gastrica | 13.944 – 13.991 | 14.136 – 14.183 |
-| nausea_visceral | 13.992 – 14.039 | 14.184 – 14.231 |
+| barorreceptores | 14.088 – 14.135 | 14.280 – 14.327 |
+| quimiorreceptores_O2 | 14.136 – 14.183 | 14.328 – 14.375 |
+| distension_gastrica | 14.184 – 14.231 | 14.376 – 14.423 |
+| nausea_visceral | 14.232 – 14.279 | 14.424 – 14.471 |
 
 **Primeras sinapsis centrales** (qué poblaciones pueden recibir de estas neuronas; lateralidad respecto del lado del receptor):
 
@@ -482,14 +509,14 @@ Neuronas sensibles a señales de la sangre: arcuato (grelina, leptina, glucosa),
 
 | Grupo | Índices lado M |
 |---|---|
-| grelina_hambre | 14.232 – 14.279 |
-| leptina_saciedad | 14.280 – 14.327 |
-| glucosa | 14.328 – 14.375 |
-| osmolaridad | 14.376 – 14.423 |
-| angiotensina_volemia | 14.424 – 14.471 |
-| temperatura_central | 14.472 – 14.519 |
-| toxinas_sangre | 14.520 – 14.567 |
-| CO2_pH | 14.568 – 14.615 |
+| grelina_hambre | 14.472 – 14.519 |
+| leptina_saciedad | 14.520 – 14.567 |
+| glucosa | 14.568 – 14.615 |
+| osmolaridad | 14.616 – 14.663 |
+| angiotensina_volemia | 14.664 – 14.711 |
+| temperatura_central | 14.712 – 14.759 |
+| toxinas_sangre | 14.760 – 14.807 |
+| CO2_pH | 14.808 – 14.855 |
 
 **Primeras sinapsis centrales** (qué poblaciones pueden recibir de estas neuronas; lateralidad respecto del lado del receptor):
 
@@ -922,7 +949,7 @@ Neuronas preganglionares simpáticas de la médula toracolumbar.
 
 - **Neuronas**: 144 por población (izquierdo `sal.auto.I.simpatico`, derecho `sal.auto.D.simpatico`).
 - **Tipo celular**: `PREGANG` — neurona preganglionar autónoma (salida). Tasa de reposo que busca la homeostasis: 3 Hz.
-- **Homeostasis**: 20 veces más lenta que la del resto de la red, para que pueda sostener durante horas el tono que le piden (frío, fiebre).
+- **Homeostasis**: ninguna en el adulto (el desarrollo calibra su punto de trabajo y se queda así), para que pueda sostener durante horas el tono que le piden (frío, fiebre).
 - **Nervio o vía de salida**: columna intermediolateral. **Región del atlas**: `medula_espinal`.
 - **Disposición**: 6 grupos de 24 neuronas (un grupo por efector).
 
@@ -981,6 +1008,7 @@ Neuronas parvocelulares de CRH del núcleo paraventricular: eje hipotálamo-hip�
 |---|---|---:|---|---:|---|---|---|
 | `prb.bnst.I.GABA` | mismo lado | 8 | inhibidora (GABA-A) | 0,12 | fija | todos | estría terminal |
 | `hpt.arc.I.POMC` | mismo lado | 2 | excitadora (AMPA+NMDA) | 0,03 | fija | todos | — |
+| `hpt.mpo.I.social` | mismo lado | 2 | excitadora (AMPA+NMDA) | 0,03 | fija | todos | estrés del aislamiento |
 | `bul.nts.I.visceral` | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,04 | fija | todos | haz noradrenérgico ascendente |
 | `pon.pb.I.glu` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,04 | fija | todos | — |
 | `hpt.dmh.I.glu` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,04 | fija | todos | — |
@@ -1115,6 +1143,7 @@ Neuronas magnocelulares de oxitocina (supraóptico y paraventricular).
 |---|---|---:|---|---:|---|---|---|
 | `hpt.mnpo.I.glu` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,04 | fija | todos | — |
 | `bul.nts.I.visceral` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,04 | fija | todos | — |
+| `ent.tacto_afectivo.D.piel` | lado contrario | 4 | excitadora (AMPA+NMDA) | 0,06 | fija | todos | caricia -> oxitocina del paraventricular (abreviada) |
 
 ### `sal.endo.M.pineal` — salida neuroendocrina
 
@@ -1141,6 +1170,6 @@ Las neuronas moduladoras (dopamina, serotonina, noradrenalina, acetilcolina, his
 
 ## 4. Ficheros por neurona
 
-- `entradas_neuronas.csv`: 14.616 filas, una por neurona receptora (índice global, población, lado, modalidad, grupo, columna, fila, posición x-y dentro del grupo, tasas, vía).
+- `entradas_neuronas.csv`: 14.856 filas, una por neurona receptora (índice global, población, lado, modalidad, grupo, columna, fila, posición x-y dentro del grupo, tasas, vía).
 - `salidas_neuronas.csv`: 4.152 filas, una por neurona de salida (índice global, población, lado, sistema, grupo, posición en el grupo, tipo, tasa de reposo, vía).
 - `entradas_salidas.json`: las mismas poblaciones con sus grupos, rangos de índices, destinos y aferencias.

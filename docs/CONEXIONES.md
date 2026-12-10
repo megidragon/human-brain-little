@@ -4,22 +4,22 @@
 
 El genoma **no contiene ninguna sinapsis**: solo declara qué poblaciones pueden conectarse, con cuántas entradas por neurona destino (`k`), con qué topografía y con qué regla de plasticidad. Las sinapsis las crea la propia red durante el desarrollo (crecimiento dependiente de la actividad y poda).
 
-- Proyecciones permitidas: **9.033**.
-- Sinapsis del adulto si todas alcanzan su objetivo: **175.058.693** (21,9 por neurona).
+- Proyecciones permitidas: **9.055**.
+- Sinapsis del adulto si todas alcanzan su objetivo: **175.037.980** (21,9 por neurona).
 
 | Regla de plasticidad | Proyecciones | Sinapsis objetivo | % |
 |---|---:|---:|---:|
-| hebbiana (STDP) | 6.260 | 75.760.979 | 43,3 |
-| fija | 1.669 | 55.608.318 | 31,8 |
-| inhibitoria homeostática | 760 | 23.600.120 | 13,5 |
+| hebbiana (STDP) | 6.264 | 75.741.284 | 43,3 |
+| fija | 1.687 | 55.613.900 | 31,8 |
+| inhibitoria homeostática | 760 | 23.593.520 | 13,5 |
 | cerebelosa (error de la oliva) | 20 | 19.200.000 | 11 |
 | tres factores (dopamina) | 324 | 889.276 | 0,5 |
 
 | Tipo de sinapsis | Proyecciones | Sinapsis objetivo | % |
 |---|---:|---:|---:|
-| excitadora (AMPA+NMDA) | 7.344 | 129.082.779 | 73,7 |
-| inhibidora (GABA-A) | 1.441 | 42.325.614 | 24,2 |
-| inhibidora lenta (GABA-B) | 216 | 3.526.300 | 2 |
+| excitadora (AMPA+NMDA) | 7.364 | 129.069.948 | 73,7 |
+| inhibidora (GABA-A) | 1.443 | 42.318.724 | 24,2 |
+| inhibidora lenta (GABA-B) | 216 | 3.525.308 | 2 |
 | excitadora (NMDA) | 12 | 117.600 | 0,1 |
 | fibra trepadora | 20 | 6.400 | 0 |
 
@@ -29,17 +29,17 @@ Filas: origen. Columnas: destino. «·» = sin conexión directa.
 
 | Origen \ Destino | Corteza | Olf. | Hipoc. | Amíg. | Claus. | Tálamo | G. bas. | Pros. b. | Habén. | Hipot. | Mesenc. | Protub. | Bulbo | Médula | Cereb. | Salidas |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Entradas (receptores)** | · | 14 | · | · | · | 69 | · | · | · | 11 | 19 | 26 | 41 | 4,8 | 4.248 | 5,8 |
-| **Neocorteza** | 101.218 | · | 166 | 106 | 17 | 268 | 866 | 1,2 | 0,7 | 2,2 | 29 | 107 | 6,6 | · | · | 49 |
+| **Entradas (receptores)** | · | 14 | · | · | · | 70 | 1,6 | · | · | 12 | 19 | 27 | 41 | 4,8 | 4.248 | 6,2 |
+| **Neocorteza** | 101.191 | · | 166 | 106 | 17 | 268 | 866 | 1,2 | 0,7 | 2,2 | 29 | 107 | 6,6 | · | · | 49 |
 | **Sistema olfatorio** | 218 | 170 | · | 13 | · | 6,6 | 5,8 | · | · | · | · | · | · | · | · | · |
 | **Hipocampo** | 97 | · | 327 | 12 | · | 7,4 | 23 | 6,8 | · | 6,6 | · | · | · | · | · | · |
-| **Amígdala** | 295 | · | 10 | 81 | · | 11 | 18 | 7,2 | · | 3,8 | 1,6 | · | 0,5 | · | · | 0,6 |
+| **Amígdala** | 295 | · | 10 | 81 | · | 11 | 18 | 7,2 | · | 4,2 | 1,6 | · | 0,5 | · | · | 0,6 |
 | **Claustro** | 264 | · | · | · | 7,4 | · | · | · | · | · | · | · | · | · | · | · |
-| **Tálamo** | 4.345 | · | 14 | 31 | · | 209 | 93 | · | · | · | · | · | · | · | · | · |
+| **Tálamo** | 4.344 | · | 14 | 31 | · | 209 | 93 | · | · | · | · | · | · | · | · | · |
 | **Ganglios basales, SNc y ATV** | · | · | · | · | · | 73 | 415 | · | · | · | 11 | · | · | · | · | · |
 | **Prosencéfalo basal y septum** | · | · | 6,6 | · | · | 7,2 | 1,2 | 0,7 | 0,6 | 3,2 | · | · | · | · | · | 0,6 |
 | **Habénula** | · | · | · | · | · | · | 0,8 | · | · | · | 4,8 | · | · | · | · | · |
-| **Hipotálamo** | · | · | · | · | · | 12 | 2 | 3,2 | 1,4 | 16 | 15 | 5,7 | 5,8 | · | · | 5,6 |
+| **Hipotálamo** | · | · | · | · | · | 12 | 2 | 3,2 | 2,2 | 17 | 17 | 5,7 | 5,8 | · | · | 5,7 |
 | **Mesencéfalo** | · | · | · | · | · | 49 | 16 | 3,3 | 0,7 | 1,2 | 34 | 19 | 20 | · | · | 4,5 |
 | **Protuberancia** | · | · | · | 4 | · | 16 | 0,8 | 1,2 | 1 | 2,2 | 22 | 14 | 4,2 | · | 20.210 | 10 |
 | **Bulbo raquídeo** | · | · | · | 2,8 | · | 21 | · | · | 1,9 | 4,2 | 3,8 | 7,9 | 15 | · | 1.130 | 16 |
@@ -54,44 +54,44 @@ El campo `via` de cada proyección es el identificador del tracto en el atlas (`
 
 | Vía | Proyecciones | Sinapsis objetivo | Regiones de origen | Regiones de destino |
 |---|---:|---:|---|---|
-| local | 3.354 | 75.702.088 | a1, acc, accumbens, amygdala, angular, broca… (55) | a1, acc, accumbens, amygdala, angular, broca… (55) |
+| local | 3.354 | 75.681.978 | a1, acc, accumbens, amygdala, angular, broca… (55) | a1, acc, accumbens, amygdala, angular, broca… (55) |
 | fibras paralelas | 60 | 26.240.000 | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis |
 | fibras musgosas: pontocerebelosa (pedúnculo cerebeloso medio, cruzada) | 44 | 19.300.729 | pons | cb_anterior, cb_posterior, cb_vermis |
-| u | 1.374 | 15.529.880 | a1, acc, angular, broca, dlpfc, dmpfc… (36) | a1, acc, angular, broca, dlpfc, dmpfc… (36) |
+| u | 1.374 | 15.525.633 | a1, acc, angular, broca, dlpfc, dmpfc… (36) | a1, acc, angular, broca, dlpfc, dmpfc… (36) |
 | glomérulo cerebeloso | 20 | 12.744.640 | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis |
-| thalamic_radiation | 960 | 4.173.974 | a1, acc, angular, broca, dlpfc, dmpfc… (44) | a1, acc, angular, broca, dlpfc, dmpfc… (46) |
+| thalamic_radiation | 960 | 4.172.842 | a1, acc, angular, broca, dlpfc, dmpfc… (44) | a1, acc, angular, broca, dlpfc, dmpfc… (46) |
 | fibras musgosas: espinocerebelosa (pedúnculo cerebeloso inferior, ipsilateral) | 10 | 3.732.927 | periferia | cb_anterior, cb_posterior, cb_vermis |
-| corpus_callosum | 264 | 2.566.420 | a1, acc, angular, broca, dlpfc, dmpfc… (33) | a1, acc, angular, broca, dlpfc, dmpfc… (33) |
-| uncinate | 214 | 1.265.201 | acc, amygdala, entorhinal, frontopolar, fusiform, insula_ant… (14) | acc, amygdala, entorhinal, frontopolar, fusiform, insula_ant… (12) |
-| slf2 | 92 | 1.183.478 | angular, dlpfc, fef, smg, spl, v5mt | angular, dlpfc, fef, smg, spl, v5mt |
+| corpus_callosum | 264 | 2.565.694 | a1, acc, angular, broca, dlpfc, dmpfc… (33) | a1, acc, angular, broca, dlpfc, dmpfc… (33) |
+| uncinate | 214 | 1.264.938 | acc, amygdala, entorhinal, frontopolar, fusiform, insula_ant… (14) | acc, amygdala, entorhinal, frontopolar, fusiform, insula_ant… (12) |
+| slf2 | 92 | 1.183.135 | angular, dlpfc, fef, smg, spl, v5mt | angular, dlpfc, fef, smg, spl, v5mt |
 | fibras musgosas: reticulocerebelosa (pedúnculo cerebeloso inferior) | 6 | 1.115.156 | medulla | cb_anterior, cb_posterior, cb_vermis |
-| arcuate | 118 | 1.084.672 | angular, broca, mtg, premotor, smg, wernicke | angular, broca, mtg, premotor, smg, wernicke |
-| slf1 | 114 | 948.084 | dmpfc, fef, precuneus, premotor, sma, spl | dmpfc, fef, precuneus, premotor, sma, spl |
+| arcuate | 118 | 1.084.363 | angular, broca, mtg, premotor, smg, wernicke | angular, broca, mtg, premotor, smg, wernicke |
+| slf1 | 114 | 947.799 | dmpfc, fef, precuneus, premotor, sma, spl | dmpfc, fef, precuneus, premotor, sma, spl |
 | fibras musgosas: vestibulocerebelosa secundaria | 4 | 892.124 | pons | cb_flocculonodular, cb_posterior |
-| ilf | 88 | 854.958 | fusiform, itg, temporal_pole, v4 | fusiform, itg, temporal_pole, v4 |
-| cingulum | 154 | 853.131 | acc, dmpfc, entorhinal, hippocampus, parahippocampal, pcc… (9) | acc, dmpfc, entorhinal, parahippocampal, pcc, precuneus… (8) |
+| ilf | 88 | 854.722 | fusiform, itg, temporal_pole, v4 | fusiform, itg, temporal_pole, v4 |
+| cingulum | 154 | 852.906 | acc, dmpfc, entorhinal, hippocampus, parahippocampal, pcc… (9) | acc, dmpfc, entorhinal, parahippocampal, pcc, precuneus… (8) |
 | corticoestriatal | 260 | 728.736 | acc, angular, dlpfc, dmpfc, entorhinal, fef… (21) | accumbens, caudate, putamen |
-| slf3 | 70 | 710.461 | broca, premotor, smg, vlpfc | broca, premotor, smg, vlpfc |
+| slf3 | 70 | 710.210 | broca, premotor, smg, vlpfc | broca, premotor, smg, vlpfc |
 | fibras musgosas: vestibulocerebelosa primaria (cn8) | 4 | 512.344 | coclea | cb_flocculonodular |
-| vof | 68 | 496.792 | angular, fusiform, v4, visual_assoc | angular, fusiform, v4, visual_assoc |
-| optic_radiation | 10 | 398.739 | th_lgn | v1 |
-| mdlf | 66 | 340.636 | angular, spl, stg, temporal_pole | angular, spl, stg, temporal_pole |
-| ifof | 88 | 337.654 | broca, fusiform, ofc, v2v3, visual_assoc, vlpfc | broca, fusiform, ofc, v2v3, visual_assoc, vlpfc |
-| cápsula extrema / externa | 78 | 280.315 | acc, angular, claustrum, dlpfc, insula_ant, m1… (14) | acc, angular, claustrum, dlpfc, insula_ant, m1… (14) |
-| anterior_commissure | 26 | 234.583 | entorhinal, itg, piriform, temporal_pole | entorhinal, itg, piriform, temporal_pole |
-| (sin nombre: conexión local o corta) | 237 | 232.526 | accumbens, amygdala, basal_forebrain, gpe, gpi, hippocampus… (21) | accumbens, amygdala, basal_forebrain, caudate, entorhinal, hippocampus… (23) |
+| vof | 68 | 496.655 | angular, fusiform, v4, visual_assoc | angular, fusiform, v4, visual_assoc |
+| optic_radiation | 10 | 398.638 | th_lgn | v1 |
+| mdlf | 66 | 340.529 | angular, spl, stg, temporal_pole | angular, spl, stg, temporal_pole |
+| ifof | 88 | 337.588 | broca, fusiform, ofc, v2v3, visual_assoc, vlpfc | broca, fusiform, ofc, v2v3, visual_assoc, vlpfc |
+| cápsula extrema / externa | 78 | 280.248 | acc, angular, claustrum, dlpfc, insula_ant, m1… (14) | acc, angular, claustrum, dlpfc, insula_ant, m1… (14) |
+| anterior_commissure | 26 | 234.534 | entorhinal, itg, piriform, temporal_pole | entorhinal, itg, piriform, temporal_pole |
+| (sin nombre: conexión local o corta) | 237 | 232.498 | accumbens, amygdala, basal_forebrain, gpe, gpi, hippocampus… (21) | accumbens, amygdala, basal_forebrain, caudate, entorhinal, hippocampus… (23) |
 | retículo-talámica | 26 | 190.000 | th_reticular | th_anterior, th_intralaminar, th_lgn, th_lp, th_md, th_mgn… (9) |
-| fat | 22 | 151.648 | broca, sma | broca, sma |
-| piriforme-orbitofrontal | 2 | 139.328 | piriform | ofc |
+| fat | 22 | 151.614 | broca, sma | broca, sma |
+| piriforme-orbitofrontal | 2 | 139.296 | piriform | ofc |
 | corticoestriatal (callosa) | 104 | 127.660 | acc, angular, dlpfc, dmpfc, entorhinal, fef… (21) | accumbens, caudate, putamen |
 | vía perforante | 10 | 124.000 | entorhinal | hippocampus |
 | corticopontina (internal_capsule) | 56 | 98.760 | a1, acc, angular, broca, dlpfc, dmpfc… (27) | pons |
 | colaterales de Schaffer | 6 | 90.800 | hippocampus | hippocampus |
 | tálamo-estriatal | 24 | 84.640 | th_intralaminar | accumbens, caudate, putamen |
-| tracto olfatorio lateral | 12 | 70.868 | olfactory_bulb | accumbens, amygdala, entorhinal, piriform |
+| tracto olfatorio lateral | 12 | 70.856 | olfactory_bulb | accumbens, amygdala, entorhinal, piriform |
 | células estrelladas y en cesta | 20 | 64.000 | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis |
 | corticonuclear | 38 | 59.800 | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis | dentate, fastigial, interposed |
-| hipocampo-prefrontal | 4 | 51.768 | hippocampus | vmpfc |
+| hipocampo-prefrontal | 4 | 51.756 | hippocampus | vmpfc |
 | vía indirecta | 10 | 48.200 | caudate, gpe, putamen | gpe, gpi, substantia_nigra, subthalamic |
 | fornix | 20 | 44.160 | hippocampus | accumbens, basal_forebrain, hypothalamus, mammillary, septum, th_anterior… (7) |
 | colaterales recurrentes | 2 | 44.000 | hippocampus | hippocampus |
@@ -108,7 +108,7 @@ El campo `via` de cada proyección es el identificador del tracto en el atlas (`
 | nigrotalámica | 4 | 24.400 | substantia_nigra | th_md, th_vavl |
 | nucleo-olivar (cerebellar_peduncles, cruzada) | 6 | 24.000 | dentate, fastigial, interposed | inferior_olive |
 | colaterales musgosas | 16 | 23.600 | medulla, periferia, pons | dentate, fastigial, interposed |
-| CA1-entorrinal | 4 | 19.394 | hippocampus | entorhinal |
+| CA1-entorrinal | 4 | 19.388 | hippocampus | entorhinal |
 | tálamo-reticular | 26 | 19.200 | th_anterior, th_intralaminar, th_lgn, th_lp, th_md, th_mgn… (9) | th_reticular |
 | palidotalámica ventral | 2 | 17.600 | basal_forebrain | th_md |
 | amígdalo-estriatal | 4 | 17.520 | amygdala | accumbens |
@@ -148,11 +148,11 @@ El campo `via` de cada proyección es el identificador del tracto en el atlas (`
 | tracto espinotalámico | 6 | 7.200 | periferia | th_vp |
 | subtálamo-nigral | 2 | 7.000 | subthalamic | substantia_nigra |
 | conducta defensiva | 4 | 7.000 | hypothalamus, midbrain | medulla, midbrain |
+| espinoparabraquial | 6 | 7.000 | periferia | pons |
 | espino-olivar (cruzada) | 6 | 7.000 | periferia | inferior_olive |
 | vía hiperdirecta | 14 | 6.788 | acc, broca, dlpfc, fef, m1, premotor… (7) | subthalamic |
 | fornix (septohipocampal) | 6 | 6.600 | septum | hippocampus |
 | cn5 | 4 | 6.600 | periferia | pons |
-| espinoparabraquial | 6 | 6.500 | periferia | pons |
 | fibras centrífugas | 2 | 6.400 | piriform | olfactory_bulb |
 | tracto solitario | 4 | 6.400 | periferia | medulla |
 | fibras trepadoras (cerebellar_peduncles, cruzadas) | 20 | 6.400 | inferior_olive | cb_anterior, cb_flocculonodular, cb_posterior, cb_vermis |
@@ -224,10 +224,12 @@ El campo `via` de cada proyección es el identificador del tracto en el atlas (`
 | inhibición mutua de los dos centros de la mirada | 2 | 1.920 | pons | pons |
 | modulación descendente del dolor | 2 | 1.920 | midbrain | raphe |
 | sed -> corteza | 2 | 1.800 | hypothalamus | th_intralaminar |
+| llamada de separación | 2 | 1.800 | hypothalamus | midbrain |
 | trigeminotalámico dorsal (no cruza) | 2 | 1.800 | pons | th_vp |
 | dolor -> habénula | 4 | 1.680 | midbrain, pons | habenula |
 | reflejo vestíbulo-ocular | 8 | 1.680 | pons | midbrain, pons |
 | defensa contra el frío | 2 | 1.600 | hypothalamus | raphe |
+| caricia -> dopamina (abreviada) | 2 | 1.600 | periferia | vta |
 | bulboespinal respiratoria | 4 | 1.600 | medulla | medula_espinal |
 | reticuloespinal bulbar | 16 | 1.600 | medulla | medula_espinal |
 | local: termina la ráfaga | 2 | 1.600 | medulla | medulla |
@@ -252,10 +254,13 @@ El campo `via` de cada proyección es el identificador del tracto en el atlas (`
 | dulce -> recompensa (abreviada) | 2 | 960 | medulla | ppn |
 | reflejo vago-vagal | 2 | 960 | medulla | medulla |
 | rubroespinal (cruzado) | 6 | 960 | red_nucleus | medula_espinal |
+| tracto espinotalámico (lámina I -> VMpo -> ínsula posterior) | 2 | 900 | periferia | th_vp |
 | mirada horizontal | 2 | 896 | pons | pons |
 | parabraquial -> ATV (señal aversiva; abreviada) | 2 | 800 | pons | vta |
+| la compañía calma la necesidad social | 2 | 800 | hypothalamus | hypothalamus |
 | comisural | 2 | 800 | medulla | medulla |
 | SCN-PVN-simpático-pineal (abreviada) | 2 | 768 | hypothalamus | pineal |
+| la soledad desagrada (abreviada) | 2 | 720 | hypothalamus | habenula |
 | tríada de cerca | 2 | 720 | visual_assoc | midbrain |
 | pausa durante la sacada | 2 | 720 | pons | pons |
 | mirada vertical | 4 | 720 | midbrain | midbrain |
@@ -268,18 +273,24 @@ El campo `via` de cada proyección es el identificador del tracto en el atlas (`
 | fascículo longitudinal medial | 2 | 576 | pons | midbrain |
 | área postrema | 2 | 500 | hypothalamus | medulla |
 | reflejo corneal | 2 | 480 | medulla | pons |
+| caricia -> opioides endógenos (abreviada) | 2 | 480 | periferia | hypothalamus |
 | apnea de la deglución | 2 | 480 | medulla | medulla |
 | mirada vertical y párpado | 2 | 384 | midbrain | midbrain |
+| caricia -> oxitocina del paraventricular (abreviada) | 2 | 384 | periferia | hypothalamus |
 | vía sudomotora (abreviada) | 2 | 384 | hypothalamus | medula_espinal |
 | reflejo corneal (consensual) | 2 | 360 | medulla | pons |
 | parpadeo / sobresalto | 2 | 360 | pons | pons |
 | fase cefálica | 2 | 320 | hypothalamus | medulla |
 | haz noradrenérgico ascendente | 2 | 320 | medulla | hypothalamus |
 | reflejo mandibular (monosináptico) | 2 | 320 | periferia | pons |
+| el contacto sacia la necesidad social (abreviada) | 2 | 320 | periferia | hypothalamus |
 | vocalización | 2 | 320 | midbrain | medulla |
 | reflejo salival | 2 | 256 | medulla | pons |
+| estría terminal (olor de los demás; aprendida) | 2 | 240 | amygdala | hypothalamus |
 | frío -> eje tiroideo | 2 | 192 | hypothalamus | hypothalamus |
 | centro pontino de la micción | 2 | 192 | pons | medula_espinal |
+| vía amigdalofugal (contexto social; aprendida) | 2 | 160 | amygdala | hypothalamus |
+| estrés del aislamiento | 2 | 160 | hypothalamus | hypothalamus |
 | lagrimeo reflejo | 2 | 96 | medulla | pons |
 
 La lista completa, proyección a proyección, está en `proyecciones.csv`.

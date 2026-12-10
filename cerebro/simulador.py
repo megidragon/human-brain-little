@@ -14,6 +14,11 @@ Simulador: une el motor numérico, la red y la neuroquímica.
 El tiempo avanza en pasos de 1 ms agrupados en ciclos de 10 ms; al final de
 cada ciclo se actualiza la química y, con periodos más largos, la
 consolidación por dopamina, la homeostasis, el crecimiento y la poda.
+
+La red puede correr en la CPU (cerebro/nucleo.py, por omisión) o en una
+tarjeta NVIDIA (cerebro/gpu.py): Cerebro(..., dispositivo='gpu').  La
+química, los sentidos y el resto siguen en la CPU; un estado guardado vale
+en los dos.
 """
 import fnmatch
 import json
@@ -26,9 +31,17 @@ import numpy as np
 
 from . import nucleo as nk
 from .neuroquimica import Neuroquimica
-from .red import GR_THETA, Red, tasa_activa
+from .red import GR_THETA, PREC_AZAR, Red, tasa_activa
 
 CICLO = 10          # ms por ciclo de control
+
+# Recambio al azar de las sinapsis plásticas en el adulto (docs/ARQUITECTURA.md, «La red se cablea sola»).
+# Las espinas pequeñas van y vienen en horas o días y las grandes duran meses o años (Kasai y otros 2003;
+# Holtmaat y otros 2005): la probabilidad de que una espina desaparezca baja con su tamaño (Yasumatsu y otros
+# 2008), y el tamaño sigue a la fuerza de la sinapsis (Matsuzaki y otros 2004).  Se miden en el reloj lento,
+# el del cuerpo si lo hay (Cerebro.compresion_lenta).
+VIDA_DEBIL_S = 86400.0          # vida media de la sinapsis que no se ha reforzado: un día
+K_ESTABLE = math.log(365.0)     # la reforzada al máximo vive 365 veces más: un año
 
 # Agrupación de poblaciones en «sistemas» para los informes
 SISTEMAS = [
@@ -130,11 +143,19 @@ class Medida:
 
 
 class Cerebro:
-    def __init__(self, escala=0.02, semilla=1, hilos=None, verbose=True, genoma=None):
+    def __init__(self, escala=0.02, semilla=1, hilos=None, verbose=True, genoma=None, dispositivo=None):
+        """dispositivo: 'cpu' o 'gpu' (una tarjeta NVIDIA con CUDA; ver cerebro/gpu.py).  None: el de la
+        variable de entorno CEREBRO_DISPOSITIVO, o 'cpu'."""
+        from .gpu import normalizar
+        self.dispositivo = normalizar(dispositivo)
         if hilos:
             numba.set_num_threads(int(hilos))
         self.verbose = verbose
         self.red = Red(genoma, escala, semilla, hilos, verbose)
+        self.gpu = None
+        if self.dispositivo == 'gpu':
+            from .gpu import MotorGPU
+            self.gpu = MotorGPU(self.red, verbose=verbose)
         self.q = Neuroquimica(self.red)
         self.t = 0
         self.desbordes = 0
@@ -142,6 +163,7 @@ class Cerebro:
         self.fase = 'embrion'
         self.estructural = True       # crecimiento y poda activos
         self.aprendizaje = True       # plasticidad sináptica activa
+        self.compresion_lenta = 1.0   # segundos del reloj lento por segundo simulado (lo fija el cuerpo)
         self.cfg = dict(
             T_CONS=50, T_HOMEO=250, T_CRECER=200, T_PODAR=1000,
             alfa=0.3, eta_e=0.05, eta_i=0.3, eta_gr=0.15,
@@ -168,6 +190,29 @@ class Cerebro:
                 out += [i for i, n in enumerate(self.red.nombres) if fnmatch.fnmatchcase(n, pat)]
             self._cache_ids[patron] = np.array(sorted(set(out)), np.int64)
         return self._cache_ids[patron]
+
+    def al_dia(self, *nombres):
+        """Con la red en la GPU, pone al día en la CPU los arrays de la red con esos nombres (todos si no se
+        dan) antes de leerlos.  En la CPU no hace nada."""
+        if self.gpu is not None:
+            self.gpu.bajar(nombres or None)
+
+    def a_la_tarjeta(self, *nombres):
+        """Con la red en la GPU, sube los arrays de la red con esos nombres (todos si no se dan) después de
+        cambiarlos en la CPU.  En la CPU no hace nada."""
+        if self.gpu is not None:
+            self.gpu.subir(nombres or None)
+
+    def vigilar(self, idx):
+        """Neuronas cuyas espigas se leerán a menudo con `cuentas` (en la GPU se bajan en cada ciclo)."""
+        if self.gpu is not None:
+            self.gpu.vigilar(idx)
+
+    def cuentas(self, idx):
+        """Espigas acumuladas por las neuronas dinámicas o receptoras `idx`."""
+        if self.gpu is not None:
+            return self.gpu.cuentas(idx)
+        return self.red.cuenta[idx]
 
     def _coordenadas_de_entrada(self):
         """Coordenadas (grupo, x dentro del grupo, y) de cada neurona receptora."""
@@ -263,12 +308,16 @@ class Cerebro:
     # ================================================================== avance
     def avanzar(self, ms):
         """Simula `ms` milisegundos (múltiplo de 10)."""
-        r, q, cfg = self.red, self.q, self.cfg
+        r, q, cfg, g = self.red, self.q, self.cfg, self.gpu
         t0 = time.perf_counter()
         for _ in range(int(round(ms / CICLO))):
-            self.desbordes += nk.correr(self.t, CICLO, r.semilla, float(self.ruido_f), r.n_fuente,
-                                        r.n_din, r.n_pop_din, float(GR_THETA), r.BIN, r.POB, r.PP,
-                                        r.PRO, r.SIN, r.EST, r.GRA, r.ANI, r.LUT)
+            if g is None:
+                self.desbordes += nk.correr(self.t, CICLO, r.semilla, float(self.ruido_f), r.n_fuente,
+                                            r.n_din, r.n_pop_din, float(GR_THETA), r.BIN, r.POB, r.PP,
+                                            r.PRO, r.SIN, r.EST, r.GRA, r.ANI, r.LUT)
+            else:
+                self.desbordes += g.ciclo(self.t, CICLO, float(self.ruido_f), float(GR_THETA),
+                                          self.fase == 'adulto')
             self.t += CICLO
             q.tick(float(CICLO))
             if not self.aprendizaje:
@@ -276,26 +325,51 @@ class Cerebro:
                 r.pr_fda[:] = 0.0
             t = self.t
             if t % cfg['T_CONS'] == 0 and r.lista_da.size:
-                nk.consolidar(r.lista_da, r.pr_fda, r.pr_dece, r.pop_n, r.PRO, r.SIN)
+                if g is None:
+                    nk.consolidar(r.lista_da, r.pr_fda, r.pr_dece, r.pop_n, r.PRO, r.SIN)
+                else:
+                    g.consolidar()
             if t % cfg['T_HOMEO'] == 0:
                 self._homeostasis(cfg['T_HOMEO'])
             if self.estructural:
                 if t % cfg['T_CRECER'] == 0:
-                    nk.crecer(t, r.semilla, r.n_din, cfg['t_act'], float(cfg['p_base']), r.BIN, r.POB,
-                              r.PRO, r.CRE, r.SIN, r.hist, r.grado_e, r.grado_i, r.marca)
+                    if g is None:
+                        nk.crecer(t, r.semilla, r.n_din, cfg['t_act'], float(cfg['p_base']), r.BIN, r.POB,
+                                  r.PRO, r.CRE, r.SIN, r.hist, r.grado_e, r.grado_i, r.marca)
+                    else:
+                        g.crecer(t, r.semilla, cfg['t_act'], float(cfg['p_base']))
                 if t % cfg['T_PODAR'] == 0:
-                    nk.podar(t, r.semilla, r.BIN, r.POB, r.PRO, r.CRE, r.SIN, r.grado_e, r.grado_i,
-                             r.marca)
+                    f_azar, k_estable = self._recambio()
+                    if g is None:
+                        nk.podar(t, r.semilla, r.BIN, r.POB, r.PRO, r.CRE, r.SIN, r.grado_e, r.grado_i,
+                                 r.marca, f_azar, k_estable)
+                    else:
+                        g.podar(t, r.semilla, f_azar, k_estable)
             for reg in self.registros:
                 reg.muestra()
         self.t_pared += time.perf_counter() - t0
 
+    def _recambio(self):
+        """Recambio al azar de la poda: (multiplicador de la probabilidad del genoma, protección por la fuerza).
+
+        Durante el desarrollo, el del genoma (PREC_AZAR en cada poda) y sin protección.  En el adulto, una
+        sinapsis que no se ha reforzado vive de media VIDA_DEBIL_S segundos del reloj lento (las inhibitorias,
+        el doble), y reforzarla alarga su vida hasta exp(K_ESTABLE) veces: las fuertes se quedan y las
+        débiles van y vienen."""
+        if self.fase != 'adulto':
+            return 1.0, 0.0
+        p = min(0.5, self.compresion_lenta * self.cfg['T_PODAR'] * 1e-3 / VIDA_DEBIL_S)
+        return p / PREC_AZAR, K_ESTABLE
+
     def _homeostasis(self, T):
         r, cfg = self.red, self.cfg
-        nk.homeostasis(r.n_fuente, r.n_din, float(T), float(cfg['alfa']), float(cfg['eta_e']),
-                       float(cfg['eta_i']), r.pop_de, r.pp_obj, r.pp_hmodo,
-                       r.pp_hf if self.fase == 'adulto' else r.pp_hf1, r.cuenta, r.cuenta_prev,
-                       r.tasa, r.esc, r.ibias, r.muerta)
+        if self.gpu is not None:
+            self.gpu.homeostasis(T, cfg['alfa'], cfg['eta_e'], cfg['eta_i'])
+        else:
+            nk.homeostasis(r.n_fuente, r.n_din, float(T), float(cfg['alfa']), float(cfg['eta_e']),
+                           float(cfg['eta_i']), r.pop_de, r.pp_obj, r.pp_hmodo,
+                           r.pp_hf if self.fase == 'adulto' else r.pp_hf1, r.cuenta, r.cuenta_prev,
+                           r.tasa, r.esc, r.ibias, r.muerta)
         if r.n_pop_gr:
             cu = r.pop_cuenta[r.n_pop_din:]
             tasa = (cu - self._gr_prev) / (self._gr_n * T * 1e-3)
@@ -308,10 +382,12 @@ class Cerebro:
     def medir(self, ms):
         """Avanza `ms` y devuelve la actividad media de ese tramo."""
         r = self.red
+        self.al_dia('cuenta')
         c0 = r.cuenta.copy()
         p0 = r.pop_cuenta.copy()
         a0, n0 = self.q.acum.copy(), self.q.n_acum
         self.avanzar(ms)
+        self.al_dia('cuenta')
         C = (self.q.acum - a0) / max(1, self.q.n_acum - n0)
         return Medida(self, ms, r.cuenta - c0, r.pop_cuenta - p0, C)
 
@@ -388,6 +464,7 @@ class Cerebro:
     def lesionar(self, patron, fraccion=1.0):
         """Destruye una fracción de las neuronas de las poblaciones que casan."""
         r = self.red
+        self.al_dia('muerta', 'esc', 'ibias')
         total = 0
         for i in self.ids(patron):
             a, b = r.rango(r.nombres[i])
@@ -403,6 +480,7 @@ class Cerebro:
             else:
                 raise ValueError('las granulosas por eventos no admiten lesión individual')
             total += n
+        self.a_la_tarjeta('muerta', 'esc', 'ibias')
         return total
 
     # ================================================================== lecturas
@@ -415,12 +493,20 @@ class Cerebro:
             out[d] = out.get(d, 0) + int(r.pr_nsin[q])
         return out
 
-    def pesos(self):
-        """Peso medio relativo (w / w_max) y número de sinapsis por regla de plasticidad."""
+    def _estadistica_pesos(self):
+        """Suma de pesos y número de sinapsis de cada proyección."""
+        if self.gpu is not None:
+            return self.gpu.pesos()
         r = self.red
         suma = np.zeros(r.n_proy)
         cuenta = np.zeros(r.n_proy, np.int64)
         nk.estadistica_pesos(r.pop_n, r.PRO, r.SIN, suma, cuenta)
+        return suma, cuenta
+
+    def pesos(self):
+        """Peso medio relativo (w / w_max) y número de sinapsis por regla de plasticidad."""
+        r = self.red
+        suma, cuenta = self._estadistica_pesos()
         self._suma_w, self._cuenta_w = suma, cuenta
         nombres = {nk.R_FIJA: 'fija', nk.R_STDP: 'stdp', nk.R_DA_D1: 'dopamina_D1',
                    nk.R_DA_D2: 'dopamina_D2', nk.R_CEREBELO: 'cerebelo', nk.R_INH: 'inhibitoria'}
@@ -435,9 +521,7 @@ class Cerebro:
     def peso_medio(self, origen, destino):
         """Peso medio relativo (w / w_max) de las proyecciones origen -> destino (patrones)."""
         r = self.red
-        suma = np.zeros(r.n_proy)
-        cuenta = np.zeros(r.n_proy, np.int64)
-        nk.estadistica_pesos(r.pop_n, r.PRO, r.SIN, suma, cuenta)
+        suma, cuenta = self._estadistica_pesos()
         m = np.isin(r.pr_src, self.ids(origen)) & np.isin(r.pr_dst, self.ids(destino)) & (cuenta > 0)
         if not m.any():
             return float('nan'), 0
@@ -455,6 +539,7 @@ class Cerebro:
         cableado congelado el orden de las sinapsis no cambia, así que dos
         lecturas sucesivas se pueden restar sinapsis a sinapsis."""
         r = self.red
+        self.al_dia('syn_cnt', 'syn_w', 'syn_e')
         ws, es = [], []
         m = np.isin(r.pr_src, self.ids(origen)) & np.isin(r.pr_dst, self.ids(destino))
         if regla is not None:
@@ -485,6 +570,7 @@ class Cerebro:
     def tasas_recientes(self):
         """Tasa media reciente (media móvil de la homeostasis) por sistema, en Hz."""
         r = self.red
+        self.al_dia('tasa')
         out = {}
         for nom, pat in SISTEMAS:
             ids = self.ids(pat)
@@ -501,6 +587,7 @@ class Cerebro:
 
     def instantanea(self):
         r = self.red
+        self.al_dia('tasa', 'esc')
         vivos = slice(r.n_fuente, r.n_din)
         return dict(t=self.t / 1000.0, fase=self.fase, sinapsis=self.sinapsis(),
                     objetivo=int(r.pr_obj.sum()), tasas=self.tasas_recientes(),
@@ -535,6 +622,7 @@ class Cerebro:
 
     # ================================================================== persistencia
     def guardar(self, carpeta):
+        self.al_dia()
         self.red.guardar(carpeta)
         e = self.q.estado()
         np.savez(os.path.join(carpeta, 'quimica.npz'), **e)
@@ -558,6 +646,7 @@ class Cerebro:
         self._gr_prev, self._gr_tasa = aux['gr_prev'], aux['gr_tasa']
         self.q.restaurar(dict(np.load(os.path.join(carpeta, 'quimica.npz'))))
         self.red.fijar_sobreproduccion(0.0 if self.fase == 'adulto' else 1.0)
+        self.a_la_tarjeta()
 
 
 class Registro:
@@ -637,6 +726,8 @@ class Raster:
         r = self.c.red
         t = self.c.t
         P = r.n_pop_din
+        if self.c.gpu is not None:
+            self.c.gpu.anillo_reciente([(t - CICLO + k) & nk.MASCARA for k in range(CICLO)])
         for k in range(CICLO):
             paso = t - CICLO + k
             slot = paso & nk.MASCARA

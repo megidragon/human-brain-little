@@ -3,6 +3,7 @@ package cerebro.minecraft;
 import com.google.gson.JsonObject;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.food.FoodProperties;
@@ -11,6 +12,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.block.AbstractBedBlock;
+import net.minecraft.world.level.block.AbstractFurnaceBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
@@ -90,6 +97,29 @@ final class Tablas {
 
 	private static final Perfil POR_OMISION = new Perfil("comida", 0.2, 0.1, 0.0, 0.0, 0.3, 0.004, 0.003, 0.0, 0.0, 20);
 
+	/**
+	 * El biberón de la Madre (un cubo de leche con ese nombre): leche tibia, a la temperatura del
+	 * cuerpo, algo dulce (lactosa), con umami (glutamato libre) y una pizca de sal.  Cada trago vale
+	 * TRAGO_BIBERON puntos de comida de Minecraft.  Valores elegidos, como los de la tabla.
+	 */
+	static final String BIBERON = "Biberón";
+	static final int TRAGO_BIBERON = 2;
+	private static final Perfil LECHE_TIBIA = new Perfil("leche", 0.35, 0.05, 0.00, 0.00, 0.20, 0.030, 0.05 * 0.03, 0.0, 0.0, 36);
+
+	static ItemStack biberon() {
+		ItemStack s = new ItemStack(Items.MILK_BUCKET);
+		s.set(DataComponents.CUSTOM_NAME, Component.literal(BIBERON));
+		return s;
+	}
+
+	static boolean esBiberon(ItemStack s) {
+		if (!s.is(Items.MILK_BUCKET)) {
+			return false;
+		}
+		Component n = s.get(DataComponents.CUSTOM_NAME);
+		return n != null && BIBERON.equals(n.getString());
+	}
+
 	static String id(ItemStack s) {
 		return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
 	}
@@ -122,8 +152,9 @@ final class Tablas {
 			return null;
 		}
 		FoodProperties fp = s.get(DataComponents.FOOD);
-		double nut = fp != null ? fp.nutrition() : 0.0;
-		Perfil p = COMIDAS.getOrDefault(id(s), POR_OMISION);
+		boolean biberon = esBiberon(s);
+		double nut = biberon ? TRAGO_BIBERON : fp != null ? fp.nutrition() : 0.0;
+		Perfil p = biberon ? LECHE_TIBIA : COMIDAS.getOrDefault(id(s), POR_OMISION);
 		JsonObject sab = new JsonObject();
 		sab.addProperty("dulce", p.dulce());
 		sab.addProperty("salado", p.salado());
@@ -238,6 +269,125 @@ final class Tablas {
 			return "madera";
 		}
 		return null;
+	}
+
+	// ===================================================================== tacto y calor de los bloques
+
+	/**
+	 * Lo que nota la piel al tocar algo: blandura (0 duro ... 1 mullido: reparte la presión),
+	 * efusividad térmica en W·s^½/m²·K (cuánto calor saca de la piel al tocarlo: por eso la piedra
+	 * se nota fría y la lana no, a la misma temperatura) y temperatura propia en °C (null: la del
+	 * aire).  Efusividades de tablas de propiedades térmicas, redondeadas: lana ≈ 60, madera ≈ 400,
+	 * tierra ≈ 800, piedra ≈ 2000, vidrio ≈ 1400, hielo ≈ 2000, agua ≈ 1600, hierro ≈ 14000; la
+	 * piel ≈ 1100.  La clasificación de cada bloque por su sonido es una aproximación.
+	 */
+	record Material(String nombre, double blandura, double efusividad, Double temperatura) {
+	}
+
+	static final Material LANA = new Material("lana", 0.9, 60.0, null);
+	static final Material MUSGO = new Material("musgo", 0.6, 200.0, null);
+	static final Material HIERBA = new Material("hierba", 0.4, 500.0, null);
+	static final Material MADERA = new Material("madera", 0.15, 400.0, null);
+	static final Material TIERRA = new Material("tierra", 0.3, 800.0, null);
+	static final Material ARENA = new Material("arena", 0.35, 600.0, null);
+	static final Material NIEVE = new Material("nieve", 0.5, 300.0, -2.0);
+	static final Material HIELO = new Material("hielo", 0.0, 2000.0, -2.0);
+	static final Material VIDRIO = new Material("vidrio", 0.0, 1400.0, null);
+	static final Material PIEDRA = new Material("piedra", 0.0, 2000.0, null);
+	static final Material METAL = new Material("metal", 0.0, 14000.0, null);
+	static final Material AGUA = new Material("agua", 1.0, 1600.0, null);
+	static final Material FUEGO = new Material("fuego", 0.0, 2000.0, 60.0);
+	static final Material BRASA = new Material("brasa", 0.0, 2000.0, 50.0);
+	/** Otro cuerpo: piel con piel.  Para la tabla; el tacto piel con piel no lleva temperatura (Bot.PIEL_CON_PIEL). */
+	static final Material PIEL = new Material("piel", 0.5, 1100.0, null);
+
+	static Material material(BlockState s) {
+		if (s.is(Blocks.LAVA) || s.is(BlockTags.FIRE)) {
+			return FUEGO;
+		}
+		if (s.is(Blocks.MAGMA_BLOCK) || (s.is(BlockTags.CAMPFIRES) && s.getValue(CampfireBlock.LIT))) {
+			return BRASA;
+		}
+		if (s.getFluidState().is(FluidTags.WATER)) {
+			return AGUA;
+		}
+		if (s.is(BlockTags.ICE)) {
+			return HIELO;
+		}
+		if (s.getBlock() instanceof AbstractBedBlock || s.is(BlockTags.WOOL) || s.is(BlockTags.WOOL_CARPETS)) {
+			return LANA;
+		}
+		String son = s.getSounds().map(k -> k.identifier().getPath()).orElse("");
+		if (son.contains("wool")) {
+			return LANA;
+		}
+		if (son.contains("moss")) {
+			return MUSGO;
+		}
+		if (son.contains("snow")) {
+			return NIEVE;
+		}
+		if (son.contains("grass") || son.contains("leaves") || son.equals("leaf_litter") || son.equals("vine") || son.equals("crop")) {
+			return HIERBA;
+		}
+		if (son.contains("sand")) {
+			return ARENA;
+		}
+		if (son.equals("gravel") || son.contains("dirt") || son.equals("mud") || son.equals("soul_soil") || son.equals("nylium")
+			|| son.contains("roots")) {
+			return TIERRA;
+		}
+		if (son.contains("wood") || son.contains("bamboo") || son.equals("ladder") || son.equals("scaffolding") || son.equals("stem")
+			|| son.contains("hanging_sign")) {
+			return MADERA;
+		}
+		if (son.contains("glass")) {
+			return VIDRIO;
+		}
+		if (son.contains("metal") || son.contains("copper") || son.equals("anvil") || son.equals("chain") || son.equals("lantern")
+			|| son.contains("netherite") || son.contains("iron")) {
+			return METAL;
+		}
+		return PIEDRA;
+	}
+
+	/**
+	 * Calor que da un bloque encendido: °C de más a un metro (elegido).  Una antorcha o un farol
+	 * calientan poco; una hoguera, un horno encendido o la lava, mucho.
+	 */
+	static double calorBloque(BlockState s) {
+		if (s.isAir()) {
+			return 0.0;
+		}
+		if (s.is(Blocks.LAVA)) {
+			return 8.0;
+		}
+		if (s.is(BlockTags.FIRE)) {
+			return 5.0;
+		}
+		if (s.is(BlockTags.CAMPFIRES)) {
+			return s.getValue(CampfireBlock.LIT) ? 5.0 : 0.0;
+		}
+		if (s.getBlock() instanceof AbstractFurnaceBlock) {
+			return s.getValue(AbstractFurnaceBlock.LIT) ? 3.0 : 0.0;
+		}
+		if (s.is(Blocks.MAGMA_BLOCK)) {
+			return 2.0;
+		}
+		if (s.getLightEmission() <= 0) {
+			return 0.0;
+		}
+		String id = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+		if (id.contains("torch") && !id.contains("redstone")) {
+			return 0.8;
+		}
+		if (id.endsWith("lantern") && !id.equals("sea_lantern") && !id.equals("jack_o_lantern")) {
+			return 0.8;
+		}
+		if (id.contains("candle")) {
+			return 0.3;
+		}
+		return 0.0;
 	}
 
 	/** Luminancia propia (0-1) de un objeto: el color de su bloque, o un valor medio. */

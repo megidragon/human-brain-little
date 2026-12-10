@@ -36,9 +36,9 @@ import numpy as np
 from ..genoma.entradas import SABORES
 from ..genoma.salidas import MUSCULOS, SEGMENTOS
 from .efectores import Boca, Musculos, Ojos, Organos
-from .fisiologia import MedioInterno, REGION_DE_SEGMENTO
+from .fisiologia import MedioInterno, REGION_DE_SEGMENTO, REGIONES_APOYO
 from .nervios import Nervios
-from .sentidos import Gusto, Interocepcion, Oido, Olfato, Piel, Propiocepcion, Vestibulo, Vista
+from .sentidos import Gusto, Interocepcion, Oido, Olfato, Piel, Propiocepcion, Vestibulo, Vista, parte_y_grupo
 
 LADOS = ('I', 'D')
 VERSION = 1
@@ -53,12 +53,18 @@ OBSERVACION = {
     'gusto': "{'dulce' | 'salado' | 'acido' | 'amargo' | 'umami' | sustancia: 0-1} directamente sobre la lengua",
     'boca': "{'alimento': {'sabores', 'olor', 'nutrientes', 'agua', 'sal', 'toxinas', 'patogenos', 'volumen', "
             "'temperatura'}}: lo que el mundo acerca a los labios en este tic",
-    'tacto': "[{'parte', 'lado', 'u', 'v', 'radio', 'presion', 'temperatura', 'vibracion'}]; presión 0-1 inocua, > 1 duele",
+    'tacto': "[{'parte', 'lado', 'u', 'v', 'radio', 'presion', 'temperatura', 'efusividad', 'deslizamiento', 'vibracion'}]; "
+             "presión 0-1 inocua, > 1 duele; con 'efusividad' (W·s^½/m²·K: lana 60, madera 400, piedra 2000, hierro 14000, "
+             "piel 1100) 'temperatura' es la del objeto y la piel nota la de contacto; 'deslizamiento' en cm/s (caricia)",
     'dolor': "[{'parte', 'lado', 'intensidad', 'u', 'v', 'radio'}]: estímulos nocivos directos",
     'temperatura_piel': "{región: °C} (p. ej. 'mano_D', 'cara_I'); lo que falte lo pone el medio interno",
     'articulaciones': "{'codo_D': {'angulo' -1..+1 (+ flexión), 'velocidad' 1/s, 'carga' -1..+1}} o {'codo_D': ángulo}",
     'cabeza': "{'giro': [guiñada, cabeceo, balanceo] rad/s, 'aceleracion': [adelante, izquierda, arriba] m/s² con gravedad}",
-    'ambiente': "{'temperatura' °C, 'aire' 0-1, 'viento' factor}",
+    'ambiente': "{'temperatura' °C, 'aire' 0-1, 'viento' factor de pérdida de calor (1 = aire quieto; más con viento o "
+                "mojado, menos bajo una manta), 'ropa' 0-0,9 abrigo sobre la ropa ligera que el cuerpo ya supone: "
+                "cuánto calor retiene en el tronco, las piernas y los pies (0 por omisión)}",
+    'postura': "{'tipo': 'de_pie' | 'sentado' | 'tumbado', 'respaldo': bool}: cómo descansa el cuerpo (estar de pie cansa "
+               "piernas y espalda; sentado y tumbado se recuperan)",
     'interocepcion': "{sensor: -1..+1} para imponer directamente un sensor visceral o humoral",
     'interno': "{variable: valor} para imponer variables del medio interno (glucosa, temperatura, agua, ...)",
     'sucesos': "[{'tipo': 'ingerir' | 'herir' | 'infectar' | 'envenenar', ...}]",
@@ -74,8 +80,57 @@ ACCION = {
     'organos': 'nivel de cada salida autónoma y hormonal relativo a su reposo (1 = tono basal)',
     'interno': 'estado del medio interno: energía, agua, temperatura, respiración, circulación, cansancio, '
                'enfermedad, dolor, hormonas (solo con fisiología)',
-    'sentidos': 'resumen de lo que acaba de entrar: luz por ojo, dolor medio de los nociceptores',
+    'sentidos': 'resumen de lo que acaba de entrar: luz por ojo, dolor medio de los nociceptores, caricia (fibras C)',
+    'animo': 'lectura para registrar (no es un canal de recompensa): tasas medias en Hz de la dopamina del ATV, la '
+             'habénula lateral, la necesidad social, la compañía, las fibras C táctiles, la amígdala central, el '
+             'parabraquial, CRH y oxitocina; niveles de DA en el accumbens, opioides, oxitocina, CRF, cortisol, NA y 5-HT '
+             '(1 = tónico)',
 }
+
+
+class Animo:
+    """Lee de la red lo que hace falta para seguir su estado afectivo desde fuera: tasas medias de
+    unos núcleos (media móvil de un segundo) y niveles de neuromoduladores.  Es solo una lectura
+    para registrar y analizar; un mundo no debe usarla para premiar (no hay canal de recompensa)."""
+    POBLACIONES = (('dopamina', 'gb.vta.*.DA'), ('habenula', 'epi.habenula.*.lateral'),
+                   ('necesidad_social', 'hpt.mpo.*.social'), ('compania', 'hpt.mpo.*.compania'),
+                   ('tacto_afectivo', 'ent.tacto_afectivo.*'), ('amigdala_central', 'amg.cem.*.GABA'),
+                   ('parabraquial', 'pon.pb.*.glu'), ('crh', 'sal.endo.*.CRH'), ('oxitocina_pvn', 'sal.endo.*.oxitocina'))
+    QUIMICA = (('DA_accumbens', 'DA', 'accumbens'), ('OPI', 'OPI', None), ('OXT', 'OXT', None), ('CRF', 'CRF', None),
+               ('CORT', 'CORT', None), ('NA', 'NA', None), ('5HT', '5HT', None))
+    TAU_MS = 1000.0
+
+    def __init__(self, cerebro):
+        self.c = cerebro
+        r = cerebro.red
+        self.pobs = []
+        for nombre, patron in self.POBLACIONES:
+            ids = cerebro.ids(patron)
+            if len(ids):
+                self.pobs.append((nombre, ids, float(r.pop_n[ids].sum())))
+        self.prev = r.pop_cuenta.copy()
+        self.hz = {nombre: None for nombre, _, _ in self.pobs}
+
+    def paso(self, dt_ms):
+        cu = self.c.red.pop_cuenta
+        d = cu - self.prev
+        self.prev = cu.copy()
+        k = 1.0 - math.exp(-dt_ms / self.TAU_MS)
+        for nombre, ids, n in self.pobs:
+            hz = max(0.0, float(d[ids].sum())) / (max(1.0, n) * dt_ms * 1e-3)     # tras cargar un estado la cuenta vuelve atrás
+            antes = self.hz[nombre]
+            self.hz[nombre] = hz if antes is None else antes + k * (hz - antes)
+
+    def leer(self):
+        out = {n: round(v, 3) for n, v in self.hz.items() if v is not None}
+        for nombre, s, region in self.QUIMICA:
+            try:
+                v = self.c.q.nivel(s, region)
+            except KeyError:
+                continue
+            if v == v:
+                out[nombre] = round(v, 4)
+        return out
 
 
 class Esqueleto:
@@ -131,6 +186,8 @@ class Cuerpo:
     def __init__(self, cerebro, dt_ms=20, fisiologia=True, compresion=60.0, vista=None, oido=None, olores=None,
                  sabores=None, detalle='completo', deglucion='refleja'):
         self.c = cerebro
+        # el recambio de sinapsis del adulto es un proceso lento más: va con el reloj del cuerpo
+        cerebro.compresion_lenta = float(compresion)
         self.dt_ms = int(dt_ms)
         self.detalle = detalle
         self.N = Nervios(cerebro)
@@ -149,8 +206,11 @@ class Cuerpo:
         self.esqueleto = Esqueleto()
         self.medio = MedioInterno(compresion, tono=self.musculos.tono) if fisiologia else None
         self._diafragma = [self.musculos.idx[f'diafragma_{lado}'] for lado in LADOS]
+        self.animo = Animo(cerebro)
+        self._presiones = {}
         self.pasos = 0
         self.resumen = {}
+        self.vista_obs = None           # la última imagen que llegó a los ojos (para el panel)
         self.N.reposo()
 
     # ================================================================== un tic
@@ -168,6 +228,8 @@ class Cuerpo:
                 self._suceso(s)
             if 'interno' in obs:
                 m.fijar(obs['interno'])
+            if 'postura' in obs:
+                m.fijar_postura(obs['postura'])
         alimento = (obs.get('boca') or {}).get('alimento')
         # ---- 1. el mundo actúa sobre los órganos de los sentidos
         self._ver(obs.get('vista'), dt)
@@ -182,6 +244,7 @@ class Cuerpo:
         self.intero.sentir(senales)
         # ---- 2. el cerebro vive el tic
         self.c.avanzar(dt)
+        self.animo.paso(dt)
         # ---- 3. lo que ordena: músculos, ojos, boca, glándulas
         espigas = self.N.leer()
         self.musculos.paso(espigas, dt)
@@ -197,13 +260,15 @@ class Cuerpo:
             if tragado:
                 m.ingerir(tragado)
             diafragma = float(np.mean(self.musculos.hz[self._diafragma] / self.musculos.reposo[self._diafragma]))
-            m.paso(dt, self.organos, act, diafragma, obs.get('ambiente'))
+            m.paso(dt, self.organos, act, diafragma, obs.get('ambiente'), self._presiones)
             self.c.q.inyectar('ADO', m.adenosina_extra())
         self.pasos += 1
         return self.accion(fuerza, tragado)
 
     # ------------------------------------------------------------------ sentidos
     def _ver(self, v, dt):
+        if v:
+            self.vista_obs = v
         com = {k: v[k] for k in ('campo', 'proyeccion', 'mirada') if v and k in v}
         luz = {}
         for lado in LADOS:
@@ -255,6 +320,15 @@ class Cuerpo:
     def _tocar(self, obs, alimento, dt):
         m = self.medio
         contactos = list(obs.get('tacto') or ())
+        # presión de los apoyos por región (la que, sostenida sobre lo duro, acaba molestando)
+        pres = {}
+        for c in contactos:
+            zona, grupo = parte_y_grupo(c['parte'])
+            if zona == 'cuerpo' and grupo in REGIONES_APOYO:
+                for lado in (LADOS if c.get('lado') in (None, 'ambos') else (c['lado'],)):
+                    k = f'{grupo}_{lado}'
+                    pres[k] = max(pres.get(k, 0.0), float(c.get('presion', 0.5)))
+        self._presiones = pres
         cosa = self.boca.contenido or alimento
         if cosa:                                         # lo que roza los labios o está en la boca se nota
             contactos.append(dict(parte='V3_mandibular', lado='ambos', radio=0.4, presion=0.3,
@@ -264,6 +338,7 @@ class Cuerpo:
         self.resumen['dolor'] = round(self.piel.sentir(
             dt, contactos, temp, obs.get('dolor') or (), m.dolor_sordo() if m is not None else None,
             m.sensibilizacion() if m is not None else 0.0), 4)
+        self.resumen['caricia'] = round(self.piel.ultimo_ct, 4)
 
     def _moverse(self, articulaciones):
         e = self.esqueleto
@@ -317,7 +392,7 @@ class Cuerpo:
         a = dict(t_ms=int(self.c.t), articulaciones=art, ojos=ojos, boca=boca, cabeza=cabeza,
                  respiracion=dict(diafragma=round(mu.par('diafragma'), 4),
                                   ventilacion=round(self.medio.ventilacion, 3) if self.medio is not None else None),
-                 sentidos=dict(self.resumen))
+                 sentidos=dict(self.resumen), animo=self.animo.leer())
         if self.detalle == 'completo':
             a['musculos'] = mu.como_dict()
             a['organos'] = self.organos.como_dict()
@@ -327,7 +402,10 @@ class Cuerpo:
             e = self.medio
             a['interno'] = dict(vivo=e.vivo, salud=round(e.salud, 3), hambre=round(e.grelina, 3),
                                 cansancio=round(e.cansancio(), 3), malestar=round(e.malestar, 3),
-                                temperatura=round(e.temperatura, 2), sucesos=list(e.sucesos))
+                                temperatura=round(e.temperatura, 2), sucesos=list(e.sucesos),
+                                piernas=round(e.fatiga_postural['piernas'], 3),
+                                espalda=round(e.fatiga_postural['espalda'], 3),
+                                piel=round(float(np.mean(list(e.temperatura_piel().values()))), 2))
         return a
 
     # ------------------------------------------------------------------ descripción y persistencia

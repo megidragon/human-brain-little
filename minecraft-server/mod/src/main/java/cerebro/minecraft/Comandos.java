@@ -37,6 +37,12 @@ import java.util.Locale;
  *   /cerebro alimentar NOMBRE COMIDA [N]       le acerca comida a los labios (como un clic derecho)
  *   /cerebro sostener NOMBRE OTRO              le pone OTRO en la mano derecha (lo sostiene si no la abre)
  *   /cerebro ver | foto | sentidos NOMBRE      guarda en logs/ lo que ve, una foto suya o lo que siente
+ *   /cerebro sentar | acostar | levantar NOMBRE  lo sienta (en un asiento cercano o en el suelo), lo tumba en una cama o lo levanta
+ *   /cerebro dar NOMBRE OBJETO [N]             le pone un objeto en una mano libre
+ *   /cerebro juntar                            trae a todos los bots aquí, uno al lado del otro
+ *   /cerebro casa [X Z [SUELO]]                construye la casa de los bots (aquí o con la esquina en X Z; rehecha en su sitio, a su altura)
+ *   /cerebro cuidar on | off | estado          el cuidador: lecciones, comidas, consuelo, noche y sueño
+ *   /cerebro madre on | off | estado           la Madre: los coge en brazos, les da el biberón, los pasea, juega y los acuesta
  * </pre>
  */
 final class Comandos {
@@ -82,7 +88,149 @@ final class Comandos {
 					.then(Commands.argument("comida", ItemArgument.item())
 						.executes(c -> alimentar(c, 1))
 						.then(Commands.argument("cantidad", IntegerArgument.integer(1, 64))
-							.executes(c -> alimentar(c, IntegerArgument.getInteger(c, "cantidad"))))))));
+							.executes(c -> alimentar(c, IntegerArgument.getInteger(c, "cantidad")))))))
+			.then(Commands.literal("sentar")
+				.then(Commands.argument("nombre", StringArgument.word()).suggests(NOMBRES).executes(c -> postura(c, 1))))
+			.then(Commands.literal("acostar")
+				.then(Commands.argument("nombre", StringArgument.word()).suggests(NOMBRES).executes(c -> postura(c, 2))))
+			.then(Commands.literal("levantar")
+				.then(Commands.argument("nombre", StringArgument.word()).suggests(NOMBRES).executes(c -> postura(c, 0))))
+			.then(Commands.literal("dar")
+				.then(Commands.argument("nombre", StringArgument.word()).suggests(NOMBRES)
+					.then(Commands.argument("objeto", ItemArgument.item())
+						.executes(c -> dar(c, 1))
+						.then(Commands.argument("cantidad", IntegerArgument.integer(1, 64))
+							.executes(c -> dar(c, IntegerArgument.getInteger(c, "cantidad")))))))
+			.then(Commands.literal("juntar").executes(Comandos::juntar))
+			.then(Commands.literal("casa")
+				.executes(c -> casa(c, null, null))
+				.then(Commands.argument("x", IntegerArgument.integer())
+					.then(Commands.argument("z", IntegerArgument.integer())
+						.executes(c -> casa(c, new int[]{IntegerArgument.getInteger(c, "x"), IntegerArgument.getInteger(c, "z")}, null))
+						.then(Commands.argument("suelo", IntegerArgument.integer(-64, 319))
+							.executes(c -> casa(c, new int[]{IntegerArgument.getInteger(c, "x"), IntegerArgument.getInteger(c, "z")},
+								IntegerArgument.getInteger(c, "suelo")))))))
+			.then(Commands.literal("cuidar")
+				.then(Commands.literal("on").executes(c -> cuidar(c, Boolean.TRUE)))
+				.then(Commands.literal("off").executes(c -> cuidar(c, Boolean.FALSE)))
+				.then(Commands.literal("estado").executes(c -> cuidar(c, null))))
+			.then(Commands.literal("madre")
+				.then(Commands.literal("on").executes(c -> madre(c, Boolean.TRUE)))
+				.then(Commands.literal("off").executes(c -> madre(c, Boolean.FALSE)))
+				.then(Commands.literal("estado").executes(c -> madre(c, null)))));
+	}
+
+	/** Sienta (1), tumba (2) o levanta (0) a un bot. */
+	private static int postura(CommandContext<CommandSourceStack> c, int que) {
+		Bot b = bot(c);
+		if (b == null) {
+			return 0;
+		}
+		boolean ok = switch (que) {
+			case 1 -> b.sentar();
+			case 2 -> b.acostar();
+			default -> {
+				b.levantar();
+				yield true;
+			}
+		};
+		if (!ok) {
+			c.getSource().sendFailure(Component.literal(que == 2 ? b.nombre + " no tiene una cama a dos bloques"
+				: b.nombre + " no puede sentarse ahora (en el aire, en brazos de otro o sin cuerpo)"));
+			return 0;
+		}
+		c.getSource().sendSuccess(() -> Component.literal(b.resumen()), true);
+		return 1;
+	}
+
+	private static int dar(CommandContext<CommandSourceStack> c, int cantidad) {
+		Bot b = bot(c);
+		if (b == null) {
+			return 0;
+		}
+		ItemStack s;
+		try {
+			s = ItemArgument.getItem(c, "objeto").createItemStack(cantidad);
+		} catch (CommandSyntaxException e) {
+			c.getSource().sendFailure(Component.literal(e.getMessage()));
+			return 0;
+		}
+		if (!b.dar(s)) {
+			c.getSource().sendFailure(Component.literal(b.nombre + " tiene las dos manos ocupadas"));
+			return 0;
+		}
+		c.getSource().sendSuccess(() -> Component.literal("Le das " + s.getHoverName().getString() + " a " + b.nombre), true);
+		return 1;
+	}
+
+	/** Trae a todos los bots aquí, uno al lado del otro (a 60 cm), mirando hacia donde mira quien lo pide. */
+	private static int juntar(CommandContext<CommandSourceStack> c) {
+		Bots bots = bots(c);
+		if (bots == null) {
+			return 0;
+		}
+		CommandSourceStack src = c.getSource();
+		float yaw = src.getRotation().y;
+		double psi = Math.toRadians(yaw);
+		double lx = Math.cos(psi), lz = Math.sin(psi);                // la izquierda de quien mira
+		int n = bots.lista().size(), i = 0;
+		for (Bot b : bots.lista()) {
+			double d = (i - (n - 1) / 2.0) * 0.6;
+			b.traer(src.getLevel(), src.getPosition().add(d * lx, 0.0, d * lz), yaw);
+			i++;
+		}
+		src.sendSuccess(() -> Component.literal(n + " bots juntos aquí"), true);
+		return n;
+	}
+
+	private static int casa(CommandContext<CommandSourceStack> c, int[] xz, Integer suelo) {
+		Bots bots = bots(c);
+		if (bots == null) {
+			return 0;
+		}
+		CommandSourceStack src = c.getSource();
+		int x = xz != null ? xz[0] : (int) Math.floor(src.getPosition().x);
+		int z = xz != null ? xz[1] : (int) Math.floor(src.getPosition().z);
+		Config.Casa casa;
+		try {
+			casa = Casa.construir(src.getServer().overworld(), x, z, bots.cfg.casa, suelo);
+		} catch (IllegalArgumentException e) {
+			src.sendFailure(Component.literal("No construyo la casa: " + e.getMessage()));
+			return 0;
+		}
+		bots.cfg.casa = casa;
+		bots.cfg.guardar(bots.rutaConfig);
+		src.sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
+			"Casa construida con la esquina en (%d, %d, %d); el patio, al sur de la puerta. /cerebro cuidar on para que el cuidador se ocupe de los bots.",
+			casa.x, casa.y, casa.z)), true);
+		return 1;
+	}
+
+	private static int cuidar(CommandContext<CommandSourceStack> c, Boolean activar) {
+		Bots bots = bots(c);
+		if (bots == null) {
+			return 0;
+		}
+		if (activar != null) {
+			bots.cfg.cuidar = activar;
+			bots.cfg.guardar(bots.rutaConfig);
+		}
+		c.getSource().sendSuccess(() -> Component.literal(bots.cuidador.resumen()), activar != null);
+		return 1;
+	}
+
+	/** La Madre (hace falta la casa y el cuidador activo: ella se ocupa de lo del cuerpo, él de las lecciones). */
+	private static int madre(CommandContext<CommandSourceStack> c, Boolean activar) {
+		Bots bots = bots(c);
+		if (bots == null) {
+			return 0;
+		}
+		if (activar != null) {
+			bots.cfg.madre = activar;
+			bots.cfg.guardar(bots.rutaConfig);
+		}
+		c.getSource().sendSuccess(() -> Component.literal(bots.madre.resumen()), activar != null);
+		return 1;
 	}
 
 	/** Guarda en logs/ lo que ve el bot (su retina) o una foto suya, como PNG en escala de grises. */

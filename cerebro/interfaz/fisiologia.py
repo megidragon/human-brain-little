@@ -22,6 +22,18 @@ bucles que la red ya trae cableados:
 y para añadir lo que no depende de ninguna orden: el cansancio, las heridas y
 su dolor, la intoxicación, la infección y la fiebre.
 
+POSTURA Y APOYO (si el mundo dice cómo descansa el cuerpo, `postura`).  Estar de
+pie carga las piernas y la espalda aunque no se mueva nada: esa fatiga postural
+sube en horas del cuerpo y duele cuando pasa de un umbral; sentado se recuperan
+las piernas, y la espalda solo si hay respaldo; tumbado se recupera todo más
+deprisa.  Una presión sostenida sobre una superficie dura (sentarse en piedra)
+acaba molestando; sobre una blanda no.  El viento y la humedad enfrían la piel
+(la temperatura de la piel sale del equilibrio entre el calor que trae la sangre
+y el que se lleva el aire).  El balance de calor supone un cuerpo con ropa
+ligera: en reposo y con aire quieto está en equilibrio hacia 22 °C.  El abrigo de
+más (`ropa` del ambiente) abriga lo que tapa, el tronco, las piernas y los pies, y
+no la cara ni las manos.  Todo con constantes elegidas.
+
 DOS RELOJES.  Lo que va al paso de la actividad nerviosa (respiración, corazón,
 pupila, fatiga muscular) corre en tiempo simulado.  Lo lento (energía, agua,
 temperatura, infección, curación) corre `compresion` veces más deprisa: con el
@@ -43,7 +55,13 @@ LADOS = ('I', 'D')
 # región del cuerpo de cada segmento (la misma topografía que la propiocepción)
 REGION_DE_SEGMENTO = ['pie', 'pie', 'pierna', 'pierna', 'tronco', 'tronco', 'brazo', 'brazo', 'mano', 'mano']
 REGIONES_CUERPO = ['pie', 'pierna', 'tronco', 'brazo', 'mano']
+# fracción de la superficie de la piel de cada parte (regla de los nueves, redondeada) y lo que tapa el
+# abrigo de más (`ropa`), sobre la ropa ligera que el balance de calor ya supone
+AREA_PIEL = dict(cara=0.07, brazo=0.13, mano=0.05, tronco=0.35, pierna=0.33, pie=0.07)
+CUBIERTAS = ('tronco', 'pierna', 'pie')
 REGIONES_CARA = ['V1_oftalmica', 'V2_maxilar', 'V3_mandibular']
+REGIONES_APOYO = ['pierna', 'tronco', 'brazo']             # donde molesta una presión sostenida (no pies ni manos)
+POSTURAS = ('de_pie', 'sentado', 'tumbado')
 
 
 def _hacia(valor, objetivo, t, tau):
@@ -87,6 +105,12 @@ class MedioInterno:
         self.salud, self.vivo = 1.0, True
         self.malestar = self.nausea = 0.0
         self.metabolismo = 1.0
+        self.viento = 1.0                                 # factor de pérdida de calor por el aire (1 = aire quieto)
+        self.ropa = 0.0                                   # fracción del calor que el abrigo de más retiene en lo que tapa
+        # ---- postura y apoyo (tiempo del cuerpo); sin `postura` del mundo no cambian
+        self.postura, self.respaldo = None, False
+        self.fatiga_postural = dict(piernas=0.0, espalda=0.0)
+        self.apoyo = {f'{p}_{lado}': 0.0 for lado in LADOS for p in REGIONES_APOYO}   # presión sostenida (0-1)
         self.sucesos = []                                 # lo ocurrido en el último tic
         self._nuevos = []                                 # lo que el mundo hizo desde entonces
 
@@ -121,6 +145,14 @@ class MedioInterno:
         self.__init__(self.K, self.tono)
         self._nuevos.append('reanimado')
 
+    def fijar_postura(self, postura):
+        """El mundo dice cómo descansa el cuerpo: {'tipo': 'de_pie' | 'sentado' | 'tumbado', 'respaldo': bool}."""
+        tipo = (postura or {}).get('tipo')
+        if tipo is not None and tipo not in POSTURAS:
+            raise KeyError(f'postura desconocida: {tipo} (válidas: {", ".join(POSTURAS)})')
+        self.postura = tipo
+        self.respaldo = bool((postura or {}).get('respaldo', False))
+
     def fijar(self, valores):
         """El mundo impone variables del medio interno ({'glucosa': 0.6, 'temperatura': 39, ...})."""
         for k, v in valores.items():
@@ -136,20 +168,49 @@ class MedioInterno:
                 raise KeyError(f'variable del medio interno desconocida: {k}')
 
     # ------------------------------------------------------------------ dinámica
-    def paso(self, dt_ms, org, activacion, diafragma=1.0, ambiente=None):
+    def paso(self, dt_ms, org, activacion, diafragma=1.0, ambiente=None, presiones=None):
         """Avanza el cuerpo un tic.
 
         org          niveles de los órganos (`efectores.Organos`), relativos al reposo
         activacion   {lado: activación de los 20 músculos}
         diafragma    descarga del nervio frénico relativa a su reposo
-        ambiente     {'temperatura' °C, 'aire' 0-1 (oxígeno disponible), 'viento' factor de pérdida de calor}"""
+        ambiente     {'temperatura' °C, 'aire' 0-1 (oxígeno disponible), 'viento' factor de pérdida de calor,
+                      'ropa' 0-0,9: cuánto calor retiene el abrigo que se lleve sobre la ropa ligera que ya
+                      supone el modelo, en lo que tapa (tronco, piernas y pies)}
+        presiones    {región: presión 0-1} de los apoyos de este tic (piernas, tronco, brazos)"""
         amb = ambiente or {}
         dt = dt_ms * 1e-3
         h = dt * self.K / 3600.0
         self.t_cuerpo += h
         self.sucesos, self._nuevos = self._nuevos, []
         self.ambiente = float(amb.get('temperatura', self.ambiente))
+        self.viento = float(amb.get('viento', 1.0))
+        self.ropa = _acota(float(amb.get('ropa', 0.0)), 0.0, 0.9)
         T = self.temperatura
+
+        # ---- postura (tiempo del cuerpo): estar de pie cansa piernas y espalda; sentarse y tumbarse descansan
+        fp = self.fatiga_postural
+        if self.postura == 'de_pie':
+            fp['piernas'] += h * 0.20 * (1.0 - fp['piernas'])
+            fp['espalda'] += h * 0.12 * (1.0 - fp['espalda'])
+        elif self.postura == 'sentado':
+            fp['piernas'] -= h * fp['piernas'] / 0.75
+            if self.respaldo:
+                fp['espalda'] -= h * fp['espalda'] / 0.75
+            else:
+                fp['espalda'] += h * (0.04 * (1.0 - fp['espalda']) - fp['espalda'] / 2.0)
+        elif self.postura == 'tumbado':
+            fp['piernas'] -= h * fp['piernas'] / 0.5
+            fp['espalda'] -= h * fp['espalda'] / 0.5
+        for k in fp:
+            fp[k] = _acota(fp[k], 0.0, 1.0)
+        # ---- presión sostenida sobre los apoyos: una superficie dura acaba molestando
+        pres = presiones or {}
+        for k in self.apoyo:
+            p = float(pres.get(k, 0.0))
+            x = self.apoyo[k]
+            x = x + h * (p - 0.4) / 0.4 * (1.0 - x) if p > 0.4 else x - h * x / 0.3
+            self.apoyo[k] = _acota(x, 0.0, 1.0)
 
         # ---- músculos: trabajo y fatiga (tiempo simulado)
         trabajo = 0.0
@@ -234,10 +295,12 @@ class MedioInterno:
         self.sangre = _acota(self.sangre - h * self.sangrado + h * (1.0 - self.sangre) / 48.0, 0.3, 1.0)
         self.sangrado = _hacia(self.sangrado, 0.0, h, 0.5)
 
-        # ---- temperatura central (°C por hora del cuerpo; el metabolismo basal calienta 1,17 °C/h)
+        # ---- temperatura central (°C por hora del cuerpo; el metabolismo basal calienta 1,17 °C/h y, con aire
+        # quieto y tono vascular basal, se equilibra con 22 °C de aire: es un cuerpo con ropa ligera)
         vaso = _acota(1.6 - 0.6 * self.vasoconstriccion, 0.4, 1.6)
         produce = 1.17 * (basal + 0.8 * 12.0 * trabajo + 1.5 * termo)
-        pierde = 0.078 * (T - self.ambiente) * vaso * float(amb.get('viento', 1.0)) + 6.0 * self.sudor
+        abrigo = 1.0 - self.ropa * sum(AREA_PIEL[p] for p in CUBIERTAS)      # el abrigo tapa tres cuartos de la piel
+        pierde = 0.078 * (T - self.ambiente) * vaso * self.viento * abrigo + 6.0 * self.sudor
         self.temperatura = _acota(T + h * (produce - pierde), 20.0, 45.0)
 
         # ---- infección, defensas, fiebre y toxinas
@@ -302,19 +365,36 @@ class MedioInterno:
             CO2_pH=(self.co2 - 1.0) / 0.3)
 
     def temperatura_piel(self):
-        """°C de la piel de cada región: entre la del ambiente y la central, según el riego."""
-        k = _acota(0.95 - 0.25 * self.vasoconstriccion, 0.3, 0.95)
-        t = self.ambiente + (self.temperatura - self.ambiente) * k
-        return {f'{p}_{lado}': t for lado in LADOS for p in REGIONES_CUERPO + ['cara']}
+        """°C de la piel de cada región: entre la del ambiente y la central.  Es el equilibrio entre el
+        calor que trae la sangre (más con vasodilatación) y el que se lleva el aire (más con viento,
+        humedad o sin abrigo; menos bajo una manta): con aire quieto (viento 1) y tono vascular basal
+        la piel está al 70 % del camino del ambiente a la temperatura central.  El abrigo de más (`ropa`
+        del ambiente) tapa el tronco, las piernas y los pies; la cara, los brazos y las manos van al aire."""
+        k0 = _acota(0.95 - 0.25 * self.vasoconstriccion, 0.3, 0.95)
+        r = k0 / (1.0 - k0)
+        t = {}
+        for p in REGIONES_CUERPO + ['cara']:
+            v = self.viento * (1.0 - self.ropa if p in CUBIERTAS else 1.0)
+            k = r / (r + max(0.05, v))
+            tp = self.ambiente + (self.temperatura - self.ambiente) * k
+            for lado in LADOS:
+                t[f'{p}_{lado}'] = tp
+        return t
 
     def dolor_sordo(self):
-        """Dolor sostenido de cada región: tejido dañado más el ardor del músculo agotado."""
+        """Dolor sostenido de cada región: tejido dañado, el ardor del músculo agotado, el de las
+        piernas y la espalda cansadas de estar de pie y el de una presión sostenida sobre lo duro."""
         d = dict(self.dano)
+        fp = self.fatiga_postural
+        postural = {p: 0.5 * max(0.0, (fp[k] - 0.35) / 0.65)
+                    for p, k in (('pie', 'piernas'), ('pierna', 'piernas'), ('tronco', 'espalda'))}
         for lado in LADOS:
             f = self.fatiga[lado].reshape(10, 2).mean(1)
             for p in REGIONES_CUERPO:
                 fm = float(np.mean([f[s] for s, r in enumerate(REGION_DE_SEGMENTO) if r == p]))
-                d[f'{p}_{lado}'] += 0.6 * max(0.0, 2.0 * (fm - 0.5))
+                d[f'{p}_{lado}'] += 0.6 * max(0.0, 2.0 * (fm - 0.5)) + postural.get(p, 0.0)
+        for k, x in self.apoyo.items():
+            d[k] += 0.4 * max(0.0, x - 0.3) / 0.7
         return d
 
     def sensibilizacion(self):
@@ -327,15 +407,19 @@ class MedioInterno:
         general = ((1.0 - 0.4 * self.malestar) * _acota(self.glucosa / 0.7, 0.3, 1.0)
                    * _acota((self.o2 - 0.5) / 0.4, 0.2, 1.0))
         out = {}
+        fp = self.fatiga_postural
+        postural = np.repeat([1.0 - 0.3 * (fp['piernas'] if r in ('pie', 'pierna') else fp['espalda'] if r == 'tronco' else 0.0)
+                              for r in REGION_DE_SEGMENTO], 2)
         for lado in LADOS:
             herida = np.repeat([self.dano[f'{r}_{lado}'] for r in REGION_DE_SEGMENTO], 2)
-            out[lado] = general * (1.0 - 0.6 * self.fatiga[lado]) * (1.0 - 0.5 * herida)
+            out[lado] = general * (1.0 - 0.6 * self.fatiga[lado]) * (1.0 - 0.5 * herida) * postural
         return out
 
     def cansancio(self):
-        """Índice global (0-1) para mostrar: fatiga muscular, falta de energía y enfermedad."""
+        """Índice global (0-1) para mostrar: fatiga muscular y postural, falta de energía y enfermedad."""
         fm = float(np.mean([self.fatiga[lado].mean() for lado in LADOS]))
-        return _acota(fm + 1.5 * max(0.0, 0.85 - self.glucosa) + 0.5 * self.malestar, 0.0, 1.0)
+        fp = max(self.fatiga_postural.values())
+        return _acota(fm + 0.5 * fp + 1.5 * max(0.0, 0.85 - self.glucosa) + 0.5 * self.malestar, 0.0, 1.0)
 
     def adenosina_extra(self):
         """Aporte de adenosina al encéfalo (en niveles tónicos): la enfermedad da sueño.
@@ -354,7 +438,10 @@ class MedioInterno:
             respiracion=dict(ventilacion=r(self.ventilacion), co2=r(self.co2), oxigeno=r(self.o2)),
             circulacion=dict(frecuencia=r(self.fc), presion=r(self.presion), adrenalina=r(self.adrenalina)),
             cansancio=dict(indice=r(self.cansancio()), fatiga_muscular=r(np.mean([f.mean() for f in self.fatiga.values()])),
-                           fatiga_maxima=r(max(f.max() for f in self.fatiga.values()))),
+                           fatiga_maxima=r(max(f.max() for f in self.fatiga.values())),
+                           piernas=r(self.fatiga_postural['piernas']), espalda=r(self.fatiga_postural['espalda'])),
+            postura=dict(tipo=self.postura, respaldo=self.respaldo,
+                         apoyo={k: r(v) for k, v in self.apoyo.items() if v > 0.005}),
             enfermedad=dict(infeccion=r(self.infeccion), defensas=r(self.inmunidad), toxinas=r(self.toxinas),
                             malestar=r(self.malestar), nausea=r(self.nausea)),
             dolor=dict(heridas={k: r(v) for k, v in self.dano.items() if v > 0.005},

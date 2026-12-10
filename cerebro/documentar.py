@@ -34,7 +34,7 @@ DOCS = os.path.join(RAIZ, 'docs')
 MODALIDAD = OrderedDict([
     ('olfato', 'Olfato'), ('retina', 'Visión'), ('coclea', 'Audición'), ('vestibular', 'Equilibrio'),
     ('gusto', 'Gusto'), ('tacto', 'Tacto fino'), ('propio', 'Propiocepción'), ('dolor', 'Dolor'),
-    ('calor', 'Temperatura (calor)'), ('frio', 'Temperatura (frío)'),
+    ('calor', 'Temperatura (calor)'), ('frio', 'Temperatura (frío)'), ('tacto_afectivo', 'Tacto afectivo (fibras C)'),
     ('visceral', 'Sensibilidad visceral'), ('humoral', 'Sensores humorales'),
 ])
 SISTEMA_SAL = OrderedDict([
@@ -390,7 +390,10 @@ def entradas_y_salidas(X):
         lados = ', '.join(f'{LADO[q.hemisferio]} `{q.nombre}`' for q in ps)
         w(f'- **Neuronas**: {miles(n)} por población ({lados}).')
         w(f'- **Tipo celular**: `{p.tipo}` — {t.doc}. Tasa de reposo que busca la homeostasis: {num(tasa, 1)} Hz.')
-        if p.homeostasis != 1.0:
+        if p.homeostasis == 0.0:
+            w('- **Homeostasis**: ninguna en el adulto (el desarrollo calibra su punto de trabajo y se queda así), para '
+              'que pueda sostener durante horas el tono que le piden (frío, fiebre).')
+        elif p.homeostasis != 1.0:
             w(f'- **Homeostasis**: {num(1.0 / p.homeostasis, 0)} veces más lenta que la del resto de la red, para que '
               'pueda sostener durante horas el tono que le piden (frío, fiebre).')
         w(f'- **Nervio o vía de salida**: {p.via}. **Región del atlas**: `{p.region}`.')
@@ -517,10 +520,12 @@ def poblaciones(X):
     w('')
     lentas = [p for p in pobs if p.homeostasis != 1.0]
     if lentas:
-        w('**Homeostasis lenta.** En el adulto la homeostasis de la red tarda del orden de un minuto en devolver cada '
-          'neurona a su tasa objetivo, y con eso borra cualquier respuesta sostenida. Las poblaciones que regulan la '
-          'temperatura tienen que sostener su respuesta durante horas (un escalofrío, una fiebre), así que la suya es '
-          'más lenta (parámetro `homeostasis` de la población; valor elegido):')
+        w('**Homeostasis lenta o ninguna.** En el adulto la homeostasis de la red tarda del orden de un minuto en '
+          'devolver cada neurona a su tasa objetivo, y con eso borra cualquier respuesta sostenida. Las poblaciones que '
+          'regulan la temperatura tienen que sostener su respuesta durante horas (un escalofrío, una fiebre): en el '
+          'adulto no tienen homeostasis (el desarrollo calibra su punto de trabajo y se queda así). La necesidad social '
+          'la tiene más lenta, porque una soledad dura horas (parámetro `homeostasis` de la población; valores '
+          'elegidos):')
         w('')
         w('| Población | Qué es | Velocidad de su homeostasis |')
         w('|---|---|---:|')
@@ -530,7 +535,7 @@ def poblaciones(X):
             if clave in vistos:
                 continue
             vistos.add(clave)
-            w(f'| `{clave}` | {p.doc} | × {num(p.homeostasis, 2)} |')
+            w(f'| `{clave}` | {p.doc} | {"ninguna" if p.homeostasis == 0.0 else "× " + num(p.homeostasis, 2)} |')
         w('')
     # ---- corteza
     w('## Neocorteza')

@@ -110,8 +110,11 @@ LIBERACION = [
     # la modulación descendente del dolor es bilateral (SGPA -> bulbo rostroventromedial -> asta dorsal)
     ('OPI', 'mes.pag.*.glu', 'bi', {'medulla': 0.6, 'medula_espinal': 0.8, 'periferia': 0.8, 'raphe': 0.5}),
     # ---------------- péptidos centrales ----------------
+    # la del área tegmental ventral excita a sus neuronas de dopamina: así la compañía es una
+    # recompensa (Hung 2017; Xiao 2017)
     ('OXT', 'sal.endo.*.oxitocina', 'ipsi', {'amygdala': 0.8, 'septum': 0.6, 'accumbens': 0.6,
-                                             'HIPOTALAMO': 0.5, 'medulla': 0.3, 'basal_forebrain': 0.4}),
+                                             'HIPOTALAMO': 0.5, 'medulla': 0.3, 'basal_forebrain': 0.4,
+                                             'vta': 0.5}),
     ('AVP', 'sal.endo.*.vasopresina', 'ipsi', {'amygdala': 0.8, 'septum': 0.7, 'HIPOTALAMO': 0.5,
                                                'basal_forebrain': 0.4}),
     ('CRF', 'amg.cem.*.GABA', 'ipsi', {'locus_coeruleus': 1.0, 'raphe': 0.5, 'basal_forebrain': 0.5,
@@ -166,7 +169,7 @@ PERFIL = {
     'gpe':      {'D2': 0.3, '5HT1A': 0.2},
     'gpi':      {'D1': 0.2, '5HT1A': 0.2},
     'stn':      {'D1': 0.3, '5HT2A': 0.2, 'M1': 0.3},
-    'da':       {'D2': 0.8, 'N': 0.8, 'OX': 0.8, 'A1': 0.4, '5HT2A': 0.2},
+    'da':       {'D2': 0.8, 'N': 0.8, 'OX': 0.8, 'A1': 0.4, '5HT2A': 0.2, 'OXTR': 0.5},
     'gaba_vta': {'MOR': 1.0, 'N': 0.4},
     '5ht':      {'5HT1A': 1.0, 'A1': 1.0, 'OX': 0.8, 'H1': 0.5, 'CRF1': 0.4},
     'na':       {'A2': 1.0, 'OX': 1.0, '5HT1A': 0.4, 'MOR': 0.6, 'H1': 0.4, 'CRF1': 1.0},
@@ -177,6 +180,9 @@ PERFIL = {
     'pept':     {},
     'vlpo':     {'A2': 1.0, '5HT1A': 0.6, 'M2': 0.5, 'AD2A': 1.0},
     'agrp':     {'MOR': 0.3},
+    # necesidad social: los opioides la calman (Panksepp 1978); la compañía, con oxitocina (Liu 2025)
+    'social':   {'MOR': 1.0, 'A1': 0.3},
+    'compania': {'OXTR': 1.0, 'A1': 0.2},
     'scn':      {'MT': 1.0, '5HT1A': 0.3},
     'glu':      {'A1': 0.3, '5HT1A': 0.3, 'M1': 0.3},
     'gaba':     {'A1': 0.2},

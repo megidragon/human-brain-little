@@ -175,7 +175,7 @@ final class Marioneta {
 		Vector3d x = new Vector3d(), y = new Vector3d(), z = new Vector3d();
 
 		// pelvis y tronco
-		this.caja(PELVIS, tmp.set(c.pelvis).fma(0.02, c.troncoArriba), c.izquierda, new Vector3d(0, 1, 0), 0.30, 0.18, 0.18);
+		this.caja(PELVIS, tmp.set(c.pelvis).fma(0.02, c.troncoArriba), c.izquierda, c.pelvisArriba, 0.30, 0.18, 0.18);
 		Vector3d centroTronco = new Vector3d(c.pelvis).add(c.cuello).mul(0.5).fma(0.04, c.troncoArriba);
 		this.caja(TRONCO, centroTronco, c.izquierda, c.troncoArriba, 0.36, Cinematica.TRONCO_L - 0.04, 0.20);
 

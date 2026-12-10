@@ -85,7 +85,8 @@ def poblaciones(G):
     G.pob('bul.cvlm.{h}.GABA', 'GABA', 60, 'medulla', doc='bulbo caudal ventrolateral (rama inhibidora del barorreflejo)')
     G.pob('bul.prebotzinger.{h}.ritmo', 'RITMO', 80, 'medulla', doc='complejo pre-Bötzinger (ritmo respiratorio)')
     G.pob('bul.rafe_magno.M.5HT', 'SER', 160, 'raphe', mni=(0, -35, -50), doc='rafe magno / caudal (B1-B3): serotonina descendente')
-    G.pob('bul.rafe_palido.{h}.glu', 'GLU_T', 80, 'raphe', mni=(-1, -36, -52), tasa=5.0, homeostasis=0.05,
+    G.pob('bul.rafe_palido.{h}.glu', 'GLU_T', 80, 'raphe', mni=(-1, -36, -52), tasa=5.0,
+          homeostasis=0.0,      # sin homeostasis adulta, como el resto del termostato (TERMOSTATO en subcortical.py)
           doc='rafe pálido / bulbo rostral medial: premotor simpático de la termogénesis y la vasoconstricción cutánea')
     G.pob('bul.deglucion.{h}.glu', 'GLU_R', 100, 'medulla', tasa=1.0,
           doc='generador del patrón de la deglución (columna lateral de la formación reticular, junto al tracto solitario)')
@@ -202,11 +203,32 @@ def _somestesia(G):
     G.con('bul.trigemino.{h}.espinal', 'sal.facial.{h}.VII', 4, d=(0.0, 0.5), w=0.08, via='reflejo corneal', **FIJ)
     G.con('bul.trigemino.{h}.espinal', 'sal.facial.{c}.VII', 3, d=(0.0, 0.5), w=0.08, via='reflejo corneal (consensual)', **FIJ)
     # ---- temperatura cutánea
-    for t in ('calor', 'frio'):
-        G.con('ent.' + t + '.{h}.piel', 'pon.pb.{c}.glu', 4, w=0.08, via='espinoparabraquial', **FIJ)
+    # el parabraquial lateral, y no el tálamo, lleva la temperatura de la piel a la conducta (huir del
+    # frío o del calor; Yahiro 2017).  El frío entra con más fuerza: la piel tiene muchas más fibras de
+    # frío que de calor, y el frío de la piel por sí solo ya es un estrés (eje CRH, locus coeruleus).
+    for t, k, w in (('calor', 4, 0.08), ('frio', 5, 0.12)):
+        G.con('ent.' + t + '.{h}.piel', 'pon.pb.{c}.glu', k, w=w, via='espinoparabraquial', **FIJ)
         G.con('ent.' + t + '.{h}.piel', 'tal.vpmpc.{c}.TC', 3, w=0.10, via='tracto espinotalámico', **FIJ)
     G.con('ent.calor.{h}.piel', 'hpt.mpo.{c}.GABA', 3, w=0.10, via='parabraquio-preóptica (abreviada)', **FIJ)
     G.con('ent.frio.{h}.piel', 'hpt.dmh.{c}.glu', 3, w=0.10, via='parabraquio-hipotalámica (abreviada)', **FIJ)
+    # ---- tacto afectivo (fibras C táctiles): no va al parabraquial genérico, que aquí es un relevo
+    # aversivo (dolor, temperatura, víscera).  Las vías al hipotálamo y a la oxitocina están abreviadas:
+    # en el ratón la caricia libera dopamina (Elias 2023), activa la oxitocina del paraventricular a
+    # través de la sustancia gris periacueductal (Yu 2022; Tang 2020) y sacia la necesidad social
+    # (Liu 2025); el acicalamiento sube la beta-endorfina en el mono (Keverne 1989) y la caricia de la
+    # pareja cambia el sistema opioide mu en el ser humano (Nummenmaa 2016).  La vía a los opioides es,
+    # por tanto, la más hipotética de las tres.  La de la dopamina va directa al área tegmental ventral:
+    # en el animal pasa por la sustancia gris periacueductal y la oxitocina del paraventricular, que
+    # excita a esas neuronas de dopamina (Yu 2022; Hung 2017).  Por el hipotálamo lateral, que también
+    # excita a la habénula lateral, la caricia no movía la dopamina.
+    G.con('ent.tacto_afectivo.{h}.piel', 'tal.vpmpc.{c}.TC', 3, w=0.10,
+          via='tracto espinotalámico (lámina I -> VMpo -> ínsula posterior)', **FIJ)
+    G.con('ent.tacto_afectivo.{h}.piel', 'gb.vta.{c}.DA', 4, w=0.10, via='caricia -> dopamina (abreviada)', **FIJ)
+    G.con('ent.tacto_afectivo.{h}.piel', 'sal.endo.{c}.oxitocina', 4, w=0.12,
+          via='caricia -> oxitocina del paraventricular (abreviada)', **FIJ)
+    G.con('ent.tacto_afectivo.{h}.piel', 'hpt.arc.{c}.POMC', 3, w=0.08, via='caricia -> opioides endógenos (abreviada)', **FIJ)
+    G.con('ent.tacto_afectivo.{h}.piel', 'hpt.mpo.{c}.compania', 4, w=0.10,
+          via='el contacto sacia la necesidad social (abreviada)', **FIJ)
     # ---- arco reflejo miotático (segmentario)
     G.con('ent.propio.{h}.cuerpo', 'sal.medular.{h}.motoneuronas', 3, sigma=0.05, regla='fija', w=0.06,
           via='reflejo miotático (arco medular)')

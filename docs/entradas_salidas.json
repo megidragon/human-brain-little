@@ -1,7 +1,7 @@
 {
  "escala": 1.0,
  "n_total": 8000000,
- "n_entradas": 14616,
+ "n_entradas": 14856,
  "n_salidas": 4152,
  "entradas": [
   {
@@ -2183,8 +2183,8 @@
     {
      "destino": "pon.pb.D.glu",
      "lateralidad": "lado contrario",
-     "k": 4.0,
-     "peso_max": 0.04,
+     "k": 5.0,
+     "peso_max": 0.06,
      "plasticidad": "fija",
      "grupos_origen": "todos",
      "via": "espinoparabraquial"
@@ -2260,8 +2260,8 @@
     {
      "destino": "pon.pb.I.glu",
      "lateralidad": "lado contrario",
-     "k": 4.0,
-     "peso_max": 0.04,
+     "k": 5.0,
+     "peso_max": 0.06,
      "plasticidad": "fija",
      "grupos_origen": "todos",
      "via": "espinoparabraquial"
@@ -2287,6 +2287,176 @@
    ]
   },
   {
+   "nombre": "ent.tacto_afectivo.I.piel",
+   "modalidad": "Tacto afectivo (fibras C)",
+   "lado": "I",
+   "descripcion": "aferentes C táctiles (CT) de la piel con vello: responden a la caricia lenta (1-10 cm/s) y suave, mejor a la temperatura de la piel; no las hay en la palma ni en la planta",
+   "via": "espinotalámico (lámina I)",
+   "region": "periferia",
+   "n": 120,
+   "indice_ini": 13848,
+   "indice_fin": 13968,
+   "forma": "hoja",
+   "filas": 5,
+   "columnas": 24,
+   "tasa_basal_hz": 1.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pierna",
+     "indice_ini": 13848,
+     "indice_fin": 13878
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 13878,
+     "indice_fin": 13908
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 13908,
+     "indice_fin": 13938
+    },
+    {
+     "nombre": "cara",
+     "indice_ini": 13938,
+     "indice_fin": 13968
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "tal.vpmpc.D.TC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico (lámina I -> VMpo -> ínsula posterior)"
+    },
+    {
+     "destino": "gb.vta.D.DA",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "caricia -> dopamina (abreviada)"
+    },
+    {
+     "destino": "sal.endo.D.oxitocina",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "caricia -> oxitocina del paraventricular (abreviada)"
+    },
+    {
+     "destino": "hpt.arc.D.POMC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "caricia -> opioides endógenos (abreviada)"
+    },
+    {
+     "destino": "hpt.mpo.D.compania",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "el contacto sacia la necesidad social (abreviada)"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.tacto_afectivo.D.piel",
+   "modalidad": "Tacto afectivo (fibras C)",
+   "lado": "D",
+   "descripcion": "aferentes C táctiles (CT) de la piel con vello: responden a la caricia lenta (1-10 cm/s) y suave, mejor a la temperatura de la piel; no las hay en la palma ni en la planta",
+   "via": "espinotalámico (lámina I)",
+   "region": "periferia",
+   "n": 120,
+   "indice_ini": 13968,
+   "indice_fin": 14088,
+   "forma": "hoja",
+   "filas": 5,
+   "columnas": 24,
+   "tasa_basal_hz": 1.0,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "pierna",
+     "indice_ini": 13968,
+     "indice_fin": 13998
+    },
+    {
+     "nombre": "tronco",
+     "indice_ini": 13998,
+     "indice_fin": 14028
+    },
+    {
+     "nombre": "brazo",
+     "indice_ini": 14028,
+     "indice_fin": 14058
+    },
+    {
+     "nombre": "cara",
+     "indice_ini": 14058,
+     "indice_fin": 14088
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "tal.vpmpc.I.TC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "tracto espinotalámico (lámina I -> VMpo -> ínsula posterior)"
+    },
+    {
+     "destino": "gb.vta.I.DA",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "caricia -> dopamina (abreviada)"
+    },
+    {
+     "destino": "sal.endo.I.oxitocina",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "caricia -> oxitocina del paraventricular (abreviada)"
+    },
+    {
+     "destino": "hpt.arc.I.POMC",
+     "lateralidad": "lado contrario",
+     "k": 3.0,
+     "peso_max": 0.04,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "caricia -> opioides endógenos (abreviada)"
+    },
+    {
+     "destino": "hpt.mpo.I.compania",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.05,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "el contacto sacia la necesidad social (abreviada)"
+    }
+   ]
+  },
+  {
    "nombre": "ent.visceral.I.vago",
    "modalidad": "Sensibilidad visceral",
    "lado": "I",
@@ -2294,8 +2464,8 @@
    "via": "cn9/cn10",
    "region": "periferia",
    "n": 192,
-   "indice_ini": 13848,
-   "indice_fin": 14040,
+   "indice_ini": 14088,
+   "indice_fin": 14280,
    "forma": "columna",
    "filas": 48,
    "columnas": 4,
@@ -2304,23 +2474,23 @@
    "grupos": [
     {
      "nombre": "barorreceptores",
-     "indice_ini": 13848,
-     "indice_fin": 13896
+     "indice_ini": 14088,
+     "indice_fin": 14136
     },
     {
      "nombre": "quimiorreceptores_O2",
-     "indice_ini": 13896,
-     "indice_fin": 13944
+     "indice_ini": 14136,
+     "indice_fin": 14184
     },
     {
      "nombre": "distension_gastrica",
-     "indice_ini": 13944,
-     "indice_fin": 13992
+     "indice_ini": 14184,
+     "indice_fin": 14232
     },
     {
      "nombre": "nausea_visceral",
-     "indice_ini": 13992,
-     "indice_fin": 14040
+     "indice_ini": 14232,
+     "indice_fin": 14280
     }
    ],
    "destinos": [
@@ -2343,8 +2513,8 @@
    "via": "cn9/cn10",
    "region": "periferia",
    "n": 192,
-   "indice_ini": 14040,
-   "indice_fin": 14232,
+   "indice_ini": 14280,
+   "indice_fin": 14472,
    "forma": "columna",
    "filas": 48,
    "columnas": 4,
@@ -2353,23 +2523,23 @@
    "grupos": [
     {
      "nombre": "barorreceptores",
-     "indice_ini": 14040,
-     "indice_fin": 14088
+     "indice_ini": 14280,
+     "indice_fin": 14328
     },
     {
      "nombre": "quimiorreceptores_O2",
-     "indice_ini": 14088,
-     "indice_fin": 14136
+     "indice_ini": 14328,
+     "indice_fin": 14376
     },
     {
      "nombre": "distension_gastrica",
-     "indice_ini": 14136,
-     "indice_fin": 14184
+     "indice_ini": 14376,
+     "indice_fin": 14424
     },
     {
      "nombre": "nausea_visceral",
-     "indice_ini": 14184,
-     "indice_fin": 14232
+     "indice_ini": 14424,
+     "indice_fin": 14472
     }
    ],
    "destinos": [
@@ -2392,8 +2562,8 @@
    "via": "sangre / LCR",
    "region": "hypothalamus",
    "n": 384,
-   "indice_ini": 14232,
-   "indice_fin": 14616,
+   "indice_ini": 14472,
+   "indice_fin": 14856,
    "forma": "columna",
    "filas": 48,
    "columnas": 8,
@@ -2402,43 +2572,43 @@
    "grupos": [
     {
      "nombre": "grelina_hambre",
-     "indice_ini": 14232,
-     "indice_fin": 14280
-    },
-    {
-     "nombre": "leptina_saciedad",
-     "indice_ini": 14280,
-     "indice_fin": 14328
-    },
-    {
-     "nombre": "glucosa",
-     "indice_ini": 14328,
-     "indice_fin": 14376
-    },
-    {
-     "nombre": "osmolaridad",
-     "indice_ini": 14376,
-     "indice_fin": 14424
-    },
-    {
-     "nombre": "angiotensina_volemia",
-     "indice_ini": 14424,
-     "indice_fin": 14472
-    },
-    {
-     "nombre": "temperatura_central",
      "indice_ini": 14472,
      "indice_fin": 14520
     },
     {
-     "nombre": "toxinas_sangre",
+     "nombre": "leptina_saciedad",
      "indice_ini": 14520,
      "indice_fin": 14568
     },
     {
-     "nombre": "CO2_pH",
+     "nombre": "glucosa",
      "indice_ini": 14568,
      "indice_fin": 14616
+    },
+    {
+     "nombre": "osmolaridad",
+     "indice_ini": 14616,
+     "indice_fin": 14664
+    },
+    {
+     "nombre": "angiotensina_volemia",
+     "indice_ini": 14664,
+     "indice_fin": 14712
+    },
+    {
+     "nombre": "temperatura_central",
+     "indice_ini": 14712,
+     "indice_fin": 14760
+    },
+    {
+     "nombre": "toxinas_sangre",
+     "indice_ini": 14760,
+     "indice_fin": 14808
+    },
+    {
+     "nombre": "CO2_pH",
+     "indice_ini": 14808,
+     "indice_fin": 14856
     }
    ],
    "destinos": [
@@ -5549,6 +5719,17 @@
      "via": "—"
     },
     {
+     "origen": "hpt.mpo.I.social",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "estrés del aislamiento"
+    },
+    {
      "origen": "bul.nts.I.visceral",
      "tramo_origen": "todos",
      "lateralidad": "mismo lado",
@@ -5629,6 +5810,17 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "—"
+    },
+    {
+     "origen": "hpt.mpo.D.social",
+     "tramo_origen": "todos",
+     "lateralidad": "mismo lado",
+     "k": 2.0,
+     "canal": "exc",
+     "peso_max": 0.03,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "estrés del aislamiento"
     },
     {
      "origen": "bul.nts.D.visceral",
@@ -6099,6 +6291,17 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "—"
+    },
+    {
+     "origen": "ent.tacto_afectivo.D.piel",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "caricia -> oxitocina del paraventricular (abreviada)"
     }
    ]
   },
@@ -6137,6 +6340,17 @@
      "plasticidad": "fija",
      "grupos_destino": "todos",
      "via": "—"
+    },
+    {
+     "origen": "ent.tacto_afectivo.I.piel",
+     "tramo_origen": "todos",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "canal": "exc",
+     "peso_max": 0.06,
+     "plasticidad": "fija",
+     "grupos_destino": "todos",
+     "via": "caricia -> oxitocina del paraventricular (abreviada)"
     }
    ]
   },

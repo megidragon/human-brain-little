@@ -94,6 +94,10 @@ _t('GABA_T', FS, -1, 'GABA', 15.0, 'intrinseca', 7.0, clase='gaba', doc='inhibid
 _t('GABA_VTA', FS, -1, 'GABA', 15.0, 'intrinseca', 7.0, clase='gaba_vta', doc='GABAérgica del ATV / RMTg (receptores opioides mu)')
 _t('VLPO', FS, -1, 'GABA', 4.0, 'intrinseca', 5.0, clase='vlpo', doc='GABA/galanina del área preóptica ventrolateral (promotora del sueño)')
 _t('AGRP', RS, -1, 'GABA', 3.0, 'intrinseca', 4.5, clase='agrp', doc='AgRP/NPY/GABA del núcleo arcuato (hambre)')
+_t('SOCIAL', RS, +1, 'glutamato', 3.0, 'intrinseca', 4.5, clase='social',
+   doc='preóptica medial: neurona de la necesidad social (tónica en soledad; la frenan la compañía y los opioides)')
+_t('GABA_SOC', FS, -1, 'GABA', 2.0, clase='compania',
+   doc='preóptica medial: neurona de la compañía (la enciende el contacto; frena la necesidad social)')
 _t('SCN', RS, -1, 'GABA', 6.0, 'intrinseca', 5.0, clase='scn', doc='núcleo supraquiasmático')
 _t('RITMO', (0.004, 0.2, -52.0, 0.7), +1, 'glutamato', 6.0, 'intrinseca', 6.0, clase='glu', doc='marcapasos respiratorio (complejo pre-Bötzinger)')
 # --- sistema límbico

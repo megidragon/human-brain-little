@@ -1,0 +1,26 @@
+[package]
+name = "panel-cerebros"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Panel de control del servidor de Minecraft de los cerebros: arranque, bots, la Madre y lecturas en vivo"
+publish = false
+
+[[bin]]
+name = "panel"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+png = "0.18"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+# Que la versión de depuración no vaya a tirones dibujando.
+[profile.dev.package."*"]
+opt-level = 2

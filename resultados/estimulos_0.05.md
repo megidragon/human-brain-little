@@ -1,45 +1,45 @@
 # Comunicación entre secciones del cerebro · escala 0.05
 
-Red de 400.148 neuronas, 4 ensayos por prueba. Cada prueba: línea base → estímulo → reposo. «Predicho» es lo que se deduce de la anatomía documentada (↑ sube, ↓ baja, = control); ✔ = se cumple con |t| ≥ 2,5; ≈ = dirección correcta sin llegar a la significación; ✘ = no se cumple.
+Red de 400.176 neuronas, 4 ensayos por prueba. Cada prueba: línea base → estímulo → reposo. «Predicho» es lo que se deduce de la anatomía documentada (↑ sube, ↓ baja, = control); ✔ = se cumple con |t| ≥ 2,5; ≈ = dirección correcta sin llegar a la significación; ✘ = no se cumple.
 
 ## Resumen
 
-- Predicciones de cambio (↑ o ↓): **134 de 192 se cumplen** con significación, 44 van en la dirección correcta sin alcanzarla y 14 no se cumplen.
+- Predicciones de cambio (↑ o ↓): **135 de 192 se cumplen** con significación, 52 van en la dirección correcta sin alcanzarla y 5 no se cumplen.
 - Controles (poblaciones que no deberían cambiar): **24 de 26** se mantienen.
 
 | Prueba | ✔ | ≈ | ✘ | Controles estables |
 |---|---:|---:|---:|---:|
-| Visión: hemicampo visual izquierdo | 7 | 2 | 0 | 2 de 2 |
-| Mirada refleja: luz en el hemicampo izquierdo | 2 | 4 | 1 | 0 de 0 |
-| Luz en el ojo izquierdo (células con melanopsina) | 4 | 2 | 0 | 0 de 0 |
+| Visión: hemicampo visual izquierdo | 9 | 0 | 0 | 2 de 2 |
+| Mirada refleja: luz en el hemicampo izquierdo | 3 | 4 | 0 | 0 de 0 |
+| Luz en el ojo izquierdo (células con melanopsina) | 5 | 1 | 0 | 0 de 0 |
 | Audición: oído izquierdo | 5 | 3 | 1 | 1 de 1 |
-| Tacto: mano izquierda | 1 | 2 | 1 | 5 de 5 |
-| Dolor: hemicuerpo izquierdo | 8 | 4 | 1 | 0 de 0 |
-| Reflejo de retirada: dolor en la mano izquierda | 3 | 2 | 1 | 2 de 2 |
+| Tacto: mano izquierda | 1 | 3 | 0 | 5 de 5 |
+| Dolor: hemicuerpo izquierdo | 8 | 2 | 3 | 0 de 0 |
+| Reflejo de retirada: dolor en la mano izquierda | 4 | 2 | 0 | 2 de 2 |
 | Reflejo de retirada: dolor en el pie izquierdo | 3 | 1 | 0 | 1 de 1 |
-| Gusto dulce | 11 | 1 | 0 | 0 de 0 |
-| Gusto amargo | 4 | 0 | 2 | 1 de 1 |
+| Gusto dulce | 9 | 3 | 0 | 0 de 0 |
+| Gusto amargo | 4 | 2 | 0 | 1 de 1 |
 | Olfato: fosa nasal izquierda | 3 | 2 | 0 | 1 de 1 |
-| Equilibrio: canal semicircular horizontal izquierdo | 3 | 0 | 0 | 2 de 2 |
-| Equilibrio: órganos otolíticos izquierdos | 1 | 1 | 0 | 2 de 2 |
+| Equilibrio: canal semicircular horizontal izquierdo | 2 | 1 | 0 | 2 de 2 |
+| Equilibrio: órganos otolíticos izquierdos | 1 | 0 | 1 | 2 de 2 |
 | Barorreceptores (presión arterial alta) | 4 | 1 | 0 | 0 de 0 |
 | CO2 alto en sangre | 4 | 1 | 0 | 0 de 0 |
-| Hambre (grelina) | 3 | 0 | 3 | 0 de 0 |
-| Saciedad (leptina) | 3 | 0 | 0 | 1 de 1 |
+| Hambre (grelina) | 3 | 3 | 0 | 0 de 0 |
+| Saciedad (leptina) | 2 | 1 | 0 | 1 de 1 |
 | Sed (osmolaridad alta) | 2 | 1 | 0 | 1 de 1 |
-| Frío en la piel | 5 | 2 | 0 | 0 de 1 |
-| Calor en la piel | 6 | 1 | 0 | 0 de 0 |
-| Temperatura central alta | 3 | 2 | 0 | 0 de 0 |
-| Temperatura central baja, o fiebre | 1 | 3 | 2 | 0 de 0 |
-| Orden motora: corteza motora primaria izquierda | 4 | 3 | 0 | 1 de 1 |
-| Ganglios basales: vía directa | 7 | 0 | 0 | 1 de 1 |
-| Ganglios basales: vía indirecta | 5 | 0 | 0 | 0 de 0 |
-| Cerebelo: fibras musgosas (núcleos pontinos izquierdos) | 3 | 1 | 0 | 2 de 3 |
+| Frío en la piel | 5 | 2 | 0 | 1 de 1 |
+| Calor en la piel | 4 | 3 | 0 | 0 de 0 |
+| Temperatura central alta | 4 | 1 | 0 | 0 de 0 |
+| Temperatura central baja, o fiebre | 4 | 2 | 0 | 0 de 0 |
+| Orden motora: corteza motora primaria izquierda | 5 | 2 | 0 | 1 de 1 |
+| Ganglios basales: vía directa | 7 | 0 | 0 | 0 de 1 |
+| Ganglios basales: vía indirecta | 4 | 1 | 0 | 0 de 0 |
+| Cerebelo: fibras musgosas (núcleos pontinos izquierdos) | 2 | 2 | 0 | 2 de 3 |
 | Cerebelo: fibras trepadoras (oliva inferior izquierda) | 2 | 0 | 0 | 1 de 1 |
-| Hipocampo y circuito de Papez (corteza entorrinal izquierda) | 6 | 0 | 0 | 0 de 0 |
+| Hipocampo y circuito de Papez (corteza entorrinal izquierda) | 4 | 2 | 0 | 0 de 0 |
 | Hipocampo: salida de CA3 izquierdo por el fórnix | 6 | 0 | 0 | 0 de 0 |
-| Amígdala basolateral izquierda | 0 | 4 | 2 | 0 de 0 |
-| Vigilia: neuronas de orexina | 8 | 1 | 0 | 0 de 0 |
+| Amígdala basolateral izquierda | 2 | 4 | 0 | 0 de 0 |
+| Vigilia: neuronas de orexina | 7 | 2 | 0 | 0 de 0 |
 | Sueño: área preóptica ventrolateral | 7 | 0 | 0 | 0 de 0 |
 
 ## Pruebas
@@ -50,17 +50,17 @@ Se activan la hemirretina nasal del ojo izquierdo y la temporal del derecho (las
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| geniculado lateral derecho | 9.19 | 20.37 | ×2.22 | +27.4 | ↑ | ✔ |
-| geniculado lateral izquierdo (control) | 9.37 | 9.65 | ×1.03 | +0.7 | = | ✔ |
-| colículo superior derecho | 4.93 | 13.48 | ×2.73 | +44.9 | ↑ | ✔ |
-| V1 derecha · capa 4 | 4.25 | 7.19 | ×1.69 | +7.7 | ↑ | ✔ |
-| V1 derecha · capas 2/3 | 3.06 | 4.13 | ×1.35 | +4.8 | ↑ | ✔ |
-| V1 derecha · interneuronas PV | 10.48 | 14.99 | ×1.43 | +7.6 | ↑ | ✔ |
-| V2/V3 derecha · capa 4 | 4.09 | 5.70 | ×1.39 | +3.6 | ↑ | ✔ |
-| V4 derecha · capa 4 | 4.53 | 5.88 | ×1.30 | +2.1 | ↑ | ≈ |
-| V5/MT derecha · capa 4 | 4.68 | 6.03 | ×1.29 | +2.0 | ↑ | ≈ |
-| pulvinar derecho | 9.71 | 13.20 | ×1.36 | +4.2 | ↑ | ✔ |
-| V1 izquierda · capa 4 (control) | 4.30 | 4.37 | ×1.02 | +0.3 | = | ✔ |
+| geniculado lateral derecho | 10.94 | 23.27 | ×2.13 | +20.7 | ↑ | ✔ |
+| geniculado lateral izquierdo (control) | 11.18 | 11.57 | ×1.04 | +1.4 | = | ✔ |
+| colículo superior derecho | 4.88 | 13.86 | ×2.84 | +34.9 | ↑ | ✔ |
+| V1 derecha · capa 4 | 5.08 | 7.81 | ×1.54 | +10.0 | ↑ | ✔ |
+| V1 derecha · capas 2/3 | 3.43 | 4.25 | ×1.24 | +4.6 | ↑ | ✔ |
+| V1 derecha · interneuronas PV | 12.48 | 16.49 | ×1.32 | +11.3 | ↑ | ✔ |
+| V2/V3 derecha · capa 4 | 4.68 | 6.05 | ×1.29 | +3.9 | ↑ | ✔ |
+| V4 derecha · capa 4 | 4.36 | 5.43 | ×1.25 | +4.5 | ↑ | ✔ |
+| V5/MT derecha · capa 4 | 5.04 | 6.43 | ×1.28 | +2.8 | ↑ | ✔ |
+| pulvinar derecho | 12.20 | 15.94 | ×1.31 | +11.0 | ↑ | ✔ |
+| V1 izquierda · capa 4 (control) | 5.56 | 5.53 | ×0.99 | -0.3 | = | ✔ |
 
 ### Mirada refleja: luz en el hemicampo izquierdo
 
@@ -68,13 +68,13 @@ El colículo superior derecho (que ve el campo izquierdo) excita a las neuronas 
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| colículo superior derecho · capas profundas | 6.18 | 10.50 | ×1.70 | +13.6 | ↑ | ✔ |
-| FRPP izquierda · neuronas de ráfaga | 1.94 | 5.83 | ×3.00 | +21.6 | ↑ | ✔ |
-| FRPP derecha · neuronas de ráfaga | 2.01 | 2.67 | ×1.32 | +1.0 | ↓ | ✘ |
-| abducens izquierdo (recto lateral) | 5.52 | 7.62 | ×1.38 | +2.4 | ↑ | ≈ |
-| oculomotor derecho · recto medial | 5.83 | 7.25 | ×1.24 | +1.5 | ↑ | ≈ |
-| abducens derecho (antagonista) | 6.56 | 5.62 | ×0.86 | -1.4 | ↓ | ≈ |
-| oculomotor izquierdo · recto medial (antagonista) | 7.08 | 6.00 | ×0.85 | -2.1 | ↓ | ≈ |
+| colículo superior derecho · capas profundas | 6.32 | 11.44 | ×1.81 | +18.2 | ↑ | ✔ |
+| FRPP izquierda · neuronas de ráfaga | 2.08 | 5.92 | ×2.84 | +6.7 | ↑ | ✔ |
+| FRPP derecha · neuronas de ráfaga | 2.64 | 2.08 | ×0.79 | -1.1 | ↓ | ≈ |
+| abducens izquierdo (recto lateral) | 5.31 | 7.50 | ×1.41 | +3.7 | ↑ | ✔ |
+| oculomotor derecho · recto medial | 6.04 | 7.25 | ×1.20 | +1.2 | ↑ | ≈ |
+| abducens derecho (antagonista) | 6.98 | 6.00 | ×0.86 | -0.9 | ↓ | ≈ |
+| oculomotor izquierdo · recto medial (antagonista) | 6.88 | 6.75 | ×0.98 | -0.1 | ↓ | ≈ |
 
 ### Luz en el ojo izquierdo (células con melanopsina)
 
@@ -82,12 +82,12 @@ Reflejo fotomotor directo y consensual (las dos pupilas se contraen) y vía reti
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| pretecto izquierdo | 5.97 | 14.00 | ×2.34 | +5.4 | ↑ | ✔ |
-| pretecto derecho | 6.32 | 13.75 | ×2.18 | +6.1 | ↑ | ✔ |
-| Edinger-Westphal izquierdo (pupila) | 4.27 | 5.75 | ×1.35 | +2.5 | ↑ | ≈ |
-| Edinger-Westphal derecho (consensual) | 3.85 | 5.62 | ×1.46 | +2.9 | ↑ | ✔ |
-| núcleo supraquiasmático | 7.15 | 15.83 | ×2.21 | +5.0 | ↑ | ✔ |
-| pineal (melatonina) | 2.60 | 1.50 | ×0.58 | -2.2 | ↓ | ≈ |
+| pretecto izquierdo | 6.11 | 13.17 | ×2.15 | +7.9 | ↑ | ✔ |
+| pretecto derecho | 5.90 | 13.83 | ×2.34 | +6.0 | ↑ | ✔ |
+| Edinger-Westphal izquierdo (pupila) | 4.17 | 6.12 | ×1.47 | +2.9 | ↑ | ✔ |
+| Edinger-Westphal derecho (consensual) | 3.96 | 5.88 | ×1.48 | +2.1 | ↑ | ≈ |
+| núcleo supraquiasmático | 6.87 | 15.83 | ×2.30 | +5.6 | ↑ | ✔ |
+| pineal (melatonina) | 3.02 | 1.38 | ×0.46 | -3.1 | ↓ | ✔ |
 
 ### Audición: oído izquierdo
 
@@ -95,16 +95,16 @@ La vía auditiva se hace bilateral desde la oliva superior, con predominio contr
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| núcleo coclear izquierdo | 5.35 | 11.50 | ×2.15 | +34.4 | ↑ | ✔ |
-| núcleo coclear derecho (control) | 4.90 | 4.75 | ×0.97 | -1.1 | = | ✔ |
-| oliva superior izquierda | 5.00 | 7.15 | ×1.43 | +7.3 | ↑ | ✔ |
-| oliva superior derecha | 5.12 | 6.20 | ×1.21 | +3.0 | ↑ | ✔ |
-| colículo inferior derecho | 4.92 | 6.63 | ×1.35 | +5.9 | ↑ | ✔ |
-| colículo inferior izquierdo | 4.99 | 5.87 | ×1.18 | +4.9 | ↑ | ✔ |
-| geniculado medial derecho | 9.23 | 10.01 | ×1.09 | +1.1 | ↑ | ≈ |
-| A1 derecha · capa 4 | 4.15 | 4.11 | ×0.99 | -0.2 | ↑ | ✘ |
-| A1 izquierda · capa 4 | 3.97 | 4.51 | ×1.13 | +2.3 | ↑ | ≈ |
-| giro temporal superior derecho · capa 4 | 4.02 | 4.10 | ×1.02 | +0.3 | ↑ | ≈ |
+| núcleo coclear izquierdo | 5.06 | 11.45 | ×2.26 | +33.1 | ↑ | ✔ |
+| núcleo coclear derecho (control) | 4.56 | 4.60 | ×1.01 | +0.2 | = | ✔ |
+| oliva superior izquierda | 4.67 | 6.40 | ×1.37 | +5.4 | ↑ | ✔ |
+| oliva superior derecha | 4.79 | 6.40 | ×1.34 | +6.0 | ↑ | ✔ |
+| colículo inferior derecho | 5.01 | 7.07 | ×1.41 | +13.4 | ↑ | ✔ |
+| colículo inferior izquierdo | 4.82 | 5.76 | ×1.19 | +3.6 | ↑ | ✔ |
+| geniculado medial derecho | 9.48 | 12.07 | ×1.27 | +2.4 | ↑ | ≈ |
+| A1 derecha · capa 4 | 4.54 | 5.11 | ×1.13 | +1.1 | ↑ | ≈ |
+| A1 izquierda · capa 4 | 4.89 | 4.85 | ×0.99 | -0.1 | ↑ | ✘ |
+| giro temporal superior derecho · capa 4 | 4.57 | 4.75 | ×1.04 | +0.3 | ↑ | ≈ |
 
 ### Tacto: mano izquierda
 
@@ -112,15 +112,15 @@ Columna dorsal → núcleo cuneiforme del mismo lado → cruce en el bulbo (lemn
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| núcleo cuneiforme izquierdo | 5.07 | 9.00 | ×1.78 | +12.8 | ↑ | ✔ |
-| núcleo grácil izquierdo (pierna; control) | 4.83 | 5.10 | ×1.06 | +0.7 | = | ✔ |
-| VPL derecho · mitad del brazo y la mano | 8.50 | 10.82 | ×1.27 | +2.5 | ↑ | ≈ |
-| VPL derecho · mitad de la pierna (control) | 8.08 | 7.95 | ×0.98 | -0.2 | = | ✔ |
-| VPL izquierdo (control) | 8.43 | 7.86 | ×0.93 | -0.6 | = | ✔ |
-| S1 derecha · capa 4 · zona de la mano | 4.43 | 4.48 | ×1.01 | +0.1 | ↑ | ≈ |
-| S1 derecha · capas 2/3 · zona de la mano | 3.30 | 2.95 | ×0.89 | -0.8 | ↑ | ✘ |
-| S1 derecha · capa 4 · zona de la pierna (control) | 4.25 | 3.80 | ×0.89 | -1.4 | = | ✔ |
-| S1 izquierda · capa 4 (control) | 4.19 | 3.71 | ×0.88 | -1.6 | = | ✔ |
+| núcleo cuneiforme izquierdo | 4.76 | 7.75 | ×1.63 | +6.0 | ↑ | ✔ |
+| núcleo grácil izquierdo (pierna; control) | 5.17 | 4.60 | ×0.89 | -1.1 | = | ✔ |
+| VPL derecho · mitad del brazo y la mano | 10.96 | 12.50 | ×1.14 | +2.3 | ↑ | ≈ |
+| VPL derecho · mitad de la pierna (control) | 10.65 | 10.25 | ×0.96 | -0.5 | = | ✔ |
+| VPL izquierdo (control) | 10.93 | 10.28 | ×0.94 | -1.6 | = | ✔ |
+| S1 derecha · capa 4 · zona de la mano | 4.75 | 5.47 | ×1.15 | +2.0 | ↑ | ≈ |
+| S1 derecha · capas 2/3 · zona de la mano | 3.14 | 3.18 | ×1.01 | +0.2 | ↑ | ≈ |
+| S1 derecha · capa 4 · zona de la pierna (control) | 4.79 | 4.30 | ×0.90 | -0.8 | = | ✔ |
+| S1 izquierda · capa 4 (control) | 4.94 | 4.52 | ×0.92 | -2.1 | = | ✔ |
 
 ### Dolor: hemicuerpo izquierdo
 
@@ -128,19 +128,19 @@ Vía espinotalámica cruzada, con sus ramas medial (intralaminares), mesencefál
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| VPL derecho | 8.71 | 18.41 | ×2.11 | +28.3 | ↑ | ✔ |
-| intralaminares derechos | 8.88 | 21.46 | ×2.42 | +11.6 | ↑ | ✔ |
-| sustancia gris periacueductal derecha | 4.97 | 11.73 | ×2.36 | +30.8 | ↑ | ✔ |
-| parabraquial derecho | 5.52 | 11.50 | ×2.08 | +12.5 | ↑ | ✔ |
-| locus coeruleus (noradrenalina) | 1.46 | 3.13 | ×2.14 | +6.2 | ↑ | ✔ |
-| habénula lateral derecha | 12.50 | 10.17 | ×0.81 | -3.4 | ↑ | ✘ |
-| amígdala central lateral derecha | 6.67 | 9.15 | ×1.37 | +2.8 | ↑ | ✔ |
-| ATV · neuronas de dopamina (derecha) | 4.25 | 3.45 | ×0.81 | -2.1 | ↓ | ≈ |
-| neuronas de CRH (eje del estrés) | 2.03 | 2.31 | ×1.14 | +0.6 | ↑ | ≈ |
-| preganglionares simpáticas | 2.78 | 3.04 | ×1.09 | +0.6 | ↑ | ≈ |
-| noradrenalina en la corteza (nivel) | 0.98 | 1.26 | ×1.28 | +2.3 | ↑ | ≈ |
-| dopamina en el accumbens (nivel) | 0.96 | 0.86 | ×0.90 | -3.0 | ↓ | ✔ |
-| opioides en la periferia / asta dorsal (nivel) | 1.11 | 1.18 | ×1.06 | +4.6 | ↑ | ✔ |
+| VPL derecho | 9.81 | 16.86 | ×1.72 | +7.3 | ↑ | ✔ |
+| intralaminares derechos | 10.90 | 21.84 | ×2.00 | +8.9 | ↑ | ✔ |
+| sustancia gris periacueductal derecha | 5.69 | 11.23 | ×1.97 | +12.5 | ↑ | ✔ |
+| parabraquial derecho | 4.55 | 9.79 | ×2.15 | +15.0 | ↑ | ✔ |
+| locus coeruleus (noradrenalina) | 2.19 | 2.92 | ×1.33 | +1.1 | ↑ | ≈ |
+| habénula lateral derecha | 11.32 | 9.17 | ×0.81 | -1.9 | ↑ | ✘ |
+| amígdala central lateral derecha | 6.08 | 8.20 | ×1.35 | +4.2 | ↑ | ✔ |
+| ATV · neuronas de dopamina (derecha) | 5.25 | 5.40 | ×1.03 | +0.2 | ↓ | ✘ |
+| neuronas de CRH (eje del estrés) | 1.77 | 2.25 | ×1.27 | +0.9 | ↑ | ≈ |
+| preganglionares simpáticas | 3.19 | 2.44 | ×0.76 | -1.0 | ↑ | ✘ |
+| noradrenalina en la corteza (nivel) | 1.18 | 1.41 | ×1.19 | +2.8 | ↑ | ✔ |
+| dopamina en el accumbens (nivel) | 1.15 | 0.98 | ×0.85 | -5.3 | ↓ | ✔ |
+| opioides en la periferia / asta dorsal (nivel) | 1.21 | 1.27 | ×1.05 | +5.8 | ↑ | ✔ |
 
 ### Reflejo de retirada: dolor en la mano izquierda
 
@@ -148,14 +148,14 @@ Arco medular: los nociceptores excitan a las interneuronas del asta, que contrae
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| interneuronas flexoras del asta izquierda | 1.67 | 4.28 | ×2.56 | +8.1 | ↑ | ✔ |
-| interneuronas inhibidoras del asta izquierda | 2.96 | 3.25 | ×1.10 | +0.7 | ↑ | ≈ |
-| flexor del hombro izquierdo | 3.54 | 3.50 | ×0.99 | -0.1 | ↑ | ✘ |
-| flexor del codo izquierdo | 3.33 | 9.50 | ×2.85 | +11.0 | ↑ | ✔ |
-| flexor de la muñeca izquierda | 3.33 | 9.75 | ×2.92 | +14.1 | ↑ | ✔ |
-| extensor del codo izquierdo | 1.67 | 1.50 | ×0.90 | -0.4 | ↓ | ≈ |
-| flexor de la rodilla izquierda (control) | 2.71 | 2.25 | ×0.83 | -0.6 | = | ✔ |
-| flexor del codo derecho (control) | 4.17 | 3.25 | ×0.78 | -1.0 | = | ✔ |
+| interneuronas flexoras del asta izquierda | 1.79 | 4.90 | ×2.73 | +14.1 | ↑ | ✔ |
+| interneuronas inhibidoras del asta izquierda | 3.00 | 3.35 | ×1.12 | +1.1 | ↑ | ≈ |
+| flexor del hombro izquierdo | 3.75 | 12.25 | ×3.27 | +37.7 | ↑ | ✔ |
+| flexor del codo izquierdo | 3.12 | 8.25 | ×2.64 | +4.2 | ↑ | ✔ |
+| flexor de la muñeca izquierda | 4.38 | 11.50 | ×2.63 | +6.0 | ↑ | ✔ |
+| extensor del codo izquierdo | 3.12 | 2.75 | ×0.88 | -0.4 | ↓ | ≈ |
+| flexor de la rodilla izquierda (control) | 3.33 | 4.50 | ×1.35 | +1.9 | = | ✔ |
+| flexor del codo derecho (control) | 3.33 | 3.50 | ×1.05 | +0.1 | = | ✔ |
 
 ### Reflejo de retirada: dolor en el pie izquierdo
 
@@ -163,11 +163,11 @@ La pierna dolorida se flexiona y, por el reflejo de extensión cruzada, la contr
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| flexor de la rodilla izquierda | 2.29 | 7.50 | ×3.27 | +6.5 | ↑ | ✔ |
-| flexor de la cadera izquierda | 3.33 | 7.50 | ×2.25 | +5.4 | ↑ | ✔ |
-| extensor de la rodilla izquierda | 3.54 | 2.25 | ×0.64 | -2.1 | ↓ | ≈ |
-| extensor de la rodilla derecha (extensión cruzada) | 2.50 | 4.50 | ×1.80 | +2.5 | ↑ | ✔ |
-| flexor del codo izquierdo (control) | 3.33 | 3.00 | ×0.90 | -0.3 | = | ✔ |
+| flexor de la rodilla izquierda | 4.38 | 9.75 | ×2.23 | +6.2 | ↑ | ✔ |
+| flexor de la cadera izquierda | 2.92 | 7.50 | ×2.57 | +4.2 | ↑ | ✔ |
+| extensor de la rodilla izquierda | 4.38 | 2.75 | ×0.63 | -1.4 | ↓ | ≈ |
+| extensor de la rodilla derecha (extensión cruzada) | 5.21 | 7.75 | ×1.49 | +2.7 | ↑ | ✔ |
+| flexor del codo izquierdo (control) | 3.96 | 4.25 | ×1.07 | +0.5 | = | ✔ |
 
 ### Gusto dulce
 
@@ -175,18 +175,18 @@ El dulce es una recompensa innata: núcleo del tracto solitario → hipotálamo 
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| núcleo del tracto solitario (gustativo) | 4.71 | 7.47 | ×1.58 | +13.5 | ↑ | ✔ |
-| tálamo gustativo (VPMpc) | 8.52 | 11.81 | ×1.39 | +13.8 | ↑ | ✔ |
-| ínsula posterior · capa 4 | 4.37 | 4.98 | ×1.14 | +4.3 | ↑ | ✔ |
-| hipotálamo lateral | 5.06 | 7.78 | ×1.54 | +5.5 | ↑ | ✔ |
-| ATV · neuronas de dopamina | 3.92 | 6.38 | ×1.63 | +2.9 | ↑ | ✔ |
-| SNc · neuronas de dopamina | 4.15 | 5.54 | ×1.34 | +1.5 | ↑ | ≈ |
-| núcleos salivatorios | 2.67 | 3.58 | ×1.34 | +3.8 | ↑ | ✔ |
-| generador de la deglución | 1.25 | 3.92 | ×3.13 | +29.6 | ↑ | ✔ |
-| núcleo ambiguo · faringe | 3.54 | 8.25 | ×2.33 | +12.4 | ↑ | ✔ |
-| hipogloso · retracción de la lengua | 3.54 | 5.62 | ×1.59 | +11.0 | ↑ | ✔ |
-| dopamina en el accumbens (nivel) | 0.94 | 1.30 | ×1.38 | +7.5 | ↑ | ✔ |
-| dopamina en el putamen (nivel) | 0.91 | 1.17 | ×1.28 | +5.3 | ↑ | ✔ |
+| núcleo del tracto solitario (gustativo) | 4.90 | 7.31 | ×1.49 | +18.2 | ↑ | ✔ |
+| tálamo gustativo (VPMpc) | 9.95 | 12.66 | ×1.27 | +5.0 | ↑ | ✔ |
+| ínsula posterior · capa 4 | 4.61 | 5.04 | ×1.09 | +1.9 | ↑ | ≈ |
+| hipotálamo lateral | 5.25 | 7.32 | ×1.40 | +6.9 | ↑ | ✔ |
+| ATV · neuronas de dopamina | 4.67 | 6.42 | ×1.38 | +2.4 | ↑ | ≈ |
+| SNc · neuronas de dopamina | 4.55 | 5.06 | ×1.11 | +0.9 | ↑ | ≈ |
+| núcleos salivatorios | 2.22 | 3.79 | ×1.71 | +4.9 | ↑ | ✔ |
+| generador de la deglución | 1.32 | 4.54 | ×3.44 | +7.7 | ↑ | ✔ |
+| núcleo ambiguo · faringe | 4.58 | 10.38 | ×2.26 | +4.4 | ↑ | ✔ |
+| hipogloso · retracción de la lengua | 4.58 | 6.88 | ×1.50 | +4.6 | ↑ | ✔ |
+| dopamina en el accumbens (nivel) | 1.10 | 1.33 | ×1.21 | +4.5 | ↑ | ✔ |
+| dopamina en el putamen (nivel) | 0.99 | 1.14 | ×1.15 | +2.6 | ↑ | ✔ |
 
 ### Gusto amargo
 
@@ -194,13 +194,13 @@ El amargo es aversivo: activa la habénula lateral y el núcleo rostromedial teg
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| núcleo del tracto solitario (gustativo) | 5.39 | 6.56 | ×1.22 | +5.7 | ↑ | ✔ |
-| habénula lateral | 11.11 | 15.12 | ×1.36 | +2.6 | ↑ | ✔ |
-| núcleo rostromedial tegmental | 17.22 | 23.42 | ×1.36 | +2.6 | ↑ | ✔ |
-| amígdala central lateral | 6.10 | 8.20 | ×1.34 | +2.9 | ↑ | ✔ |
-| ATV · neuronas de dopamina | 4.08 | 4.28 | ×1.05 | +1.9 | ↓ | ✘ |
-| generador de la deglución (control) | 2.60 | 1.58 | ×0.61 | -1.0 | = | ✔ |
-| dopamina en el accumbens (nivel) | 0.95 | 0.96 | ×1.01 | +0.1 | ↓ | ✘ |
+| núcleo del tracto solitario (gustativo) | 5.44 | 7.06 | ×1.30 | +8.5 | ↑ | ✔ |
+| habénula lateral | 10.73 | 15.12 | ×1.41 | +2.8 | ↑ | ✔ |
+| núcleo rostromedial tegmental | 15.90 | 22.50 | ×1.41 | +2.9 | ↑ | ✔ |
+| amígdala central lateral | 6.33 | 8.72 | ×1.38 | +3.4 | ↑ | ✔ |
+| ATV · neuronas de dopamina | 4.33 | 4.15 | ×0.96 | -0.4 | ↓ | ≈ |
+| generador de la deglución (control) | 2.22 | 2.96 | ×1.33 | +1.5 | = | ✔ |
+| dopamina en el accumbens (nivel) | 0.98 | 0.95 | ×0.97 | -0.3 | ↓ | ≈ |
 
 ### Olfato: fosa nasal izquierda
 
@@ -208,12 +208,12 @@ El amargo es aversivo: activa la habénula lateral y el núcleo rostromedial teg
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| bulbo olfatorio izquierdo (mitrales) | 5.76 | 25.14 | ×4.37 | +31.7 | ↑ | ✔ |
-| bulbo olfatorio derecho (control) | 6.58 | 5.89 | ×0.90 | -1.0 | = | ✔ |
-| corteza piriforme izquierda | 2.92 | 6.43 | ×2.20 | +21.9 | ↑ | ✔ |
-| amígdala corticomedial izquierda | 5.03 | 9.47 | ×1.88 | +23.3 | ↑ | ✔ |
-| corteza entorrinal izquierda · capas 2/3 | 3.18 | 3.48 | ×1.09 | +1.1 | ↑ | ≈ |
-| corteza orbitofrontal izquierda · capas 2/3 | 3.12 | 3.78 | ×1.21 | +2.5 | ↑ | ≈ |
+| bulbo olfatorio izquierdo (mitrales) | 5.85 | 24.47 | ×4.19 | +47.6 | ↑ | ✔ |
+| bulbo olfatorio derecho (control) | 6.65 | 5.83 | ×0.88 | -1.1 | = | ✔ |
+| corteza piriforme izquierda | 2.72 | 5.68 | ×2.09 | +10.0 | ↑ | ✔ |
+| amígdala corticomedial izquierda | 4.78 | 8.83 | ×1.85 | +13.2 | ↑ | ✔ |
+| corteza entorrinal izquierda · capas 2/3 | 2.91 | 3.59 | ×1.23 | +2.1 | ↑ | ≈ |
+| corteza orbitofrontal izquierda · capas 2/3 | 3.38 | 3.91 | ×1.16 | +1.2 | ↑ | ≈ |
 
 ### Equilibrio: canal semicircular horizontal izquierdo
 
@@ -221,11 +221,11 @@ Reflejo vestíbulo-ocular (arco de tres neuronas): girar la cabeza a la izquierd
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| núcleos vestibulares izquierdos | 4.38 | 5.15 | ×1.18 | +3.4 | ↑ | ✔ |
-| abducens derecho (recto lateral) | 5.73 | 9.62 | ×1.68 | +4.5 | ↑ | ✔ |
-| oculomotor izquierdo · recto medial | 5.83 | 10.25 | ×1.76 | +10.6 | ↑ | ✔ |
-| abducens izquierdo (control) | 5.62 | 4.00 | ×0.71 | -1.7 | = | ✔ |
-| oculomotor izquierdo · recto superior (control) | 5.42 | 6.00 | ×1.11 | +0.6 | = | ✔ |
+| núcleos vestibulares izquierdos | 5.00 | 5.28 | ×1.06 | +1.0 | ↑ | ≈ |
+| abducens derecho (recto lateral) | 6.04 | 9.38 | ×1.55 | +3.6 | ↑ | ✔ |
+| oculomotor izquierdo · recto medial | 6.88 | 9.00 | ×1.31 | +4.9 | ↑ | ✔ |
+| abducens izquierdo (control) | 5.52 | 5.62 | ×1.02 | +0.3 | = | ✔ |
+| oculomotor izquierdo · recto superior (control) | 6.67 | 6.25 | ×0.94 | -0.7 | = | ✔ |
 
 ### Equilibrio: órganos otolíticos izquierdos
 
@@ -233,10 +233,10 @@ Tracto vestibuloespinal lateral: tono extensor antigravitatorio del mismo lado.
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| núcleos vestibulares izquierdos | 4.42 | 5.45 | ×1.23 | +4.0 | ↑ | ✔ |
-| motoneuronas izquierdas · extensor de la rodilla | 2.92 | 3.00 | ×1.03 | +0.1 | ↑ | ≈ |
-| motoneuronas izquierdas · flexor de la rodilla (control) | 2.92 | 4.00 | ×1.37 | +1.7 | = | ✔ |
-| motoneuronas derechas · extensor de la rodilla (control) | 2.50 | 3.25 | ×1.30 | +1.7 | = | ✔ |
+| núcleos vestibulares izquierdos | 4.75 | 6.17 | ×1.30 | +5.5 | ↑ | ✔ |
+| motoneuronas izquierdas · extensor de la rodilla | 3.75 | 3.25 | ×0.87 | -0.4 | ↑ | ✘ |
+| motoneuronas izquierdas · flexor de la rodilla (control) | 3.54 | 3.50 | ×0.99 | -0.0 | = | ✔ |
+| motoneuronas derechas · extensor de la rodilla (control) | 4.79 | 5.00 | ×1.04 | +0.5 | = | ✔ |
 
 ### Barorreceptores (presión arterial alta)
 
@@ -244,11 +244,11 @@ Barorreflejo: núcleo del tracto solitario → vago cardiaco (frena el corazón)
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| núcleo del tracto solitario (visceral) | 4.70 | 7.44 | ×1.58 | +4.4 | ↑ | ✔ |
-| vago cardiaco (cardioinhibidor) | 2.86 | 7.06 | ×2.47 | +8.4 | ↑ | ✔ |
-| bulbo ventrolateral caudal (GABA) | 8.92 | 24.46 | ×2.74 | +11.2 | ↑ | ✔ |
-| bulbo ventrolateral rostral (presor) | 10.42 | 8.17 | ×0.78 | -5.7 | ↓ | ✔ |
-| preganglionares simpáticas | 2.76 | 2.60 | ×0.94 | -0.4 | ↓ | ≈ |
+| núcleo del tracto solitario (visceral) | 4.60 | 7.52 | ×1.63 | +13.9 | ↑ | ✔ |
+| vago cardiaco (cardioinhibidor) | 2.71 | 6.00 | ×2.22 | +6.6 | ↑ | ✔ |
+| bulbo ventrolateral caudal (GABA) | 7.12 | 23.71 | ×3.33 | +35.0 | ↑ | ✔ |
+| bulbo ventrolateral rostral (presor) | 9.62 | 8.25 | ×0.86 | -2.9 | ↓ | ✔ |
+| preganglionares simpáticas | 3.37 | 3.12 | ×0.93 | -0.5 | ↓ | ≈ |
 
 ### CO2 alto en sangre
 
@@ -256,11 +256,11 @@ Los quimiorreceptores centrales aceleran el generador del ritmo respiratorio (co
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| complejo pre-Bötzinger | 2.43 | 26.50 | ×10.90 | +4.4 | ↑ | ✔ |
-| motoneuronas frénicas (diafragma) | 1.51 | 11.62 | ×7.70 | +4.3 | ↑ | ✔ |
-| bulbo ventrolateral rostral | 9.93 | 12.58 | ×1.27 | +7.3 | ↑ | ✔ |
-| locus coeruleus | 2.36 | 4.83 | ×2.05 | +3.9 | ↑ | ✔ |
-| preganglionares simpáticas | 2.27 | 2.58 | ×1.14 | +1.6 | ↑ | ≈ |
+| complejo pre-Bötzinger | 4.06 | 24.63 | ×6.06 | +3.4 | ↑ | ✔ |
+| motoneuronas frénicas (diafragma) | 1.30 | 9.06 | ×6.96 | +4.2 | ↑ | ✔ |
+| bulbo ventrolateral rostral | 9.58 | 13.08 | ×1.37 | +4.5 | ↑ | ✔ |
+| locus coeruleus | 2.36 | 4.75 | ×2.01 | +5.4 | ↑ | ✔ |
+| preganglionares simpáticas | 3.30 | 3.44 | ×1.04 | +0.5 | ↑ | ≈ |
 
 ### Hambre (grelina)
 
@@ -268,12 +268,12 @@ La grelina activa las neuronas AgRP del arcuato, que inhiben a las POMC y al par
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| arcuato · AgRP | 3.37 | 8.88 | ×2.64 | +4.7 | ↑ | ✔ |
-| arcuato · POMC | 4.86 | 4.92 | ×1.01 | +0.0 | ↓ | ✘ |
-| orexina | 3.12 | 6.21 | ×1.99 | +6.6 | ↑ | ✔ |
-| GHRH | 0.99 | 5.56 | ×5.62 | +5.5 | ↑ | ✔ |
-| TRH (eje tiroideo) | 1.88 | 2.25 | ×1.20 | +0.7 | ↓ | ✘ |
-| paraventricular preautonómico | 4.58 | 4.83 | ×1.05 | +0.3 | ↓ | ✘ |
+| arcuato · AgRP | 3.19 | 9.33 | ×2.92 | +12.0 | ↑ | ✔ |
+| arcuato · POMC | 5.17 | 5.08 | ×0.98 | -0.1 | ↓ | ≈ |
+| orexina | 3.06 | 6.67 | ×2.18 | +5.4 | ↑ | ✔ |
+| GHRH | 2.45 | 8.38 | ×3.42 | +12.6 | ↑ | ✔ |
+| TRH (eje tiroideo) | 2.34 | 2.25 | ×0.96 | -0.3 | ↓ | ≈ |
+| paraventricular preautonómico | 5.14 | 5.00 | ×0.97 | -0.2 | ↓ | ≈ |
 
 ### Saciedad (leptina)
 
@@ -281,10 +281,10 @@ La leptina activa las neuronas POMC (anorexígenas), que estimulan el paraventri
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| arcuato · POMC | 4.38 | 10.00 | ×2.29 | +6.4 | ↑ | ✔ |
-| arcuato · AgRP (control) | 3.40 | 3.42 | ×1.00 | +0.0 | = | ✔ |
-| TRH (eje tiroideo) | 1.88 | 3.50 | ×1.87 | +3.1 | ↑ | ✔ |
-| paraventricular preautonómico | 4.55 | 6.50 | ×1.43 | +6.7 | ↑ | ✔ |
+| arcuato · POMC | 5.07 | 11.25 | ×2.22 | +9.4 | ↑ | ✔ |
+| arcuato · AgRP (control) | 3.78 | 3.50 | ×0.92 | -0.2 | = | ✔ |
+| TRH (eje tiroideo) | 2.19 | 3.81 | ×1.74 | +1.5 | ↑ | ≈ |
+| paraventricular preautonómico | 5.45 | 6.50 | ×1.19 | +3.0 | ↑ | ✔ |
 
 ### Sed (osmolaridad alta)
 
@@ -292,10 +292,10 @@ Los osmorreceptores de la lámina terminal activan el preóptico mediano y la se
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| preóptico mediano | 6.18 | 10.04 | ×1.62 | +8.0 | ↑ | ✔ |
-| vasopresina | 4.27 | 11.12 | ×2.60 | +7.4 | ↑ | ✔ |
-| oxitocina | 2.45 | 3.31 | ×1.35 | +1.8 | ↑ | ≈ |
-| GHRH (control) | 0.83 | 1.00 | ×1.20 | +0.9 | = | ✔ |
+| preóptico mediano | 4.97 | 8.50 | ×1.71 | +12.4 | ↑ | ✔ |
+| vasopresina | 3.44 | 10.75 | ×3.13 | +9.6 | ↑ | ✔ |
+| oxitocina | 2.40 | 3.12 | ×1.30 | +1.3 | ↑ | ≈ |
+| GHRH (control) | 3.49 | 3.44 | ×0.99 | -0.1 | = | ✔ |
 
 ### Frío en la piel
 
@@ -303,14 +303,14 @@ Termorregulación: el frío activa el hipotálamo dorsomedial, que excita al raf
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| parabraquial | 5.59 | 8.67 | ×1.55 | +12.8 | ↑ | ✔ |
-| hipotálamo dorsomedial | 5.07 | 10.92 | ×2.15 | +7.2 | ↑ | ✔ |
-| rafe pálido | 5.24 | 9.71 | ×1.85 | +3.1 | ↑ | ✔ |
-| bulbo ventrolateral rostral | 9.83 | 11.25 | ×1.14 | +9.1 | ↑ | ✔ |
-| simpático · termogénesis | 2.92 | 5.38 | ×1.84 | +2.3 | ↑ | ≈ |
-| simpático · vasoconstricción | 2.92 | 5.75 | ×1.97 | +2.8 | ↑ | ✔ |
-| simpático · sudoración (control) | 3.44 | 1.50 | ×0.44 | -4.2 | = | ✘ |
-| TRH (eje tiroideo) | 2.03 | 2.69 | ×1.32 | +1.6 | ↑ | ≈ |
+| parabraquial | 5.36 | 10.98 | ×2.05 | +76.1 | ↑ | ✔ |
+| hipotálamo dorsomedial | 4.86 | 12.00 | ×2.47 | +11.2 | ↑ | ✔ |
+| rafe pálido | 5.17 | 9.96 | ×1.92 | +11.5 | ↑ | ✔ |
+| bulbo ventrolateral rostral | 9.86 | 11.21 | ×1.14 | +6.1 | ↑ | ✔ |
+| simpático · termogénesis | 4.17 | 6.38 | ×1.53 | +3.5 | ↑ | ✔ |
+| simpático · vasoconstricción | 3.85 | 5.88 | ×1.52 | +2.3 | ↑ | ≈ |
+| simpático · sudoración (control) | 4.06 | 3.62 | ×0.89 | -0.5 | = | ✔ |
+| TRH (eje tiroideo) | 2.24 | 3.12 | ×1.40 | +2.1 | ↑ | ≈ |
 
 ### Calor en la piel
 
@@ -318,13 +318,13 @@ El calor activa el área preóptica medial: sus neuronas GABA frenan el dorsomed
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| área preóptica medial (GABA) | 12.40 | 24.88 | ×2.01 | +3.4 | ↑ | ✔ |
-| área preóptica medial (excitadoras) | 2.57 | 4.25 | ×1.65 | +2.7 | ↑ | ✔ |
-| hipotálamo dorsomedial | 5.42 | 3.33 | ×0.62 | -10.8 | ↓ | ✔ |
-| rafe pálido | 5.90 | 2.54 | ×0.43 | -8.2 | ↓ | ✔ |
-| simpático · termogénesis | 3.85 | 1.50 | ×0.39 | -2.7 | ↓ | ✔ |
-| simpático · vasoconstricción | 3.96 | 1.50 | ×0.38 | -2.6 | ↓ | ✔ |
-| simpático · sudoración | 2.40 | 3.38 | ×1.41 | +1.2 | ↑ | ≈ |
+| área preóptica medial (GABA) | 15.52 | 25.33 | ×1.63 | +1.7 | ↑ | ≈ |
+| área preóptica medial (excitadoras) | 3.16 | 3.83 | ×1.21 | +0.7 | ↑ | ≈ |
+| hipotálamo dorsomedial | 5.03 | 2.83 | ×0.56 | -4.3 | ↓ | ✔ |
+| rafe pálido | 5.62 | 2.21 | ×0.39 | -6.9 | ↓ | ✔ |
+| simpático · termogénesis | 3.54 | 1.25 | ×0.35 | -12.2 | ↓ | ✔ |
+| simpático · vasoconstricción | 3.44 | 1.88 | ×0.55 | -5.2 | ↓ | ✔ |
+| simpático · sudoración | 2.81 | 3.38 | ×1.20 | +0.8 | ↑ | ≈ |
 
 ### Temperatura central alta
 
@@ -332,11 +332,11 @@ Los sensores de temperatura del preóptico disparan más: se frena la producció
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| área preóptica medial (GABA) | 16.18 | 51.00 | ×3.15 | +15.5 | ↑ | ✔ |
-| rafe pálido | 4.72 | 1.75 | ×0.37 | -13.2 | ↓ | ✔ |
-| simpático · termogénesis | 2.29 | 1.00 | ×0.44 | -1.8 | ↓ | ≈ |
-| simpático · vasoconstricción | 2.81 | 1.38 | ×0.49 | -2.8 | ↓ | ✔ |
-| simpático · sudoración | 3.65 | 5.25 | ×1.44 | +2.3 | ↑ | ≈ |
+| área preóptica medial (GABA) | 16.98 | 51.00 | ×3.00 | +4.3 | ↑ | ✔ |
+| rafe pálido | 5.21 | 2.08 | ×0.40 | -3.8 | ↓ | ✔ |
+| simpático · termogénesis | 3.65 | 1.62 | ×0.45 | -2.6 | ↓ | ✔ |
+| simpático · vasoconstricción | 4.06 | 1.75 | ×0.43 | -2.3 | ↓ | ≈ |
+| simpático · sudoración | 3.75 | 5.62 | ×1.50 | +3.3 | ↑ | ✔ |
 
 ### Temperatura central baja, o fiebre
 
@@ -344,12 +344,12 @@ Los sensores de temperatura callan (el cuerpo está por debajo del punto de ajus
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| área preóptica medial (GABA) | 15.03 | 3.96 | ×0.26 | -5.2 | ↓ | ✔ |
-| hipotálamo dorsomedial | 4.93 | 5.58 | ×1.13 | +1.2 | ↑ | ≈ |
-| rafe pálido | 5.17 | 5.50 | ×1.06 | +0.9 | ↑ | ≈ |
-| simpático · termogénesis | 3.75 | 2.50 | ×0.67 | -2.4 | ↑ | ✘ |
-| simpático · vasoconstricción | 3.75 | 2.88 | ×0.77 | -1.7 | ↑ | ✘ |
-| simpático · sudoración | 3.65 | 1.88 | ×0.51 | -1.7 | ↓ | ≈ |
+| área preóptica medial (GABA) | 13.61 | 4.46 | ×0.33 | -8.6 | ↓ | ✔ |
+| hipotálamo dorsomedial | 5.17 | 6.08 | ×1.18 | +4.3 | ↑ | ✔ |
+| rafe pálido | 4.76 | 6.33 | ×1.33 | +2.5 | ↑ | ✔ |
+| simpático · termogénesis | 2.92 | 3.25 | ×1.11 | +0.6 | ↑ | ≈ |
+| simpático · vasoconstricción | 3.02 | 3.50 | ×1.16 | +0.8 | ↑ | ≈ |
+| simpático · sudoración | 3.96 | 1.12 | ×0.28 | -7.4 | ↓ | ✔ |
 
 ### Orden motora: corteza motora primaria izquierda
 
@@ -357,17 +357,17 @@ Corriente en las piramidales de capa 5 de M1 izquierda. El tracto corticoespinal
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| M1 izquierda · capa 5 (estimulada) | 4.05 | 14.34 | ×3.54 | +22.8 | ↑ | ✔ |
-| motoneuronas medulares derechas | 2.70 | 5.29 | ×1.96 | +8.6 | ↑ | ✔ |
-| motoneuronas medulares izquierdas | 2.67 | 2.92 | ×1.10 | +0.8 |  |  |
-| núcleos pontinos izquierdos (motores) | 4.93 | 6.90 | ×1.40 | +24.9 | ↑ | ✔ |
-| células de Golgi del cerebelo derecho (lóbulo anterior) | 5.23 | 7.03 | ×1.34 | +7.6 | ↑ | ✔ |
-| células de Golgi del cerebelo izquierdo (control) | 5.70 | 6.44 | ×1.13 | +6.1 | = | ✔ |
-| núcleo interpuesto derecho | 23.58 | 24.80 | ×1.05 | +1.4 | ↑ | ≈ |
-| putamen izquierdo · vía directa | 0.97 | 1.28 | ×1.32 | +1.1 | ↑ | ≈ |
-| subtalámico izquierdo | 20.10 | 21.33 | ×1.06 | +2.3 | ↑ | ≈ |
-| núcleo rojo izquierdo | 5.56 | 6.83 | ×1.23 | +2.7 |  |  |
-| M1 derecha · capas 2/3 (cuerpo calloso) | 2.70 | 3.02 | ×1.12 | +1.2 |  |  |
+| M1 izquierda · capa 5 (estimulada) | 4.15 | 13.67 | ×3.30 | +36.8 | ↑ | ✔ |
+| motoneuronas medulares derechas | 3.74 | 6.53 | ×1.74 | +11.9 | ↑ | ✔ |
+| motoneuronas medulares izquierdas | 3.99 | 3.76 | ×0.94 | -0.8 |  |  |
+| núcleos pontinos izquierdos (motores) | 5.10 | 6.62 | ×1.30 | +5.4 | ↑ | ✔ |
+| células de Golgi del cerebelo derecho (lóbulo anterior) | 6.12 | 7.22 | ×1.18 | +7.8 | ↑ | ✔ |
+| células de Golgi del cerebelo izquierdo (control) | 6.67 | 6.50 | ×0.97 | -0.4 | = | ✔ |
+| núcleo interpuesto derecho | 26.04 | 27.30 | ×1.05 | +1.1 | ↑ | ≈ |
+| putamen izquierdo · vía directa | 1.33 | 1.83 | ×1.38 | +2.1 | ↑ | ≈ |
+| subtalámico izquierdo | 21.28 | 23.08 | ×1.08 | +4.9 | ↑ | ✔ |
+| núcleo rojo izquierdo | 5.90 | 7.25 | ×1.23 | +2.8 |  |  |
+| M1 derecha · capas 2/3 (cuerpo calloso) | 3.11 | 2.95 | ×0.95 | -1.7 |  |  |
 
 ### Ganglios basales: vía directa
 
@@ -375,14 +375,14 @@ Corriente en las neuronas espinosas D1 del putamen y el caudado izquierdos: inhi
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| estriado dorsal izquierdo · dMSN (estimulado) | 1.03 | 11.74 | ×11.40 | +99.4 | ↑ | ✔ |
-| globo pálido interno izquierdo | 59.93 | 34.54 | ×0.58 | -29.1 | ↓ | ✔ |
-| sustancia negra reticulada izquierda | 59.77 | 41.06 | ×0.69 | -25.9 | ↓ | ✔ |
-| tálamo ventral lateral izquierdo | 8.68 | 19.37 | ×2.23 | +8.1 | ↑ | ✔ |
-| tálamo ventral anterior izquierdo | 8.24 | 32.66 | ×3.96 | +27.0 | ↑ | ✔ |
-| tálamo mediodorsal izquierdo | 9.63 | 16.12 | ×1.67 | +5.4 | ↑ | ✔ |
-| colículo superior izquierdo (capas profundas) | 6.48 | 8.14 | ×1.26 | +3.0 | ↑ | ✔ |
-| tálamo ventral lateral derecho (control) | 6.79 | 7.69 | ×1.13 | +1.3 | = | ✔ |
+| estriado dorsal izquierdo · dMSN (estimulado) | 1.19 | 12.27 | ×10.35 | +50.7 | ↑ | ✔ |
+| globo pálido interno izquierdo | 59.58 | 34.58 | ×0.58 | -60.4 | ↓ | ✔ |
+| sustancia negra reticulada izquierda | 59.81 | 40.14 | ×0.67 | -23.1 | ↓ | ✔ |
+| tálamo ventral lateral izquierdo | 10.94 | 21.08 | ×1.93 | +44.2 | ↑ | ✔ |
+| tálamo ventral anterior izquierdo | 10.21 | 36.53 | ×3.58 | +27.3 | ↑ | ✔ |
+| tálamo mediodorsal izquierdo | 10.63 | 18.97 | ×1.79 | +8.6 | ↑ | ✔ |
+| colículo superior izquierdo (capas profundas) | 6.63 | 9.08 | ×1.37 | +3.9 | ↑ | ✔ |
+| tálamo ventral lateral derecho (control) | 8.03 | 10.32 | ×1.29 | +3.3 | = | ✘ |
 
 ### Ganglios basales: vía indirecta
 
@@ -390,11 +390,11 @@ Corriente en las neuronas espinosas D2 del putamen izquierdo: inhiben el pálido
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| putamen izquierdo · iMSN (estimulado) | 1.45 | 10.79 | ×7.42 | +34.4 | ↑ | ✔ |
-| globo pálido externo izquierdo | 39.45 | 30.98 | ×0.79 | -36.1 | ↓ | ✔ |
-| subtalámico izquierdo | 19.44 | 23.46 | ×1.21 | +5.1 | ↑ | ✔ |
-| globo pálido interno izquierdo | 59.10 | 67.46 | ×1.14 | +10.9 | ↑ | ✔ |
-| tálamo ventral lateral izquierdo | 9.21 | 4.71 | ×0.51 | -4.5 | ↓ | ✔ |
+| putamen izquierdo · iMSN (estimulado) | 1.62 | 11.34 | ×6.99 | +40.0 | ↑ | ✔ |
+| globo pálido externo izquierdo | 39.82 | 31.18 | ×0.78 | -37.9 | ↓ | ✔ |
+| subtalámico izquierdo | 20.56 | 24.08 | ×1.17 | +4.1 | ↑ | ✔ |
+| globo pálido interno izquierdo | 60.38 | 66.12 | ×1.10 | +18.0 | ↑ | ✔ |
+| tálamo ventral lateral izquierdo | 10.14 | 9.39 | ×0.93 | -0.6 | ↓ | ≈ |
 
 ### Cerebelo: fibras musgosas (núcleos pontinos izquierdos)
 
@@ -402,14 +402,14 @@ Las fibras pontocerebelosas cruzan: activan las granulosas del hemisferio cerebe
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| granulosas · lóbulo anterior derecho | 0.31 | 0.39 | ×1.29 | +2.1 | ↑ | ≈ |
-| granulosas · lóbulo anterior izquierdo (control) | 0.27 | 0.36 | ×1.32 | +5.3 | = | ✘ |
-| células de Golgi derechas | 5.96 | 11.19 | ×1.88 | +9.0 | ↑ | ✔ |
-| células de Golgi izquierdas (control) | 5.96 | 5.66 | ×0.95 | -0.7 | = | ✔ |
-| interneuronas moleculares derechas | 11.61 | 12.31 | ×1.06 | +4.4 | ↑ | ✔ |
-| células de Purkinje derechas | 41.04 | 41.41 | ×1.01 | +0.6 |  |  |
-| núcleo interpuesto derecho (colaterales musgosas) | 22.58 | 28.25 | ×1.25 | +10.9 | ↑ | ✔ |
-| núcleo interpuesto izquierdo (control) | 24.04 | 24.05 | ×1.00 | +0.0 | = | ✔ |
+| granulosas · lóbulo anterior derecho | 0.34 | 0.43 | ×1.26 | +2.3 | ↑ | ≈ |
+| granulosas · lóbulo anterior izquierdo (control) | 0.28 | 0.34 | ×1.22 | +2.6 | = | ✘ |
+| células de Golgi derechas | 5.96 | 11.41 | ×1.91 | +6.9 | ↑ | ✔ |
+| células de Golgi izquierdas (control) | 6.20 | 6.22 | ×1.00 | +0.2 | = | ✔ |
+| interneuronas moleculares derechas | 12.43 | 12.86 | ×1.03 | +2.1 | ↑ | ≈ |
+| células de Purkinje derechas | 39.56 | 41.91 | ×1.06 | +9.1 |  |  |
+| núcleo interpuesto derecho (colaterales musgosas) | 26.00 | 28.95 | ×1.11 | +3.2 | ↑ | ✔ |
+| núcleo interpuesto izquierdo (control) | 25.42 | 26.05 | ×1.02 | +0.6 | = | ✔ |
 
 ### Cerebelo: fibras trepadoras (oliva inferior izquierda)
 
@@ -417,10 +417,10 @@ Cada célula de Purkinje recibe una sola fibra trepadora de la oliva contraria; 
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| oliva inferior izquierda (estimulada) | 1.17 | 5.76 | ×4.94 | +8.0 | ↑ | ✔ |
-| células de Purkinje derechas | 40.55 | 47.03 | ×1.16 | +6.2 | ↑ | ✔ |
-| células de Purkinje izquierdas (control) | 40.57 | 40.47 | ×1.00 | -0.3 | = | ✔ |
-| núcleos profundos derechos (nucleo-olivares) | 10.23 | 7.67 | ×0.75 | -2.4 |  |  |
+| oliva inferior izquierda (estimulada) | 1.70 | 7.70 | ×4.53 | +12.7 | ↑ | ✔ |
+| células de Purkinje derechas | 40.25 | 48.45 | ×1.20 | +8.3 | ↑ | ✔ |
+| células de Purkinje izquierdas (control) | 38.90 | 39.53 | ×1.02 | +1.2 | = | ✔ |
+| núcleos profundos derechos (nucleo-olivares) | 9.12 | 7.31 | ×0.80 | -2.7 |  |  |
 
 ### Hipocampo y circuito de Papez (corteza entorrinal izquierda)
 
@@ -428,14 +428,14 @@ Vía trisináptica (entorrinal → giro dentado → CA3 → CA1 → subículo) y
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| giro dentado | 0.41 | 3.26 | ×7.95 | +9.9 | ↑ | ✔ |
-| CA3 | 1.53 | 6.66 | ×4.35 | +7.0 | ↑ | ✔ |
-| CA1 | 1.33 | 6.45 | ×4.84 | +6.6 | ↑ | ✔ |
-| subículo | 2.47 | 15.31 | ×6.19 | +5.4 | ↑ | ✔ |
-| cuerpos mamilares | 3.25 | 13.40 | ×4.12 | +4.3 | ↑ | ✔ |
-| tálamo anterior | 6.23 | 15.60 | ×2.50 | +4.8 | ↑ | ✔ |
-| cingulada posterior · capa 4 | 3.94 | 4.95 | ×1.26 | +1.8 |  |  |
-| CA1 derecho (control) | 2.09 | 3.27 | ×1.56 | +1.7 |  |  |
+| giro dentado | 0.82 | 3.05 | ×3.71 | +5.6 | ↑ | ✔ |
+| CA3 | 2.39 | 6.15 | ×2.57 | +3.8 | ↑ | ✔ |
+| CA1 | 2.40 | 5.38 | ×2.24 | +4.1 | ↑ | ✔ |
+| subículo | 5.16 | 12.45 | ×2.42 | +2.7 | ↑ | ✔ |
+| cuerpos mamilares | 6.92 | 12.17 | ×1.76 | +2.3 | ↑ | ≈ |
+| tálamo anterior | 12.08 | 16.94 | ×1.40 | +1.7 | ↑ | ≈ |
+| cingulada posterior · capa 4 | 5.48 | 5.80 | ×1.06 | +0.5 |  |  |
+| CA1 derecho (control) | 2.18 | 3.16 | ×1.45 | +0.8 |  |  |
 
 ### Hipocampo: salida de CA3 izquierdo por el fórnix
 
@@ -443,13 +443,13 @@ La salida del hipocampo sin pasar por la vía perforante: se estimula CA3 direct
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| CA1 | 1.48 | 10.00 | ×6.75 | +21.6 | ↑ | ✔ |
-| subículo | 2.55 | 26.22 | ×10.27 | +19.5 | ↑ | ✔ |
-| cuerpos mamilares | 4.08 | 21.43 | ×5.25 | +10.8 | ↑ | ✔ |
-| tálamo anterior | 6.42 | 23.60 | ×3.68 | +7.9 | ↑ | ✔ |
-| septum lateral | 7.00 | 31.80 | ×4.54 | +21.4 | ↑ | ✔ |
-| CA1 derecho (comisura del fórnix) | 1.35 | 5.66 | ×4.20 | +17.6 | ↑ | ✔ |
-| cingulada posterior · capa 4 | 3.70 | 6.14 | ×1.66 | +6.4 |  |  |
+| CA1 | 2.13 | 10.11 | ×4.74 | +13.8 | ↑ | ✔ |
+| subículo | 3.66 | 27.25 | ×7.45 | +18.0 | ↑ | ✔ |
+| cuerpos mamilares | 5.06 | 22.73 | ×4.50 | +17.9 | ↑ | ✔ |
+| tálamo anterior | 9.87 | 27.16 | ×2.75 | +15.3 | ↑ | ✔ |
+| septum lateral | 8.79 | 33.90 | ×3.86 | +15.8 | ↑ | ✔ |
+| CA1 derecho (comisura del fórnix) | 1.85 | 5.70 | ×3.08 | +3.8 | ↑ | ✔ |
+| cingulada posterior · capa 4 | 4.72 | 7.28 | ×1.54 | +4.7 |  |  |
 
 ### Amígdala basolateral izquierda
 
@@ -457,14 +457,14 @@ Salida de la amígdala: núcleo central (respuestas autónomas y defensivas), es
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| amígdala central lateral | 5.58 | 5.25 | ×0.94 | -0.3 | ↑ | ✘ |
-| amígdala central medial (recibe excitación e inhibición) | 4.67 | 5.90 | ×1.26 | +3.0 |  |  |
-| accumbens · vía directa | 1.04 | 1.94 | ×1.87 | +1.4 | ↑ | ≈ |
-| hipotálamo ventromedial | 4.74 | 5.31 | ×1.12 | +0.5 | ↑ | ≈ |
-| sustancia gris periacueductal | 4.06 | 5.03 | ×1.24 | +3.8 |  |  |
-| orexina | 3.89 | 3.17 | ×0.81 | -1.2 | ↑ | ✘ |
-| prefrontal ventromedial · capas 2/3 | 3.24 | 3.83 | ×1.18 | +1.4 | ↑ | ≈ |
-| tálamo mediodorsal | 8.73 | 12.69 | ×1.45 | +2.4 | ↑ | ≈ |
+| amígdala central lateral | 5.92 | 6.50 | ×1.10 | +0.6 | ↑ | ≈ |
+| amígdala central medial (recibe excitación e inhibición) | 3.75 | 5.40 | ×1.44 | +16.7 |  |  |
+| accumbens · vía directa | 1.20 | 2.08 | ×1.73 | +3.0 | ↑ | ✔ |
+| hipotálamo ventromedial | 4.48 | 4.56 | ×1.02 | +0.2 | ↑ | ≈ |
+| sustancia gris periacueductal | 5.03 | 5.50 | ×1.09 | +0.7 |  |  |
+| orexina | 2.99 | 3.58 | ×1.20 | +1.4 | ↑ | ≈ |
+| prefrontal ventromedial · capas 2/3 | 3.49 | 3.50 | ×1.00 | +0.1 | ↑ | ≈ |
+| tálamo mediodorsal | 11.32 | 14.56 | ×1.29 | +2.8 | ↑ | ✔ |
 
 ### Vigilia: neuronas de orexina
 
@@ -472,15 +472,15 @@ La orexina se libera por volumen sobre los núcleos de la vigilia (efecto lento,
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| locus coeruleus (noradrenalina) | 2.50 | 3.28 | ×1.31 | +2.8 | ↑ | ✔ |
-| rafe dorsal (serotonina) | 2.58 | 3.72 | ×1.44 | +41.0 | ↑ | ✔ |
-| tuberomamilar (histamina) | 3.67 | 6.08 | ×1.66 | +6.7 | ↑ | ✔ |
-| ATV (dopamina) | 3.82 | 5.15 | ×1.35 | +8.0 | ↑ | ✔ |
-| núcleo basal de Meynert (acetilcolina) | 4.32 | 6.07 | ×1.41 | +11.7 | ↑ | ✔ |
-| corteza · piramidales | 3.08 | 3.23 | ×1.05 | +3.5 | ↑ | ≈ |
-| orexina (nivel medio) | 1.26 | 2.81 | ×2.24 | +18.1 | ↑ | ✔ |
-| noradrenalina en la corteza (nivel) | 1.31 | 1.69 | ×1.29 | +6.1 | ↑ | ✔ |
-| acetilcolina en la corteza (nivel) | 1.08 | 1.46 | ×1.35 | +8.2 | ↑ | ✔ |
+| locus coeruleus (noradrenalina) | 2.42 | 3.28 | ×1.36 | +10.3 | ↑ | ✔ |
+| rafe dorsal (serotonina) | 2.14 | 3.28 | ×1.53 | +3.7 | ↑ | ✔ |
+| tuberomamilar (histamina) | 4.22 | 6.22 | ×1.47 | +4.5 | ↑ | ✔ |
+| ATV (dopamina) | 4.45 | 5.02 | ×1.13 | +1.2 | ↑ | ≈ |
+| núcleo basal de Meynert (acetilcolina) | 4.75 | 6.37 | ×1.34 | +7.5 | ↑ | ✔ |
+| corteza · piramidales | 3.16 | 3.31 | ×1.05 | +4.4 | ↑ | ≈ |
+| orexina (nivel medio) | 1.40 | 2.95 | ×2.10 | +11.7 | ↑ | ✔ |
+| noradrenalina en la corteza (nivel) | 1.29 | 1.67 | ×1.29 | +9.8 | ↑ | ✔ |
+| acetilcolina en la corteza (nivel) | 1.24 | 1.59 | ×1.29 | +12.4 | ↑ | ✔ |
 
 ### Sueño: área preóptica ventrolateral
 
@@ -488,11 +488,11 @@ El VLPO inhibe (GABA) a todos los núcleos de la vigilia: es el otro lado del in
 
 | Lectura | Base (Hz o nivel) | Estímulo (Hz o nivel) | Cambio | t | Predicho | ¿Se cumple? |
 |---|---:|---:|---:|---:|:---:|:---:|
-| tuberomamilar (histamina) | 3.78 | 0.00 | ×0.00 | -13.6 | ↓ | ✔ |
-| locus coeruleus (noradrenalina) | 2.61 | 0.00 | ×0.00 | -11.7 | ↓ | ✔ |
-| rafe dorsal (serotonina) | 2.28 | 0.00 | ×0.00 | -20.5 | ↓ | ✔ |
-| orexina | 2.86 | 0.14 | ×0.05 | -7.0 | ↓ | ✔ |
-| corteza · piramidales | 3.02 | 0.58 | ×0.19 | -25.2 | ↓ | ✔ |
-| tálamo · relevo | 9.09 | 0.67 | ×0.07 | -6.1 |  |  |
-| histamina (nivel medio) | 1.21 | 0.27 | ×0.23 | -4.1 | ↓ | ✔ |
-| noradrenalina en la corteza (nivel) | 1.24 | 0.06 | ×0.05 | -7.3 | ↓ | ✔ |
+| tuberomamilar (histamina) | 4.19 | 0.00 | ×0.00 | -50.3 | ↓ | ✔ |
+| locus coeruleus (noradrenalina) | 2.00 | 0.03 | ×0.01 | -14.2 | ↓ | ✔ |
+| rafe dorsal (serotonina) | 1.67 | 0.00 | ×0.00 | -30.0 | ↓ | ✔ |
+| orexina | 3.56 | 0.36 | ×0.10 | -10.5 | ↓ | ✔ |
+| corteza · piramidales | 3.12 | 0.48 | ×0.15 | -57.4 | ↓ | ✔ |
+| tálamo · relevo | 10.41 | 0.57 | ×0.06 | -93.8 |  |  |
+| histamina (nivel medio) | 1.38 | 0.32 | ×0.23 | -4.4 | ↓ | ✔ |
+| noradrenalina en la corteza (nivel) | 1.09 | 0.06 | ×0.05 | -77.7 | ↓ | ✔ |

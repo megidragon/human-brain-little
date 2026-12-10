@@ -13847,771 +13847,1011 @@
 13845,ent.frio.D.piel,D,Temperatura (frío),cara,35,2,0.9167,0.5000,3.0,25.0,espinotalámico
 13846,ent.frio.D.piel,D,Temperatura (frío),cara,35,3,0.9167,0.7000,3.0,25.0,espinotalámico
 13847,ent.frio.D.piel,D,Temperatura (frío),cara,35,4,0.9167,0.9000,3.0,25.0,espinotalámico
-13848,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,0,0.5000,0.0104,4.0,25.0,cn9/cn10
-13849,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,1,0.5000,0.0312,4.0,25.0,cn9/cn10
-13850,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,2,0.5000,0.0521,4.0,25.0,cn9/cn10
-13851,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,3,0.5000,0.0729,4.0,25.0,cn9/cn10
-13852,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,4,0.5000,0.0938,4.0,25.0,cn9/cn10
-13853,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,5,0.5000,0.1146,4.0,25.0,cn9/cn10
-13854,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,6,0.5000,0.1354,4.0,25.0,cn9/cn10
-13855,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,7,0.5000,0.1562,4.0,25.0,cn9/cn10
-13856,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,8,0.5000,0.1771,4.0,25.0,cn9/cn10
-13857,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,9,0.5000,0.1979,4.0,25.0,cn9/cn10
-13858,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,10,0.5000,0.2188,4.0,25.0,cn9/cn10
-13859,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,11,0.5000,0.2396,4.0,25.0,cn9/cn10
-13860,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,12,0.5000,0.2604,4.0,25.0,cn9/cn10
-13861,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,13,0.5000,0.2812,4.0,25.0,cn9/cn10
-13862,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,14,0.5000,0.3021,4.0,25.0,cn9/cn10
-13863,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,15,0.5000,0.3229,4.0,25.0,cn9/cn10
-13864,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,16,0.5000,0.3438,4.0,25.0,cn9/cn10
-13865,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,17,0.5000,0.3646,4.0,25.0,cn9/cn10
-13866,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,18,0.5000,0.3854,4.0,25.0,cn9/cn10
-13867,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,19,0.5000,0.4062,4.0,25.0,cn9/cn10
-13868,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,20,0.5000,0.4271,4.0,25.0,cn9/cn10
-13869,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,21,0.5000,0.4479,4.0,25.0,cn9/cn10
-13870,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,22,0.5000,0.4688,4.0,25.0,cn9/cn10
-13871,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,23,0.5000,0.4896,4.0,25.0,cn9/cn10
-13872,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,24,0.5000,0.5104,4.0,25.0,cn9/cn10
-13873,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,25,0.5000,0.5312,4.0,25.0,cn9/cn10
-13874,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,26,0.5000,0.5521,4.0,25.0,cn9/cn10
-13875,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,27,0.5000,0.5729,4.0,25.0,cn9/cn10
-13876,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,28,0.5000,0.5938,4.0,25.0,cn9/cn10
-13877,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,29,0.5000,0.6146,4.0,25.0,cn9/cn10
-13878,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,30,0.5000,0.6354,4.0,25.0,cn9/cn10
-13879,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,31,0.5000,0.6562,4.0,25.0,cn9/cn10
-13880,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,32,0.5000,0.6771,4.0,25.0,cn9/cn10
-13881,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,33,0.5000,0.6979,4.0,25.0,cn9/cn10
-13882,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,34,0.5000,0.7188,4.0,25.0,cn9/cn10
-13883,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,35,0.5000,0.7396,4.0,25.0,cn9/cn10
-13884,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,36,0.5000,0.7604,4.0,25.0,cn9/cn10
-13885,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,37,0.5000,0.7812,4.0,25.0,cn9/cn10
-13886,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,38,0.5000,0.8021,4.0,25.0,cn9/cn10
-13887,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,39,0.5000,0.8229,4.0,25.0,cn9/cn10
-13888,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,40,0.5000,0.8438,4.0,25.0,cn9/cn10
-13889,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,41,0.5000,0.8646,4.0,25.0,cn9/cn10
-13890,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,42,0.5000,0.8854,4.0,25.0,cn9/cn10
-13891,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,43,0.5000,0.9062,4.0,25.0,cn9/cn10
-13892,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,44,0.5000,0.9271,4.0,25.0,cn9/cn10
-13893,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,45,0.5000,0.9479,4.0,25.0,cn9/cn10
-13894,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,46,0.5000,0.9688,4.0,25.0,cn9/cn10
-13895,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,47,0.5000,0.9896,4.0,25.0,cn9/cn10
-13896,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,0,0.5000,0.0104,4.0,25.0,cn9/cn10
-13897,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,1,0.5000,0.0312,4.0,25.0,cn9/cn10
-13898,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,2,0.5000,0.0521,4.0,25.0,cn9/cn10
-13899,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,3,0.5000,0.0729,4.0,25.0,cn9/cn10
-13900,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,4,0.5000,0.0938,4.0,25.0,cn9/cn10
-13901,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,5,0.5000,0.1146,4.0,25.0,cn9/cn10
-13902,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,6,0.5000,0.1354,4.0,25.0,cn9/cn10
-13903,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,7,0.5000,0.1562,4.0,25.0,cn9/cn10
-13904,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,8,0.5000,0.1771,4.0,25.0,cn9/cn10
-13905,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,9,0.5000,0.1979,4.0,25.0,cn9/cn10
-13906,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,10,0.5000,0.2188,4.0,25.0,cn9/cn10
-13907,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,11,0.5000,0.2396,4.0,25.0,cn9/cn10
-13908,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,12,0.5000,0.2604,4.0,25.0,cn9/cn10
-13909,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,13,0.5000,0.2812,4.0,25.0,cn9/cn10
-13910,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,14,0.5000,0.3021,4.0,25.0,cn9/cn10
-13911,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,15,0.5000,0.3229,4.0,25.0,cn9/cn10
-13912,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,16,0.5000,0.3438,4.0,25.0,cn9/cn10
-13913,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,17,0.5000,0.3646,4.0,25.0,cn9/cn10
-13914,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,18,0.5000,0.3854,4.0,25.0,cn9/cn10
-13915,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,19,0.5000,0.4062,4.0,25.0,cn9/cn10
-13916,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,20,0.5000,0.4271,4.0,25.0,cn9/cn10
-13917,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,21,0.5000,0.4479,4.0,25.0,cn9/cn10
-13918,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,22,0.5000,0.4688,4.0,25.0,cn9/cn10
-13919,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,23,0.5000,0.4896,4.0,25.0,cn9/cn10
-13920,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,24,0.5000,0.5104,4.0,25.0,cn9/cn10
-13921,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,25,0.5000,0.5312,4.0,25.0,cn9/cn10
-13922,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,26,0.5000,0.5521,4.0,25.0,cn9/cn10
-13923,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,27,0.5000,0.5729,4.0,25.0,cn9/cn10
-13924,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,28,0.5000,0.5938,4.0,25.0,cn9/cn10
-13925,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,29,0.5000,0.6146,4.0,25.0,cn9/cn10
-13926,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,30,0.5000,0.6354,4.0,25.0,cn9/cn10
-13927,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,31,0.5000,0.6562,4.0,25.0,cn9/cn10
-13928,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,32,0.5000,0.6771,4.0,25.0,cn9/cn10
-13929,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,33,0.5000,0.6979,4.0,25.0,cn9/cn10
-13930,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,34,0.5000,0.7188,4.0,25.0,cn9/cn10
-13931,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,35,0.5000,0.7396,4.0,25.0,cn9/cn10
-13932,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,36,0.5000,0.7604,4.0,25.0,cn9/cn10
-13933,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,37,0.5000,0.7812,4.0,25.0,cn9/cn10
-13934,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,38,0.5000,0.8021,4.0,25.0,cn9/cn10
-13935,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,39,0.5000,0.8229,4.0,25.0,cn9/cn10
-13936,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,40,0.5000,0.8438,4.0,25.0,cn9/cn10
-13937,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,41,0.5000,0.8646,4.0,25.0,cn9/cn10
-13938,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,42,0.5000,0.8854,4.0,25.0,cn9/cn10
-13939,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,43,0.5000,0.9062,4.0,25.0,cn9/cn10
-13940,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,44,0.5000,0.9271,4.0,25.0,cn9/cn10
-13941,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,45,0.5000,0.9479,4.0,25.0,cn9/cn10
-13942,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,46,0.5000,0.9688,4.0,25.0,cn9/cn10
-13943,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,47,0.5000,0.9896,4.0,25.0,cn9/cn10
-13944,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,0,0.5000,0.0104,4.0,25.0,cn9/cn10
-13945,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,1,0.5000,0.0312,4.0,25.0,cn9/cn10
-13946,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,2,0.5000,0.0521,4.0,25.0,cn9/cn10
-13947,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,3,0.5000,0.0729,4.0,25.0,cn9/cn10
-13948,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,4,0.5000,0.0938,4.0,25.0,cn9/cn10
-13949,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,5,0.5000,0.1146,4.0,25.0,cn9/cn10
-13950,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,6,0.5000,0.1354,4.0,25.0,cn9/cn10
-13951,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,7,0.5000,0.1562,4.0,25.0,cn9/cn10
-13952,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,8,0.5000,0.1771,4.0,25.0,cn9/cn10
-13953,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,9,0.5000,0.1979,4.0,25.0,cn9/cn10
-13954,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,10,0.5000,0.2188,4.0,25.0,cn9/cn10
-13955,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,11,0.5000,0.2396,4.0,25.0,cn9/cn10
-13956,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,12,0.5000,0.2604,4.0,25.0,cn9/cn10
-13957,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,13,0.5000,0.2812,4.0,25.0,cn9/cn10
-13958,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,14,0.5000,0.3021,4.0,25.0,cn9/cn10
-13959,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,15,0.5000,0.3229,4.0,25.0,cn9/cn10
-13960,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,16,0.5000,0.3438,4.0,25.0,cn9/cn10
-13961,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,17,0.5000,0.3646,4.0,25.0,cn9/cn10
-13962,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,18,0.5000,0.3854,4.0,25.0,cn9/cn10
-13963,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,19,0.5000,0.4062,4.0,25.0,cn9/cn10
-13964,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,20,0.5000,0.4271,4.0,25.0,cn9/cn10
-13965,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,21,0.5000,0.4479,4.0,25.0,cn9/cn10
-13966,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,22,0.5000,0.4688,4.0,25.0,cn9/cn10
-13967,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,23,0.5000,0.4896,4.0,25.0,cn9/cn10
-13968,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,24,0.5000,0.5104,4.0,25.0,cn9/cn10
-13969,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,25,0.5000,0.5312,4.0,25.0,cn9/cn10
-13970,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,26,0.5000,0.5521,4.0,25.0,cn9/cn10
-13971,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,27,0.5000,0.5729,4.0,25.0,cn9/cn10
-13972,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,28,0.5000,0.5938,4.0,25.0,cn9/cn10
-13973,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,29,0.5000,0.6146,4.0,25.0,cn9/cn10
-13974,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,30,0.5000,0.6354,4.0,25.0,cn9/cn10
-13975,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,31,0.5000,0.6562,4.0,25.0,cn9/cn10
-13976,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,32,0.5000,0.6771,4.0,25.0,cn9/cn10
-13977,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,33,0.5000,0.6979,4.0,25.0,cn9/cn10
-13978,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,34,0.5000,0.7188,4.0,25.0,cn9/cn10
-13979,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,35,0.5000,0.7396,4.0,25.0,cn9/cn10
-13980,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,36,0.5000,0.7604,4.0,25.0,cn9/cn10
-13981,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,37,0.5000,0.7812,4.0,25.0,cn9/cn10
-13982,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,38,0.5000,0.8021,4.0,25.0,cn9/cn10
-13983,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,39,0.5000,0.8229,4.0,25.0,cn9/cn10
-13984,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,40,0.5000,0.8438,4.0,25.0,cn9/cn10
-13985,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,41,0.5000,0.8646,4.0,25.0,cn9/cn10
-13986,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,42,0.5000,0.8854,4.0,25.0,cn9/cn10
-13987,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,43,0.5000,0.9062,4.0,25.0,cn9/cn10
-13988,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,44,0.5000,0.9271,4.0,25.0,cn9/cn10
-13989,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,45,0.5000,0.9479,4.0,25.0,cn9/cn10
-13990,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,46,0.5000,0.9688,4.0,25.0,cn9/cn10
-13991,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,47,0.5000,0.9896,4.0,25.0,cn9/cn10
-13992,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,0,0.5000,0.0104,4.0,25.0,cn9/cn10
-13993,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,1,0.5000,0.0312,4.0,25.0,cn9/cn10
-13994,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,2,0.5000,0.0521,4.0,25.0,cn9/cn10
-13995,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,3,0.5000,0.0729,4.0,25.0,cn9/cn10
-13996,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,4,0.5000,0.0938,4.0,25.0,cn9/cn10
-13997,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,5,0.5000,0.1146,4.0,25.0,cn9/cn10
-13998,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,6,0.5000,0.1354,4.0,25.0,cn9/cn10
-13999,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,7,0.5000,0.1562,4.0,25.0,cn9/cn10
-14000,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,8,0.5000,0.1771,4.0,25.0,cn9/cn10
-14001,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,9,0.5000,0.1979,4.0,25.0,cn9/cn10
-14002,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,10,0.5000,0.2188,4.0,25.0,cn9/cn10
-14003,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,11,0.5000,0.2396,4.0,25.0,cn9/cn10
-14004,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,12,0.5000,0.2604,4.0,25.0,cn9/cn10
-14005,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,13,0.5000,0.2812,4.0,25.0,cn9/cn10
-14006,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,14,0.5000,0.3021,4.0,25.0,cn9/cn10
-14007,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,15,0.5000,0.3229,4.0,25.0,cn9/cn10
-14008,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,16,0.5000,0.3438,4.0,25.0,cn9/cn10
-14009,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,17,0.5000,0.3646,4.0,25.0,cn9/cn10
-14010,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,18,0.5000,0.3854,4.0,25.0,cn9/cn10
-14011,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,19,0.5000,0.4062,4.0,25.0,cn9/cn10
-14012,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,20,0.5000,0.4271,4.0,25.0,cn9/cn10
-14013,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,21,0.5000,0.4479,4.0,25.0,cn9/cn10
-14014,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,22,0.5000,0.4688,4.0,25.0,cn9/cn10
-14015,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,23,0.5000,0.4896,4.0,25.0,cn9/cn10
-14016,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,24,0.5000,0.5104,4.0,25.0,cn9/cn10
-14017,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,25,0.5000,0.5312,4.0,25.0,cn9/cn10
-14018,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,26,0.5000,0.5521,4.0,25.0,cn9/cn10
-14019,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,27,0.5000,0.5729,4.0,25.0,cn9/cn10
-14020,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,28,0.5000,0.5938,4.0,25.0,cn9/cn10
-14021,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,29,0.5000,0.6146,4.0,25.0,cn9/cn10
-14022,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,30,0.5000,0.6354,4.0,25.0,cn9/cn10
-14023,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,31,0.5000,0.6562,4.0,25.0,cn9/cn10
-14024,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,32,0.5000,0.6771,4.0,25.0,cn9/cn10
-14025,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,33,0.5000,0.6979,4.0,25.0,cn9/cn10
-14026,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,34,0.5000,0.7188,4.0,25.0,cn9/cn10
-14027,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,35,0.5000,0.7396,4.0,25.0,cn9/cn10
-14028,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,36,0.5000,0.7604,4.0,25.0,cn9/cn10
-14029,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,37,0.5000,0.7812,4.0,25.0,cn9/cn10
-14030,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,38,0.5000,0.8021,4.0,25.0,cn9/cn10
-14031,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,39,0.5000,0.8229,4.0,25.0,cn9/cn10
-14032,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,40,0.5000,0.8438,4.0,25.0,cn9/cn10
-14033,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,41,0.5000,0.8646,4.0,25.0,cn9/cn10
-14034,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,42,0.5000,0.8854,4.0,25.0,cn9/cn10
-14035,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,43,0.5000,0.9062,4.0,25.0,cn9/cn10
-14036,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,44,0.5000,0.9271,4.0,25.0,cn9/cn10
-14037,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,45,0.5000,0.9479,4.0,25.0,cn9/cn10
-14038,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,46,0.5000,0.9688,4.0,25.0,cn9/cn10
-14039,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,47,0.5000,0.9896,4.0,25.0,cn9/cn10
-14040,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,0,0.5000,0.0104,4.0,25.0,cn9/cn10
-14041,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,1,0.5000,0.0312,4.0,25.0,cn9/cn10
-14042,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,2,0.5000,0.0521,4.0,25.0,cn9/cn10
-14043,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,3,0.5000,0.0729,4.0,25.0,cn9/cn10
-14044,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,4,0.5000,0.0938,4.0,25.0,cn9/cn10
-14045,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,5,0.5000,0.1146,4.0,25.0,cn9/cn10
-14046,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,6,0.5000,0.1354,4.0,25.0,cn9/cn10
-14047,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,7,0.5000,0.1562,4.0,25.0,cn9/cn10
-14048,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,8,0.5000,0.1771,4.0,25.0,cn9/cn10
-14049,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,9,0.5000,0.1979,4.0,25.0,cn9/cn10
-14050,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,10,0.5000,0.2188,4.0,25.0,cn9/cn10
-14051,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,11,0.5000,0.2396,4.0,25.0,cn9/cn10
-14052,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,12,0.5000,0.2604,4.0,25.0,cn9/cn10
-14053,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,13,0.5000,0.2812,4.0,25.0,cn9/cn10
-14054,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,14,0.5000,0.3021,4.0,25.0,cn9/cn10
-14055,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,15,0.5000,0.3229,4.0,25.0,cn9/cn10
-14056,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,16,0.5000,0.3438,4.0,25.0,cn9/cn10
-14057,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,17,0.5000,0.3646,4.0,25.0,cn9/cn10
-14058,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,18,0.5000,0.3854,4.0,25.0,cn9/cn10
-14059,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,19,0.5000,0.4062,4.0,25.0,cn9/cn10
-14060,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,20,0.5000,0.4271,4.0,25.0,cn9/cn10
-14061,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,21,0.5000,0.4479,4.0,25.0,cn9/cn10
-14062,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,22,0.5000,0.4688,4.0,25.0,cn9/cn10
-14063,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,23,0.5000,0.4896,4.0,25.0,cn9/cn10
-14064,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,24,0.5000,0.5104,4.0,25.0,cn9/cn10
-14065,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,25,0.5000,0.5312,4.0,25.0,cn9/cn10
-14066,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,26,0.5000,0.5521,4.0,25.0,cn9/cn10
-14067,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,27,0.5000,0.5729,4.0,25.0,cn9/cn10
-14068,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,28,0.5000,0.5938,4.0,25.0,cn9/cn10
-14069,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,29,0.5000,0.6146,4.0,25.0,cn9/cn10
-14070,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,30,0.5000,0.6354,4.0,25.0,cn9/cn10
-14071,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,31,0.5000,0.6562,4.0,25.0,cn9/cn10
-14072,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,32,0.5000,0.6771,4.0,25.0,cn9/cn10
-14073,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,33,0.5000,0.6979,4.0,25.0,cn9/cn10
-14074,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,34,0.5000,0.7188,4.0,25.0,cn9/cn10
-14075,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,35,0.5000,0.7396,4.0,25.0,cn9/cn10
-14076,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,36,0.5000,0.7604,4.0,25.0,cn9/cn10
-14077,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,37,0.5000,0.7812,4.0,25.0,cn9/cn10
-14078,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,38,0.5000,0.8021,4.0,25.0,cn9/cn10
-14079,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,39,0.5000,0.8229,4.0,25.0,cn9/cn10
-14080,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,40,0.5000,0.8438,4.0,25.0,cn9/cn10
-14081,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,41,0.5000,0.8646,4.0,25.0,cn9/cn10
-14082,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,42,0.5000,0.8854,4.0,25.0,cn9/cn10
-14083,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,43,0.5000,0.9062,4.0,25.0,cn9/cn10
-14084,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,44,0.5000,0.9271,4.0,25.0,cn9/cn10
-14085,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,45,0.5000,0.9479,4.0,25.0,cn9/cn10
-14086,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,46,0.5000,0.9688,4.0,25.0,cn9/cn10
-14087,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,47,0.5000,0.9896,4.0,25.0,cn9/cn10
-14088,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,0,0.5000,0.0104,4.0,25.0,cn9/cn10
-14089,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,1,0.5000,0.0312,4.0,25.0,cn9/cn10
-14090,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,2,0.5000,0.0521,4.0,25.0,cn9/cn10
-14091,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,3,0.5000,0.0729,4.0,25.0,cn9/cn10
-14092,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,4,0.5000,0.0938,4.0,25.0,cn9/cn10
-14093,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,5,0.5000,0.1146,4.0,25.0,cn9/cn10
-14094,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,6,0.5000,0.1354,4.0,25.0,cn9/cn10
-14095,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,7,0.5000,0.1562,4.0,25.0,cn9/cn10
-14096,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,8,0.5000,0.1771,4.0,25.0,cn9/cn10
-14097,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,9,0.5000,0.1979,4.0,25.0,cn9/cn10
-14098,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,10,0.5000,0.2188,4.0,25.0,cn9/cn10
-14099,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,11,0.5000,0.2396,4.0,25.0,cn9/cn10
-14100,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,12,0.5000,0.2604,4.0,25.0,cn9/cn10
-14101,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,13,0.5000,0.2812,4.0,25.0,cn9/cn10
-14102,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,14,0.5000,0.3021,4.0,25.0,cn9/cn10
-14103,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,15,0.5000,0.3229,4.0,25.0,cn9/cn10
-14104,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,16,0.5000,0.3438,4.0,25.0,cn9/cn10
-14105,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,17,0.5000,0.3646,4.0,25.0,cn9/cn10
-14106,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,18,0.5000,0.3854,4.0,25.0,cn9/cn10
-14107,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,19,0.5000,0.4062,4.0,25.0,cn9/cn10
-14108,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,20,0.5000,0.4271,4.0,25.0,cn9/cn10
-14109,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,21,0.5000,0.4479,4.0,25.0,cn9/cn10
-14110,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,22,0.5000,0.4688,4.0,25.0,cn9/cn10
-14111,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,23,0.5000,0.4896,4.0,25.0,cn9/cn10
-14112,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,24,0.5000,0.5104,4.0,25.0,cn9/cn10
-14113,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,25,0.5000,0.5312,4.0,25.0,cn9/cn10
-14114,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,26,0.5000,0.5521,4.0,25.0,cn9/cn10
-14115,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,27,0.5000,0.5729,4.0,25.0,cn9/cn10
-14116,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,28,0.5000,0.5938,4.0,25.0,cn9/cn10
-14117,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,29,0.5000,0.6146,4.0,25.0,cn9/cn10
-14118,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,30,0.5000,0.6354,4.0,25.0,cn9/cn10
-14119,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,31,0.5000,0.6562,4.0,25.0,cn9/cn10
-14120,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,32,0.5000,0.6771,4.0,25.0,cn9/cn10
-14121,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,33,0.5000,0.6979,4.0,25.0,cn9/cn10
-14122,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,34,0.5000,0.7188,4.0,25.0,cn9/cn10
-14123,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,35,0.5000,0.7396,4.0,25.0,cn9/cn10
-14124,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,36,0.5000,0.7604,4.0,25.0,cn9/cn10
-14125,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,37,0.5000,0.7812,4.0,25.0,cn9/cn10
-14126,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,38,0.5000,0.8021,4.0,25.0,cn9/cn10
-14127,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,39,0.5000,0.8229,4.0,25.0,cn9/cn10
-14128,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,40,0.5000,0.8438,4.0,25.0,cn9/cn10
-14129,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,41,0.5000,0.8646,4.0,25.0,cn9/cn10
-14130,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,42,0.5000,0.8854,4.0,25.0,cn9/cn10
-14131,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,43,0.5000,0.9062,4.0,25.0,cn9/cn10
-14132,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,44,0.5000,0.9271,4.0,25.0,cn9/cn10
-14133,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,45,0.5000,0.9479,4.0,25.0,cn9/cn10
-14134,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,46,0.5000,0.9688,4.0,25.0,cn9/cn10
-14135,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,47,0.5000,0.9896,4.0,25.0,cn9/cn10
-14136,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,0,0.5000,0.0104,4.0,25.0,cn9/cn10
-14137,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,1,0.5000,0.0312,4.0,25.0,cn9/cn10
-14138,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,2,0.5000,0.0521,4.0,25.0,cn9/cn10
-14139,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,3,0.5000,0.0729,4.0,25.0,cn9/cn10
-14140,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,4,0.5000,0.0938,4.0,25.0,cn9/cn10
-14141,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,5,0.5000,0.1146,4.0,25.0,cn9/cn10
-14142,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,6,0.5000,0.1354,4.0,25.0,cn9/cn10
-14143,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,7,0.5000,0.1562,4.0,25.0,cn9/cn10
-14144,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,8,0.5000,0.1771,4.0,25.0,cn9/cn10
-14145,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,9,0.5000,0.1979,4.0,25.0,cn9/cn10
-14146,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,10,0.5000,0.2188,4.0,25.0,cn9/cn10
-14147,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,11,0.5000,0.2396,4.0,25.0,cn9/cn10
-14148,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,12,0.5000,0.2604,4.0,25.0,cn9/cn10
-14149,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,13,0.5000,0.2812,4.0,25.0,cn9/cn10
-14150,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,14,0.5000,0.3021,4.0,25.0,cn9/cn10
-14151,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,15,0.5000,0.3229,4.0,25.0,cn9/cn10
-14152,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,16,0.5000,0.3438,4.0,25.0,cn9/cn10
-14153,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,17,0.5000,0.3646,4.0,25.0,cn9/cn10
-14154,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,18,0.5000,0.3854,4.0,25.0,cn9/cn10
-14155,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,19,0.5000,0.4062,4.0,25.0,cn9/cn10
-14156,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,20,0.5000,0.4271,4.0,25.0,cn9/cn10
-14157,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,21,0.5000,0.4479,4.0,25.0,cn9/cn10
-14158,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,22,0.5000,0.4688,4.0,25.0,cn9/cn10
-14159,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,23,0.5000,0.4896,4.0,25.0,cn9/cn10
-14160,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,24,0.5000,0.5104,4.0,25.0,cn9/cn10
-14161,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,25,0.5000,0.5312,4.0,25.0,cn9/cn10
-14162,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,26,0.5000,0.5521,4.0,25.0,cn9/cn10
-14163,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,27,0.5000,0.5729,4.0,25.0,cn9/cn10
-14164,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,28,0.5000,0.5938,4.0,25.0,cn9/cn10
-14165,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,29,0.5000,0.6146,4.0,25.0,cn9/cn10
-14166,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,30,0.5000,0.6354,4.0,25.0,cn9/cn10
-14167,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,31,0.5000,0.6562,4.0,25.0,cn9/cn10
-14168,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,32,0.5000,0.6771,4.0,25.0,cn9/cn10
-14169,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,33,0.5000,0.6979,4.0,25.0,cn9/cn10
-14170,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,34,0.5000,0.7188,4.0,25.0,cn9/cn10
-14171,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,35,0.5000,0.7396,4.0,25.0,cn9/cn10
-14172,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,36,0.5000,0.7604,4.0,25.0,cn9/cn10
-14173,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,37,0.5000,0.7812,4.0,25.0,cn9/cn10
-14174,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,38,0.5000,0.8021,4.0,25.0,cn9/cn10
-14175,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,39,0.5000,0.8229,4.0,25.0,cn9/cn10
-14176,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,40,0.5000,0.8438,4.0,25.0,cn9/cn10
-14177,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,41,0.5000,0.8646,4.0,25.0,cn9/cn10
-14178,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,42,0.5000,0.8854,4.0,25.0,cn9/cn10
-14179,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,43,0.5000,0.9062,4.0,25.0,cn9/cn10
-14180,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,44,0.5000,0.9271,4.0,25.0,cn9/cn10
-14181,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,45,0.5000,0.9479,4.0,25.0,cn9/cn10
-14182,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,46,0.5000,0.9688,4.0,25.0,cn9/cn10
-14183,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,47,0.5000,0.9896,4.0,25.0,cn9/cn10
-14184,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,0,0.5000,0.0104,4.0,25.0,cn9/cn10
-14185,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,1,0.5000,0.0312,4.0,25.0,cn9/cn10
-14186,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,2,0.5000,0.0521,4.0,25.0,cn9/cn10
-14187,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,3,0.5000,0.0729,4.0,25.0,cn9/cn10
-14188,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,4,0.5000,0.0938,4.0,25.0,cn9/cn10
-14189,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,5,0.5000,0.1146,4.0,25.0,cn9/cn10
-14190,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,6,0.5000,0.1354,4.0,25.0,cn9/cn10
-14191,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,7,0.5000,0.1562,4.0,25.0,cn9/cn10
-14192,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,8,0.5000,0.1771,4.0,25.0,cn9/cn10
-14193,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,9,0.5000,0.1979,4.0,25.0,cn9/cn10
-14194,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,10,0.5000,0.2188,4.0,25.0,cn9/cn10
-14195,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,11,0.5000,0.2396,4.0,25.0,cn9/cn10
-14196,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,12,0.5000,0.2604,4.0,25.0,cn9/cn10
-14197,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,13,0.5000,0.2812,4.0,25.0,cn9/cn10
-14198,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,14,0.5000,0.3021,4.0,25.0,cn9/cn10
-14199,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,15,0.5000,0.3229,4.0,25.0,cn9/cn10
-14200,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,16,0.5000,0.3438,4.0,25.0,cn9/cn10
-14201,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,17,0.5000,0.3646,4.0,25.0,cn9/cn10
-14202,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,18,0.5000,0.3854,4.0,25.0,cn9/cn10
-14203,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,19,0.5000,0.4062,4.0,25.0,cn9/cn10
-14204,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,20,0.5000,0.4271,4.0,25.0,cn9/cn10
-14205,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,21,0.5000,0.4479,4.0,25.0,cn9/cn10
-14206,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,22,0.5000,0.4688,4.0,25.0,cn9/cn10
-14207,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,23,0.5000,0.4896,4.0,25.0,cn9/cn10
-14208,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,24,0.5000,0.5104,4.0,25.0,cn9/cn10
-14209,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,25,0.5000,0.5312,4.0,25.0,cn9/cn10
-14210,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,26,0.5000,0.5521,4.0,25.0,cn9/cn10
-14211,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,27,0.5000,0.5729,4.0,25.0,cn9/cn10
-14212,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,28,0.5000,0.5938,4.0,25.0,cn9/cn10
-14213,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,29,0.5000,0.6146,4.0,25.0,cn9/cn10
-14214,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,30,0.5000,0.6354,4.0,25.0,cn9/cn10
-14215,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,31,0.5000,0.6562,4.0,25.0,cn9/cn10
-14216,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,32,0.5000,0.6771,4.0,25.0,cn9/cn10
-14217,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,33,0.5000,0.6979,4.0,25.0,cn9/cn10
-14218,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,34,0.5000,0.7188,4.0,25.0,cn9/cn10
-14219,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,35,0.5000,0.7396,4.0,25.0,cn9/cn10
-14220,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,36,0.5000,0.7604,4.0,25.0,cn9/cn10
-14221,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,37,0.5000,0.7812,4.0,25.0,cn9/cn10
-14222,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,38,0.5000,0.8021,4.0,25.0,cn9/cn10
-14223,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,39,0.5000,0.8229,4.0,25.0,cn9/cn10
-14224,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,40,0.5000,0.8438,4.0,25.0,cn9/cn10
-14225,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,41,0.5000,0.8646,4.0,25.0,cn9/cn10
-14226,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,42,0.5000,0.8854,4.0,25.0,cn9/cn10
-14227,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,43,0.5000,0.9062,4.0,25.0,cn9/cn10
-14228,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,44,0.5000,0.9271,4.0,25.0,cn9/cn10
-14229,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,45,0.5000,0.9479,4.0,25.0,cn9/cn10
-14230,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,46,0.5000,0.9688,4.0,25.0,cn9/cn10
-14231,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,47,0.5000,0.9896,4.0,25.0,cn9/cn10
-14232,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,0,0.5000,0.0104,5.0,25.0,sangre / LCR
-14233,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,1,0.5000,0.0312,5.0,25.0,sangre / LCR
-14234,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,2,0.5000,0.0521,5.0,25.0,sangre / LCR
-14235,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,3,0.5000,0.0729,5.0,25.0,sangre / LCR
-14236,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,4,0.5000,0.0938,5.0,25.0,sangre / LCR
-14237,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,5,0.5000,0.1146,5.0,25.0,sangre / LCR
-14238,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,6,0.5000,0.1354,5.0,25.0,sangre / LCR
-14239,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,7,0.5000,0.1562,5.0,25.0,sangre / LCR
-14240,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,8,0.5000,0.1771,5.0,25.0,sangre / LCR
-14241,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,9,0.5000,0.1979,5.0,25.0,sangre / LCR
-14242,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,10,0.5000,0.2188,5.0,25.0,sangre / LCR
-14243,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,11,0.5000,0.2396,5.0,25.0,sangre / LCR
-14244,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,12,0.5000,0.2604,5.0,25.0,sangre / LCR
-14245,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,13,0.5000,0.2812,5.0,25.0,sangre / LCR
-14246,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,14,0.5000,0.3021,5.0,25.0,sangre / LCR
-14247,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,15,0.5000,0.3229,5.0,25.0,sangre / LCR
-14248,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,16,0.5000,0.3438,5.0,25.0,sangre / LCR
-14249,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,17,0.5000,0.3646,5.0,25.0,sangre / LCR
-14250,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,18,0.5000,0.3854,5.0,25.0,sangre / LCR
-14251,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,19,0.5000,0.4062,5.0,25.0,sangre / LCR
-14252,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,20,0.5000,0.4271,5.0,25.0,sangre / LCR
-14253,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,21,0.5000,0.4479,5.0,25.0,sangre / LCR
-14254,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,22,0.5000,0.4688,5.0,25.0,sangre / LCR
-14255,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,23,0.5000,0.4896,5.0,25.0,sangre / LCR
-14256,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,24,0.5000,0.5104,5.0,25.0,sangre / LCR
-14257,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,25,0.5000,0.5312,5.0,25.0,sangre / LCR
-14258,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,26,0.5000,0.5521,5.0,25.0,sangre / LCR
-14259,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,27,0.5000,0.5729,5.0,25.0,sangre / LCR
-14260,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,28,0.5000,0.5938,5.0,25.0,sangre / LCR
-14261,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,29,0.5000,0.6146,5.0,25.0,sangre / LCR
-14262,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,30,0.5000,0.6354,5.0,25.0,sangre / LCR
-14263,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,31,0.5000,0.6562,5.0,25.0,sangre / LCR
-14264,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,32,0.5000,0.6771,5.0,25.0,sangre / LCR
-14265,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,33,0.5000,0.6979,5.0,25.0,sangre / LCR
-14266,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,34,0.5000,0.7188,5.0,25.0,sangre / LCR
-14267,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,35,0.5000,0.7396,5.0,25.0,sangre / LCR
-14268,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,36,0.5000,0.7604,5.0,25.0,sangre / LCR
-14269,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,37,0.5000,0.7812,5.0,25.0,sangre / LCR
-14270,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,38,0.5000,0.8021,5.0,25.0,sangre / LCR
-14271,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,39,0.5000,0.8229,5.0,25.0,sangre / LCR
-14272,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,40,0.5000,0.8438,5.0,25.0,sangre / LCR
-14273,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,41,0.5000,0.8646,5.0,25.0,sangre / LCR
-14274,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,42,0.5000,0.8854,5.0,25.0,sangre / LCR
-14275,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,43,0.5000,0.9062,5.0,25.0,sangre / LCR
-14276,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,44,0.5000,0.9271,5.0,25.0,sangre / LCR
-14277,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,45,0.5000,0.9479,5.0,25.0,sangre / LCR
-14278,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,46,0.5000,0.9688,5.0,25.0,sangre / LCR
-14279,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,47,0.5000,0.9896,5.0,25.0,sangre / LCR
-14280,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,0,0.5000,0.0104,5.0,25.0,sangre / LCR
-14281,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,1,0.5000,0.0312,5.0,25.0,sangre / LCR
-14282,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,2,0.5000,0.0521,5.0,25.0,sangre / LCR
-14283,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,3,0.5000,0.0729,5.0,25.0,sangre / LCR
-14284,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,4,0.5000,0.0938,5.0,25.0,sangre / LCR
-14285,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,5,0.5000,0.1146,5.0,25.0,sangre / LCR
-14286,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,6,0.5000,0.1354,5.0,25.0,sangre / LCR
-14287,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,7,0.5000,0.1562,5.0,25.0,sangre / LCR
-14288,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,8,0.5000,0.1771,5.0,25.0,sangre / LCR
-14289,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,9,0.5000,0.1979,5.0,25.0,sangre / LCR
-14290,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,10,0.5000,0.2188,5.0,25.0,sangre / LCR
-14291,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,11,0.5000,0.2396,5.0,25.0,sangre / LCR
-14292,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,12,0.5000,0.2604,5.0,25.0,sangre / LCR
-14293,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,13,0.5000,0.2812,5.0,25.0,sangre / LCR
-14294,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,14,0.5000,0.3021,5.0,25.0,sangre / LCR
-14295,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,15,0.5000,0.3229,5.0,25.0,sangre / LCR
-14296,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,16,0.5000,0.3438,5.0,25.0,sangre / LCR
-14297,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,17,0.5000,0.3646,5.0,25.0,sangre / LCR
-14298,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,18,0.5000,0.3854,5.0,25.0,sangre / LCR
-14299,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,19,0.5000,0.4062,5.0,25.0,sangre / LCR
-14300,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,20,0.5000,0.4271,5.0,25.0,sangre / LCR
-14301,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,21,0.5000,0.4479,5.0,25.0,sangre / LCR
-14302,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,22,0.5000,0.4688,5.0,25.0,sangre / LCR
-14303,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,23,0.5000,0.4896,5.0,25.0,sangre / LCR
-14304,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,24,0.5000,0.5104,5.0,25.0,sangre / LCR
-14305,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,25,0.5000,0.5312,5.0,25.0,sangre / LCR
-14306,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,26,0.5000,0.5521,5.0,25.0,sangre / LCR
-14307,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,27,0.5000,0.5729,5.0,25.0,sangre / LCR
-14308,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,28,0.5000,0.5938,5.0,25.0,sangre / LCR
-14309,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,29,0.5000,0.6146,5.0,25.0,sangre / LCR
-14310,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,30,0.5000,0.6354,5.0,25.0,sangre / LCR
-14311,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,31,0.5000,0.6562,5.0,25.0,sangre / LCR
-14312,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,32,0.5000,0.6771,5.0,25.0,sangre / LCR
-14313,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,33,0.5000,0.6979,5.0,25.0,sangre / LCR
-14314,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,34,0.5000,0.7188,5.0,25.0,sangre / LCR
-14315,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,35,0.5000,0.7396,5.0,25.0,sangre / LCR
-14316,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,36,0.5000,0.7604,5.0,25.0,sangre / LCR
-14317,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,37,0.5000,0.7812,5.0,25.0,sangre / LCR
-14318,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,38,0.5000,0.8021,5.0,25.0,sangre / LCR
-14319,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,39,0.5000,0.8229,5.0,25.0,sangre / LCR
-14320,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,40,0.5000,0.8438,5.0,25.0,sangre / LCR
-14321,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,41,0.5000,0.8646,5.0,25.0,sangre / LCR
-14322,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,42,0.5000,0.8854,5.0,25.0,sangre / LCR
-14323,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,43,0.5000,0.9062,5.0,25.0,sangre / LCR
-14324,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,44,0.5000,0.9271,5.0,25.0,sangre / LCR
-14325,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,45,0.5000,0.9479,5.0,25.0,sangre / LCR
-14326,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,46,0.5000,0.9688,5.0,25.0,sangre / LCR
-14327,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,47,0.5000,0.9896,5.0,25.0,sangre / LCR
-14328,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,0,0.5000,0.0104,5.0,25.0,sangre / LCR
-14329,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,1,0.5000,0.0312,5.0,25.0,sangre / LCR
-14330,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,2,0.5000,0.0521,5.0,25.0,sangre / LCR
-14331,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,3,0.5000,0.0729,5.0,25.0,sangre / LCR
-14332,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,4,0.5000,0.0938,5.0,25.0,sangre / LCR
-14333,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,5,0.5000,0.1146,5.0,25.0,sangre / LCR
-14334,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,6,0.5000,0.1354,5.0,25.0,sangre / LCR
-14335,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,7,0.5000,0.1562,5.0,25.0,sangre / LCR
-14336,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,8,0.5000,0.1771,5.0,25.0,sangre / LCR
-14337,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,9,0.5000,0.1979,5.0,25.0,sangre / LCR
-14338,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,10,0.5000,0.2188,5.0,25.0,sangre / LCR
-14339,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,11,0.5000,0.2396,5.0,25.0,sangre / LCR
-14340,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,12,0.5000,0.2604,5.0,25.0,sangre / LCR
-14341,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,13,0.5000,0.2812,5.0,25.0,sangre / LCR
-14342,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,14,0.5000,0.3021,5.0,25.0,sangre / LCR
-14343,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,15,0.5000,0.3229,5.0,25.0,sangre / LCR
-14344,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,16,0.5000,0.3438,5.0,25.0,sangre / LCR
-14345,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,17,0.5000,0.3646,5.0,25.0,sangre / LCR
-14346,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,18,0.5000,0.3854,5.0,25.0,sangre / LCR
-14347,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,19,0.5000,0.4062,5.0,25.0,sangre / LCR
-14348,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,20,0.5000,0.4271,5.0,25.0,sangre / LCR
-14349,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,21,0.5000,0.4479,5.0,25.0,sangre / LCR
-14350,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,22,0.5000,0.4688,5.0,25.0,sangre / LCR
-14351,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,23,0.5000,0.4896,5.0,25.0,sangre / LCR
-14352,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,24,0.5000,0.5104,5.0,25.0,sangre / LCR
-14353,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,25,0.5000,0.5312,5.0,25.0,sangre / LCR
-14354,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,26,0.5000,0.5521,5.0,25.0,sangre / LCR
-14355,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,27,0.5000,0.5729,5.0,25.0,sangre / LCR
-14356,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,28,0.5000,0.5938,5.0,25.0,sangre / LCR
-14357,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,29,0.5000,0.6146,5.0,25.0,sangre / LCR
-14358,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,30,0.5000,0.6354,5.0,25.0,sangre / LCR
-14359,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,31,0.5000,0.6562,5.0,25.0,sangre / LCR
-14360,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,32,0.5000,0.6771,5.0,25.0,sangre / LCR
-14361,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,33,0.5000,0.6979,5.0,25.0,sangre / LCR
-14362,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,34,0.5000,0.7188,5.0,25.0,sangre / LCR
-14363,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,35,0.5000,0.7396,5.0,25.0,sangre / LCR
-14364,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,36,0.5000,0.7604,5.0,25.0,sangre / LCR
-14365,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,37,0.5000,0.7812,5.0,25.0,sangre / LCR
-14366,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,38,0.5000,0.8021,5.0,25.0,sangre / LCR
-14367,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,39,0.5000,0.8229,5.0,25.0,sangre / LCR
-14368,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,40,0.5000,0.8438,5.0,25.0,sangre / LCR
-14369,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,41,0.5000,0.8646,5.0,25.0,sangre / LCR
-14370,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,42,0.5000,0.8854,5.0,25.0,sangre / LCR
-14371,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,43,0.5000,0.9062,5.0,25.0,sangre / LCR
-14372,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,44,0.5000,0.9271,5.0,25.0,sangre / LCR
-14373,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,45,0.5000,0.9479,5.0,25.0,sangre / LCR
-14374,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,46,0.5000,0.9688,5.0,25.0,sangre / LCR
-14375,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,47,0.5000,0.9896,5.0,25.0,sangre / LCR
-14376,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,0,0.5000,0.0104,5.0,25.0,sangre / LCR
-14377,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,1,0.5000,0.0312,5.0,25.0,sangre / LCR
-14378,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,2,0.5000,0.0521,5.0,25.0,sangre / LCR
-14379,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,3,0.5000,0.0729,5.0,25.0,sangre / LCR
-14380,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,4,0.5000,0.0938,5.0,25.0,sangre / LCR
-14381,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,5,0.5000,0.1146,5.0,25.0,sangre / LCR
-14382,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,6,0.5000,0.1354,5.0,25.0,sangre / LCR
-14383,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,7,0.5000,0.1562,5.0,25.0,sangre / LCR
-14384,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,8,0.5000,0.1771,5.0,25.0,sangre / LCR
-14385,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,9,0.5000,0.1979,5.0,25.0,sangre / LCR
-14386,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,10,0.5000,0.2188,5.0,25.0,sangre / LCR
-14387,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,11,0.5000,0.2396,5.0,25.0,sangre / LCR
-14388,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,12,0.5000,0.2604,5.0,25.0,sangre / LCR
-14389,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,13,0.5000,0.2812,5.0,25.0,sangre / LCR
-14390,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,14,0.5000,0.3021,5.0,25.0,sangre / LCR
-14391,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,15,0.5000,0.3229,5.0,25.0,sangre / LCR
-14392,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,16,0.5000,0.3438,5.0,25.0,sangre / LCR
-14393,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,17,0.5000,0.3646,5.0,25.0,sangre / LCR
-14394,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,18,0.5000,0.3854,5.0,25.0,sangre / LCR
-14395,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,19,0.5000,0.4062,5.0,25.0,sangre / LCR
-14396,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,20,0.5000,0.4271,5.0,25.0,sangre / LCR
-14397,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,21,0.5000,0.4479,5.0,25.0,sangre / LCR
-14398,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,22,0.5000,0.4688,5.0,25.0,sangre / LCR
-14399,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,23,0.5000,0.4896,5.0,25.0,sangre / LCR
-14400,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,24,0.5000,0.5104,5.0,25.0,sangre / LCR
-14401,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,25,0.5000,0.5312,5.0,25.0,sangre / LCR
-14402,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,26,0.5000,0.5521,5.0,25.0,sangre / LCR
-14403,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,27,0.5000,0.5729,5.0,25.0,sangre / LCR
-14404,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,28,0.5000,0.5938,5.0,25.0,sangre / LCR
-14405,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,29,0.5000,0.6146,5.0,25.0,sangre / LCR
-14406,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,30,0.5000,0.6354,5.0,25.0,sangre / LCR
-14407,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,31,0.5000,0.6562,5.0,25.0,sangre / LCR
-14408,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,32,0.5000,0.6771,5.0,25.0,sangre / LCR
-14409,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,33,0.5000,0.6979,5.0,25.0,sangre / LCR
-14410,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,34,0.5000,0.7188,5.0,25.0,sangre / LCR
-14411,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,35,0.5000,0.7396,5.0,25.0,sangre / LCR
-14412,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,36,0.5000,0.7604,5.0,25.0,sangre / LCR
-14413,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,37,0.5000,0.7812,5.0,25.0,sangre / LCR
-14414,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,38,0.5000,0.8021,5.0,25.0,sangre / LCR
-14415,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,39,0.5000,0.8229,5.0,25.0,sangre / LCR
-14416,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,40,0.5000,0.8438,5.0,25.0,sangre / LCR
-14417,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,41,0.5000,0.8646,5.0,25.0,sangre / LCR
-14418,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,42,0.5000,0.8854,5.0,25.0,sangre / LCR
-14419,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,43,0.5000,0.9062,5.0,25.0,sangre / LCR
-14420,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,44,0.5000,0.9271,5.0,25.0,sangre / LCR
-14421,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,45,0.5000,0.9479,5.0,25.0,sangre / LCR
-14422,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,46,0.5000,0.9688,5.0,25.0,sangre / LCR
-14423,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,47,0.5000,0.9896,5.0,25.0,sangre / LCR
-14424,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,0,0.5000,0.0104,5.0,25.0,sangre / LCR
-14425,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,1,0.5000,0.0312,5.0,25.0,sangre / LCR
-14426,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,2,0.5000,0.0521,5.0,25.0,sangre / LCR
-14427,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,3,0.5000,0.0729,5.0,25.0,sangre / LCR
-14428,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,4,0.5000,0.0938,5.0,25.0,sangre / LCR
-14429,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,5,0.5000,0.1146,5.0,25.0,sangre / LCR
-14430,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,6,0.5000,0.1354,5.0,25.0,sangre / LCR
-14431,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,7,0.5000,0.1562,5.0,25.0,sangre / LCR
-14432,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,8,0.5000,0.1771,5.0,25.0,sangre / LCR
-14433,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,9,0.5000,0.1979,5.0,25.0,sangre / LCR
-14434,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,10,0.5000,0.2188,5.0,25.0,sangre / LCR
-14435,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,11,0.5000,0.2396,5.0,25.0,sangre / LCR
-14436,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,12,0.5000,0.2604,5.0,25.0,sangre / LCR
-14437,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,13,0.5000,0.2812,5.0,25.0,sangre / LCR
-14438,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,14,0.5000,0.3021,5.0,25.0,sangre / LCR
-14439,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,15,0.5000,0.3229,5.0,25.0,sangre / LCR
-14440,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,16,0.5000,0.3438,5.0,25.0,sangre / LCR
-14441,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,17,0.5000,0.3646,5.0,25.0,sangre / LCR
-14442,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,18,0.5000,0.3854,5.0,25.0,sangre / LCR
-14443,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,19,0.5000,0.4062,5.0,25.0,sangre / LCR
-14444,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,20,0.5000,0.4271,5.0,25.0,sangre / LCR
-14445,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,21,0.5000,0.4479,5.0,25.0,sangre / LCR
-14446,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,22,0.5000,0.4688,5.0,25.0,sangre / LCR
-14447,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,23,0.5000,0.4896,5.0,25.0,sangre / LCR
-14448,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,24,0.5000,0.5104,5.0,25.0,sangre / LCR
-14449,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,25,0.5000,0.5312,5.0,25.0,sangre / LCR
-14450,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,26,0.5000,0.5521,5.0,25.0,sangre / LCR
-14451,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,27,0.5000,0.5729,5.0,25.0,sangre / LCR
-14452,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,28,0.5000,0.5938,5.0,25.0,sangre / LCR
-14453,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,29,0.5000,0.6146,5.0,25.0,sangre / LCR
-14454,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,30,0.5000,0.6354,5.0,25.0,sangre / LCR
-14455,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,31,0.5000,0.6562,5.0,25.0,sangre / LCR
-14456,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,32,0.5000,0.6771,5.0,25.0,sangre / LCR
-14457,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,33,0.5000,0.6979,5.0,25.0,sangre / LCR
-14458,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,34,0.5000,0.7188,5.0,25.0,sangre / LCR
-14459,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,35,0.5000,0.7396,5.0,25.0,sangre / LCR
-14460,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,36,0.5000,0.7604,5.0,25.0,sangre / LCR
-14461,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,37,0.5000,0.7812,5.0,25.0,sangre / LCR
-14462,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,38,0.5000,0.8021,5.0,25.0,sangre / LCR
-14463,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,39,0.5000,0.8229,5.0,25.0,sangre / LCR
-14464,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,40,0.5000,0.8438,5.0,25.0,sangre / LCR
-14465,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,41,0.5000,0.8646,5.0,25.0,sangre / LCR
-14466,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,42,0.5000,0.8854,5.0,25.0,sangre / LCR
-14467,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,43,0.5000,0.9062,5.0,25.0,sangre / LCR
-14468,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,44,0.5000,0.9271,5.0,25.0,sangre / LCR
-14469,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,45,0.5000,0.9479,5.0,25.0,sangre / LCR
-14470,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,46,0.5000,0.9688,5.0,25.0,sangre / LCR
-14471,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,47,0.5000,0.9896,5.0,25.0,sangre / LCR
-14472,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,0,0.5000,0.0104,5.0,25.0,sangre / LCR
-14473,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,1,0.5000,0.0312,5.0,25.0,sangre / LCR
-14474,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,2,0.5000,0.0521,5.0,25.0,sangre / LCR
-14475,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,3,0.5000,0.0729,5.0,25.0,sangre / LCR
-14476,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,4,0.5000,0.0938,5.0,25.0,sangre / LCR
-14477,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,5,0.5000,0.1146,5.0,25.0,sangre / LCR
-14478,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,6,0.5000,0.1354,5.0,25.0,sangre / LCR
-14479,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,7,0.5000,0.1562,5.0,25.0,sangre / LCR
-14480,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,8,0.5000,0.1771,5.0,25.0,sangre / LCR
-14481,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,9,0.5000,0.1979,5.0,25.0,sangre / LCR
-14482,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,10,0.5000,0.2188,5.0,25.0,sangre / LCR
-14483,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,11,0.5000,0.2396,5.0,25.0,sangre / LCR
-14484,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,12,0.5000,0.2604,5.0,25.0,sangre / LCR
-14485,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,13,0.5000,0.2812,5.0,25.0,sangre / LCR
-14486,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,14,0.5000,0.3021,5.0,25.0,sangre / LCR
-14487,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,15,0.5000,0.3229,5.0,25.0,sangre / LCR
-14488,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,16,0.5000,0.3438,5.0,25.0,sangre / LCR
-14489,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,17,0.5000,0.3646,5.0,25.0,sangre / LCR
-14490,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,18,0.5000,0.3854,5.0,25.0,sangre / LCR
-14491,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,19,0.5000,0.4062,5.0,25.0,sangre / LCR
-14492,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,20,0.5000,0.4271,5.0,25.0,sangre / LCR
-14493,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,21,0.5000,0.4479,5.0,25.0,sangre / LCR
-14494,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,22,0.5000,0.4688,5.0,25.0,sangre / LCR
-14495,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,23,0.5000,0.4896,5.0,25.0,sangre / LCR
-14496,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,24,0.5000,0.5104,5.0,25.0,sangre / LCR
-14497,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,25,0.5000,0.5312,5.0,25.0,sangre / LCR
-14498,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,26,0.5000,0.5521,5.0,25.0,sangre / LCR
-14499,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,27,0.5000,0.5729,5.0,25.0,sangre / LCR
-14500,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,28,0.5000,0.5938,5.0,25.0,sangre / LCR
-14501,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,29,0.5000,0.6146,5.0,25.0,sangre / LCR
-14502,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,30,0.5000,0.6354,5.0,25.0,sangre / LCR
-14503,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,31,0.5000,0.6562,5.0,25.0,sangre / LCR
-14504,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,32,0.5000,0.6771,5.0,25.0,sangre / LCR
-14505,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,33,0.5000,0.6979,5.0,25.0,sangre / LCR
-14506,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,34,0.5000,0.7188,5.0,25.0,sangre / LCR
-14507,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,35,0.5000,0.7396,5.0,25.0,sangre / LCR
-14508,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,36,0.5000,0.7604,5.0,25.0,sangre / LCR
-14509,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,37,0.5000,0.7812,5.0,25.0,sangre / LCR
-14510,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,38,0.5000,0.8021,5.0,25.0,sangre / LCR
-14511,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,39,0.5000,0.8229,5.0,25.0,sangre / LCR
-14512,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,40,0.5000,0.8438,5.0,25.0,sangre / LCR
-14513,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,41,0.5000,0.8646,5.0,25.0,sangre / LCR
-14514,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,42,0.5000,0.8854,5.0,25.0,sangre / LCR
-14515,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,43,0.5000,0.9062,5.0,25.0,sangre / LCR
-14516,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,44,0.5000,0.9271,5.0,25.0,sangre / LCR
-14517,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,45,0.5000,0.9479,5.0,25.0,sangre / LCR
-14518,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,46,0.5000,0.9688,5.0,25.0,sangre / LCR
-14519,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,47,0.5000,0.9896,5.0,25.0,sangre / LCR
-14520,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,0,0.5000,0.0104,5.0,25.0,sangre / LCR
-14521,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,1,0.5000,0.0312,5.0,25.0,sangre / LCR
-14522,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,2,0.5000,0.0521,5.0,25.0,sangre / LCR
-14523,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,3,0.5000,0.0729,5.0,25.0,sangre / LCR
-14524,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,4,0.5000,0.0938,5.0,25.0,sangre / LCR
-14525,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,5,0.5000,0.1146,5.0,25.0,sangre / LCR
-14526,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,6,0.5000,0.1354,5.0,25.0,sangre / LCR
-14527,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,7,0.5000,0.1562,5.0,25.0,sangre / LCR
-14528,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,8,0.5000,0.1771,5.0,25.0,sangre / LCR
-14529,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,9,0.5000,0.1979,5.0,25.0,sangre / LCR
-14530,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,10,0.5000,0.2188,5.0,25.0,sangre / LCR
-14531,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,11,0.5000,0.2396,5.0,25.0,sangre / LCR
-14532,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,12,0.5000,0.2604,5.0,25.0,sangre / LCR
-14533,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,13,0.5000,0.2812,5.0,25.0,sangre / LCR
-14534,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,14,0.5000,0.3021,5.0,25.0,sangre / LCR
-14535,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,15,0.5000,0.3229,5.0,25.0,sangre / LCR
-14536,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,16,0.5000,0.3438,5.0,25.0,sangre / LCR
-14537,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,17,0.5000,0.3646,5.0,25.0,sangre / LCR
-14538,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,18,0.5000,0.3854,5.0,25.0,sangre / LCR
-14539,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,19,0.5000,0.4062,5.0,25.0,sangre / LCR
-14540,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,20,0.5000,0.4271,5.0,25.0,sangre / LCR
-14541,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,21,0.5000,0.4479,5.0,25.0,sangre / LCR
-14542,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,22,0.5000,0.4688,5.0,25.0,sangre / LCR
-14543,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,23,0.5000,0.4896,5.0,25.0,sangre / LCR
-14544,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,24,0.5000,0.5104,5.0,25.0,sangre / LCR
-14545,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,25,0.5000,0.5312,5.0,25.0,sangre / LCR
-14546,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,26,0.5000,0.5521,5.0,25.0,sangre / LCR
-14547,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,27,0.5000,0.5729,5.0,25.0,sangre / LCR
-14548,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,28,0.5000,0.5938,5.0,25.0,sangre / LCR
-14549,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,29,0.5000,0.6146,5.0,25.0,sangre / LCR
-14550,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,30,0.5000,0.6354,5.0,25.0,sangre / LCR
-14551,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,31,0.5000,0.6562,5.0,25.0,sangre / LCR
-14552,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,32,0.5000,0.6771,5.0,25.0,sangre / LCR
-14553,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,33,0.5000,0.6979,5.0,25.0,sangre / LCR
-14554,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,34,0.5000,0.7188,5.0,25.0,sangre / LCR
-14555,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,35,0.5000,0.7396,5.0,25.0,sangre / LCR
-14556,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,36,0.5000,0.7604,5.0,25.0,sangre / LCR
-14557,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,37,0.5000,0.7812,5.0,25.0,sangre / LCR
-14558,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,38,0.5000,0.8021,5.0,25.0,sangre / LCR
-14559,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,39,0.5000,0.8229,5.0,25.0,sangre / LCR
-14560,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,40,0.5000,0.8438,5.0,25.0,sangre / LCR
-14561,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,41,0.5000,0.8646,5.0,25.0,sangre / LCR
-14562,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,42,0.5000,0.8854,5.0,25.0,sangre / LCR
-14563,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,43,0.5000,0.9062,5.0,25.0,sangre / LCR
-14564,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,44,0.5000,0.9271,5.0,25.0,sangre / LCR
-14565,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,45,0.5000,0.9479,5.0,25.0,sangre / LCR
-14566,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,46,0.5000,0.9688,5.0,25.0,sangre / LCR
-14567,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,47,0.5000,0.9896,5.0,25.0,sangre / LCR
-14568,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,0,0.5000,0.0104,5.0,25.0,sangre / LCR
-14569,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,1,0.5000,0.0312,5.0,25.0,sangre / LCR
-14570,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,2,0.5000,0.0521,5.0,25.0,sangre / LCR
-14571,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,3,0.5000,0.0729,5.0,25.0,sangre / LCR
-14572,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,4,0.5000,0.0938,5.0,25.0,sangre / LCR
-14573,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,5,0.5000,0.1146,5.0,25.0,sangre / LCR
-14574,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,6,0.5000,0.1354,5.0,25.0,sangre / LCR
-14575,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,7,0.5000,0.1562,5.0,25.0,sangre / LCR
-14576,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,8,0.5000,0.1771,5.0,25.0,sangre / LCR
-14577,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,9,0.5000,0.1979,5.0,25.0,sangre / LCR
-14578,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,10,0.5000,0.2188,5.0,25.0,sangre / LCR
-14579,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,11,0.5000,0.2396,5.0,25.0,sangre / LCR
-14580,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,12,0.5000,0.2604,5.0,25.0,sangre / LCR
-14581,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,13,0.5000,0.2812,5.0,25.0,sangre / LCR
-14582,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,14,0.5000,0.3021,5.0,25.0,sangre / LCR
-14583,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,15,0.5000,0.3229,5.0,25.0,sangre / LCR
-14584,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,16,0.5000,0.3438,5.0,25.0,sangre / LCR
-14585,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,17,0.5000,0.3646,5.0,25.0,sangre / LCR
-14586,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,18,0.5000,0.3854,5.0,25.0,sangre / LCR
-14587,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,19,0.5000,0.4062,5.0,25.0,sangre / LCR
-14588,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,20,0.5000,0.4271,5.0,25.0,sangre / LCR
-14589,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,21,0.5000,0.4479,5.0,25.0,sangre / LCR
-14590,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,22,0.5000,0.4688,5.0,25.0,sangre / LCR
-14591,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,23,0.5000,0.4896,5.0,25.0,sangre / LCR
-14592,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,24,0.5000,0.5104,5.0,25.0,sangre / LCR
-14593,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,25,0.5000,0.5312,5.0,25.0,sangre / LCR
-14594,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,26,0.5000,0.5521,5.0,25.0,sangre / LCR
-14595,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,27,0.5000,0.5729,5.0,25.0,sangre / LCR
-14596,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,28,0.5000,0.5938,5.0,25.0,sangre / LCR
-14597,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,29,0.5000,0.6146,5.0,25.0,sangre / LCR
-14598,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,30,0.5000,0.6354,5.0,25.0,sangre / LCR
-14599,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,31,0.5000,0.6562,5.0,25.0,sangre / LCR
-14600,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,32,0.5000,0.6771,5.0,25.0,sangre / LCR
-14601,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,33,0.5000,0.6979,5.0,25.0,sangre / LCR
-14602,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,34,0.5000,0.7188,5.0,25.0,sangre / LCR
-14603,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,35,0.5000,0.7396,5.0,25.0,sangre / LCR
-14604,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,36,0.5000,0.7604,5.0,25.0,sangre / LCR
-14605,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,37,0.5000,0.7812,5.0,25.0,sangre / LCR
-14606,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,38,0.5000,0.8021,5.0,25.0,sangre / LCR
-14607,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,39,0.5000,0.8229,5.0,25.0,sangre / LCR
-14608,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,40,0.5000,0.8438,5.0,25.0,sangre / LCR
-14609,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,41,0.5000,0.8646,5.0,25.0,sangre / LCR
-14610,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,42,0.5000,0.8854,5.0,25.0,sangre / LCR
-14611,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,43,0.5000,0.9062,5.0,25.0,sangre / LCR
-14612,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,44,0.5000,0.9271,5.0,25.0,sangre / LCR
-14613,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,45,0.5000,0.9479,5.0,25.0,sangre / LCR
-14614,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,46,0.5000,0.9688,5.0,25.0,sangre / LCR
-14615,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,47,0.5000,0.9896,5.0,25.0,sangre / LCR
+13848,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,0,0,0.0833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13849,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,0,1,0.0833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13850,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,0,2,0.0833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13851,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,0,3,0.0833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13852,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,0,4,0.0833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13853,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,1,0,0.2500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13854,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,1,1,0.2500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13855,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,1,2,0.2500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13856,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,1,3,0.2500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13857,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,1,4,0.2500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13858,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,2,0,0.4167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13859,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,2,1,0.4167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13860,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,2,2,0.4167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13861,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,2,3,0.4167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13862,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,2,4,0.4167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13863,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,3,0,0.5833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13864,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,3,1,0.5833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13865,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,3,2,0.5833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13866,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,3,3,0.5833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13867,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,3,4,0.5833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13868,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,4,0,0.7500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13869,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,4,1,0.7500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13870,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,4,2,0.7500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13871,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,4,3,0.7500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13872,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,4,4,0.7500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13873,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,5,0,0.9167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13874,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,5,1,0.9167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13875,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,5,2,0.9167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13876,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,5,3,0.9167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13877,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),pierna,5,4,0.9167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13878,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,6,0,0.0833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13879,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,6,1,0.0833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13880,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,6,2,0.0833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13881,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,6,3,0.0833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13882,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,6,4,0.0833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13883,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,7,0,0.2500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13884,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,7,1,0.2500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13885,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,7,2,0.2500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13886,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,7,3,0.2500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13887,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,7,4,0.2500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13888,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,8,0,0.4167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13889,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,8,1,0.4167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13890,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,8,2,0.4167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13891,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,8,3,0.4167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13892,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,8,4,0.4167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13893,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,9,0,0.5833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13894,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,9,1,0.5833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13895,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,9,2,0.5833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13896,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,9,3,0.5833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13897,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,9,4,0.5833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13898,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,10,0,0.7500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13899,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,10,1,0.7500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13900,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,10,2,0.7500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13901,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,10,3,0.7500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13902,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,10,4,0.7500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13903,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,11,0,0.9167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13904,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,11,1,0.9167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13905,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,11,2,0.9167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13906,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,11,3,0.9167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13907,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),tronco,11,4,0.9167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13908,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,12,0,0.0833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13909,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,12,1,0.0833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13910,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,12,2,0.0833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13911,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,12,3,0.0833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13912,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,12,4,0.0833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13913,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,13,0,0.2500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13914,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,13,1,0.2500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13915,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,13,2,0.2500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13916,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,13,3,0.2500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13917,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,13,4,0.2500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13918,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,14,0,0.4167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13919,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,14,1,0.4167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13920,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,14,2,0.4167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13921,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,14,3,0.4167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13922,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,14,4,0.4167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13923,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,15,0,0.5833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13924,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,15,1,0.5833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13925,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,15,2,0.5833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13926,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,15,3,0.5833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13927,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,15,4,0.5833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13928,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,16,0,0.7500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13929,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,16,1,0.7500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13930,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,16,2,0.7500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13931,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,16,3,0.7500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13932,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,16,4,0.7500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13933,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,17,0,0.9167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13934,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,17,1,0.9167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13935,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,17,2,0.9167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13936,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,17,3,0.9167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13937,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),brazo,17,4,0.9167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13938,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,18,0,0.0833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13939,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,18,1,0.0833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13940,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,18,2,0.0833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13941,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,18,3,0.0833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13942,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,18,4,0.0833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13943,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,19,0,0.2500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13944,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,19,1,0.2500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13945,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,19,2,0.2500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13946,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,19,3,0.2500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13947,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,19,4,0.2500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13948,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,20,0,0.4167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13949,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,20,1,0.4167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13950,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,20,2,0.4167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13951,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,20,3,0.4167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13952,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,20,4,0.4167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13953,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,21,0,0.5833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13954,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,21,1,0.5833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13955,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,21,2,0.5833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13956,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,21,3,0.5833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13957,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,21,4,0.5833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13958,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,22,0,0.7500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13959,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,22,1,0.7500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13960,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,22,2,0.7500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13961,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,22,3,0.7500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13962,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,22,4,0.7500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13963,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,23,0,0.9167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13964,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,23,1,0.9167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13965,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,23,2,0.9167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13966,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,23,3,0.9167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13967,ent.tacto_afectivo.I.piel,I,Tacto afectivo (fibras C),cara,23,4,0.9167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13968,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,0,0,0.0833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13969,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,0,1,0.0833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13970,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,0,2,0.0833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13971,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,0,3,0.0833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13972,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,0,4,0.0833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13973,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,1,0,0.2500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13974,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,1,1,0.2500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13975,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,1,2,0.2500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13976,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,1,3,0.2500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13977,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,1,4,0.2500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13978,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,2,0,0.4167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13979,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,2,1,0.4167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13980,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,2,2,0.4167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13981,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,2,3,0.4167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13982,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,2,4,0.4167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13983,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,3,0,0.5833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13984,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,3,1,0.5833,0.3000,1.0,25.0,espinotalámico (lámina I)
+13985,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,3,2,0.5833,0.5000,1.0,25.0,espinotalámico (lámina I)
+13986,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,3,3,0.5833,0.7000,1.0,25.0,espinotalámico (lámina I)
+13987,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,3,4,0.5833,0.9000,1.0,25.0,espinotalámico (lámina I)
+13988,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,4,0,0.7500,0.1000,1.0,25.0,espinotalámico (lámina I)
+13989,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,4,1,0.7500,0.3000,1.0,25.0,espinotalámico (lámina I)
+13990,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,4,2,0.7500,0.5000,1.0,25.0,espinotalámico (lámina I)
+13991,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,4,3,0.7500,0.7000,1.0,25.0,espinotalámico (lámina I)
+13992,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,4,4,0.7500,0.9000,1.0,25.0,espinotalámico (lámina I)
+13993,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,5,0,0.9167,0.1000,1.0,25.0,espinotalámico (lámina I)
+13994,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,5,1,0.9167,0.3000,1.0,25.0,espinotalámico (lámina I)
+13995,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,5,2,0.9167,0.5000,1.0,25.0,espinotalámico (lámina I)
+13996,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,5,3,0.9167,0.7000,1.0,25.0,espinotalámico (lámina I)
+13997,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),pierna,5,4,0.9167,0.9000,1.0,25.0,espinotalámico (lámina I)
+13998,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,6,0,0.0833,0.1000,1.0,25.0,espinotalámico (lámina I)
+13999,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,6,1,0.0833,0.3000,1.0,25.0,espinotalámico (lámina I)
+14000,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,6,2,0.0833,0.5000,1.0,25.0,espinotalámico (lámina I)
+14001,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,6,3,0.0833,0.7000,1.0,25.0,espinotalámico (lámina I)
+14002,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,6,4,0.0833,0.9000,1.0,25.0,espinotalámico (lámina I)
+14003,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,7,0,0.2500,0.1000,1.0,25.0,espinotalámico (lámina I)
+14004,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,7,1,0.2500,0.3000,1.0,25.0,espinotalámico (lámina I)
+14005,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,7,2,0.2500,0.5000,1.0,25.0,espinotalámico (lámina I)
+14006,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,7,3,0.2500,0.7000,1.0,25.0,espinotalámico (lámina I)
+14007,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,7,4,0.2500,0.9000,1.0,25.0,espinotalámico (lámina I)
+14008,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,8,0,0.4167,0.1000,1.0,25.0,espinotalámico (lámina I)
+14009,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,8,1,0.4167,0.3000,1.0,25.0,espinotalámico (lámina I)
+14010,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,8,2,0.4167,0.5000,1.0,25.0,espinotalámico (lámina I)
+14011,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,8,3,0.4167,0.7000,1.0,25.0,espinotalámico (lámina I)
+14012,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,8,4,0.4167,0.9000,1.0,25.0,espinotalámico (lámina I)
+14013,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,9,0,0.5833,0.1000,1.0,25.0,espinotalámico (lámina I)
+14014,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,9,1,0.5833,0.3000,1.0,25.0,espinotalámico (lámina I)
+14015,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,9,2,0.5833,0.5000,1.0,25.0,espinotalámico (lámina I)
+14016,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,9,3,0.5833,0.7000,1.0,25.0,espinotalámico (lámina I)
+14017,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,9,4,0.5833,0.9000,1.0,25.0,espinotalámico (lámina I)
+14018,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,10,0,0.7500,0.1000,1.0,25.0,espinotalámico (lámina I)
+14019,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,10,1,0.7500,0.3000,1.0,25.0,espinotalámico (lámina I)
+14020,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,10,2,0.7500,0.5000,1.0,25.0,espinotalámico (lámina I)
+14021,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,10,3,0.7500,0.7000,1.0,25.0,espinotalámico (lámina I)
+14022,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,10,4,0.7500,0.9000,1.0,25.0,espinotalámico (lámina I)
+14023,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,11,0,0.9167,0.1000,1.0,25.0,espinotalámico (lámina I)
+14024,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,11,1,0.9167,0.3000,1.0,25.0,espinotalámico (lámina I)
+14025,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,11,2,0.9167,0.5000,1.0,25.0,espinotalámico (lámina I)
+14026,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,11,3,0.9167,0.7000,1.0,25.0,espinotalámico (lámina I)
+14027,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),tronco,11,4,0.9167,0.9000,1.0,25.0,espinotalámico (lámina I)
+14028,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,12,0,0.0833,0.1000,1.0,25.0,espinotalámico (lámina I)
+14029,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,12,1,0.0833,0.3000,1.0,25.0,espinotalámico (lámina I)
+14030,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,12,2,0.0833,0.5000,1.0,25.0,espinotalámico (lámina I)
+14031,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,12,3,0.0833,0.7000,1.0,25.0,espinotalámico (lámina I)
+14032,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,12,4,0.0833,0.9000,1.0,25.0,espinotalámico (lámina I)
+14033,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,13,0,0.2500,0.1000,1.0,25.0,espinotalámico (lámina I)
+14034,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,13,1,0.2500,0.3000,1.0,25.0,espinotalámico (lámina I)
+14035,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,13,2,0.2500,0.5000,1.0,25.0,espinotalámico (lámina I)
+14036,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,13,3,0.2500,0.7000,1.0,25.0,espinotalámico (lámina I)
+14037,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,13,4,0.2500,0.9000,1.0,25.0,espinotalámico (lámina I)
+14038,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,14,0,0.4167,0.1000,1.0,25.0,espinotalámico (lámina I)
+14039,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,14,1,0.4167,0.3000,1.0,25.0,espinotalámico (lámina I)
+14040,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,14,2,0.4167,0.5000,1.0,25.0,espinotalámico (lámina I)
+14041,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,14,3,0.4167,0.7000,1.0,25.0,espinotalámico (lámina I)
+14042,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,14,4,0.4167,0.9000,1.0,25.0,espinotalámico (lámina I)
+14043,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,15,0,0.5833,0.1000,1.0,25.0,espinotalámico (lámina I)
+14044,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,15,1,0.5833,0.3000,1.0,25.0,espinotalámico (lámina I)
+14045,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,15,2,0.5833,0.5000,1.0,25.0,espinotalámico (lámina I)
+14046,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,15,3,0.5833,0.7000,1.0,25.0,espinotalámico (lámina I)
+14047,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,15,4,0.5833,0.9000,1.0,25.0,espinotalámico (lámina I)
+14048,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,16,0,0.7500,0.1000,1.0,25.0,espinotalámico (lámina I)
+14049,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,16,1,0.7500,0.3000,1.0,25.0,espinotalámico (lámina I)
+14050,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,16,2,0.7500,0.5000,1.0,25.0,espinotalámico (lámina I)
+14051,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,16,3,0.7500,0.7000,1.0,25.0,espinotalámico (lámina I)
+14052,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,16,4,0.7500,0.9000,1.0,25.0,espinotalámico (lámina I)
+14053,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,17,0,0.9167,0.1000,1.0,25.0,espinotalámico (lámina I)
+14054,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,17,1,0.9167,0.3000,1.0,25.0,espinotalámico (lámina I)
+14055,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,17,2,0.9167,0.5000,1.0,25.0,espinotalámico (lámina I)
+14056,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,17,3,0.9167,0.7000,1.0,25.0,espinotalámico (lámina I)
+14057,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),brazo,17,4,0.9167,0.9000,1.0,25.0,espinotalámico (lámina I)
+14058,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,18,0,0.0833,0.1000,1.0,25.0,espinotalámico (lámina I)
+14059,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,18,1,0.0833,0.3000,1.0,25.0,espinotalámico (lámina I)
+14060,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,18,2,0.0833,0.5000,1.0,25.0,espinotalámico (lámina I)
+14061,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,18,3,0.0833,0.7000,1.0,25.0,espinotalámico (lámina I)
+14062,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,18,4,0.0833,0.9000,1.0,25.0,espinotalámico (lámina I)
+14063,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,19,0,0.2500,0.1000,1.0,25.0,espinotalámico (lámina I)
+14064,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,19,1,0.2500,0.3000,1.0,25.0,espinotalámico (lámina I)
+14065,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,19,2,0.2500,0.5000,1.0,25.0,espinotalámico (lámina I)
+14066,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,19,3,0.2500,0.7000,1.0,25.0,espinotalámico (lámina I)
+14067,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,19,4,0.2500,0.9000,1.0,25.0,espinotalámico (lámina I)
+14068,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,20,0,0.4167,0.1000,1.0,25.0,espinotalámico (lámina I)
+14069,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,20,1,0.4167,0.3000,1.0,25.0,espinotalámico (lámina I)
+14070,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,20,2,0.4167,0.5000,1.0,25.0,espinotalámico (lámina I)
+14071,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,20,3,0.4167,0.7000,1.0,25.0,espinotalámico (lámina I)
+14072,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,20,4,0.4167,0.9000,1.0,25.0,espinotalámico (lámina I)
+14073,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,21,0,0.5833,0.1000,1.0,25.0,espinotalámico (lámina I)
+14074,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,21,1,0.5833,0.3000,1.0,25.0,espinotalámico (lámina I)
+14075,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,21,2,0.5833,0.5000,1.0,25.0,espinotalámico (lámina I)
+14076,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,21,3,0.5833,0.7000,1.0,25.0,espinotalámico (lámina I)
+14077,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,21,4,0.5833,0.9000,1.0,25.0,espinotalámico (lámina I)
+14078,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,22,0,0.7500,0.1000,1.0,25.0,espinotalámico (lámina I)
+14079,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,22,1,0.7500,0.3000,1.0,25.0,espinotalámico (lámina I)
+14080,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,22,2,0.7500,0.5000,1.0,25.0,espinotalámico (lámina I)
+14081,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,22,3,0.7500,0.7000,1.0,25.0,espinotalámico (lámina I)
+14082,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,22,4,0.7500,0.9000,1.0,25.0,espinotalámico (lámina I)
+14083,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,23,0,0.9167,0.1000,1.0,25.0,espinotalámico (lámina I)
+14084,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,23,1,0.9167,0.3000,1.0,25.0,espinotalámico (lámina I)
+14085,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,23,2,0.9167,0.5000,1.0,25.0,espinotalámico (lámina I)
+14086,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,23,3,0.9167,0.7000,1.0,25.0,espinotalámico (lámina I)
+14087,ent.tacto_afectivo.D.piel,D,Tacto afectivo (fibras C),cara,23,4,0.9167,0.9000,1.0,25.0,espinotalámico (lámina I)
+14088,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,0,0.5000,0.0104,4.0,25.0,cn9/cn10
+14089,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,1,0.5000,0.0312,4.0,25.0,cn9/cn10
+14090,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,2,0.5000,0.0521,4.0,25.0,cn9/cn10
+14091,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,3,0.5000,0.0729,4.0,25.0,cn9/cn10
+14092,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,4,0.5000,0.0938,4.0,25.0,cn9/cn10
+14093,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,5,0.5000,0.1146,4.0,25.0,cn9/cn10
+14094,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,6,0.5000,0.1354,4.0,25.0,cn9/cn10
+14095,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,7,0.5000,0.1562,4.0,25.0,cn9/cn10
+14096,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,8,0.5000,0.1771,4.0,25.0,cn9/cn10
+14097,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,9,0.5000,0.1979,4.0,25.0,cn9/cn10
+14098,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,10,0.5000,0.2188,4.0,25.0,cn9/cn10
+14099,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,11,0.5000,0.2396,4.0,25.0,cn9/cn10
+14100,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,12,0.5000,0.2604,4.0,25.0,cn9/cn10
+14101,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,13,0.5000,0.2812,4.0,25.0,cn9/cn10
+14102,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,14,0.5000,0.3021,4.0,25.0,cn9/cn10
+14103,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,15,0.5000,0.3229,4.0,25.0,cn9/cn10
+14104,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,16,0.5000,0.3438,4.0,25.0,cn9/cn10
+14105,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,17,0.5000,0.3646,4.0,25.0,cn9/cn10
+14106,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,18,0.5000,0.3854,4.0,25.0,cn9/cn10
+14107,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,19,0.5000,0.4062,4.0,25.0,cn9/cn10
+14108,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,20,0.5000,0.4271,4.0,25.0,cn9/cn10
+14109,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,21,0.5000,0.4479,4.0,25.0,cn9/cn10
+14110,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,22,0.5000,0.4688,4.0,25.0,cn9/cn10
+14111,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,23,0.5000,0.4896,4.0,25.0,cn9/cn10
+14112,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,24,0.5000,0.5104,4.0,25.0,cn9/cn10
+14113,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,25,0.5000,0.5312,4.0,25.0,cn9/cn10
+14114,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,26,0.5000,0.5521,4.0,25.0,cn9/cn10
+14115,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,27,0.5000,0.5729,4.0,25.0,cn9/cn10
+14116,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,28,0.5000,0.5938,4.0,25.0,cn9/cn10
+14117,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,29,0.5000,0.6146,4.0,25.0,cn9/cn10
+14118,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,30,0.5000,0.6354,4.0,25.0,cn9/cn10
+14119,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,31,0.5000,0.6562,4.0,25.0,cn9/cn10
+14120,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,32,0.5000,0.6771,4.0,25.0,cn9/cn10
+14121,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,33,0.5000,0.6979,4.0,25.0,cn9/cn10
+14122,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,34,0.5000,0.7188,4.0,25.0,cn9/cn10
+14123,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,35,0.5000,0.7396,4.0,25.0,cn9/cn10
+14124,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,36,0.5000,0.7604,4.0,25.0,cn9/cn10
+14125,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,37,0.5000,0.7812,4.0,25.0,cn9/cn10
+14126,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,38,0.5000,0.8021,4.0,25.0,cn9/cn10
+14127,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,39,0.5000,0.8229,4.0,25.0,cn9/cn10
+14128,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,40,0.5000,0.8438,4.0,25.0,cn9/cn10
+14129,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,41,0.5000,0.8646,4.0,25.0,cn9/cn10
+14130,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,42,0.5000,0.8854,4.0,25.0,cn9/cn10
+14131,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,43,0.5000,0.9062,4.0,25.0,cn9/cn10
+14132,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,44,0.5000,0.9271,4.0,25.0,cn9/cn10
+14133,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,45,0.5000,0.9479,4.0,25.0,cn9/cn10
+14134,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,46,0.5000,0.9688,4.0,25.0,cn9/cn10
+14135,ent.visceral.I.vago,I,Sensibilidad visceral,barorreceptores,0,47,0.5000,0.9896,4.0,25.0,cn9/cn10
+14136,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,0,0.5000,0.0104,4.0,25.0,cn9/cn10
+14137,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,1,0.5000,0.0312,4.0,25.0,cn9/cn10
+14138,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,2,0.5000,0.0521,4.0,25.0,cn9/cn10
+14139,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,3,0.5000,0.0729,4.0,25.0,cn9/cn10
+14140,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,4,0.5000,0.0938,4.0,25.0,cn9/cn10
+14141,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,5,0.5000,0.1146,4.0,25.0,cn9/cn10
+14142,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,6,0.5000,0.1354,4.0,25.0,cn9/cn10
+14143,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,7,0.5000,0.1562,4.0,25.0,cn9/cn10
+14144,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,8,0.5000,0.1771,4.0,25.0,cn9/cn10
+14145,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,9,0.5000,0.1979,4.0,25.0,cn9/cn10
+14146,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,10,0.5000,0.2188,4.0,25.0,cn9/cn10
+14147,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,11,0.5000,0.2396,4.0,25.0,cn9/cn10
+14148,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,12,0.5000,0.2604,4.0,25.0,cn9/cn10
+14149,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,13,0.5000,0.2812,4.0,25.0,cn9/cn10
+14150,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,14,0.5000,0.3021,4.0,25.0,cn9/cn10
+14151,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,15,0.5000,0.3229,4.0,25.0,cn9/cn10
+14152,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,16,0.5000,0.3438,4.0,25.0,cn9/cn10
+14153,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,17,0.5000,0.3646,4.0,25.0,cn9/cn10
+14154,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,18,0.5000,0.3854,4.0,25.0,cn9/cn10
+14155,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,19,0.5000,0.4062,4.0,25.0,cn9/cn10
+14156,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,20,0.5000,0.4271,4.0,25.0,cn9/cn10
+14157,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,21,0.5000,0.4479,4.0,25.0,cn9/cn10
+14158,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,22,0.5000,0.4688,4.0,25.0,cn9/cn10
+14159,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,23,0.5000,0.4896,4.0,25.0,cn9/cn10
+14160,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,24,0.5000,0.5104,4.0,25.0,cn9/cn10
+14161,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,25,0.5000,0.5312,4.0,25.0,cn9/cn10
+14162,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,26,0.5000,0.5521,4.0,25.0,cn9/cn10
+14163,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,27,0.5000,0.5729,4.0,25.0,cn9/cn10
+14164,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,28,0.5000,0.5938,4.0,25.0,cn9/cn10
+14165,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,29,0.5000,0.6146,4.0,25.0,cn9/cn10
+14166,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,30,0.5000,0.6354,4.0,25.0,cn9/cn10
+14167,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,31,0.5000,0.6562,4.0,25.0,cn9/cn10
+14168,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,32,0.5000,0.6771,4.0,25.0,cn9/cn10
+14169,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,33,0.5000,0.6979,4.0,25.0,cn9/cn10
+14170,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,34,0.5000,0.7188,4.0,25.0,cn9/cn10
+14171,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,35,0.5000,0.7396,4.0,25.0,cn9/cn10
+14172,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,36,0.5000,0.7604,4.0,25.0,cn9/cn10
+14173,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,37,0.5000,0.7812,4.0,25.0,cn9/cn10
+14174,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,38,0.5000,0.8021,4.0,25.0,cn9/cn10
+14175,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,39,0.5000,0.8229,4.0,25.0,cn9/cn10
+14176,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,40,0.5000,0.8438,4.0,25.0,cn9/cn10
+14177,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,41,0.5000,0.8646,4.0,25.0,cn9/cn10
+14178,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,42,0.5000,0.8854,4.0,25.0,cn9/cn10
+14179,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,43,0.5000,0.9062,4.0,25.0,cn9/cn10
+14180,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,44,0.5000,0.9271,4.0,25.0,cn9/cn10
+14181,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,45,0.5000,0.9479,4.0,25.0,cn9/cn10
+14182,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,46,0.5000,0.9688,4.0,25.0,cn9/cn10
+14183,ent.visceral.I.vago,I,Sensibilidad visceral,quimiorreceptores_O2,1,47,0.5000,0.9896,4.0,25.0,cn9/cn10
+14184,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,0,0.5000,0.0104,4.0,25.0,cn9/cn10
+14185,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,1,0.5000,0.0312,4.0,25.0,cn9/cn10
+14186,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,2,0.5000,0.0521,4.0,25.0,cn9/cn10
+14187,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,3,0.5000,0.0729,4.0,25.0,cn9/cn10
+14188,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,4,0.5000,0.0938,4.0,25.0,cn9/cn10
+14189,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,5,0.5000,0.1146,4.0,25.0,cn9/cn10
+14190,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,6,0.5000,0.1354,4.0,25.0,cn9/cn10
+14191,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,7,0.5000,0.1562,4.0,25.0,cn9/cn10
+14192,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,8,0.5000,0.1771,4.0,25.0,cn9/cn10
+14193,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,9,0.5000,0.1979,4.0,25.0,cn9/cn10
+14194,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,10,0.5000,0.2188,4.0,25.0,cn9/cn10
+14195,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,11,0.5000,0.2396,4.0,25.0,cn9/cn10
+14196,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,12,0.5000,0.2604,4.0,25.0,cn9/cn10
+14197,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,13,0.5000,0.2812,4.0,25.0,cn9/cn10
+14198,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,14,0.5000,0.3021,4.0,25.0,cn9/cn10
+14199,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,15,0.5000,0.3229,4.0,25.0,cn9/cn10
+14200,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,16,0.5000,0.3438,4.0,25.0,cn9/cn10
+14201,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,17,0.5000,0.3646,4.0,25.0,cn9/cn10
+14202,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,18,0.5000,0.3854,4.0,25.0,cn9/cn10
+14203,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,19,0.5000,0.4062,4.0,25.0,cn9/cn10
+14204,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,20,0.5000,0.4271,4.0,25.0,cn9/cn10
+14205,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,21,0.5000,0.4479,4.0,25.0,cn9/cn10
+14206,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,22,0.5000,0.4688,4.0,25.0,cn9/cn10
+14207,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,23,0.5000,0.4896,4.0,25.0,cn9/cn10
+14208,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,24,0.5000,0.5104,4.0,25.0,cn9/cn10
+14209,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,25,0.5000,0.5312,4.0,25.0,cn9/cn10
+14210,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,26,0.5000,0.5521,4.0,25.0,cn9/cn10
+14211,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,27,0.5000,0.5729,4.0,25.0,cn9/cn10
+14212,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,28,0.5000,0.5938,4.0,25.0,cn9/cn10
+14213,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,29,0.5000,0.6146,4.0,25.0,cn9/cn10
+14214,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,30,0.5000,0.6354,4.0,25.0,cn9/cn10
+14215,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,31,0.5000,0.6562,4.0,25.0,cn9/cn10
+14216,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,32,0.5000,0.6771,4.0,25.0,cn9/cn10
+14217,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,33,0.5000,0.6979,4.0,25.0,cn9/cn10
+14218,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,34,0.5000,0.7188,4.0,25.0,cn9/cn10
+14219,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,35,0.5000,0.7396,4.0,25.0,cn9/cn10
+14220,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,36,0.5000,0.7604,4.0,25.0,cn9/cn10
+14221,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,37,0.5000,0.7812,4.0,25.0,cn9/cn10
+14222,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,38,0.5000,0.8021,4.0,25.0,cn9/cn10
+14223,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,39,0.5000,0.8229,4.0,25.0,cn9/cn10
+14224,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,40,0.5000,0.8438,4.0,25.0,cn9/cn10
+14225,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,41,0.5000,0.8646,4.0,25.0,cn9/cn10
+14226,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,42,0.5000,0.8854,4.0,25.0,cn9/cn10
+14227,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,43,0.5000,0.9062,4.0,25.0,cn9/cn10
+14228,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,44,0.5000,0.9271,4.0,25.0,cn9/cn10
+14229,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,45,0.5000,0.9479,4.0,25.0,cn9/cn10
+14230,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,46,0.5000,0.9688,4.0,25.0,cn9/cn10
+14231,ent.visceral.I.vago,I,Sensibilidad visceral,distension_gastrica,2,47,0.5000,0.9896,4.0,25.0,cn9/cn10
+14232,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,0,0.5000,0.0104,4.0,25.0,cn9/cn10
+14233,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,1,0.5000,0.0312,4.0,25.0,cn9/cn10
+14234,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,2,0.5000,0.0521,4.0,25.0,cn9/cn10
+14235,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,3,0.5000,0.0729,4.0,25.0,cn9/cn10
+14236,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,4,0.5000,0.0938,4.0,25.0,cn9/cn10
+14237,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,5,0.5000,0.1146,4.0,25.0,cn9/cn10
+14238,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,6,0.5000,0.1354,4.0,25.0,cn9/cn10
+14239,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,7,0.5000,0.1562,4.0,25.0,cn9/cn10
+14240,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,8,0.5000,0.1771,4.0,25.0,cn9/cn10
+14241,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,9,0.5000,0.1979,4.0,25.0,cn9/cn10
+14242,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,10,0.5000,0.2188,4.0,25.0,cn9/cn10
+14243,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,11,0.5000,0.2396,4.0,25.0,cn9/cn10
+14244,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,12,0.5000,0.2604,4.0,25.0,cn9/cn10
+14245,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,13,0.5000,0.2812,4.0,25.0,cn9/cn10
+14246,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,14,0.5000,0.3021,4.0,25.0,cn9/cn10
+14247,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,15,0.5000,0.3229,4.0,25.0,cn9/cn10
+14248,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,16,0.5000,0.3438,4.0,25.0,cn9/cn10
+14249,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,17,0.5000,0.3646,4.0,25.0,cn9/cn10
+14250,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,18,0.5000,0.3854,4.0,25.0,cn9/cn10
+14251,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,19,0.5000,0.4062,4.0,25.0,cn9/cn10
+14252,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,20,0.5000,0.4271,4.0,25.0,cn9/cn10
+14253,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,21,0.5000,0.4479,4.0,25.0,cn9/cn10
+14254,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,22,0.5000,0.4688,4.0,25.0,cn9/cn10
+14255,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,23,0.5000,0.4896,4.0,25.0,cn9/cn10
+14256,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,24,0.5000,0.5104,4.0,25.0,cn9/cn10
+14257,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,25,0.5000,0.5312,4.0,25.0,cn9/cn10
+14258,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,26,0.5000,0.5521,4.0,25.0,cn9/cn10
+14259,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,27,0.5000,0.5729,4.0,25.0,cn9/cn10
+14260,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,28,0.5000,0.5938,4.0,25.0,cn9/cn10
+14261,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,29,0.5000,0.6146,4.0,25.0,cn9/cn10
+14262,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,30,0.5000,0.6354,4.0,25.0,cn9/cn10
+14263,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,31,0.5000,0.6562,4.0,25.0,cn9/cn10
+14264,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,32,0.5000,0.6771,4.0,25.0,cn9/cn10
+14265,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,33,0.5000,0.6979,4.0,25.0,cn9/cn10
+14266,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,34,0.5000,0.7188,4.0,25.0,cn9/cn10
+14267,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,35,0.5000,0.7396,4.0,25.0,cn9/cn10
+14268,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,36,0.5000,0.7604,4.0,25.0,cn9/cn10
+14269,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,37,0.5000,0.7812,4.0,25.0,cn9/cn10
+14270,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,38,0.5000,0.8021,4.0,25.0,cn9/cn10
+14271,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,39,0.5000,0.8229,4.0,25.0,cn9/cn10
+14272,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,40,0.5000,0.8438,4.0,25.0,cn9/cn10
+14273,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,41,0.5000,0.8646,4.0,25.0,cn9/cn10
+14274,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,42,0.5000,0.8854,4.0,25.0,cn9/cn10
+14275,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,43,0.5000,0.9062,4.0,25.0,cn9/cn10
+14276,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,44,0.5000,0.9271,4.0,25.0,cn9/cn10
+14277,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,45,0.5000,0.9479,4.0,25.0,cn9/cn10
+14278,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,46,0.5000,0.9688,4.0,25.0,cn9/cn10
+14279,ent.visceral.I.vago,I,Sensibilidad visceral,nausea_visceral,3,47,0.5000,0.9896,4.0,25.0,cn9/cn10
+14280,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,0,0.5000,0.0104,4.0,25.0,cn9/cn10
+14281,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,1,0.5000,0.0312,4.0,25.0,cn9/cn10
+14282,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,2,0.5000,0.0521,4.0,25.0,cn9/cn10
+14283,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,3,0.5000,0.0729,4.0,25.0,cn9/cn10
+14284,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,4,0.5000,0.0938,4.0,25.0,cn9/cn10
+14285,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,5,0.5000,0.1146,4.0,25.0,cn9/cn10
+14286,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,6,0.5000,0.1354,4.0,25.0,cn9/cn10
+14287,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,7,0.5000,0.1562,4.0,25.0,cn9/cn10
+14288,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,8,0.5000,0.1771,4.0,25.0,cn9/cn10
+14289,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,9,0.5000,0.1979,4.0,25.0,cn9/cn10
+14290,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,10,0.5000,0.2188,4.0,25.0,cn9/cn10
+14291,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,11,0.5000,0.2396,4.0,25.0,cn9/cn10
+14292,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,12,0.5000,0.2604,4.0,25.0,cn9/cn10
+14293,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,13,0.5000,0.2812,4.0,25.0,cn9/cn10
+14294,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,14,0.5000,0.3021,4.0,25.0,cn9/cn10
+14295,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,15,0.5000,0.3229,4.0,25.0,cn9/cn10
+14296,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,16,0.5000,0.3438,4.0,25.0,cn9/cn10
+14297,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,17,0.5000,0.3646,4.0,25.0,cn9/cn10
+14298,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,18,0.5000,0.3854,4.0,25.0,cn9/cn10
+14299,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,19,0.5000,0.4062,4.0,25.0,cn9/cn10
+14300,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,20,0.5000,0.4271,4.0,25.0,cn9/cn10
+14301,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,21,0.5000,0.4479,4.0,25.0,cn9/cn10
+14302,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,22,0.5000,0.4688,4.0,25.0,cn9/cn10
+14303,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,23,0.5000,0.4896,4.0,25.0,cn9/cn10
+14304,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,24,0.5000,0.5104,4.0,25.0,cn9/cn10
+14305,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,25,0.5000,0.5312,4.0,25.0,cn9/cn10
+14306,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,26,0.5000,0.5521,4.0,25.0,cn9/cn10
+14307,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,27,0.5000,0.5729,4.0,25.0,cn9/cn10
+14308,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,28,0.5000,0.5938,4.0,25.0,cn9/cn10
+14309,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,29,0.5000,0.6146,4.0,25.0,cn9/cn10
+14310,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,30,0.5000,0.6354,4.0,25.0,cn9/cn10
+14311,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,31,0.5000,0.6562,4.0,25.0,cn9/cn10
+14312,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,32,0.5000,0.6771,4.0,25.0,cn9/cn10
+14313,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,33,0.5000,0.6979,4.0,25.0,cn9/cn10
+14314,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,34,0.5000,0.7188,4.0,25.0,cn9/cn10
+14315,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,35,0.5000,0.7396,4.0,25.0,cn9/cn10
+14316,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,36,0.5000,0.7604,4.0,25.0,cn9/cn10
+14317,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,37,0.5000,0.7812,4.0,25.0,cn9/cn10
+14318,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,38,0.5000,0.8021,4.0,25.0,cn9/cn10
+14319,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,39,0.5000,0.8229,4.0,25.0,cn9/cn10
+14320,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,40,0.5000,0.8438,4.0,25.0,cn9/cn10
+14321,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,41,0.5000,0.8646,4.0,25.0,cn9/cn10
+14322,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,42,0.5000,0.8854,4.0,25.0,cn9/cn10
+14323,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,43,0.5000,0.9062,4.0,25.0,cn9/cn10
+14324,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,44,0.5000,0.9271,4.0,25.0,cn9/cn10
+14325,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,45,0.5000,0.9479,4.0,25.0,cn9/cn10
+14326,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,46,0.5000,0.9688,4.0,25.0,cn9/cn10
+14327,ent.visceral.D.vago,D,Sensibilidad visceral,barorreceptores,0,47,0.5000,0.9896,4.0,25.0,cn9/cn10
+14328,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,0,0.5000,0.0104,4.0,25.0,cn9/cn10
+14329,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,1,0.5000,0.0312,4.0,25.0,cn9/cn10
+14330,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,2,0.5000,0.0521,4.0,25.0,cn9/cn10
+14331,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,3,0.5000,0.0729,4.0,25.0,cn9/cn10
+14332,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,4,0.5000,0.0938,4.0,25.0,cn9/cn10
+14333,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,5,0.5000,0.1146,4.0,25.0,cn9/cn10
+14334,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,6,0.5000,0.1354,4.0,25.0,cn9/cn10
+14335,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,7,0.5000,0.1562,4.0,25.0,cn9/cn10
+14336,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,8,0.5000,0.1771,4.0,25.0,cn9/cn10
+14337,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,9,0.5000,0.1979,4.0,25.0,cn9/cn10
+14338,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,10,0.5000,0.2188,4.0,25.0,cn9/cn10
+14339,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,11,0.5000,0.2396,4.0,25.0,cn9/cn10
+14340,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,12,0.5000,0.2604,4.0,25.0,cn9/cn10
+14341,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,13,0.5000,0.2812,4.0,25.0,cn9/cn10
+14342,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,14,0.5000,0.3021,4.0,25.0,cn9/cn10
+14343,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,15,0.5000,0.3229,4.0,25.0,cn9/cn10
+14344,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,16,0.5000,0.3438,4.0,25.0,cn9/cn10
+14345,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,17,0.5000,0.3646,4.0,25.0,cn9/cn10
+14346,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,18,0.5000,0.3854,4.0,25.0,cn9/cn10
+14347,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,19,0.5000,0.4062,4.0,25.0,cn9/cn10
+14348,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,20,0.5000,0.4271,4.0,25.0,cn9/cn10
+14349,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,21,0.5000,0.4479,4.0,25.0,cn9/cn10
+14350,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,22,0.5000,0.4688,4.0,25.0,cn9/cn10
+14351,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,23,0.5000,0.4896,4.0,25.0,cn9/cn10
+14352,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,24,0.5000,0.5104,4.0,25.0,cn9/cn10
+14353,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,25,0.5000,0.5312,4.0,25.0,cn9/cn10
+14354,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,26,0.5000,0.5521,4.0,25.0,cn9/cn10
+14355,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,27,0.5000,0.5729,4.0,25.0,cn9/cn10
+14356,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,28,0.5000,0.5938,4.0,25.0,cn9/cn10
+14357,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,29,0.5000,0.6146,4.0,25.0,cn9/cn10
+14358,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,30,0.5000,0.6354,4.0,25.0,cn9/cn10
+14359,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,31,0.5000,0.6562,4.0,25.0,cn9/cn10
+14360,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,32,0.5000,0.6771,4.0,25.0,cn9/cn10
+14361,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,33,0.5000,0.6979,4.0,25.0,cn9/cn10
+14362,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,34,0.5000,0.7188,4.0,25.0,cn9/cn10
+14363,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,35,0.5000,0.7396,4.0,25.0,cn9/cn10
+14364,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,36,0.5000,0.7604,4.0,25.0,cn9/cn10
+14365,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,37,0.5000,0.7812,4.0,25.0,cn9/cn10
+14366,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,38,0.5000,0.8021,4.0,25.0,cn9/cn10
+14367,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,39,0.5000,0.8229,4.0,25.0,cn9/cn10
+14368,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,40,0.5000,0.8438,4.0,25.0,cn9/cn10
+14369,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,41,0.5000,0.8646,4.0,25.0,cn9/cn10
+14370,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,42,0.5000,0.8854,4.0,25.0,cn9/cn10
+14371,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,43,0.5000,0.9062,4.0,25.0,cn9/cn10
+14372,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,44,0.5000,0.9271,4.0,25.0,cn9/cn10
+14373,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,45,0.5000,0.9479,4.0,25.0,cn9/cn10
+14374,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,46,0.5000,0.9688,4.0,25.0,cn9/cn10
+14375,ent.visceral.D.vago,D,Sensibilidad visceral,quimiorreceptores_O2,1,47,0.5000,0.9896,4.0,25.0,cn9/cn10
+14376,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,0,0.5000,0.0104,4.0,25.0,cn9/cn10
+14377,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,1,0.5000,0.0312,4.0,25.0,cn9/cn10
+14378,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,2,0.5000,0.0521,4.0,25.0,cn9/cn10
+14379,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,3,0.5000,0.0729,4.0,25.0,cn9/cn10
+14380,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,4,0.5000,0.0938,4.0,25.0,cn9/cn10
+14381,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,5,0.5000,0.1146,4.0,25.0,cn9/cn10
+14382,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,6,0.5000,0.1354,4.0,25.0,cn9/cn10
+14383,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,7,0.5000,0.1562,4.0,25.0,cn9/cn10
+14384,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,8,0.5000,0.1771,4.0,25.0,cn9/cn10
+14385,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,9,0.5000,0.1979,4.0,25.0,cn9/cn10
+14386,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,10,0.5000,0.2188,4.0,25.0,cn9/cn10
+14387,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,11,0.5000,0.2396,4.0,25.0,cn9/cn10
+14388,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,12,0.5000,0.2604,4.0,25.0,cn9/cn10
+14389,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,13,0.5000,0.2812,4.0,25.0,cn9/cn10
+14390,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,14,0.5000,0.3021,4.0,25.0,cn9/cn10
+14391,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,15,0.5000,0.3229,4.0,25.0,cn9/cn10
+14392,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,16,0.5000,0.3438,4.0,25.0,cn9/cn10
+14393,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,17,0.5000,0.3646,4.0,25.0,cn9/cn10
+14394,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,18,0.5000,0.3854,4.0,25.0,cn9/cn10
+14395,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,19,0.5000,0.4062,4.0,25.0,cn9/cn10
+14396,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,20,0.5000,0.4271,4.0,25.0,cn9/cn10
+14397,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,21,0.5000,0.4479,4.0,25.0,cn9/cn10
+14398,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,22,0.5000,0.4688,4.0,25.0,cn9/cn10
+14399,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,23,0.5000,0.4896,4.0,25.0,cn9/cn10
+14400,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,24,0.5000,0.5104,4.0,25.0,cn9/cn10
+14401,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,25,0.5000,0.5312,4.0,25.0,cn9/cn10
+14402,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,26,0.5000,0.5521,4.0,25.0,cn9/cn10
+14403,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,27,0.5000,0.5729,4.0,25.0,cn9/cn10
+14404,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,28,0.5000,0.5938,4.0,25.0,cn9/cn10
+14405,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,29,0.5000,0.6146,4.0,25.0,cn9/cn10
+14406,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,30,0.5000,0.6354,4.0,25.0,cn9/cn10
+14407,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,31,0.5000,0.6562,4.0,25.0,cn9/cn10
+14408,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,32,0.5000,0.6771,4.0,25.0,cn9/cn10
+14409,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,33,0.5000,0.6979,4.0,25.0,cn9/cn10
+14410,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,34,0.5000,0.7188,4.0,25.0,cn9/cn10
+14411,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,35,0.5000,0.7396,4.0,25.0,cn9/cn10
+14412,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,36,0.5000,0.7604,4.0,25.0,cn9/cn10
+14413,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,37,0.5000,0.7812,4.0,25.0,cn9/cn10
+14414,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,38,0.5000,0.8021,4.0,25.0,cn9/cn10
+14415,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,39,0.5000,0.8229,4.0,25.0,cn9/cn10
+14416,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,40,0.5000,0.8438,4.0,25.0,cn9/cn10
+14417,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,41,0.5000,0.8646,4.0,25.0,cn9/cn10
+14418,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,42,0.5000,0.8854,4.0,25.0,cn9/cn10
+14419,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,43,0.5000,0.9062,4.0,25.0,cn9/cn10
+14420,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,44,0.5000,0.9271,4.0,25.0,cn9/cn10
+14421,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,45,0.5000,0.9479,4.0,25.0,cn9/cn10
+14422,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,46,0.5000,0.9688,4.0,25.0,cn9/cn10
+14423,ent.visceral.D.vago,D,Sensibilidad visceral,distension_gastrica,2,47,0.5000,0.9896,4.0,25.0,cn9/cn10
+14424,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,0,0.5000,0.0104,4.0,25.0,cn9/cn10
+14425,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,1,0.5000,0.0312,4.0,25.0,cn9/cn10
+14426,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,2,0.5000,0.0521,4.0,25.0,cn9/cn10
+14427,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,3,0.5000,0.0729,4.0,25.0,cn9/cn10
+14428,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,4,0.5000,0.0938,4.0,25.0,cn9/cn10
+14429,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,5,0.5000,0.1146,4.0,25.0,cn9/cn10
+14430,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,6,0.5000,0.1354,4.0,25.0,cn9/cn10
+14431,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,7,0.5000,0.1562,4.0,25.0,cn9/cn10
+14432,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,8,0.5000,0.1771,4.0,25.0,cn9/cn10
+14433,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,9,0.5000,0.1979,4.0,25.0,cn9/cn10
+14434,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,10,0.5000,0.2188,4.0,25.0,cn9/cn10
+14435,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,11,0.5000,0.2396,4.0,25.0,cn9/cn10
+14436,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,12,0.5000,0.2604,4.0,25.0,cn9/cn10
+14437,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,13,0.5000,0.2812,4.0,25.0,cn9/cn10
+14438,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,14,0.5000,0.3021,4.0,25.0,cn9/cn10
+14439,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,15,0.5000,0.3229,4.0,25.0,cn9/cn10
+14440,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,16,0.5000,0.3438,4.0,25.0,cn9/cn10
+14441,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,17,0.5000,0.3646,4.0,25.0,cn9/cn10
+14442,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,18,0.5000,0.3854,4.0,25.0,cn9/cn10
+14443,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,19,0.5000,0.4062,4.0,25.0,cn9/cn10
+14444,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,20,0.5000,0.4271,4.0,25.0,cn9/cn10
+14445,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,21,0.5000,0.4479,4.0,25.0,cn9/cn10
+14446,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,22,0.5000,0.4688,4.0,25.0,cn9/cn10
+14447,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,23,0.5000,0.4896,4.0,25.0,cn9/cn10
+14448,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,24,0.5000,0.5104,4.0,25.0,cn9/cn10
+14449,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,25,0.5000,0.5312,4.0,25.0,cn9/cn10
+14450,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,26,0.5000,0.5521,4.0,25.0,cn9/cn10
+14451,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,27,0.5000,0.5729,4.0,25.0,cn9/cn10
+14452,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,28,0.5000,0.5938,4.0,25.0,cn9/cn10
+14453,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,29,0.5000,0.6146,4.0,25.0,cn9/cn10
+14454,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,30,0.5000,0.6354,4.0,25.0,cn9/cn10
+14455,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,31,0.5000,0.6562,4.0,25.0,cn9/cn10
+14456,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,32,0.5000,0.6771,4.0,25.0,cn9/cn10
+14457,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,33,0.5000,0.6979,4.0,25.0,cn9/cn10
+14458,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,34,0.5000,0.7188,4.0,25.0,cn9/cn10
+14459,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,35,0.5000,0.7396,4.0,25.0,cn9/cn10
+14460,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,36,0.5000,0.7604,4.0,25.0,cn9/cn10
+14461,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,37,0.5000,0.7812,4.0,25.0,cn9/cn10
+14462,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,38,0.5000,0.8021,4.0,25.0,cn9/cn10
+14463,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,39,0.5000,0.8229,4.0,25.0,cn9/cn10
+14464,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,40,0.5000,0.8438,4.0,25.0,cn9/cn10
+14465,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,41,0.5000,0.8646,4.0,25.0,cn9/cn10
+14466,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,42,0.5000,0.8854,4.0,25.0,cn9/cn10
+14467,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,43,0.5000,0.9062,4.0,25.0,cn9/cn10
+14468,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,44,0.5000,0.9271,4.0,25.0,cn9/cn10
+14469,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,45,0.5000,0.9479,4.0,25.0,cn9/cn10
+14470,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,46,0.5000,0.9688,4.0,25.0,cn9/cn10
+14471,ent.visceral.D.vago,D,Sensibilidad visceral,nausea_visceral,3,47,0.5000,0.9896,4.0,25.0,cn9/cn10
+14472,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,0,0.5000,0.0104,5.0,25.0,sangre / LCR
+14473,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,1,0.5000,0.0312,5.0,25.0,sangre / LCR
+14474,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,2,0.5000,0.0521,5.0,25.0,sangre / LCR
+14475,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,3,0.5000,0.0729,5.0,25.0,sangre / LCR
+14476,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,4,0.5000,0.0938,5.0,25.0,sangre / LCR
+14477,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,5,0.5000,0.1146,5.0,25.0,sangre / LCR
+14478,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,6,0.5000,0.1354,5.0,25.0,sangre / LCR
+14479,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,7,0.5000,0.1562,5.0,25.0,sangre / LCR
+14480,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,8,0.5000,0.1771,5.0,25.0,sangre / LCR
+14481,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,9,0.5000,0.1979,5.0,25.0,sangre / LCR
+14482,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,10,0.5000,0.2188,5.0,25.0,sangre / LCR
+14483,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,11,0.5000,0.2396,5.0,25.0,sangre / LCR
+14484,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,12,0.5000,0.2604,5.0,25.0,sangre / LCR
+14485,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,13,0.5000,0.2812,5.0,25.0,sangre / LCR
+14486,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,14,0.5000,0.3021,5.0,25.0,sangre / LCR
+14487,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,15,0.5000,0.3229,5.0,25.0,sangre / LCR
+14488,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,16,0.5000,0.3438,5.0,25.0,sangre / LCR
+14489,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,17,0.5000,0.3646,5.0,25.0,sangre / LCR
+14490,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,18,0.5000,0.3854,5.0,25.0,sangre / LCR
+14491,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,19,0.5000,0.4062,5.0,25.0,sangre / LCR
+14492,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,20,0.5000,0.4271,5.0,25.0,sangre / LCR
+14493,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,21,0.5000,0.4479,5.0,25.0,sangre / LCR
+14494,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,22,0.5000,0.4688,5.0,25.0,sangre / LCR
+14495,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,23,0.5000,0.4896,5.0,25.0,sangre / LCR
+14496,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,24,0.5000,0.5104,5.0,25.0,sangre / LCR
+14497,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,25,0.5000,0.5312,5.0,25.0,sangre / LCR
+14498,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,26,0.5000,0.5521,5.0,25.0,sangre / LCR
+14499,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,27,0.5000,0.5729,5.0,25.0,sangre / LCR
+14500,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,28,0.5000,0.5938,5.0,25.0,sangre / LCR
+14501,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,29,0.5000,0.6146,5.0,25.0,sangre / LCR
+14502,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,30,0.5000,0.6354,5.0,25.0,sangre / LCR
+14503,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,31,0.5000,0.6562,5.0,25.0,sangre / LCR
+14504,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,32,0.5000,0.6771,5.0,25.0,sangre / LCR
+14505,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,33,0.5000,0.6979,5.0,25.0,sangre / LCR
+14506,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,34,0.5000,0.7188,5.0,25.0,sangre / LCR
+14507,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,35,0.5000,0.7396,5.0,25.0,sangre / LCR
+14508,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,36,0.5000,0.7604,5.0,25.0,sangre / LCR
+14509,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,37,0.5000,0.7812,5.0,25.0,sangre / LCR
+14510,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,38,0.5000,0.8021,5.0,25.0,sangre / LCR
+14511,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,39,0.5000,0.8229,5.0,25.0,sangre / LCR
+14512,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,40,0.5000,0.8438,5.0,25.0,sangre / LCR
+14513,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,41,0.5000,0.8646,5.0,25.0,sangre / LCR
+14514,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,42,0.5000,0.8854,5.0,25.0,sangre / LCR
+14515,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,43,0.5000,0.9062,5.0,25.0,sangre / LCR
+14516,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,44,0.5000,0.9271,5.0,25.0,sangre / LCR
+14517,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,45,0.5000,0.9479,5.0,25.0,sangre / LCR
+14518,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,46,0.5000,0.9688,5.0,25.0,sangre / LCR
+14519,ent.humoral.M.sensores,M,Sensores humorales,grelina_hambre,0,47,0.5000,0.9896,5.0,25.0,sangre / LCR
+14520,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,0,0.5000,0.0104,5.0,25.0,sangre / LCR
+14521,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,1,0.5000,0.0312,5.0,25.0,sangre / LCR
+14522,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,2,0.5000,0.0521,5.0,25.0,sangre / LCR
+14523,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,3,0.5000,0.0729,5.0,25.0,sangre / LCR
+14524,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,4,0.5000,0.0938,5.0,25.0,sangre / LCR
+14525,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,5,0.5000,0.1146,5.0,25.0,sangre / LCR
+14526,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,6,0.5000,0.1354,5.0,25.0,sangre / LCR
+14527,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,7,0.5000,0.1562,5.0,25.0,sangre / LCR
+14528,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,8,0.5000,0.1771,5.0,25.0,sangre / LCR
+14529,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,9,0.5000,0.1979,5.0,25.0,sangre / LCR
+14530,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,10,0.5000,0.2188,5.0,25.0,sangre / LCR
+14531,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,11,0.5000,0.2396,5.0,25.0,sangre / LCR
+14532,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,12,0.5000,0.2604,5.0,25.0,sangre / LCR
+14533,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,13,0.5000,0.2812,5.0,25.0,sangre / LCR
+14534,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,14,0.5000,0.3021,5.0,25.0,sangre / LCR
+14535,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,15,0.5000,0.3229,5.0,25.0,sangre / LCR
+14536,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,16,0.5000,0.3438,5.0,25.0,sangre / LCR
+14537,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,17,0.5000,0.3646,5.0,25.0,sangre / LCR
+14538,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,18,0.5000,0.3854,5.0,25.0,sangre / LCR
+14539,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,19,0.5000,0.4062,5.0,25.0,sangre / LCR
+14540,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,20,0.5000,0.4271,5.0,25.0,sangre / LCR
+14541,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,21,0.5000,0.4479,5.0,25.0,sangre / LCR
+14542,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,22,0.5000,0.4688,5.0,25.0,sangre / LCR
+14543,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,23,0.5000,0.4896,5.0,25.0,sangre / LCR
+14544,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,24,0.5000,0.5104,5.0,25.0,sangre / LCR
+14545,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,25,0.5000,0.5312,5.0,25.0,sangre / LCR
+14546,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,26,0.5000,0.5521,5.0,25.0,sangre / LCR
+14547,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,27,0.5000,0.5729,5.0,25.0,sangre / LCR
+14548,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,28,0.5000,0.5938,5.0,25.0,sangre / LCR
+14549,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,29,0.5000,0.6146,5.0,25.0,sangre / LCR
+14550,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,30,0.5000,0.6354,5.0,25.0,sangre / LCR
+14551,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,31,0.5000,0.6562,5.0,25.0,sangre / LCR
+14552,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,32,0.5000,0.6771,5.0,25.0,sangre / LCR
+14553,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,33,0.5000,0.6979,5.0,25.0,sangre / LCR
+14554,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,34,0.5000,0.7188,5.0,25.0,sangre / LCR
+14555,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,35,0.5000,0.7396,5.0,25.0,sangre / LCR
+14556,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,36,0.5000,0.7604,5.0,25.0,sangre / LCR
+14557,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,37,0.5000,0.7812,5.0,25.0,sangre / LCR
+14558,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,38,0.5000,0.8021,5.0,25.0,sangre / LCR
+14559,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,39,0.5000,0.8229,5.0,25.0,sangre / LCR
+14560,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,40,0.5000,0.8438,5.0,25.0,sangre / LCR
+14561,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,41,0.5000,0.8646,5.0,25.0,sangre / LCR
+14562,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,42,0.5000,0.8854,5.0,25.0,sangre / LCR
+14563,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,43,0.5000,0.9062,5.0,25.0,sangre / LCR
+14564,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,44,0.5000,0.9271,5.0,25.0,sangre / LCR
+14565,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,45,0.5000,0.9479,5.0,25.0,sangre / LCR
+14566,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,46,0.5000,0.9688,5.0,25.0,sangre / LCR
+14567,ent.humoral.M.sensores,M,Sensores humorales,leptina_saciedad,1,47,0.5000,0.9896,5.0,25.0,sangre / LCR
+14568,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,0,0.5000,0.0104,5.0,25.0,sangre / LCR
+14569,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,1,0.5000,0.0312,5.0,25.0,sangre / LCR
+14570,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,2,0.5000,0.0521,5.0,25.0,sangre / LCR
+14571,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,3,0.5000,0.0729,5.0,25.0,sangre / LCR
+14572,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,4,0.5000,0.0938,5.0,25.0,sangre / LCR
+14573,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,5,0.5000,0.1146,5.0,25.0,sangre / LCR
+14574,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,6,0.5000,0.1354,5.0,25.0,sangre / LCR
+14575,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,7,0.5000,0.1562,5.0,25.0,sangre / LCR
+14576,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,8,0.5000,0.1771,5.0,25.0,sangre / LCR
+14577,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,9,0.5000,0.1979,5.0,25.0,sangre / LCR
+14578,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,10,0.5000,0.2188,5.0,25.0,sangre / LCR
+14579,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,11,0.5000,0.2396,5.0,25.0,sangre / LCR
+14580,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,12,0.5000,0.2604,5.0,25.0,sangre / LCR
+14581,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,13,0.5000,0.2812,5.0,25.0,sangre / LCR
+14582,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,14,0.5000,0.3021,5.0,25.0,sangre / LCR
+14583,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,15,0.5000,0.3229,5.0,25.0,sangre / LCR
+14584,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,16,0.5000,0.3438,5.0,25.0,sangre / LCR
+14585,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,17,0.5000,0.3646,5.0,25.0,sangre / LCR
+14586,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,18,0.5000,0.3854,5.0,25.0,sangre / LCR
+14587,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,19,0.5000,0.4062,5.0,25.0,sangre / LCR
+14588,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,20,0.5000,0.4271,5.0,25.0,sangre / LCR
+14589,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,21,0.5000,0.4479,5.0,25.0,sangre / LCR
+14590,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,22,0.5000,0.4688,5.0,25.0,sangre / LCR
+14591,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,23,0.5000,0.4896,5.0,25.0,sangre / LCR
+14592,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,24,0.5000,0.5104,5.0,25.0,sangre / LCR
+14593,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,25,0.5000,0.5312,5.0,25.0,sangre / LCR
+14594,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,26,0.5000,0.5521,5.0,25.0,sangre / LCR
+14595,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,27,0.5000,0.5729,5.0,25.0,sangre / LCR
+14596,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,28,0.5000,0.5938,5.0,25.0,sangre / LCR
+14597,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,29,0.5000,0.6146,5.0,25.0,sangre / LCR
+14598,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,30,0.5000,0.6354,5.0,25.0,sangre / LCR
+14599,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,31,0.5000,0.6562,5.0,25.0,sangre / LCR
+14600,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,32,0.5000,0.6771,5.0,25.0,sangre / LCR
+14601,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,33,0.5000,0.6979,5.0,25.0,sangre / LCR
+14602,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,34,0.5000,0.7188,5.0,25.0,sangre / LCR
+14603,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,35,0.5000,0.7396,5.0,25.0,sangre / LCR
+14604,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,36,0.5000,0.7604,5.0,25.0,sangre / LCR
+14605,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,37,0.5000,0.7812,5.0,25.0,sangre / LCR
+14606,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,38,0.5000,0.8021,5.0,25.0,sangre / LCR
+14607,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,39,0.5000,0.8229,5.0,25.0,sangre / LCR
+14608,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,40,0.5000,0.8438,5.0,25.0,sangre / LCR
+14609,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,41,0.5000,0.8646,5.0,25.0,sangre / LCR
+14610,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,42,0.5000,0.8854,5.0,25.0,sangre / LCR
+14611,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,43,0.5000,0.9062,5.0,25.0,sangre / LCR
+14612,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,44,0.5000,0.9271,5.0,25.0,sangre / LCR
+14613,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,45,0.5000,0.9479,5.0,25.0,sangre / LCR
+14614,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,46,0.5000,0.9688,5.0,25.0,sangre / LCR
+14615,ent.humoral.M.sensores,M,Sensores humorales,glucosa,2,47,0.5000,0.9896,5.0,25.0,sangre / LCR
+14616,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,0,0.5000,0.0104,5.0,25.0,sangre / LCR
+14617,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,1,0.5000,0.0312,5.0,25.0,sangre / LCR
+14618,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,2,0.5000,0.0521,5.0,25.0,sangre / LCR
+14619,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,3,0.5000,0.0729,5.0,25.0,sangre / LCR
+14620,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,4,0.5000,0.0938,5.0,25.0,sangre / LCR
+14621,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,5,0.5000,0.1146,5.0,25.0,sangre / LCR
+14622,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,6,0.5000,0.1354,5.0,25.0,sangre / LCR
+14623,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,7,0.5000,0.1562,5.0,25.0,sangre / LCR
+14624,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,8,0.5000,0.1771,5.0,25.0,sangre / LCR
+14625,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,9,0.5000,0.1979,5.0,25.0,sangre / LCR
+14626,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,10,0.5000,0.2188,5.0,25.0,sangre / LCR
+14627,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,11,0.5000,0.2396,5.0,25.0,sangre / LCR
+14628,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,12,0.5000,0.2604,5.0,25.0,sangre / LCR
+14629,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,13,0.5000,0.2812,5.0,25.0,sangre / LCR
+14630,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,14,0.5000,0.3021,5.0,25.0,sangre / LCR
+14631,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,15,0.5000,0.3229,5.0,25.0,sangre / LCR
+14632,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,16,0.5000,0.3438,5.0,25.0,sangre / LCR
+14633,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,17,0.5000,0.3646,5.0,25.0,sangre / LCR
+14634,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,18,0.5000,0.3854,5.0,25.0,sangre / LCR
+14635,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,19,0.5000,0.4062,5.0,25.0,sangre / LCR
+14636,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,20,0.5000,0.4271,5.0,25.0,sangre / LCR
+14637,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,21,0.5000,0.4479,5.0,25.0,sangre / LCR
+14638,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,22,0.5000,0.4688,5.0,25.0,sangre / LCR
+14639,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,23,0.5000,0.4896,5.0,25.0,sangre / LCR
+14640,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,24,0.5000,0.5104,5.0,25.0,sangre / LCR
+14641,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,25,0.5000,0.5312,5.0,25.0,sangre / LCR
+14642,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,26,0.5000,0.5521,5.0,25.0,sangre / LCR
+14643,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,27,0.5000,0.5729,5.0,25.0,sangre / LCR
+14644,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,28,0.5000,0.5938,5.0,25.0,sangre / LCR
+14645,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,29,0.5000,0.6146,5.0,25.0,sangre / LCR
+14646,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,30,0.5000,0.6354,5.0,25.0,sangre / LCR
+14647,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,31,0.5000,0.6562,5.0,25.0,sangre / LCR
+14648,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,32,0.5000,0.6771,5.0,25.0,sangre / LCR
+14649,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,33,0.5000,0.6979,5.0,25.0,sangre / LCR
+14650,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,34,0.5000,0.7188,5.0,25.0,sangre / LCR
+14651,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,35,0.5000,0.7396,5.0,25.0,sangre / LCR
+14652,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,36,0.5000,0.7604,5.0,25.0,sangre / LCR
+14653,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,37,0.5000,0.7812,5.0,25.0,sangre / LCR
+14654,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,38,0.5000,0.8021,5.0,25.0,sangre / LCR
+14655,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,39,0.5000,0.8229,5.0,25.0,sangre / LCR
+14656,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,40,0.5000,0.8438,5.0,25.0,sangre / LCR
+14657,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,41,0.5000,0.8646,5.0,25.0,sangre / LCR
+14658,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,42,0.5000,0.8854,5.0,25.0,sangre / LCR
+14659,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,43,0.5000,0.9062,5.0,25.0,sangre / LCR
+14660,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,44,0.5000,0.9271,5.0,25.0,sangre / LCR
+14661,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,45,0.5000,0.9479,5.0,25.0,sangre / LCR
+14662,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,46,0.5000,0.9688,5.0,25.0,sangre / LCR
+14663,ent.humoral.M.sensores,M,Sensores humorales,osmolaridad,3,47,0.5000,0.9896,5.0,25.0,sangre / LCR
+14664,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,0,0.5000,0.0104,5.0,25.0,sangre / LCR
+14665,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,1,0.5000,0.0312,5.0,25.0,sangre / LCR
+14666,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,2,0.5000,0.0521,5.0,25.0,sangre / LCR
+14667,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,3,0.5000,0.0729,5.0,25.0,sangre / LCR
+14668,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,4,0.5000,0.0938,5.0,25.0,sangre / LCR
+14669,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,5,0.5000,0.1146,5.0,25.0,sangre / LCR
+14670,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,6,0.5000,0.1354,5.0,25.0,sangre / LCR
+14671,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,7,0.5000,0.1562,5.0,25.0,sangre / LCR
+14672,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,8,0.5000,0.1771,5.0,25.0,sangre / LCR
+14673,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,9,0.5000,0.1979,5.0,25.0,sangre / LCR
+14674,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,10,0.5000,0.2188,5.0,25.0,sangre / LCR
+14675,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,11,0.5000,0.2396,5.0,25.0,sangre / LCR
+14676,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,12,0.5000,0.2604,5.0,25.0,sangre / LCR
+14677,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,13,0.5000,0.2812,5.0,25.0,sangre / LCR
+14678,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,14,0.5000,0.3021,5.0,25.0,sangre / LCR
+14679,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,15,0.5000,0.3229,5.0,25.0,sangre / LCR
+14680,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,16,0.5000,0.3438,5.0,25.0,sangre / LCR
+14681,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,17,0.5000,0.3646,5.0,25.0,sangre / LCR
+14682,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,18,0.5000,0.3854,5.0,25.0,sangre / LCR
+14683,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,19,0.5000,0.4062,5.0,25.0,sangre / LCR
+14684,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,20,0.5000,0.4271,5.0,25.0,sangre / LCR
+14685,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,21,0.5000,0.4479,5.0,25.0,sangre / LCR
+14686,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,22,0.5000,0.4688,5.0,25.0,sangre / LCR
+14687,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,23,0.5000,0.4896,5.0,25.0,sangre / LCR
+14688,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,24,0.5000,0.5104,5.0,25.0,sangre / LCR
+14689,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,25,0.5000,0.5312,5.0,25.0,sangre / LCR
+14690,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,26,0.5000,0.5521,5.0,25.0,sangre / LCR
+14691,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,27,0.5000,0.5729,5.0,25.0,sangre / LCR
+14692,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,28,0.5000,0.5938,5.0,25.0,sangre / LCR
+14693,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,29,0.5000,0.6146,5.0,25.0,sangre / LCR
+14694,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,30,0.5000,0.6354,5.0,25.0,sangre / LCR
+14695,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,31,0.5000,0.6562,5.0,25.0,sangre / LCR
+14696,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,32,0.5000,0.6771,5.0,25.0,sangre / LCR
+14697,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,33,0.5000,0.6979,5.0,25.0,sangre / LCR
+14698,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,34,0.5000,0.7188,5.0,25.0,sangre / LCR
+14699,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,35,0.5000,0.7396,5.0,25.0,sangre / LCR
+14700,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,36,0.5000,0.7604,5.0,25.0,sangre / LCR
+14701,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,37,0.5000,0.7812,5.0,25.0,sangre / LCR
+14702,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,38,0.5000,0.8021,5.0,25.0,sangre / LCR
+14703,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,39,0.5000,0.8229,5.0,25.0,sangre / LCR
+14704,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,40,0.5000,0.8438,5.0,25.0,sangre / LCR
+14705,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,41,0.5000,0.8646,5.0,25.0,sangre / LCR
+14706,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,42,0.5000,0.8854,5.0,25.0,sangre / LCR
+14707,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,43,0.5000,0.9062,5.0,25.0,sangre / LCR
+14708,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,44,0.5000,0.9271,5.0,25.0,sangre / LCR
+14709,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,45,0.5000,0.9479,5.0,25.0,sangre / LCR
+14710,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,46,0.5000,0.9688,5.0,25.0,sangre / LCR
+14711,ent.humoral.M.sensores,M,Sensores humorales,angiotensina_volemia,4,47,0.5000,0.9896,5.0,25.0,sangre / LCR
+14712,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,0,0.5000,0.0104,5.0,25.0,sangre / LCR
+14713,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,1,0.5000,0.0312,5.0,25.0,sangre / LCR
+14714,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,2,0.5000,0.0521,5.0,25.0,sangre / LCR
+14715,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,3,0.5000,0.0729,5.0,25.0,sangre / LCR
+14716,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,4,0.5000,0.0938,5.0,25.0,sangre / LCR
+14717,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,5,0.5000,0.1146,5.0,25.0,sangre / LCR
+14718,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,6,0.5000,0.1354,5.0,25.0,sangre / LCR
+14719,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,7,0.5000,0.1562,5.0,25.0,sangre / LCR
+14720,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,8,0.5000,0.1771,5.0,25.0,sangre / LCR
+14721,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,9,0.5000,0.1979,5.0,25.0,sangre / LCR
+14722,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,10,0.5000,0.2188,5.0,25.0,sangre / LCR
+14723,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,11,0.5000,0.2396,5.0,25.0,sangre / LCR
+14724,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,12,0.5000,0.2604,5.0,25.0,sangre / LCR
+14725,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,13,0.5000,0.2812,5.0,25.0,sangre / LCR
+14726,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,14,0.5000,0.3021,5.0,25.0,sangre / LCR
+14727,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,15,0.5000,0.3229,5.0,25.0,sangre / LCR
+14728,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,16,0.5000,0.3438,5.0,25.0,sangre / LCR
+14729,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,17,0.5000,0.3646,5.0,25.0,sangre / LCR
+14730,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,18,0.5000,0.3854,5.0,25.0,sangre / LCR
+14731,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,19,0.5000,0.4062,5.0,25.0,sangre / LCR
+14732,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,20,0.5000,0.4271,5.0,25.0,sangre / LCR
+14733,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,21,0.5000,0.4479,5.0,25.0,sangre / LCR
+14734,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,22,0.5000,0.4688,5.0,25.0,sangre / LCR
+14735,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,23,0.5000,0.4896,5.0,25.0,sangre / LCR
+14736,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,24,0.5000,0.5104,5.0,25.0,sangre / LCR
+14737,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,25,0.5000,0.5312,5.0,25.0,sangre / LCR
+14738,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,26,0.5000,0.5521,5.0,25.0,sangre / LCR
+14739,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,27,0.5000,0.5729,5.0,25.0,sangre / LCR
+14740,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,28,0.5000,0.5938,5.0,25.0,sangre / LCR
+14741,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,29,0.5000,0.6146,5.0,25.0,sangre / LCR
+14742,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,30,0.5000,0.6354,5.0,25.0,sangre / LCR
+14743,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,31,0.5000,0.6562,5.0,25.0,sangre / LCR
+14744,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,32,0.5000,0.6771,5.0,25.0,sangre / LCR
+14745,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,33,0.5000,0.6979,5.0,25.0,sangre / LCR
+14746,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,34,0.5000,0.7188,5.0,25.0,sangre / LCR
+14747,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,35,0.5000,0.7396,5.0,25.0,sangre / LCR
+14748,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,36,0.5000,0.7604,5.0,25.0,sangre / LCR
+14749,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,37,0.5000,0.7812,5.0,25.0,sangre / LCR
+14750,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,38,0.5000,0.8021,5.0,25.0,sangre / LCR
+14751,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,39,0.5000,0.8229,5.0,25.0,sangre / LCR
+14752,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,40,0.5000,0.8438,5.0,25.0,sangre / LCR
+14753,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,41,0.5000,0.8646,5.0,25.0,sangre / LCR
+14754,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,42,0.5000,0.8854,5.0,25.0,sangre / LCR
+14755,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,43,0.5000,0.9062,5.0,25.0,sangre / LCR
+14756,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,44,0.5000,0.9271,5.0,25.0,sangre / LCR
+14757,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,45,0.5000,0.9479,5.0,25.0,sangre / LCR
+14758,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,46,0.5000,0.9688,5.0,25.0,sangre / LCR
+14759,ent.humoral.M.sensores,M,Sensores humorales,temperatura_central,5,47,0.5000,0.9896,5.0,25.0,sangre / LCR
+14760,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,0,0.5000,0.0104,5.0,25.0,sangre / LCR
+14761,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,1,0.5000,0.0312,5.0,25.0,sangre / LCR
+14762,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,2,0.5000,0.0521,5.0,25.0,sangre / LCR
+14763,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,3,0.5000,0.0729,5.0,25.0,sangre / LCR
+14764,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,4,0.5000,0.0938,5.0,25.0,sangre / LCR
+14765,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,5,0.5000,0.1146,5.0,25.0,sangre / LCR
+14766,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,6,0.5000,0.1354,5.0,25.0,sangre / LCR
+14767,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,7,0.5000,0.1562,5.0,25.0,sangre / LCR
+14768,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,8,0.5000,0.1771,5.0,25.0,sangre / LCR
+14769,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,9,0.5000,0.1979,5.0,25.0,sangre / LCR
+14770,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,10,0.5000,0.2188,5.0,25.0,sangre / LCR
+14771,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,11,0.5000,0.2396,5.0,25.0,sangre / LCR
+14772,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,12,0.5000,0.2604,5.0,25.0,sangre / LCR
+14773,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,13,0.5000,0.2812,5.0,25.0,sangre / LCR
+14774,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,14,0.5000,0.3021,5.0,25.0,sangre / LCR
+14775,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,15,0.5000,0.3229,5.0,25.0,sangre / LCR
+14776,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,16,0.5000,0.3438,5.0,25.0,sangre / LCR
+14777,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,17,0.5000,0.3646,5.0,25.0,sangre / LCR
+14778,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,18,0.5000,0.3854,5.0,25.0,sangre / LCR
+14779,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,19,0.5000,0.4062,5.0,25.0,sangre / LCR
+14780,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,20,0.5000,0.4271,5.0,25.0,sangre / LCR
+14781,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,21,0.5000,0.4479,5.0,25.0,sangre / LCR
+14782,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,22,0.5000,0.4688,5.0,25.0,sangre / LCR
+14783,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,23,0.5000,0.4896,5.0,25.0,sangre / LCR
+14784,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,24,0.5000,0.5104,5.0,25.0,sangre / LCR
+14785,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,25,0.5000,0.5312,5.0,25.0,sangre / LCR
+14786,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,26,0.5000,0.5521,5.0,25.0,sangre / LCR
+14787,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,27,0.5000,0.5729,5.0,25.0,sangre / LCR
+14788,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,28,0.5000,0.5938,5.0,25.0,sangre / LCR
+14789,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,29,0.5000,0.6146,5.0,25.0,sangre / LCR
+14790,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,30,0.5000,0.6354,5.0,25.0,sangre / LCR
+14791,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,31,0.5000,0.6562,5.0,25.0,sangre / LCR
+14792,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,32,0.5000,0.6771,5.0,25.0,sangre / LCR
+14793,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,33,0.5000,0.6979,5.0,25.0,sangre / LCR
+14794,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,34,0.5000,0.7188,5.0,25.0,sangre / LCR
+14795,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,35,0.5000,0.7396,5.0,25.0,sangre / LCR
+14796,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,36,0.5000,0.7604,5.0,25.0,sangre / LCR
+14797,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,37,0.5000,0.7812,5.0,25.0,sangre / LCR
+14798,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,38,0.5000,0.8021,5.0,25.0,sangre / LCR
+14799,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,39,0.5000,0.8229,5.0,25.0,sangre / LCR
+14800,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,40,0.5000,0.8438,5.0,25.0,sangre / LCR
+14801,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,41,0.5000,0.8646,5.0,25.0,sangre / LCR
+14802,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,42,0.5000,0.8854,5.0,25.0,sangre / LCR
+14803,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,43,0.5000,0.9062,5.0,25.0,sangre / LCR
+14804,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,44,0.5000,0.9271,5.0,25.0,sangre / LCR
+14805,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,45,0.5000,0.9479,5.0,25.0,sangre / LCR
+14806,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,46,0.5000,0.9688,5.0,25.0,sangre / LCR
+14807,ent.humoral.M.sensores,M,Sensores humorales,toxinas_sangre,6,47,0.5000,0.9896,5.0,25.0,sangre / LCR
+14808,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,0,0.5000,0.0104,5.0,25.0,sangre / LCR
+14809,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,1,0.5000,0.0312,5.0,25.0,sangre / LCR
+14810,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,2,0.5000,0.0521,5.0,25.0,sangre / LCR
+14811,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,3,0.5000,0.0729,5.0,25.0,sangre / LCR
+14812,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,4,0.5000,0.0938,5.0,25.0,sangre / LCR
+14813,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,5,0.5000,0.1146,5.0,25.0,sangre / LCR
+14814,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,6,0.5000,0.1354,5.0,25.0,sangre / LCR
+14815,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,7,0.5000,0.1562,5.0,25.0,sangre / LCR
+14816,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,8,0.5000,0.1771,5.0,25.0,sangre / LCR
+14817,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,9,0.5000,0.1979,5.0,25.0,sangre / LCR
+14818,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,10,0.5000,0.2188,5.0,25.0,sangre / LCR
+14819,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,11,0.5000,0.2396,5.0,25.0,sangre / LCR
+14820,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,12,0.5000,0.2604,5.0,25.0,sangre / LCR
+14821,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,13,0.5000,0.2812,5.0,25.0,sangre / LCR
+14822,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,14,0.5000,0.3021,5.0,25.0,sangre / LCR
+14823,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,15,0.5000,0.3229,5.0,25.0,sangre / LCR
+14824,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,16,0.5000,0.3438,5.0,25.0,sangre / LCR
+14825,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,17,0.5000,0.3646,5.0,25.0,sangre / LCR
+14826,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,18,0.5000,0.3854,5.0,25.0,sangre / LCR
+14827,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,19,0.5000,0.4062,5.0,25.0,sangre / LCR
+14828,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,20,0.5000,0.4271,5.0,25.0,sangre / LCR
+14829,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,21,0.5000,0.4479,5.0,25.0,sangre / LCR
+14830,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,22,0.5000,0.4688,5.0,25.0,sangre / LCR
+14831,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,23,0.5000,0.4896,5.0,25.0,sangre / LCR
+14832,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,24,0.5000,0.5104,5.0,25.0,sangre / LCR
+14833,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,25,0.5000,0.5312,5.0,25.0,sangre / LCR
+14834,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,26,0.5000,0.5521,5.0,25.0,sangre / LCR
+14835,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,27,0.5000,0.5729,5.0,25.0,sangre / LCR
+14836,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,28,0.5000,0.5938,5.0,25.0,sangre / LCR
+14837,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,29,0.5000,0.6146,5.0,25.0,sangre / LCR
+14838,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,30,0.5000,0.6354,5.0,25.0,sangre / LCR
+14839,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,31,0.5000,0.6562,5.0,25.0,sangre / LCR
+14840,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,32,0.5000,0.6771,5.0,25.0,sangre / LCR
+14841,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,33,0.5000,0.6979,5.0,25.0,sangre / LCR
+14842,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,34,0.5000,0.7188,5.0,25.0,sangre / LCR
+14843,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,35,0.5000,0.7396,5.0,25.0,sangre / LCR
+14844,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,36,0.5000,0.7604,5.0,25.0,sangre / LCR
+14845,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,37,0.5000,0.7812,5.0,25.0,sangre / LCR
+14846,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,38,0.5000,0.8021,5.0,25.0,sangre / LCR
+14847,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,39,0.5000,0.8229,5.0,25.0,sangre / LCR
+14848,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,40,0.5000,0.8438,5.0,25.0,sangre / LCR
+14849,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,41,0.5000,0.8646,5.0,25.0,sangre / LCR
+14850,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,42,0.5000,0.8854,5.0,25.0,sangre / LCR
+14851,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,43,0.5000,0.9062,5.0,25.0,sangre / LCR
+14852,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,44,0.5000,0.9271,5.0,25.0,sangre / LCR
+14853,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,45,0.5000,0.9479,5.0,25.0,sangre / LCR
+14854,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,46,0.5000,0.9688,5.0,25.0,sangre / LCR
+14855,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,47,0.5000,0.9896,5.0,25.0,sangre / LCR

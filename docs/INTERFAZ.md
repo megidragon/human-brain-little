@@ -1,11 +1,11 @@
 # Interfaz de comunicación: el cuerpo del cerebro y su mundo
 
-La red solo habla con el exterior por sus 14.616 neuronas receptoras y sus 4.152 neuronas efectoras ([ENTRADAS_Y_SALIDAS.md](ENTRADAS_Y_SALIDAS.md)). Este paquete, `cerebro/interfaz/`, pone alrededor de esas neuronas lo que les falta para vivir en un entorno: **órganos de los sentidos** que convierten magnitudes físicas en tasas de disparo, **músculos y glándulas** que convierten espigas en movimiento y secreción, un **medio interno** (energía, agua, temperatura, cansancio, enfermedad, dolor) que la red regula y siente, y un **protocolo** para que el mundo sea otro programa: un simulador de físicas, un juego, un robot.
+La red solo habla con el exterior por sus 14.856 neuronas receptoras y sus 4.152 neuronas efectoras ([ENTRADAS_Y_SALIDAS.md](ENTRADAS_Y_SALIDAS.md)). Este paquete, `cerebro/interfaz/`, pone alrededor de esas neuronas lo que les falta para vivir en un entorno: **órganos de los sentidos** que convierten magnitudes físicas en tasas de disparo, **músculos y glándulas** que convierten espigas en movimiento y secreción, un **medio interno** (energía, agua, temperatura, cansancio, enfermedad, dolor) que la red regula y siente, y un **protocolo** para que el mundo sea otro programa: un simulador de físicas, un juego, un robot.
 
 ```
                     observación (magnitudes físicas)                    tasas (Hz)
   MUNDO  ─────────────────────────────────────────────▶  CUERPO  ───────────────────▶  CEREBRO
-  simulador, juego…   imagen, sonido, olores, sabores,   órganos de los sentidos        14.616 neuronas
+  simulador, juego…   imagen, sonido, olores, sabores,   órganos de los sentidos        14.856 neuronas
                       contactos, ángulos, aceleración    medio interno ──▶ sensores      receptoras
                                                                                               │
          ◀─────────────────────────────────────────────          ◀───────────────────        ▼
@@ -19,6 +19,7 @@ La red solo habla con el exterior por sus 14.616 neuronas receptoras y sus 4.152
 | 1 · órganos | `sentidos.py`, `efectores.py`, `fisiologia.py` | Los transductores: retina, cóclea, mucosa olfativa, lengua, piel, husos musculares, laberinto y sensores internos; músculos, ojos, boca y glándulas; y el medio interno. |
 | 2 · cuerpo | `cuerpo.py` | Lo une todo en `accion = cuerpo.paso(observacion)`. |
 | 3 · protocolo | `protocolo.py`, `__main__.py` | El cerebro como servidor TCP con mensajes JSON; el mundo, en cualquier lenguaje, es el cliente. |
+| lectura en vivo | `panel.py` | Lo que pide el panel de control por UDP: cómo van la red, la química y el cuerpo, entre dos tics (ver [El panel](#el-panel)). |
 | juegos | `juego.py` | La pantalla a las retinas, el sonido a las cócleas y los músculos a un mando. |
 
 Tres decisiones gobiernan todo lo demás:
@@ -122,10 +123,11 @@ Resolución por ojo y por tipo (ON u OFF): 12 × 5 al 5 %, 30 × 10 al 25 %, **5
 
 | | |
 |---|---|
-| **Lo que da el mundo** | Una lista de contactos: parte del cuerpo, lado, posición (u, v) sobre la piel de esa parte, radio, presión, vibración y temperatura del objeto. Y, si quiere, la temperatura de la piel de cada región y estímulos nocivos directos. |
-| **Neuronas** | Tacto: `ent.tacto.{I,D}.{cuerpo,cara}` (2.900). Dolor: `ent.dolor.*` (780). Calor y frío: `ent.calor.*`, `ent.frio.*` (720). |
+| **Lo que da el mundo** | Una lista de contactos: parte del cuerpo, lado, posición (u, v) sobre la piel de esa parte, radio, presión, vibración y temperatura del objeto. Con cada contacto puede ir también la efusividad térmica del objeto y lo deprisa que se desliza sobre la piel. Y, si quiere, la temperatura de la piel de cada región y estímulos nocivos directos. |
+| **Neuronas** | Tacto: `ent.tacto.{I,D}.{cuerpo,cara}` (2.900). Dolor: `ent.dolor.*` (780). Calor y frío: `ent.calor.*`, `ent.frio.*` (720). Caricia: `ent.tacto_afectivo.{I,D}.piel` (240). |
 | **Cómo se reparte** | Somatotopía: cada parte (pie, pierna, tronco, brazo y mano de cada lado; las tres ramas del trigémino en la cara) es una lámina de 20 × 10 neuronas (15 × 10 en la cara) y el contacto es una mancha sobre ella. Presión comprimida logarítmicamente y adaptación rápida (60 ms): se nota el contacto y el soltar más que la presión mantenida. |
-| **Temperatura** | Fibras de calor y de frío separadas, alrededor de una piel neutra a 33 °C. Si el mundo no da la temperatura de la piel, la calcula el medio interno (entre la del ambiente y la central, según el riego). |
+| **Temperatura** | Fibras de calor y de frío separadas, alrededor de una piel neutra a 33 °C. Si el mundo no da la temperatura de la piel, la calcula el medio interno (entre la del ambiente y la central, según el riego). Con la `efusividad` del objeto (W·s^½/m²·K), la piel bajo el contacto toma la temperatura de contacto de dos sólidos, T = (1100·T_piel + e·T_objeto)/(1100 + e): a la misma temperatura, la piedra (≈ 2000) y el hierro (≈ 14000) se notan fríos y la lana (≈ 60) o la madera (≈ 400) no. Sin efusividad, la temperatura del contacto es la de la piel bajo él. |
+| **Caricia** | Las fibras C táctiles de la piel con vello (pierna, tronco, brazo y cara; no las hay en la mano ni en el pie). Un contacto con `deslizamiento` (cm/s) las activa con una U invertida que culmina hacia 3 cm/s (Löken 2009 las midió entre 1 y 10 cm/s), mejor con presión suave y a la temperatura de la piel (Ackerley 2014). Un contacto quieto apenas las mueve, y se fatigan con la caricia repetida (adaptación de unos 3 s). En la red van al tálamo (VMpo, hacia la ínsula posterior), a la oxitocina del paraventricular, a las neuronas POMC del arcuato, a la «compañía» del preóptico, que sacia la necesidad social, y a la dopamina del área tegmental ventral. Las cuatro últimas vías están abreviadas: en el animal pasan por la sustancia gris periacueductal y el paraventricular (Yu 2022; Hung 2017; Elias 2023; Liu 2025). |
 | **Dolor** | Tres orígenes: presión por encima del umbral (1 = el límite de lo inocuo), temperatura por encima de 45 °C o por debajo de 10 °C, y tejido dañado, que duele de forma sorda y sostenida hasta que cura. La enfermedad y las heridas bajan el umbral (hiperalgesia). La analgesia no está en la interfaz: la pone la red, que tiene una compuerta opioide sobre estas mismas fibras. |
 
 ### Los otros sentidos
@@ -168,8 +170,10 @@ Lo que el usuario pidió expresamente:
 - **Enfermedad.** Un patógeno (por una herida o por algo que se comió) crece, las defensas responden y lo eliminan; mientras dura hay pirógenos, toxinas, **malestar** (menos fuerza, menos hambre, dolor más fácil) y **sueño**: el malestar aporta adenosina al encéfalo, la sustancia con la que la red ya mide su necesidad de dormir. Un tóxico ingerido da náusea por el vago y por el área postrema.
 - **Fiebre.** Los pirógenos no calientan el cuerpo: suben el **punto de ajuste** de las neuronas sensibles al calor (hasta 2,5 °C), de modo que el hipotálamo se cree frío y es él quien tiene que subir la temperatura con termogénesis y vasoconstricción. Si lo hace, hay fiebre; cuando la infección cede el punto de ajuste baja y toca sudar. Ver más abajo lo que la red actual hace de esto.
 - **Dolor.** Agudo (presión, quemadura), sostenido (una herida duele hasta que cura, con una constante de 48 h del cuerpo) y muscular; con sensibilización. Qué hace el encéfalo con él (analgesia opioide, alerta, aprendizaje) es cosa de la red.
+- **Postura y apoyos.** El mundo dice cómo descansa el cuerpo (`postura`). De pie se cansan las piernas y la espalda, en unas horas del cuerpo. Sentado se recuperan las piernas (constante de 0,75 h), y la espalda solo si hay respaldo; sin él la espalda se sigue cansando un poco. Tumbado se recupera todo en media hora. Por encima de 0,35 (de 0 a 1), ese cansancio duele de forma sorda en los pies, las piernas o el tronco. La presión que cargan los apoyos (lo que el mundo manda en `tacto`) también cuenta: sostenida por encima de 0,4, como en un asiento duro, acumula una molestia que duele; un apoyo blando no llega al umbral. Sin `postura` del mundo, nada de esto cambia.
+- **Ropa.** El balance de calor supone un cuerpo con ropa ligera: en reposo y con aire quieto, el equilibrio está hacia 22 °C. El abrigo de más (`ropa`, de 0 a 0,9) retiene calor en lo que tapa, el tronco, las piernas y los pies, y no en la cara ni en las manos.
 
-**Dos relojes.** Lo que va al paso de la actividad nerviosa (respiración, corazón, pupila, fatiga muscular) corre en tiempo simulado. Lo lento (energía, agua, temperatura, infección, curación) corre `compresion` veces más deprisa: con el valor por omisión, 60, un segundo simulado es un minuto del cuerpo y un día dura 24 minutos simulados. La red hace algo parecido con su química lenta.
+**Dos relojes.** Lo que va al paso de la actividad nerviosa (respiración, corazón, pupila, fatiga muscular) corre en tiempo simulado. Lo lento (energía, agua, temperatura, infección, curación) corre `compresion` veces más deprisa: con el valor por omisión, 60, un segundo simulado es un minuto del cuerpo y un día dura 24 minutos simulados. La red hace algo parecido con su química lenta. El recambio de sinapsis del cerebro adulto también va con el reloj lento: una sinapsis que no se ha reforzado vive de media un día del cuerpo, y una reforzada al máximo, un año ([ARQUITECTURA.md](ARQUITECTURA.md#4-la-red-se-cablea-sola)).
 
 **Vida y muerte.** Fuera de los márgenes compatibles con la vida (sin glucosa, deshidratado, con hipotermia o hipertermia, sin oxígeno, intoxicado, desangrado) la salud cae, y a cero el cuerpo figura como muerto (`interno.vivo`). La interfaz no apaga nada: el mundo decide qué hacer, y `reanimar` devuelve el medio interno a su estado inicial sin tocar lo que el cerebro ha aprendido. Un cuerpo al que nadie da de beber muere de sed en unos dos días y medio del cuerpo, que son una hora simulada.
 
@@ -186,12 +190,13 @@ Todos los campos son opcionales: lo que falte queda en reposo. Un campo desconoc
 | `olfato` | `{odorante: 0-1}` para las dos fosas, o `{'I': {...}, 'D': {...}}` |
 | `gusto` | `{'dulce' \| 'salado' \| 'acido' \| 'amargo' \| 'umami' \| sustancia: 0-1}` |
 | `boca` | `{'alimento': {'sabores', 'olor', 'nutrientes', 'agua', 'sal', 'toxinas', 'patogenos', 'volumen', 'temperatura'}}`: un bocado junto a los labios |
-| `tacto` | `[{'parte', 'lado', 'u', 'v', 'radio', 'presion', 'temperatura', 'vibracion'}]` |
+| `tacto` | `[{'parte', 'lado', 'u', 'v', 'radio', 'presion', 'temperatura', 'efusividad', 'deslizamiento', 'vibracion'}]` |
 | `dolor` | `[{'parte', 'lado', 'intensidad', 'u', 'v', 'radio'}]` |
 | `temperatura_piel` | `{'mano_D': °C, 'cara_I': °C, ...}` |
 | `articulaciones` | `{'codo_D': {'angulo', 'velocidad', 'carga'}}` |
 | `cabeza` | `{'giro': [guiñada, cabeceo, balanceo] rad/s, 'aceleracion': [adelante, izquierda, arriba] m/s²}` |
-| `ambiente` | `{'temperatura' °C, 'aire' 0-1, 'viento'}` |
+| `ambiente` | `{'temperatura' °C, 'aire' 0-1, 'viento', 'ropa' 0-0,9}`; `viento` es lo que se lleva el calor de la piel (1 = aire quieto) y `ropa`, el abrigo que se lleve encima de la ropa ligera que el cuerpo ya supone |
+| `postura` | `{'tipo': 'de_pie' \| 'sentado' \| 'tumbado', 'respaldo': bool}`: cómo descansa el cuerpo |
 | `interocepcion`, `interno`, `sucesos` | Imponer un sensor, una variable del medio interno, o un suceso |
 
 | Campo de la acción | Contenido |
@@ -204,7 +209,8 @@ Todos los campos son opcionales: lo que falte queda en reposo. Un campo desconoc
 | `cabeza`, `respiracion` | Giro, cabeceo y ladeo; diafragma y ventilación |
 | `organos` | Nivel de las 24 salidas autónomas y hormonales (1 = tono) |
 | `interno` | Energía, agua, temperatura, respiración, circulación, cansancio, enfermedad, dolor, hormonas |
-| `sentidos` | Resumen de lo que acaba de entrar (luz por ojo, dolor) |
+| `sentidos` | Resumen de lo que acaba de entrar (luz por ojo, dolor, caricia) |
+| `animo` | Lectura para registrar, no un canal de recompensa: tasas en Hz de la dopamina del área tegmental ventral, la habénula lateral, la necesidad social, la compañía, las fibras C táctiles, la amígdala central, el parabraquial, CRH y oxitocina del paraventricular; niveles (1 = tónico) de dopamina en el accumbens, opioides, oxitocina, CRF, cortisol, noradrenalina y serotonina |
 
 El **manifiesto** (`cuerpo.manifiesto()`, o la respuesta al saludo) lleva la lista exacta de músculos, articulaciones, órganos, regiones de la piel y la resolución de cada sentido a la escala de esa red.
 
@@ -229,8 +235,29 @@ Las matrices (imágenes, ondas) van como listas JSON o, más compacto, como `{"b
 python -m cerebro.interfaz [--escala 0.05] [--semilla 1] [--estado CARPETA] [--puerto 8765] [--host 127.0.0.1] [--dt 20]
                            [--sin-fisiologia] [--compresion 60] [--deglucion refleja|voluntaria]
                            [--homeostasis F] [--tiempo-real] [--guardar-en CARPETA] [--guardar-cada S]
-                           [--congelado] [--hilos N]
+                           [--congelado] [--hilos N] [--dispositivo cpu|gpu] [--sin-panel]
 ```
+
+`--dispositivo gpu` corre la red en una tarjeta NVIDIA con CUDA (hace falta `numba-cuda`; ver [ARQUITECTURA.md](ARQUITECTURA.md#en-la-tarjeta-gráfica)). Sin la opción vale la variable de entorno `CEREBRO_DISPOSITIVO`, y si tampoco está, la CPU. Los sentidos, el cuerpo y la química siguen en la CPU, y `--hilos` cuenta para ellos. El estado guardado vale en los dos, así que una sesión empezada en la CPU puede seguir en la GPU. Si se pide la GPU y no se puede usar (no hay tarjeta, falta `numba-cuda`…), el servidor lo dice y arranca en la CPU: es lo que hace falta en Minecraft, donde un bot sin cerebro no sirve de nada.
+
+### El panel
+
+El panel de control del servidor de Minecraft ([MINECRAFT.md](MINECRAFT.md#el-panel)) lee cómo va cada cerebro por UDP, en el mismo número de puerto que el protocolo: TCP y UDP tienen cada uno sus puertos. El buzón está en `panel.py`, y `--sin-panel` lo deja cerrado.
+
+| El panel envía, una vez por segundo | El cerebro responde, una vez por segundo mientras dure la petición |
+|---|---|
+| `{"pide": "resumen"}` | `{"tipo": "resumen", ...}`: velocidad (segundos de cerebro por segundo real), neuronas, sinapsis, plasticidad, `animo`, química, tasa de cada sistema, medio interno y ojos |
+| `{"pide": "detalle"}` | Además `{"tipo": "detalle", ...}`: la tasa de cada población, la última imagen de la retina, el resumen de los sentidos y las sinapsis por regla con su peso medio |
+| `{"pide": "detalle", "nombres": true}` | Además, una vez, `{"tipo": "poblaciones", ...}`: el nombre y el tamaño de cada población y las de cada sistema |
+
+Cuatro reglas lo hacen ligero:
+
+- **Una petición vale 3 s.** Si el panel se cierra, el cerebro deja de contestar solo.
+- **Entre dos tics.** El cerebro contesta después de mandar la acción al mundo, así que el mundo no espera.
+- **Con lo que ya hay.** Todo sale de lo que el cerebro ya lleva: las cuentas de espigas de cada población (la tasa es la diferencia entre dos lecturas), los niveles químicos, el medio interno y la última imagen de la retina. Lo único que recorre todas las sinapsis es el peso medio de cada regla. Se calcula solo mientras se pide el detalle, cada 20 s; si tarda, espera 500 veces lo que tardó, así que nunca pasa del 0,2 % del tiempo.
+- **Sin peticiones**, el cerebro solo mira el buzón cuatro veces por segundo: una lectura sin espera de un socket.
+
+Escucha solo en la dirección del protocolo (127.0.0.1 por omisión) y solo contesta a peticiones de la misma máquina. Lo que llega solo elige qué lectura mandar: no cambia nada del cerebro.
 
 ## Juegos
 
@@ -269,23 +296,23 @@ El genoma trae cinco reflejos del tronco y la médula, al nivel de un recién na
 
 | Reflejo | 5 % | 25 % | 8 millones |
 |---|---|---|---|
-| **Retirada**: estímulo nocivo de 0,8 en la mano derecha (ángulo del hombro, el codo y la muñeca; 0 = reposo, 1 = flexión máxima) | +0,45, +0,32 y +0,22, con mucho temblor | +0,74, +0,77 y +0,75; el otro brazo, +0,06 | +0,82, +0,83 y +0,84; el otro brazo, +0,02 |
-| Con un estímulo de 0,3 | +0,12, +0,13 y −0,03 | +0,35, +0,50 y +0,45 | +0,48, +0,42 y +0,49 |
-| En el pie izquierdo (rodilla y cadera de esa pierna; rodilla de la otra) | +0,60 y +0,72; −0,18 | +0,77 y +0,68; −0,28 | +0,88 y +0,89; −0,52 (extensión cruzada) |
+| **Retirada**: estímulo nocivo de 0,8 en la mano derecha (ángulo del hombro, el codo y la muñeca; 0 = reposo, 1 = flexión máxima) | +0,68, +0,34 y +0,47; el otro brazo, −0,04 (en reposo, el brazo deriva hasta −0,4) | +0,67, +0,69 y +0,69; el otro brazo, +0,02 | +0,89, +0,89 y +0,88; el otro brazo, −0,03 |
+| Con un estímulo de 0,3 | +0,21, +0,14 y +0,05 | +0,33, +0,29 y +0,30 | +0,58, +0,59 y +0,56 |
+| En el pie izquierdo (rodilla y cadera de esa pierna; rodilla de la otra) | +0,89 y +0,59; −0,44 | +0,85 y +0,87; −0,29 | +0,86 y +0,85; −0,61 (extensión cruzada) |
 | Un tacto inocuo en la mano | nada | nada | nada |
-| **Vestíbulo-ocular**: girar la cabeza a 2 rad/s a oscuras (azimut de los ojos; + = derecha) | a la izquierda, ojos a +15 a +21°; a la derecha, a −10 a −20° | +14 a +21°; −11 a −22° | +20 a +25°; −19 a −31° |
-| **Mirada**: mancha brillante grande a 30° a la izquierda o a la derecha, sobre fondo oscuro (azimut medio en 3 s ± desviación) | −4 ± 6° y +1 ± 6°: ruido (2 motoneuronas en el recto medial) | −6 ± 6° y +13 ± 9° | −11 ± 5° y +11 ± 8° |
-| Un punto pequeño a 35° | +2 ± 10° y +3 ± 10° | −11 ± 7° y +4 ± 9° | −4 ± 8° y +2 ± 8°: apenas lo nota |
-| A oscuras | deriva de ± 6 a 8° | ± 5 a 8° | ± 5 a 6° |
-| **Deglución** (`deglucion='voluntaria'`): un bocado puesto en la boca | dulce, unas veces sí (a los 0,9 a 1,7 s) y otras no; umami y salado, a los 0,3 s; amargo, nunca | dulce, a los 0,26 s (flojo, 0,78 s); umami y salado, 0,14 s; amargo, nunca | dulce, a los 0,20 s (flojo, 0,12 s); umami y salado, 0,12 s; amargo, nunca |
+| **Vestíbulo-ocular**: girar la cabeza a 2 rad/s a oscuras (azimut de los ojos; + = derecha) | a la izquierda, ojos a +8 a +20°; a la derecha, a −3 a −14° | +16 a +20°; −14 a −22° | +24 a +25°; −24 a −29° |
+| **Mirada**: mancha brillante grande a 30° a la izquierda o a la derecha, sobre fondo oscuro (azimut medio en 3 s ± desviación) | −3 ± 8° y +8 ± 5°, poco más que la deriva a oscuras: ruido (2 motoneuronas en el recto medial) | −6 ± 8° y +8 ± 6° | −12 ± 8° y +14 ± 7° |
+| Un punto pequeño a 35° | +2 ± 8° y +13 ± 7° | −5 ± 7° y +8 ± 12° | −2 ± 5° y +3 ± 8°: apenas lo nota |
+| A oscuras | deriva de ± 5 a 9°, con un sesgo de +2 a +5° | ± 4 a 8° | ± 4 a 8° |
+| **Deglución** (`deglucion='voluntaria'`): un bocado puesto en la boca | dulce, a los 0,02 s, porque la faringe ya estaba activa al llegar el bocado; el dulce flojo no lo traga; umami y salado, a los 0,3 s; amargo, nunca | dulce, a los 0,30 s (flojo, 0,56 s); umami y salado, 0,06 s; amargo, nunca | dulce, a los 0,14 s (flojo, 0,18 s); umami y salado, 0,14 s; amargo, nunca |
 | Sin nada en la boca | ninguna deglución en vacío | ninguna | ninguna |
-| **Frío**: 4 h a 0 °C (temperatura central; entre paréntesis, sin respuesta del cerebro) | 37,9 °C (30,9) | 37,0 °C (31,1) | 37,0 °C (32,2) |
-| **Calor**: 4 h a 42 °C | 38,0 °C (43,0) | 38,3 °C (43,1) | 38,1 °C (44,1) |
-| **Fiebre**: una infección sube el punto de ajuste hasta +1,3 °C | 38,5 °C a las 6,7 h (37,3 sin respuesta del cerebro); al curar vuelve a 37,2–37,5 | 38,5 °C a las 3,3 h y 38,4 a las 6,7 h; al curar vuelve a 37,4 | 38,2 °C a las 3,3 h y 38,3 a las 6,7 h; al curar vuelve a 37,2–37,5 |
+| **Frío**: 4 h a 0 °C (temperatura central; entre paréntesis, sin respuesta del cerebro) | 38,0 °C (31,2) | 37,2 °C (31,3) | 36,8 °C (32,4); a la hora había caído a 36,1 |
+| **Calor**: 4 h a 42 °C | 37,9 °C (43,3) | 38,0 °C (43,2) | 37,9 °C (44,4) |
+| **Fiebre**: una infección sube el punto de ajuste hasta +1,3 °C | 38,0 °C a las 3,3 h y 38,7 a las 6,7 h (37,3 sin respuesta del cerebro); al curar vuelve a 37,0–37,7 | 38,0 °C a las 3,3 h y 38,2 a las 6,7 h; al curar vuelve a 37,0–37,4 | 37,8 °C a las 3,3 h y 38,05 a las 6,7 h; al curar baja a 36,9–37,4 |
 
-La mirada es la de un recién nacido: los ojos van hacia una mancha grande y contrastada, a saltos y con desviaciones de 5 a 10°, y un punto pequeño apenas los mueve. No hay seguimiento suave ni integrador que sostenga la posición del ojo, de modo que a oscuras la mirada deriva. La deglución la disparan los sabores apetecibles (el genoma no tiene mecanorreceptores en la faringe), así que lo insípido no se traga solo. Para el frío y el calor el cuerpo se comprime 600 veces (1 s de la red son 10 min del cuerpo). Lo que la retirada, la mirada o la deglución tengan de torpe es lo que el aprendizaje tendría que afinar.
+La mirada es la de un recién nacido: los ojos van hacia una mancha grande y contrastada, a saltos y con desviaciones de 5 a 10°, y un punto pequeño apenas los mueve. No hay seguimiento suave ni integrador que sostenga la posición del ojo, de modo que a oscuras la mirada deriva. La deglución la disparan los sabores apetecibles (el genoma no tiene mecanorreceptores en la faringe), así que lo insípido no se traga solo. Para el frío y el calor el cuerpo se comprime 600 veces (1 s de la red son 10 min del cuerpo). En la red completa la defensa del frío tarda en arrancar: durante la primera hora, que son 6 s de la red, la producción de calor no sube (×0,92) y la temperatura cae a 36,1 °C; después sube a ×1,4–1,6 y la recupera. Su fiebre también es más baja que la de las redes pequeñas, y al curarse la producción de calor queda por debajo de su reposo (×0,4–0,6). Lo que la retirada, la mirada o la deglución tengan de torpe es lo que el aprendizaje tendría que afinar.
 
-**Las señales sostenidas se apagan, salvo la temperatura.** La homeostasis de la red adulta actúa en decenas de segundos. Una señal del cuerpo que dura sigue excitando su primer relevo, pero sus consecuencias se desvanecen: con el sensor de hambre al máximo las neuronas AgRP pasan de 3,4 a 14 Hz y siguen en 11 dos minutos después, pero la orexina, que sube de 2,3 a 8,0 Hz, en un minuto ha bajado a 4. La defensa de la temperatura es la excepción: sus poblaciones (preóptico medial, dorsomedial, rafe pálido y preganglionares simpáticas) tienen en el genoma una homeostasis 20 veces más lenta que el resto, y con el sensor térmico callado la preóptica cae de 13,8 a 4 Hz y sigue en 4,9 al cabo de dos minutos, con el dorsomedial y el rafe pálido por encima de su reposo todo ese tiempo. Por eso el cuerpo puede sostener un escalofrío o una fiebre durante horas. Con `--homeostasis 0.1` (toda la red diez veces más lenta) también se sostiene la orexina (de 2,7 a 8,8 Hz y todavía 6,9 a los dos minutos) y la red sigue estable. Es un parámetro de ejecución, no del genoma; por omisión no se toca, y el factor se guarda con la sesión. Medido al 5 %.
+**Las señales sostenidas se apagan, salvo la temperatura.** La homeostasis de la red adulta actúa en decenas de segundos. Una señal del cuerpo que dura sigue excitando su primer relevo, pero sus consecuencias se desvanecen: con el sensor de hambre al máximo las neuronas AgRP pasan de 3,4 a 14 Hz y siguen en 10 dos minutos después, pero la orexina, que sube de 2,6 a 8,2 Hz, en un minuto ha bajado a 4. La defensa de la temperatura es la excepción: sus poblaciones (preóptico medial, dorsomedial, rafe pálido y preganglionares simpáticas) no tienen homeostasis en el adulto. El desarrollo calibra su punto de trabajo y después se queda así. Con el sensor térmico callado, la preóptica cae de 12,8 a 4,9 Hz y sigue entre 4 y 5 Hz al cabo de dos minutos, con el dorsomedial y el rafe pálido por encima de su reposo todo ese tiempo. Por eso el cuerpo puede sostener un escalofrío o una fiebre durante horas. Una homeostasis solo 20 veces más lenta no bastaba: el termostato se acostumbraba a una cama caliente, subía su punto de consigna, el cuerpo dejaba de sudar y se recalentaba. El punto de consigna real es estable, y la aclimatación al calor tarda días y va en sentido contrario: se empieza a sudar antes (Périard et al., 2015). La necesidad social del preóptico sí tiene homeostasis, 20 veces más lenta que la del resto, porque una soledad dura horas. Con `--homeostasis 0.1` (toda la red diez veces más lenta) también se sostiene la orexina (de 2,7 a 9,0 Hz y todavía 6,7 a los dos minutos) y la red sigue estable. Es un parámetro de ejecución, no del genoma; por omisión no se toca, y el factor se guarda con la sesión. Medido al 5 %.
 
 ## Coste
 
@@ -297,12 +324,25 @@ Con todos los sentidos y el medio interno, en un PC de 12 hilos:
 | 25 % | 2.000.000 | 10 | ≈ 3 |
 | 100 % | 8.000.000 | 40 | ≈ 11 |
 
-La interfaz añade unos 3 ms por tic (2,6 ms al 5 %, 3,2 ms al 25 %); el resto es la red (14 ms y 58 ms por tic). Solo la red del 5 % va en tiempo real, y es también la más ruidosa: con dos motoneuronas por músculo el cuerpo tiembla y los ojos vagan.
+La interfaz añade unos 3 ms por tic (2,6 ms al 5 %, 3,2 ms al 25 %); el resto es la red (14 ms y 58 ms por tic). Con la red en una tarjeta gráfica (`--dispositivo gpu`) ese resto baja mucho: la red sola va a 0,33 s por segundo simulado al 5 % y a 2,6 s a escala completa en una RTX 3060 ([ARQUITECTURA.md](ARQUITECTURA.md#en-la-tarjeta-gráfica)). La red del 2 % con su cuerpo atendió por TCP pasos de 50 ms a 0,36 s por segundo simulado. Solo la red del 5 % va en tiempo real, y es también la más ruidosa: con dos motoneuronas por músculo el cuerpo tiembla y los ojos vagan.
+
+**El buzón del panel.** Se midió con la red del 2 % (160.970 neuronas y 3,5 millones de sinapsis), en pasos de 50 ms como en Minecraft. Hubo cuatro rondas de cuatro bloques de 300 pasos: sin buzón, con el buzón vacío, con el resumen pedido y con el detalle pedido. Se cronometró cada llamada al buzón:
+
+| Bloque | Tiempo dentro del buzón |
+|---|---:|
+| Buzón vacío (nadie mira) | 0,09 % |
+| Resumen, una vez por segundo | 0,22 % |
+| Detalle, una vez por segundo | 0,63 % |
+
+- **Lo que cuesta cada cosa.** Una lectura del resumen cuesta 1–2 ms. Una del detalle cuesta unos 5 ms, aunque en la medida se pedían además los nombres de las poblaciones cada segundo; el panel los pide una sola vez. El peso medio de cada regla cuesta 4 ms cada 20 s. La llamada más larga duró 10 ms.
+- **El tiempo por paso no lo distingue.** Osciló entre 40 y 51 ms de un bloque a otro, sin relación con el panel: la mediana con el detalle (40,8 ms) salió más baja que sin buzón (44,3 ms). Durante la medida el equipo tenía en marcha también el servidor de Minecraft con dos bots.
+- **Con otras escalas.** Las lecturas no dependen del número de neuronas: recorren las 1.065 poblaciones y las proyecciones, no las neuronas. El peso medio sí recorre todas las sinapsis. Con la red completa son 50 veces más que al 2 %, así que según la proporción tardaría unos 0,2 s (no medido), y el buzón lo espaciaría a cada 100 s.
 
 ## Qué es aproximado, elegido o hipótesis
 
 - **Todo el medio interno es parámetro del modelo.** La base de conocimiento describe el encéfalo, no la fisiología de los órganos: las magnitudes están en unidades normalizadas y elegidas para que cada bucle tenga el signo y la escala de tiempo correctos. No es un modelo clínico.
-- **Curvas de los transductores.** Los umbrales, las constantes de adaptación, el aumento foveal, la sombra de la cabeza y la curva fuerza-frecuencia son valores elegidos.
+- **Curvas de los transductores.** Los umbrales, las constantes de adaptación, el aumento foveal, la sombra de la cabeza y la curva fuerza-frecuencia son valores elegidos. También la U invertida de las fibras C táctiles y su preferencia por la temperatura de la piel (a partir de Löken 2009 y Ackerley 2014), y los ritmos del cansancio postural y de la molestia de los apoyos. La temperatura de contacto usa la fórmula de dos sólidos semiinfinitos, que es física; las efusividades son las de tablas, redondeadas.
+- **Caricia y temperatura.** El genoma no tiene alliestesia: que un poco de fresco agrade con el cuerpo caliente, o un poco de calor con el cuerpo frío, no cambia lo que la piel manda al parabraquial. Por eso un tacto piel con piel conviene mandarlo sin temperatura propia (lo hace así el mod de Minecraft): una mano algo más fría que la piel le llega como frío y sube la habénula.
 - **Firmas de los olores.** Arbitrarias (derivadas del nombre) si el mundo no da las suyas.
 - **Adenosina de la enfermedad.** Es la única señal del cuerpo que no entra por una neurona receptora: se aporta directamente a la química de la red. Hipótesis del modelo.
 - **Deglución.** El genoma no tiene mecanorreceptores de la faringe: su generador de la deglución lo disparan las líneas gustativas de lo apetecible (con el tacto de la boca de refuerzo). Por eso, con `deglucion='voluntaria'`, el agua o un bocado insípido no se tragan solos. Con `'refleja'` (por omisión) el cuerpo completa la deglución de todo, como antes.

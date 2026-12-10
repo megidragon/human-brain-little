@@ -21,6 +21,8 @@ public final class Ganchos {
 	static final Set<UUID> BOTS = ConcurrentHashMap.newKeySet();
 	/** Los bots que otro sostiene en brazos: ni empujan ni los empujan. */
 	static final Set<UUID> EN_BRAZOS = ConcurrentHashMap.newKeySet();
+	/** Los bots sentados o tumbados: el asiento los sostiene donde están (tampoco empujan ni los empujan). */
+	static final Set<UUID> QUIETOS = ConcurrentHashMap.newKeySet();
 	/** Quién emite el sonido que se está reproduciendo (la voz de un bot), o null. */
 	static Entity emisor;
 
@@ -30,6 +32,12 @@ public final class Ganchos {
 
 	public static boolean enBrazos(Entity e) {
 		return !EN_BRAZOS.isEmpty() && e instanceof ServerPlayer && EN_BRAZOS.contains(e.getUUID());
+	}
+
+	/** Un bot en brazos de otro, sentado o tumbado: ni empuja ni lo empujan. */
+	public static boolean sinEmpujes(Entity e) {
+		return e instanceof ServerPlayer && ((!EN_BRAZOS.isEmpty() && EN_BRAZOS.contains(e.getUUID()))
+			|| (!QUIETOS.isEmpty() && QUIETOS.contains(e.getUUID())));
 	}
 
 	public static void sonido(ServerLevel nivel, double x, double y, double z, Holder<SoundEvent> sonido, float volumen, float tono, Entity origen) {

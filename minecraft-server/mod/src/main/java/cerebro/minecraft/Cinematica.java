@@ -19,8 +19,17 @@ import org.joml.Vector3d;
  * con la postura neutra de un cuerpo relajado (caderas, rodillas y codos algo doblados).
  *
  * <p>Posiciones: relativas al punto de los pies del jugador (O), en los ejes del mundo.
+ *
+ * <p>Posturas (las pone el mundo, Bot): de pie (la marcha de siempre); sentado (O es el punto
+ * del asiento: la cadera queda a 10 cm sobre él y no hay marcha); tumbado boca arriba (O es el
+ * centro del colchón: se calcula la postura de pie y se gira entera, de modo que lo que de pie
+ * va hacia arriba va hacia la cabecera y lo que va hacia delante, hacia el techo).
  */
 final class Cinematica {
+	static final int DE_PIE = 0, SENTADO = 1, TUMBADO = 2;
+	static final String[] POSTURAS = {"de_pie", "sentado", "tumbado"};
+	/** Altura de la cadera sobre el asiento (sentado) y sobre el colchón (tumbado), en metros. */
+	static final double CADERA_SENTADO = 0.10, CADERA_TUMBADO = 0.12;
 	static final String[] SEGMENTOS = {"dedos_pie", "tobillo", "rodilla", "cadera", "tronco", "cuello", "hombro", "codo", "muneca", "dedos_mano"};
 	static final int DEDOS_PIE = 0, TOBILLO = 1, RODILLA = 2, CADERA = 3, TRONCO = 4, CUELLO = 5, HOMBRO = 6, CODO = 7, MUNECA = 8, DEDOS_MANO = 9;
 	static final String[] LADOS = {"I", "D"};
@@ -75,6 +84,15 @@ final class Cinematica {
 	final boolean[] apoyo = new boolean[2];
 	final double[] extension = new double[2];
 
+	// ---- postura
+	int postura = DE_PIE;
+	/** Tumbado: dirección horizontal de los pies a la cabeza. */
+	final Vector3d haciaCabeza = new Vector3d(0, 0, -1);
+	/** Eje largo de la pelvis (arriba de pie y sentado; hacia la cabeza tumbado), para dibujarla. */
+	final Vector3d pelvisArriba = new Vector3d(0, 1, 0);
+	/** Ejes del plano de los miembros antes de girar el cuerpo tumbado. */
+	private final Vector3d adelantePie = new Vector3d(), izquierdaPie = new Vector3d();
+
 	// ---- marcha
 	private final double[] pieAntes = {Double.NaN, Double.NaN};
 	private final double[] extAntes = new double[2];
@@ -102,10 +120,29 @@ final class Cinematica {
 		this.apoyoAntes[0] = this.apoyoAntes[1] = false;
 	}
 
+	/** Extensión de una pierna (altura de la cadera sobre la suela) con esos ángulos de cadera, rodilla y tobillo. */
+	static double extensionDe(double qCadera, double qRodilla, double qTobillo) {
+		double th = rad(grados(CADERA, qCadera)), tk = rad(grados(RODILLA, qRodilla)), ta = rad(grados(TOBILLO, qTobillo));
+		double rodH = -MUSLO * Math.cos(th);
+		double a2 = th - tk;
+		double tobH = rodH - PIERNA * Math.cos(a2);
+		double punH = tobH - PIE * Math.cos(a2 + Math.PI / 2 - ta);
+		return -Math.min(tobH - TALON, punH - 0.02);
+	}
+
+	/** Ángulo normalizado q que da esos grados (la inversa de grados()). */
+	static double qDe(int seg, double g) {
+		double[] r = RANGO[seg];
+		return g >= r[1] ? Datos.acota((g - r[1]) / (r[2] - r[1]), 0.0, 1.0) : Datos.acota((g - r[1]) / (r[1] - r[0]), -1.0, 0.0);
+	}
+
 	void calcular() {
-		double psi = rad(this.yaw);
-		this.adelante.set(-Math.sin(psi), 0, Math.cos(psi));
-		this.izquierda.set(Math.cos(psi), 0, Math.sin(psi));
+		boolean tumbado = this.postura == TUMBADO;
+		double psi = tumbado ? 0.0 : rad(this.yaw);             // tumbado: se calcula de pie mirando al sur y luego se gira
+		this.adelantePie.set(-Math.sin(psi), 0, Math.cos(psi));
+		this.izquierdaPie.set(Math.cos(psi), 0, Math.sin(psi));
+		this.adelante.set(this.adelantePie);
+		this.izquierda.set(this.izquierdaPie);
 
 		// ---- piernas en su plano: el pie más bajo es el que apoya y fija la altura de la cadera
 		double[] contacto = new double[2];
@@ -125,31 +162,41 @@ final class Cinematica {
 			this.extension[l] = -suela;
 			contacto[l] = this.tobS[l];
 		}
-		this.alturaCadera = Datos.acota(Math.max(this.extension[0], this.extension[1]), 0.3, 1.0);
-		for (int l = 0; l < 2; l++) {
-			this.apoyo[l] = this.extension[l] >= this.alturaCadera - 0.025;
-		}
-
-		// ---- marcha: el pie que apoya no resbala, así que su barrido hacia atrás lleva el cuerpo hacia delante
-		double[] empuje = new double[2];
-		double suma = 0;
-		int n = 0;
-		for (int l = 0; l < 2; l++) {
-			if (this.apoyo[l] && this.apoyoAntes[l] && !Double.isNaN(this.pieAntes[l])) {
-				empuje[l] = -(contacto[l] - this.pieAntes[l]);
-				suma += empuje[l];
-				n++;
+		if (this.postura == DE_PIE) {
+			this.alturaCadera = Datos.acota(Math.max(this.extension[0], this.extension[1]), 0.3, 1.0);
+			for (int l = 0; l < 2; l++) {
+				this.apoyo[l] = this.extension[l] >= this.alturaCadera - 0.025;
 			}
-		}
-		this.avance = n > 0 ? suma / n : 0.0;
-		this.giroYaw = Datos.acota(Math.toDegrees(K_GIRO * (empuje[IZQ] - empuje[DER]) / (2 * CADERA_LAT)), -8.0, 8.0);
-		this.salto = this.apoyo[0] && this.apoyo[1] && this.extension[0] - this.extAntes[0] > 0.035
-			&& this.extension[1] - this.extAntes[1] > 0.035;
-		this.agachado = this.alturaCadera < 0.72;
-		for (int l = 0; l < 2; l++) {
-			this.pieAntes[l] = contacto[l];
-			this.extAntes[l] = this.extension[l];
-			this.apoyoAntes[l] = this.apoyo[l];
+
+			// ---- marcha: el pie que apoya no resbala, así que su barrido hacia atrás lleva el cuerpo hacia delante
+			double[] empuje = new double[2];
+			double suma = 0;
+			int n = 0;
+			for (int l = 0; l < 2; l++) {
+				if (this.apoyo[l] && this.apoyoAntes[l] && !Double.isNaN(this.pieAntes[l])) {
+					empuje[l] = -(contacto[l] - this.pieAntes[l]);
+					suma += empuje[l];
+					n++;
+				}
+			}
+			this.avance = n > 0 ? suma / n : 0.0;
+			this.giroYaw = Datos.acota(Math.toDegrees(K_GIRO * (empuje[IZQ] - empuje[DER]) / (2 * CADERA_LAT)), -8.0, 8.0);
+			this.salto = this.apoyo[0] && this.apoyo[1] && this.extension[0] - this.extAntes[0] > 0.035
+				&& this.extension[1] - this.extAntes[1] > 0.035;
+			this.agachado = this.alturaCadera < 0.72;
+			for (int l = 0; l < 2; l++) {
+				this.pieAntes[l] = contacto[l];
+				this.extAntes[l] = this.extension[l];
+				this.apoyoAntes[l] = this.apoyo[l];
+			}
+		} else {                                                // sentado o tumbado: el asiento sostiene el cuerpo, no hay marcha
+			this.alturaCadera = tumbado ? 0.9 : CADERA_SENTADO;
+			this.apoyo[0] = this.apoyo[1] = false;
+			this.avance = this.giroYaw = 0.0;
+			this.salto = this.agachado = false;
+			this.reiniciarMarcha();
+			this.extAntes[0] = this.extension[0];
+			this.extAntes[1] = this.extension[1];
 		}
 
 		// ---- posiciones de las piernas
@@ -174,13 +221,52 @@ final class Cinematica {
 		}
 
 		// ---- cabeza: el cuello la gira (giro), la inclina (cabeceo) y la ladea; el tronco la lleva consigo
-		this.yawCabeza = this.yaw + 70.0 * this.giro;
+		this.yawCabeza = (tumbado ? 0.0 : this.yaw) + 70.0 * this.giro;
 		this.pitchCabeza = Datos.acota(this.flexTronco - 50.0 * this.cabeceo, -80.0, 90.0);
 		this.rollCabeza = 35.0 * this.ladeo;
 		this.basesCabeza();
 		this.cabeza.set(this.cuello).fma(CUELLO_L + CABEZA / 2, this.troncoArriba);
 		this.ojos.set(this.cabeza).fma(0.09, this.cabAdelante).fma(0.03, this.cabArriba);
 		this.boca.set(this.cabeza).fma(0.11, this.cabAdelante).fma(-0.07, this.cabArriba);
+		this.pelvisArriba.set(0, 1, 0);
+		if (tumbado) {
+			this.tumbar();
+		}
+	}
+
+	// ---- tumbado boca arriba: lo de arriba va a la cabecera (D), lo de delante al techo (Y) y lo de la izquierda a D × Y
+	private final Vector3d ejeL = new Vector3d();
+	private final Vector3d origenTumbado = new Vector3d();
+
+	private void ejesTumbado() {
+		this.ejeL.set(this.haciaCabeza).cross(0, 1, 0).normalize();
+		this.origenTumbado.set(0, CADERA_TUMBADO, 0).fma(-0.1, this.haciaCabeza);
+	}
+
+	private void girarPunto(Vector3d p) {
+		double x = p.x, y = p.y - this.alturaCadera, z = p.z;
+		p.set(this.origenTumbado).fma(y, this.haciaCabeza).add(0, z, 0).fma(x, this.ejeL);
+	}
+
+	private void girarDireccion(Vector3d v) {
+		double x = v.x, y = v.y, z = v.z;
+		v.set(this.haciaCabeza).mul(y).add(0, z, 0).fma(x, this.ejeL);
+	}
+
+	private void tumbar() {
+		this.ejesTumbado();
+		for (Vector3d[] par : new Vector3d[][]{this.cadera, this.rodilla, this.tobillo, this.punta, this.hombro, this.codo, this.muneca,
+			this.mano, this.dedos}) {
+			this.girarPunto(par[0]);
+			this.girarPunto(par[1]);
+		}
+		for (Vector3d p : new Vector3d[]{this.pelvis, this.cuello, this.cabeza, this.ojos, this.boca}) {
+			this.girarPunto(p);
+		}
+		for (Vector3d v : new Vector3d[]{this.adelante, this.izquierda, this.troncoArriba, this.cabAdelante, this.cabIzquierda, this.cabArriba}) {
+			this.girarDireccion(v);
+		}
+		this.pelvisArriba.set(this.haciaCabeza);
 	}
 
 	/** Cinemática de un brazo con los ángulos dados (sirve también para probar posturas). */
@@ -209,7 +295,23 @@ final class Cinematica {
 		double hS = TRONCO_L * Math.sin(tt), hH = this.alturaCadera + TRONCO_L * Math.cos(tt);
 		Vector3d tmp = new Vector3d();
 		this.brazo(l, qh, qc, qm, tt, hS, hH, new Vector3d(), new Vector3d(), tmp, salida, null);
+		if (this.postura == TUMBADO) {
+			this.ejesTumbado();
+			this.girarPunto(salida);
+		}
 		return salida;
+	}
+
+	/** Dónde quedarían la muñeca y la punta de los dedos con otros ángulos del brazo (relativo a los pies). */
+	void dedosCon(int l, double qh, double qc, double qm, Vector3d muneca, Vector3d dedos) {
+		double tt = rad(this.flexTronco);
+		double hS = TRONCO_L * Math.sin(tt), hH = this.alturaCadera + TRONCO_L * Math.cos(tt);
+		this.brazo(l, qh, qc, qm, tt, hS, hH, new Vector3d(), new Vector3d(), muneca, null, dedos);
+		if (this.postura == TUMBADO) {
+			this.ejesTumbado();
+			this.girarPunto(muneca);
+			this.girarPunto(dedos);
+		}
 	}
 
 	private void basesCabeza() {
@@ -226,7 +328,7 @@ final class Cinematica {
 	}
 
 	private void punto(Vector3d out, double s, double h, double lat) {
-		out.set(this.adelante.x * s + this.izquierda.x * lat, h, this.adelante.z * s + this.izquierda.z * lat);
+		out.set(this.adelantePie.x * s + this.izquierdaPie.x * lat, h, this.adelantePie.z * s + this.izquierdaPie.z * lat);
 	}
 
 	/** Cierre de la mano (0 abierta ... 1 puño) según los dedos. */

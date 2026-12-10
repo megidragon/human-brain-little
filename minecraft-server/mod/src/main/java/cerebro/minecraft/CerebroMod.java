@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,6 +46,21 @@ public class CerebroMod implements ModInitializer {
 			if (b != null) {
 				b.tic();
 			}
+		});
+		// un bot no se asfixia dentro de un bloque: andando no puede meterse en una pared (como un jugador);
+		// si sus ojos quedan dentro es porque el mod movió su cuerpo (en brazos de la Madre al pasar por la
+		// puerta, al dejarlo en su sitio o al devolverlo adonde estaba cuando arranca el servidor)
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entidad, fuente, dano) -> {
+			if (!Ganchos.esBot(entidad)) {
+				return true;
+			}
+			if (fuente.is(DamageTypes.IN_WALL)) {
+				return false;
+			}
+			// tampoco se quema con la hoguera mientras lo sostienen (en brazos, sentado en el banco, tumbado): su
+			// caja entra en el hueco del bloque al llevarlo al banco que está al lado, aunque las llamas, mucho más
+			// pequeñas que el bloque, le queden lejos.  Libre, si se mete en ella, sí
+			return !(Ganchos.sinEmpujes(entidad) && (fuente.is(DamageTypes.IN_FIRE) || fuente.is(DamageTypes.CAMPFIRE)));
 		});
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entidad, fuente, base, dano, bloqueado) -> {
 			Bots b = bots;

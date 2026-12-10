@@ -32,6 +32,10 @@ simulan más rápido que el tiempo real).
 Seguridad: escucha solo en 127.0.0.1 salvo que se pida otra cosa; no ejecuta
 nada que llegue por la red; «guardar» escribe solo dentro de la carpeta que se
 le dio al arrancar, en un subdirectorio de nombre alfanumérico.
+
+En el mismo número de puerto, pero en UDP, el cerebro atiende además al panel de
+control (panel.py): una lectura en vivo por segundo mientras el panel la pide,
+preparada entre dos tics y después de contestar al mundo.
 """
 import base64
 import json
@@ -88,7 +92,7 @@ class Servidor:
     el cerebro conserva lo aprendido y espera al siguiente."""
 
     def __init__(self, cuerpo, host='127.0.0.1', puerto=8765, carpeta=None, tiempo_real=False, guardar_cada_s=0.0,
-                 verbose=True):
+                 verbose=True, panel=True):
         self.cuerpo = cuerpo
         self.host, self.puerto = host, int(puerto)
         self.carpeta = carpeta
@@ -102,6 +106,11 @@ class Servidor:
         self.sock.bind((self.host, self.puerto))
         self.puerto = self.sock.getsockname()[1]
         self.sock.listen(1)
+        self.panel = None
+        if panel:
+            from .panel import Panel
+            nombre = os.path.basename(os.path.normpath(carpeta)) if carpeta else None
+            self.panel = Panel(cuerpo, self.host, self.puerto, nombre, verbose)
 
     def _di(self, *a):
         if self.verbose:
@@ -125,6 +134,8 @@ class Servidor:
                 self.cuerpo.N.reposo()
                 self._di('mundo desconectado; el cerebro conserva su estado')
         self.sock.close()
+        if self.panel is not None:
+            self.panel.cerrar()
 
     def _sesion(self, con):
         con.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
@@ -141,6 +152,8 @@ class Servidor:
                 msg, resp = {}, dict(tipo='error', mensaje=f'{type(e).__name__}: {e}')
             f.write(json.dumps(resp, ensure_ascii=False, separators=(',', ':')).encode('utf-8') + b'\n')
             f.flush()
+            if self.panel is not None:                   # ya contestado: el mundo no espera por esto
+                self.panel.atender()
             if msg.get('tipo') == 'adios':
                 return
             if msg.get('tipo') == 'paso':

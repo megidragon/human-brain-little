@@ -7,6 +7,7 @@ import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
@@ -21,6 +22,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -33,12 +35,20 @@ import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.level.storage.TagValueInput;
@@ -85,6 +95,15 @@ final class Bot {
 	/** Gravedad de Minecraft (0,08 bloques/tic²) en m/s²: escala las aceleraciones al equilibrio humano. */
 	private static final double G_MC = 32.0, G = 9.81;
 	private static final int IZQ = Cinematica.IZQ, DER = Cinematica.DER;
+	/**
+	 * Temperatura de un tacto piel con piel (la mano del cuidador o de un jugador, el otro bot): ninguna
+	 * propia, así que la piel bajo el contacto se queda a la suya.  Una mano a 32-33 °C sobre una piel
+	 * más caliente la enfría un poco, y el genoma no tiene alliestesia (que un poco de fresco agrade
+	 * cuando el cuerpo está caliente): ese fresco le llegaba al parabraquial como frío, y de ahí a la
+	 * habénula, y una caricia lenta subía la habénula en vez de bajarla.  El abrigo del otro cuerpo
+	 * entra por el viento (clima).
+	 */
+	static final Double PIEL_CON_PIEL = null;
 
 	final Config.BotConfig cfg;
 	final String nombre;
@@ -124,13 +143,17 @@ final class Bot {
 	private final double[][] carga = new double[2][10];
 	private final Vector3d[] dedosAntes = {new Vector3d(), new Vector3d()};
 	private final Vector3d[] velMano = {new Vector3d(), new Vector3d()};
+	/** La velocidad de cada mano que pone su brazo (200 ms), en ejes del mundo (m/s); la usa y la borra Bots.tocarse. */
+	final Vector3d[] velPropia = {new Vector3d(), new Vector3d()};
+	/** Tics seguidos con el brazo suyo (ni el cuidador ni un bloque lo ponen en un ángulo). */
+	private final int[] ticsBrazoLibre = new int[2];
 	private final double[] cierreAntes = new double[2];
 	private final int[] esperaGolpe = new int[2], esperaAgarre = new int[2], presion = new int[2], esperaUso = new int[2];
 	private final BlockPos[] rompiendo = new BlockPos[2];
 	private final float[] progreso = new float[2];
 	private final int[] sinGolpe = new int[2];
 	private final double[] contactoMano = new double[2];
-	private final Double[] temperaturaMano = new Double[2];
+	private final Double[] temperaturaMano = new Double[2], efusividadMano = new Double[2];
 	private double zzaSuave;
 	private boolean hayAntes;
 	private int muertoTics = -1;
@@ -146,6 +169,22 @@ final class Bot {
 	Bot sostiene;
 	int manoSostiene = -1;
 	Bot sostenidoPor;
+	/** La Madre, si lo lleva en brazos (ella pone el cuerpo en cada tic: Madre.sostener). */
+	Madre brazosMadre;
+	/** Bocados tragados desde que nació el cuerpo (la Madre los cuenta al darle el biberón). */
+	int tragos;
+	/**
+	 * Lo que se mueve cada pierna y cada mano: el tobillo respecto de la cadera y la mano respecto del
+	 * hombro, en el marco del cuerpo, en una ventana de 4 tics (200 ms, en m/s).  La ventana deja fuera
+	 * el temblor de un tic a otro (va y vuelve) y no lo que mueve el cuerpo entero (girarlo, llevarlo).
+	 * Para el registro, la media de cada pierna desde la última fila.
+	 */
+	private final Vector3d[][] tobilloAntes = new Vector3d[2][5], manoAntes = new Vector3d[2][5];
+	private String posturaAntes = "";
+	private double patadaSumaI, patadaSumaD, manoSumaI, manoSumaD;
+	private int patadaN;
+	/** Velocidad de cada pierna y cada mano en este tic (m/s, ventana de 200 ms). */
+	final double[] pierna = new double[2], sacudida = new double[2];
 
 	// ---- sentidos
 	private final List<Dolor> dolores = new ArrayList<>();
@@ -160,6 +199,49 @@ final class Bot {
 	private String rotulo = "";
 	/** La última observación mandada al cerebro (para /cerebro sentidos). */
 	private volatile JsonObject ultimaObs;
+
+	// ---- postura: dónde descansa el cuerpo sentado o tumbado (null: de pie)
+	private Asiento asiento;
+	private int ticsSentarse, ticsLevantarse, ticsTumbarse, ticsIncorporarse;
+	/** °C de la cama bajo el cuerpo: se calienta con él. */
+	private double calorCama = 20.0;
+
+	// ---- clima alrededor del cuerpo (se recalcula cada tic; el encierro y las fuentes de calor, cada segundo)
+	double aire = 20.0, encierro, viento = 1.0, mojado, calorFuentes;
+	/** El abrigo de más que le pone la Madre (un jersey de lana: 0,5), sobre la ropa ligera que el cuerpo ya supone. */
+	double ropa;
+	private boolean cieloAbierto = true;
+	private long ticClima = -1000;
+
+	// ---- tacto con otros bots: lo llena Bots.tocarse en cada tic
+	final Capsulas capsulas = new Capsulas();
+	final List<JsonObject> tactoBots = new ArrayList<>();
+	/** Si los dedos de cada mano tocan a otro bot en este tic. */
+	final boolean[] dedosEnBot = new boolean[2];
+	/** Contactos cuerpo con cuerpo en este tic (acurrucarse abriga). */
+	int cuerposJuntos;
+
+	// ---- lo que hace el cuidador con el cuerpo
+	/** Ángulos que guía en un brazo {hombro, codo, muñeca, dedos} y su lado; null: nada. */
+	private double[] guia;
+	private int guiaLado = -1, guiaTics, guiaTotal, guiaAcercar = 15, sujetoTics;
+	private int ticsSinGuia = 1_000_000;                         // tics desde que el cuidador soltó su mano (registro)
+	private float sujetoYaw;
+	private final double[] guiaDesde = new double[4];
+	int bloquesPuestos;
+
+	// ---- lo último que contó el cerebro de sí mismo (para registrar)
+	private JsonObject animo = new JsonObject();
+	double piernas, espalda, pielMedia = 33.0, caricia;
+
+	/**
+	 * Dónde descansa el cuerpo: sentado (punto del asiento, mirando a `yaw`; `suelo` es la altura
+	 * del suelo respecto del asiento) o tumbado boca arriba (centro del colchón, con la cabeza hacia
+	 * `haciaCabeza`).  `bloque`: el bloque que lo sostiene (si desaparece, se cae).
+	 */
+	record Asiento(int postura, Vec3 punto, float yaw, boolean respaldo, Tablas.Material material, double suelo, boolean cama,
+		Direction haciaCabeza, BlockPos bloque) {
+	}
 
 	private static final class Dolor {
 		final String parte, lado;
@@ -176,16 +258,35 @@ final class Bot {
 		}
 	}
 
+	/**
+	 * Un contacto que dura unos tics (una caricia de un jugador, del cuidador o de la Madre): piel
+	 * con piel (sin temperatura propia: PIEL_CON_PIEL) que se desliza despacio (3 cm/s, lo que mejor
+	 * excita las fibras C táctiles) y barre la piel a lo largo de la parte.
+	 */
 	private static final class Contacto {
 		final String parte, lado;
-		final double presion;
+		final double presion, v, radio, deslizamiento;
+		final int total;
 		int tics;
 
 		Contacto(String parte, String lado, double presion, int tics) {
+			this(parte, lado, presion, 0.5, 0.25, 3.0, tics);
+		}
+
+		Contacto(String parte, String lado, double presion, double v, double radio, double deslizamiento, int tics) {
 			this.parte = parte;
 			this.lado = lado;
 			this.presion = presion;
-			this.tics = tics;
+			this.v = v;
+			this.radio = radio;
+			this.deslizamiento = deslizamiento;
+			this.tics = this.total = tics;
+		}
+
+		/** Dónde está la mano ahora: va y viene a lo largo de la parte (3 cm/s ≈ 0,1 de u por segundo en un brazo). */
+		double u() {
+			double fase = (this.total - this.tics) / 40.0;
+			return 0.5 + 0.25 * Math.sin(2.0 * Math.PI * fase);
 		}
 	}
 
@@ -307,6 +408,7 @@ final class Bot {
 	/** Saca el cuerpo del mundo (guarda su inventario y su posición como al salir un jugador). */
 	void quitar() {
 		this.soltarTodo();
+		this.quitarAsiento();
 		this.marioneta.quitar();
 		if (this.jugador != null && this.red != null) {
 			this.red.disconnect(Component.literal("el bot se retira"));
@@ -327,6 +429,9 @@ final class Bot {
 		this.liberar();
 		if (this.sostenidoPor != null) {
 			this.sostenidoPor.liberar();
+		}
+		if (this.brazosMadre != null) {
+			this.brazosMadre.soltar(this);
 		}
 		for (int l = 0; l < 2; l++) {
 			this.dejarDeRomper(l);
@@ -480,9 +585,17 @@ final class Bot {
 			this.cansancio = Datos.num(in, "cansancio", this.cansancio);
 			this.malestar = Datos.num(in, "malestar", this.malestar);
 			this.temperatura = Datos.num(in, "temperatura", this.temperatura);
+			this.piernas = Datos.num(in, "piernas", this.piernas);
+			this.espalda = Datos.num(in, "espalda", this.espalda);
+			this.pielMedia = Datos.num(in, "piel", this.pielMedia);
 		}
 		// media de todos los nociceptores del cuerpo: un golpe en una sola parte da poco (0,02-0,05)
 		this.dolorMedio = Datos.num(Datos.obj(a, "sentidos"), "dolor", 0.0);
+		this.caricia = Datos.num(Datos.obj(a, "sentidos"), "caricia", 0.0);
+		JsonObject an = Datos.obj(a, "animo");
+		if (an != null) {
+			this.animo = an;
+		}
 		this.hayAccion = true;
 	}
 
@@ -563,6 +676,7 @@ final class Bot {
 		if (p.isDeadOrDying()) {
 			return;
 		}
+		this.clima(p.level(), tic);
 		if (!this.hayAccion) {                                  // sin cerebro: los músculos se relajan
 			for (int l = 0; l < 2; l++) {
 				for (int s = 0; s < 10; s++) {
@@ -607,6 +721,7 @@ final class Bot {
 			if (this.muertoTics < 0) {
 				this.muertoTics = 0;
 				this.soltarTodo();
+				this.quitarAsiento();
 				this.marioneta.quitar();
 			}
 			if (++this.muertoTics >= ESPERA_REAPARICION) {
@@ -642,6 +757,13 @@ final class Bot {
 		CerebroMod.LOG.info("{} reaparece en {}", this.nombre, this.jugador.blockPosition());
 	}
 
+	/** Una articulación que el mundo pone en un ángulo (el asiento, la mano del cuidador): el cerebro nota la carga. */
+	private void imponer(int l, int s, double q) {
+		this.carga[l][s] = Datos.acota(3.0 * (this.qCerebro[l][s] - q), -1.0, 1.0);
+		this.cin.q[l][s] = q;
+		this.impuesto[l][s] = true;
+	}
+
 	/** Las articulaciones (con los brazos que topan con algo detenidos), la marcha y la cabeza. */
 	private void moverCuerpo() {
 		ServerPlayer p = this.jugador;
@@ -653,9 +775,36 @@ final class Bot {
 				this.carga[l][s] = 0.0;
 			}
 		}
+		this.decidirPostura(p);
+		Asiento a = this.asiento;
+		if (a != null && a.postura() == Cinematica.SENTADO) {
+			// el asiento pone los muslos en horizontal; sentado en el suelo, además, las piernas estiradas
+			for (int l = 0; l < 2; l++) {
+				this.imponer(l, Cinematica.CADERA, Cinematica.qDe(Cinematica.CADERA, 90.0));
+				if (a.suelo() > -0.05) {
+					this.imponer(l, Cinematica.RODILLA, Cinematica.qDe(Cinematica.RODILLA, 5.0));
+				}
+			}
+		}
+		// la mano del cuidador lleva un brazo: primero lo acerca poco a poco y luego lo sostiene
+		this.ticsSinGuia = this.guia != null && this.guiaTics > 0 ? 0 : Math.min(this.ticsSinGuia + 1, 1_000_000);
+		if (this.guia != null && this.guiaTics > 0) {
+			int l = this.guiaLado;
+			double avance = Math.min(1.0, (this.guiaTotal - this.guiaTics + 1) / (double) this.guiaAcercar);
+			int[] segs = {Cinematica.HOMBRO, Cinematica.CODO, Cinematica.MUNECA, Cinematica.DEDOS_MANO};
+			for (int k = 0; k < 4; k++) {
+				this.imponer(l, segs[k], this.guiaDesde[k] + avance * (this.guia[k] - this.guiaDesde[k]));
+			}
+			if (--this.guiaTics <= 0) {
+				this.guia = null;
+			}
+		}
 		// un brazo que se metería en un bloque sólido se queda donde estaba y nota la carga
 		Vector3d tmp = new Vector3d();
 		for (int l = 0; l < 2; l++) {
+			if (this.impuesto[l][Cinematica.HOMBRO]) {
+				continue;                                       // lo lleva el cuidador
+			}
 			this.cin.manoCon(l, this.qCerebro[l][Cinematica.HOMBRO], this.qCerebro[l][Cinematica.CODO], this.qCerebro[l][Cinematica.MUNECA], tmp);
 			if (this.hayAntes && solido(nivel, this.mundo(tmp))) {
 				for (int s : new int[]{Cinematica.HOMBRO, Cinematica.CODO, Cinematica.MUNECA}) {
@@ -665,7 +814,15 @@ final class Bot {
 				}
 			}
 		}
-		this.cin.yaw = p.getYRot();
+		boolean sujeto = this.sujetoTics > 0 && a == null && !this.enBrazos();
+		if (this.sujetoTics > 0) {
+			this.sujetoTics--;
+		}
+		// el cuidador lo gira hacia donde quiere poco a poco (6° por tic, unos 120°/s), no de golpe:
+		// un giro de un tic lanzaría las manos por el aire (y el otro bot lo notaría como un golpe)
+		float giroSujeto = sujeto
+			? p.getYRot() + (float) Datos.acota(Mth.wrapDegrees(this.sujetoYaw - p.getYRot()), -6.0, 6.0) : Float.NaN;
+		this.cin.yaw = a != null && a.postura() == Cinematica.SENTADO ? a.yaw() : sujeto ? giroSujeto : p.getYRot();
 		this.cin.calcular();
 		double actividad = 0.0;
 		for (int l = 0; l < 2; l++) {
@@ -674,12 +831,24 @@ final class Bot {
 			}
 			System.arraycopy(this.cin.q[l], 0, this.qAntes[l], 0, 10);
 		}
+		this.medirMiembros();
 		actividad = actividad / 8.0 * 20.0;                      // radianes normalizados por segundo
 
-		if (this.sostenidoPor != null) {
+		if (this.enBrazos() || a != null || sujeto) {
 			p.zza = 0.0F;
 			p.xxa = 0.0F;
 			p.setJumping(false);
+			p.setSprinting(false);
+			p.setShiftKeyDown(false);
+			this.zzaSuave = 0.0;
+			// sentado, o sujeto por el cuidador, se gira la cabeza, no el cuerpo
+			float quieto = a != null && a.postura() == Cinematica.SENTADO ? a.yaw() : sujeto ? giroSujeto : Float.NaN;
+			if (!Float.isNaN(quieto)) {
+				p.setYRot(quieto);
+				p.yBodyRot = quieto;
+				p.setYHeadRot((float) (quieto + (this.cin.yawCabeza - this.cin.yaw)));
+				p.setXRot((float) Datos.acota(this.cin.pitchCabeza, -90.0, 90.0));
+			}
 			return;
 		}
 		// marcha: el apoyo de los pies lleva el cuerpo; el jugador de Minecraft pone la física
@@ -727,6 +896,426 @@ final class Bot {
 		return false;
 	}
 
+	// ===================================================================== postura
+
+	String postura() {
+		return Cinematica.POSTURAS[this.cin.postura];
+	}
+
+	boolean quieto() {
+		return this.asiento != null;
+	}
+
+	Asiento asiento() {
+		return this.asiento;
+	}
+
+	/**
+	 * Lo que ordenan las piernas y el tronco decide la postura: doblar mucho las piernas (la cadera
+	 * a menos de medio metro de la suela) durante medio segundo sienta el cuerpo, en un asiento si hay
+	 * uno al alcance; sentado, estirar las piernas con el tronco inclinado hacia delante lo levanta;
+	 * sentado en una cama, echarse hacia atrás lo tumba, y tumbado, incorporarse lo sienta.  Umbrales
+	 * elegidos.
+	 */
+	private void decidirPostura(ServerPlayer p) {
+		if (!this.hayAccion || this.enBrazos()) {
+			this.ticsSentarse = this.ticsLevantarse = this.ticsTumbarse = this.ticsIncorporarse = 0;
+			return;
+		}
+		double[][] q = this.qCerebro;
+		double ext = Math.max(Cinematica.extensionDe(q[IZQ][Cinematica.CADERA], q[IZQ][Cinematica.RODILLA], q[IZQ][Cinematica.TOBILLO]),
+			Cinematica.extensionDe(q[DER][Cinematica.CADERA], q[DER][Cinematica.RODILLA], q[DER][Cinematica.TOBILLO]));
+		double qTronco = 0.5 * (q[IZQ][Cinematica.TRONCO] + q[DER][Cinematica.TRONCO]);
+		double flex = 0.5 * (Cinematica.grados(Cinematica.TRONCO, q[IZQ][Cinematica.TRONCO])
+			+ Cinematica.grados(Cinematica.TRONCO, q[DER][Cinematica.TRONCO]));
+		Asiento a = this.asiento;
+		if (a == null) {
+			boolean puede = this.sostiene == null && p.onGround() && !p.isInWater();
+			this.ticsSentarse = puede && ext < 0.5 ? this.ticsSentarse + 1 : 0;
+			if (this.ticsSentarse >= 10) {
+				this.sentar();
+			}
+		} else if (a.postura() == Cinematica.SENTADO) {
+			this.ticsLevantarse = ext > 0.75 && qTronco > 0.2 ? this.ticsLevantarse + 1 : 0;
+			this.ticsTumbarse = a.cama() && flex < -15.0 ? this.ticsTumbarse + 1 : 0;
+			if (this.ticsLevantarse >= 6) {
+				this.levantar();
+			} else if (this.ticsTumbarse >= 10) {
+				this.acostar();
+			}
+		} else {
+			this.ticsIncorporarse = flex > 40.0 ? this.ticsIncorporarse + 1 : 0;
+			if (this.ticsIncorporarse >= 10) {
+				Direction d = a.haciaCabeza();
+				Vec3 s = a.punto().add(-0.1 * d.getStepX(), 0.0, -0.1 * d.getStepZ());
+				this.ponerEn(new Asiento(Cinematica.SENTADO, s, d.getOpposite().toYRot(), false, Tablas.LANA, 0.0, true, d, a.bloque()),
+					"se incorpora en la cama");
+			}
+		}
+	}
+
+	/** Se sienta: en un asiento al alcance (un escalón o una losa por abajo, una cama) o en el suelo. */
+	boolean sentar() {
+		ServerPlayer p = this.jugador;
+		if (p == null || p.isDeadOrDying() || this.enBrazos()) {
+			return false;
+		}
+		if (this.asiento != null) {
+			return this.asiento.postura() == Cinematica.SENTADO;
+		}
+		ServerLevel nivel = p.level();
+		Asiento a = this.buscarAsiento(nivel, p);
+		if (a == null) {
+			if (!p.onGround()) {
+				return false;
+			}
+			Vec3 o = p.position();
+			Vector3d atras = new Vector3d(this.cin.adelante).mul(-0.45);
+			BlockPos detras = BlockPos.containing(o.x + atras.x, o.y + 0.6, o.z + atras.z);
+			boolean respaldo = !nivel.getBlockState(detras).getCollisionShape(nivel, detras).isEmpty();
+			a = new Asiento(Cinematica.SENTADO, o, p.getYRot(), respaldo, Tablas.material(nivel.getBlockState(p.getOnPos())), 0.0, false,
+				null, null);
+		}
+		this.ponerEn(a, "se sienta");
+		return true;
+	}
+
+	/** El cuidador lo sienta en un sitio exacto (un banco para dos, por ejemplo). */
+	boolean sentarEn(Vec3 punto, float yaw, boolean respaldo, Tablas.Material material, double suelo, BlockPos bloque) {
+		if (this.jugador == null || this.jugador.isDeadOrDying() || this.enBrazos()) {
+			return false;
+		}
+		this.ponerEn(new Asiento(Cinematica.SENTADO, punto, yaw, respaldo, material, suelo, false, null, bloque), "se sienta");
+		return true;
+	}
+
+	/** Se tumba boca arriba: donde está sentado en una cama, o en la cama más cercana (a dos bloques). */
+	boolean acostar() {
+		ServerPlayer p = this.jugador;
+		if (p == null || p.isDeadOrDying() || this.enBrazos()) {
+			return false;
+		}
+		Asiento a = this.asiento;
+		if (a != null && a.postura() == Cinematica.TUMBADO) {
+			return true;
+		}
+		if (a != null && a.cama()) {
+			Direction d = a.haciaCabeza();
+			Vec3 o = a.punto().add(0.1 * d.getStepX(), 0.0, 0.1 * d.getStepZ());
+			this.ponerEn(new Asiento(Cinematica.TUMBADO, o, d.getOpposite().toYRot(), false, Tablas.LANA, -0.5625, true, d, a.bloque()),
+				"se tumba en la cama");
+			return true;
+		}
+		ServerLevel nivel = p.level();
+		BlockPos base = p.blockPosition();
+		BlockPos pie = null;
+		double dmin = Double.MAX_VALUE;
+		for (int dy = -1; dy <= 0; dy++) {
+			for (int dx = -2; dx <= 2; dx++) {
+				for (int dz = -2; dz <= 2; dz++) {
+					BlockPos bp = base.offset(dx, dy, dz);
+					BlockState s = nivel.getBlockState(bp);
+					if (s.getBlock() instanceof AbstractBedBlock && s.getValue(AbstractBedBlock.PART) == BedPart.FOOT) {
+						double d = Vec3.atCenterOf(bp).distanceToSqr(p.position());
+						if (d < dmin) {
+							dmin = d;
+							pie = bp.immutable();
+						}
+					}
+				}
+			}
+		}
+		return pie != null && this.acostarEn(pie, 0.0);
+	}
+
+	/**
+	 * Lo tumba en la cama cuyo pie es `pie`, desplazado `lateral` metros a su izquierda (para que
+	 * dos duerman juntos en dos camas pegadas).
+	 */
+	boolean acostarEn(BlockPos pie, double lateral) {
+		ServerPlayer p = this.jugador;
+		if (p == null || p.isDeadOrDying() || this.enBrazos()) {
+			return false;
+		}
+		BlockState s = p.level().getBlockState(pie);
+		if (!(s.getBlock() instanceof AbstractBedBlock)) {
+			return false;
+		}
+		Direction d = s.getValue(AbstractBedBlock.FACING);
+		Vec3 o = Vec3.atBottomCenterOf(pie).add(0.5 * d.getStepX() - lateral * d.getStepZ(), 0.5625, 0.5 * d.getStepZ() + lateral * d.getStepX());
+		this.ponerEn(new Asiento(Cinematica.TUMBADO, o, d.getOpposite().toYRot(), false, Tablas.LANA, -0.5625, true, d, pie),
+			"se tumba en la cama");
+		return true;
+	}
+
+	/** Un asiento al alcance (a menos de 0,9 m): escalones y losas por abajo, y camas. */
+	private Asiento buscarAsiento(ServerLevel nivel, ServerPlayer p) {
+		Vec3 o = p.position();
+		BlockPos base = p.blockPosition();
+		Asiento mejor = null;
+		double dmin = 0.9;
+		for (int dy = -1; dy <= 0; dy++) {
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					Asiento a = asientoEn(nivel, base.offset(dx, dy, dz), p.getYRot());
+					if (a != null) {
+						double d = Math.hypot(a.punto().x - o.x, a.punto().z - o.z);
+						if (d < dmin) {
+							dmin = d;
+							mejor = a;
+						}
+					}
+				}
+			}
+		}
+		return mejor;
+	}
+
+	/**
+	 * El asiento que ofrece un bloque: un escalón por abajo es una silla (se sienta en el peldaño
+	 * bajo, de espaldas a la parte alta, que hace de respaldo); una losa por abajo, un taburete; una
+	 * cama, sentarse en ella con las piernas sobre el colchón.
+	 */
+	static Asiento asientoEn(ServerLevel nivel, BlockPos bp, float yaw) {
+		BlockState s = nivel.getBlockState(bp);
+		if (s.getBlock() instanceof StairBlock && s.getValue(StairBlock.HALF) == Half.BOTTOM) {
+			Direction mira = s.getValue(StairBlock.FACING).getOpposite();
+			Vec3 c = Vec3.atBottomCenterOf(bp).add(0.2 * mira.getStepX(), 0.5, 0.2 * mira.getStepZ());
+			return new Asiento(Cinematica.SENTADO, c, mira.toYRot(), true, Tablas.material(s), -0.5, false, null, bp.immutable());
+		}
+		if (s.getBlock() instanceof SlabBlock && s.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) {
+			return new Asiento(Cinematica.SENTADO, Vec3.atBottomCenterOf(bp).add(0.0, 0.5, 0.0), yaw, false, Tablas.material(s), -0.5,
+				false, null, bp.immutable());
+		}
+		if (s.getBlock() instanceof AbstractBedBlock) {
+			Direction d = s.getValue(AbstractBedBlock.FACING);
+			BlockPos pie = s.getValue(AbstractBedBlock.PART) == BedPart.FOOT ? bp : bp.relative(d.getOpposite());
+			Vec3 c = Vec3.atBottomCenterOf(pie).add(0.4 * d.getStepX(), 0.5625, 0.4 * d.getStepZ());
+			return new Asiento(Cinematica.SENTADO, c, d.getOpposite().toYRot(), false, Tablas.LANA, 0.0, true, d, pie.immutable());
+		}
+		return null;
+	}
+
+	private static boolean sostiene(BlockState s) {
+		return s.getBlock() instanceof StairBlock || s.getBlock() instanceof SlabBlock || s.getBlock() instanceof AbstractBedBlock;
+	}
+
+	private void ponerEn(Asiento a, String que) {
+		ServerPlayer p = this.jugador;
+		this.liberar();
+		for (int l = 0; l < 2; l++) {
+			this.dejarDeRomper(l);
+		}
+		boolean yaEnCama = this.asiento != null && this.asiento.cama();
+		this.asiento = a;
+		this.cin.postura = a.postura();
+		if (a.haciaCabeza() != null) {
+			this.cin.haciaCabeza.set(a.haciaCabeza().getStepX(), 0, a.haciaCabeza().getStepZ());
+		}
+		if (a.cama() && !yaEnCama) {
+			this.calorCama = this.aire;
+		}
+		Ganchos.QUIETOS.add(this.uuid);
+		p.setPos(a.punto().x, a.punto().y, a.punto().z);
+		p.setDeltaMovement(Vec3.ZERO);
+		p.setNoGravity(true);
+		p.resetFallDistance();
+		if (a.postura() == Cinematica.SENTADO) {
+			p.setYRot(a.yaw());
+			p.yBodyRot = a.yaw();
+			p.setYHeadRot(a.yaw());
+		}
+		this.cin.reiniciarMarcha();
+		this.hayAntes = false;
+		this.vestibuloListo = 0;
+		this.capsulas.olvidar();
+		this.ticsSentarse = this.ticsLevantarse = this.ticsTumbarse = this.ticsIncorporarse = 0;
+		CerebroMod.LOG.info("{} {} ({}{})", this.nombre, que, a.material().nombre(), a.respaldo() ? ", con respaldo" : "");
+	}
+
+	/** Se levanta: de pie delante del asiento o junto a la cama, donde quepa. */
+	void levantar() {
+		Asiento a = this.asiento;
+		ServerPlayer p = this.jugador;
+		if (a == null || p == null) {
+			return;
+		}
+		this.quitarAsiento();
+		ServerLevel nivel = p.level();
+		double ySuelo = a.punto().y + Math.min(0.0, a.suelo());
+		List<Vec3> sitios = new ArrayList<>();
+		if (a.cama()) {
+			Direction d = a.haciaCabeza();
+			double lx = -d.getStepZ(), lz = d.getStepX();
+			for (double lado : new double[]{1.0, -1.0, 1.5, -1.5}) {
+				sitios.add(new Vec3(a.punto().x + lado * lx, ySuelo, a.punto().z + lado * lz));
+			}
+			sitios.add(new Vec3(a.punto().x - 1.6 * d.getStepX(), ySuelo, a.punto().z - 1.6 * d.getStepZ()));
+		} else {
+			double psi = Math.toRadians(a.yaw());
+			sitios.add(new Vec3(a.punto().x - 0.6 * Math.sin(psi), ySuelo, a.punto().z + 0.6 * Math.cos(psi)));
+		}
+		sitios.add(new Vec3(a.punto().x, ySuelo, a.punto().z));
+		for (Vec3 s : sitios) {
+			if (nivel.noCollision(p, p.getDimensions(Pose.STANDING).makeBoundingBox(s))) {
+				p.setPos(s.x, s.y, s.z);
+				break;
+			}
+		}
+		p.setDeltaMovement(Vec3.ZERO);
+		CerebroMod.LOG.info("{} se levanta", this.nombre);
+	}
+
+	/** Deja de estar sentado o tumbado donde está (al morir, al quitarlo, al traerlo o si lo cogen). */
+	private void quitarAsiento() {
+		if (this.asiento == null) {
+			return;
+		}
+		this.asiento = null;
+		this.cin.postura = Cinematica.DE_PIE;
+		Ganchos.QUIETOS.remove(this.uuid);
+		if (this.jugador != null && !this.enBrazos()) {
+			this.jugador.setNoGravity(false);
+		}
+		this.cin.reiniciarMarcha();
+		this.hayAntes = false;
+		this.vestibuloListo = 0;
+		this.capsulas.olvidar();
+	}
+
+	/** Tras moverse todos: el asiento sostiene el cuerpo donde está (si desaparece, se levanta). */
+	void sostenerAsiento() {
+		Asiento a = this.asiento;
+		ServerPlayer p = this.jugador;
+		if (a == null || p == null) {
+			return;
+		}
+		if (p.isDeadOrDying()) {
+			this.quitarAsiento();
+			return;
+		}
+		if (a.bloque() != null && !sostiene(p.level().getBlockState(a.bloque()))) {
+			this.levantar();
+			return;
+		}
+		p.setPos(a.punto().x, a.punto().y, a.punto().z);
+		p.setDeltaMovement(Vec3.ZERO);
+		p.resetFallDistance();
+		p.setNoGravity(true);
+	}
+
+	// ===================================================================== el aire que rodea el cuerpo
+
+	/**
+	 * El aire alrededor del cuerpo.  Dentro de un sitio cerrado (techo y paredes) el aire se templa
+	 * (+5 °C) y no corre; a cielo abierto, el sol calienta de día (+3 °C) y la noche despejada enfría
+	 * (−2 °C más que la noche bajo techo); antorchas, faroles, hogueras y hornos calientan lo que
+	 * tienen cerca (más en un sitio cerrado); la lluvia moja, y el aire que corre y la ropa mojada se
+	 * llevan el calor de la piel.  La manta y el contacto con otro cuerpo abrigan.  Aproximaciones con
+	 * valores elegidos, no datos del juego.
+	 */
+	private void clima(ServerLevel nivel, long tic) {
+		ServerPlayer p = this.jugador;
+		Vector3d cab = this.mundo(this.cin.cabeza);
+		BlockPos bp = BlockPos.containing(cab.x, cab.y, cab.z);
+		if (tic - this.ticClima >= 20 || tic < this.ticClima) {
+			this.ticClima = tic;
+			this.cieloAbierto = nivel.canSeeSky(bp);
+			Vector3d pecho = this.mundo(new Vector3d(this.cin.pelvis).add(this.cin.cuello).mul(0.5));
+			int paredes = 0;
+			for (int k = 0; k < 8; k++) {
+				double ang = k * Math.PI / 4.0, dx = Math.cos(ang), dz = Math.sin(ang);
+				for (double d = 0.5; d <= 6.0; d += 0.5) {
+					BlockPos q = BlockPos.containing(pecho.x + d * dx, pecho.y, pecho.z + d * dz);
+					BlockState s = nivel.getBlockState(q);
+					if (!s.isAir() && !s.getCollisionShape(nivel, q).isEmpty()) {
+						paredes++;
+						break;
+					}
+				}
+			}
+			double w = paredes / 8.0;
+			this.encierro = this.cieloAbierto ? 0.15 * w : 0.4 + 0.6 * w;
+			this.calorFuentes = calorCerca(nivel, cab, this.encierro);
+		}
+		boolean llueve = nivel.isRainingAt(bp.above());
+		double t = this.temperaturaExterior(nivel, bp);
+		if (this.cieloAbierto && nivel.dimensionType().hasSkyLight()) {
+			t += esDeNoche(nivel, bp) ? -2.0 : (llueve ? 0.0 : 3.0);
+		}
+		this.aire = t + 5.0 * this.encierro + this.calorFuentes;
+		double dt = 0.05;
+		if (p.isInWater()) {
+			this.mojado = 1.0;
+		} else if (llueve) {
+			this.mojado += (1.0 - this.mojado) * dt / 30.0;
+		} else {
+			this.mojado = Math.max(0.0, this.mojado - dt / 120.0 * (this.encierro > 0.5 || this.calorFuentes > 2.0 ? 2.0 : 1.0));
+		}
+		double v = (1.0 + 0.3 * (1.0 - this.encierro) + (llueve ? 0.4 : 0.0)) * (1.0 + 0.5 * this.mojado);
+		if (p.isInWater()) {
+			v += 2.0;
+		}
+		Asiento a = this.asiento;
+		if (a != null && a.postura() == Cinematica.TUMBADO && a.cama()) {
+			// la manta.  Abriga poco porque el cuerpo ya va vestido y no baja el metabolismo al dormir:
+			// con 0,5 la temperatura central subía 0,45 °C por hora del cuerpo en una cama a 18 °C
+			v *= 0.85;
+		}
+		v *= Math.max(0.8, 1.0 - 0.1 * this.cuerposJuntos);        // acurrucados
+		if (this.enBrazos()) {
+			v *= 0.85;                                             // en brazos, contra el cuerpo de quien lo lleva
+		}
+		this.viento = v;
+		if (a != null && a.cama()) {                               // la cama se calienta con el cuerpo en un minuto
+			this.calorCama += (33.0 - this.calorCama) * dt / 60.0;
+		} else {
+			this.calorCama = this.aire;
+		}
+	}
+
+	/** °C de más que dan las fuentes de calor encendidas a menos de 6 bloques: q/(1 + (d/1,5)²), más si el sitio es cerrado. */
+	private static double calorCerca(ServerLevel nivel, Vector3d c, double encierro) {
+		double suma = 0.0;
+		BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+		int cx = (int) Math.floor(c.x), cy = (int) Math.floor(c.y), cz = (int) Math.floor(c.z);
+		for (int dx = -6; dx <= 6; dx++) {
+			for (int dy = -3; dy <= 3; dy++) {
+				for (int dz = -6; dz <= 6; dz++) {
+					m.set(cx + dx, cy + dy, cz + dz);
+					BlockState s = nivel.getBlockState(m);
+					if (s.isAir()) {
+						continue;
+					}
+					double q = Tablas.calorBloque(s);
+					if (q > 0.0) {
+						double d = Math.sqrt(Math.pow(m.getX() + 0.5 - c.x, 2) + Math.pow(m.getY() + 0.5 - c.y, 2) + Math.pow(m.getZ() + 0.5 - c.z, 2));
+						if (d <= 6.0) {
+							suma += q / (1.0 + (d / 1.5) * (d / 1.5));
+						}
+					}
+				}
+			}
+		}
+		return Math.min(15.0, suma * (0.4 + 0.6 * encierro));
+	}
+
+	private static boolean esDeNoche(ServerLevel nivel, BlockPos bp) {
+		if (!nivel.dimensionType().hasSkyLight()) {
+			return false;
+		}
+		double sol = Math.toRadians(nivel.environmentAttributes().getValue(EnvironmentAttributes.SUN_ANGLE, Vec3.atCenterOf(bp)));
+		return Math.cos(sol) < -0.05;
+	}
+
+	/** °C de lo que toca la piel: la propia del material o la del aire (el agua, algo más fría). */
+	private double temperaturaDe(Tablas.Material m) {
+		if (m.temperatura() != null) {
+			return m.temperatura();
+		}
+		return m == Tablas.AGUA ? Math.max(4.0, this.aire - 6.0) : this.aire;
+	}
+
 	/** Mientras la mano izquierda actúa, el juego cree que es la principal (herramienta y arma de esa mano). */
 	private void conMano(int l, Runnable r) {
 		ServerPlayer p = this.jugador;
@@ -764,6 +1353,21 @@ final class Bot {
 				this.velMano[l].zero();
 			}
 			this.dedosAntes[l].set(lx, ly, lz);
+			// lo que mueve la mano su brazo, en ejes del mundo (Bots.dedos: un manotazo): la mano respecto del hombro en
+			// los últimos 200 ms (medirMiembros), como en el sonajero, sin el temblor de un tic a otro; nada si en ese
+			// tiempo el brazo lo ha llevado el cuidador o lo ha parado un bloque (ni al soltarlo, cuando vuelve de golpe
+			// adonde lo tiene el cerebro)
+			boolean libre = !this.impuesto[l][Cinematica.HOMBRO] && !this.impuesto[l][Cinematica.CODO] && !this.impuesto[l][Cinematica.MUNECA];
+			this.ticsBrazoLibre[l] = libre ? Math.min(this.ticsBrazoLibre[l] + 1, 1_000) : 0;
+			Vector3d[] hm = this.manoAntes[l];
+			if (this.ticsBrazoLibre[l] >= 5 && hm[0] != null && hm[4] != null) {
+				Vector3d d = new Vector3d(hm[0]).sub(hm[4]).mul(5.0);         // m/s en el marco del cuerpo: [adelante, arriba, izquierda]
+				double yaw = Math.toRadians(this.cin.yaw), sen = Math.sin(yaw), cos = Math.cos(yaw);
+				// de vuelta a los ejes del mundo: adelante (-sen, 0, cos) e izquierda (cos, 0, sen), como en medirMiembros
+				this.velPropia[l].set(-d.x * sen + d.z * cos, d.y, d.x * cos + d.z * sen);
+			} else {
+				this.velPropia[l].zero();
+			}
 			double rapidez = this.velMano[l].length();
 			double cierre = this.cin.cierre(l);
 			boolean cierra = cierre > 0.6 && this.cierreAntes[l] <= 0.6;
@@ -775,12 +1379,15 @@ final class Bot {
 			}
 			this.contactoMano[l] = 0.0;
 			this.temperaturaMano[l] = null;
+			this.efusividadMano[l] = null;
 
-			// ---- un bloque en la punta de los dedos
+			// ---- un bloque en la punta de los dedos: se nota su material (la piedra fría, la lana tibia)
 			BlockPos bp = BlockPos.containing(dedos.x, dedos.y, dedos.z);
 			BlockState bs = nivel.getBlockState(bp);
 			if (!bs.isAir() && (dentro(nivel, bp, bs, dedos, 0.03) || !bs.getFluidState().isEmpty())) {
-				this.temperaturaMano[l] = temperaturaBloque(bs);
+				Tablas.Material mat = Tablas.material(bs);
+				this.temperaturaMano[l] = this.temperaturaDe(mat);
+				this.efusividadMano[l] = mat.efusividad();
 				if (bs.getFluidState().isEmpty()) {
 					float dureza = bs.getDestroySpeed(nivel, bp);
 					this.contactoMano[l] = Datos.acota(0.3 + rapidez / 3.0 * (0.5 + 0.5 * Math.min(1.0, Math.max(0.0F, dureza) / 1.5)), 0.3, 1.6);
@@ -820,20 +1427,14 @@ final class Bot {
 			ItemStack enMano = p.getItemInHand(mano);
 			if (enMano.isEmpty() && this.sostiene == null) {
 				if (cierra && this.esperaAgarre[l] == 0) {
-					Bot otro = this.bots.botCerca(this, palma, 0.4);
-					if (otro != null && otro.sostenidoPor == null && otro.sostiene != this) {
-						this.sostiene = otro;
-						this.manoSostiene = l;
-						otro.sostenidoPor = this;
-						Ganchos.EN_BRAZOS.add(otro.uuid);
-						CerebroMod.LOG.info("{} coge a {} con la mano {}", this.nombre, otro.nombre, l == IZQ ? "izquierda" : "derecha");
-					} else {
-						ItemEntity it = objetoCerca(nivel, palma, 0.35, false);
-						if (it != null) {
-							p.setItemInHand(mano, it.getItem().copy());
-							it.discard();
-							nivel.playSound(null, palma.x, palma.y, palma.z, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F, 1.4F);
-						}
+					// Un bebé no levanta a otro bebé: si la mano se cierra sobre el otro bot, lo agarra
+					// sin cogerlo en brazos (el tacto de los dos va por Bots.dedos).  En brazos solo se lo
+					// ponen con /cerebro sostener.
+					ItemEntity it = objetoCerca(nivel, palma, 0.35, false);
+					if (it != null) {
+						p.setItemInHand(mano, it.getItem().copy());
+						it.discard();
+						nivel.playSound(null, palma.x, palma.y, palma.z, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F, 1.4F);
 					}
 				}
 			} else if (!enMano.isEmpty() && cierre < 0.25) {
@@ -889,9 +1490,22 @@ final class Bot {
 		Direction cara = Direction.getApproximateNearest(dir.x, dir.y, dir.z).getOpposite();
 		BlockHitResult golpe = new BlockHitResult(new Vec3(dedos.x, dedos.y, dedos.z), cara, bp, false);
 		InteractionHand mano = mano(l);
-		InteractionResult r = p.gameMode.useItemOn(p, p.level(), p.getItemInHand(mano), mano, golpe);
+		ItemStack antes = p.getItemInHand(mano);
+		boolean bloque = antes.getItem() instanceof BlockItem;
+		int cuantos = antes.getCount();
+		BlockState junto = p.level().getBlockState(bp.relative(cara));
+		InteractionResult r = p.gameMode.useItemOn(p, p.level(), antes, mano, golpe);
 		if (r.consumesAction()) {
 			p.swing(mano, SwingAnimation.DEFAULT, true);
+			ItemStack despues = p.getItemInHand(mano);
+			BlockPos puesto = bp.relative(cara);
+			if (bloque && (despues.isEmpty() || despues.getCount() < cuantos || p.hasInfiniteMaterials())
+				&& p.level().getBlockState(puesto) != junto) {
+				this.bloquesPuestos++;
+				CerebroMod.LOG.info("{} pone un bloque ({}) en {} {} {}", this.nombre, BuiltInRegistries.BLOCK.getKey(
+					p.level().getBlockState(puesto).getBlock()).getPath(), puesto.getX(), puesto.getY(), puesto.getZ());
+				this.bots.puesto(this, puesto);
+			}
 		}
 	}
 
@@ -911,16 +1525,96 @@ final class Bot {
 		this.esperaAgarre[l] = 10;
 	}
 
-	/** La entidad que tocan los dedos (sin contar al bot que sostiene ni al que lo sostiene). */
+	/** La entidad que tocan los dedos (los demás bots no: a ellos se los toca por su cuerpo, en Bots.tocarse). */
 	private Entity entidadEn(ServerLevel nivel, Vector3d m) {
 		AABB caja = new AABB(m.x - 0.05, m.y - 0.05, m.z - 0.05, m.x + 0.05, m.y + 0.05, m.z + 0.05);
-		Entity a = this.sostiene != null ? this.sostiene.jugador : null;
-		Entity b = this.sostenidoPor != null ? this.sostenidoPor.jugador : null;
 		for (Entity e : nivel.getEntities(this.jugador, caja, e -> e.isAlive() && e.isPickable() && !(e instanceof ItemEntity)
-			&& !(e instanceof Display) && e != a && e != b)) {
+			&& !(e instanceof Display) && !Ganchos.esBot(e))) {
 			return e;
 		}
 		return null;
+	}
+
+	/**
+	 * Los dedos de la mano l llegan rápido (más de 2,5 m/s, `acerca`) contra la piel de otro bot, y es
+	 * su brazo el que los lleva (más de 2,5 m/s en 200 ms, `propia`): un manotazo.  Entre dos bebés no
+	 * hiere (no quita salud): se nota como un toque fuerte (Bots.dedos) y, si las dos pasan de 4 m/s,
+	 * duele un poco donde da.  false si esa mano acaba de golpear.
+	 */
+	boolean manotazo(int l, Bot otro, String parte, String lado, double u, double v, double acerca, double propia) {
+		ServerPlayer p = this.jugador;
+		if (p == null || otro.jugador == null || this.esperaGolpe[l] > 0) {
+			return false;
+		}
+		p.swing(mano(l), SwingAnimation.DEFAULT, true);
+		this.esperaGolpe[l] = 10;
+		double golpe = Math.min(acerca, propia);
+		double dolor = golpe > 4.0 ? Math.min(0.5, 0.05 + 0.15 * (golpe - 4.0)) : 0.0;
+		if (dolor > 0.0) {
+			otro.dolores.add(new Dolor(parte, lado, dolor, u, v, 6));
+		}
+		CerebroMod.LOG.info("{} da un manotazo a {} en {} {} ({} m/s; su brazo, {} m/s en 200 ms){}", this.nombre, otro.nombre, parte,
+			lado, String.format(Locale.ROOT, "%.1f", acerca), String.format(Locale.ROOT, "%.1f", propia),
+			dolor > 0.0 ? String.format(Locale.ROOT, ": le duele %.2f", dolor) : ", sin dolor");
+		return true;
+	}
+
+	/** El cuidador o la Madre acarician una parte (despacio, piel con piel) durante unos tics. */
+	void acariciar(String parte, String lado, int tics) {
+		this.caricias.add(new Contacto(parte, lado, 0.3, tics));
+	}
+
+	/**
+	 * El cuidador lleva el brazo `l` a esos ángulos {hombro, codo, muñeca, dedos} durante `tics`
+	 * (los `acercar` primeros, acercándolo poco a poco desde donde está).
+	 */
+	void guiar(int l, double[] q, int tics, int acercar) {
+		if (this.guia != null && this.guiaLado != l) {
+			return;                                            // ya lleva el otro brazo
+		}
+		this.guiaLado = l;
+		this.guia = q.clone();
+		this.guiaTics = this.guiaTotal = tics;
+		this.guiaAcercar = Math.max(1, acercar);
+		int[] segs = {Cinematica.HOMBRO, Cinematica.CODO, Cinematica.MUNECA, Cinematica.DEDOS_MANO};
+		for (int k = 0; k < 4; k++) {
+			this.guiaDesde[k] = this.cin.q[l][segs[k]];
+		}
+	}
+
+	boolean guiado() {
+		return this.guia != null && this.guiaTics > 0;
+	}
+
+	/**
+	 * El cuidador lo sujeta de pie, quieto y mirando hacia `yaw`, durante unos tics (como a un niño
+	 * delante de la mesa): no anda ni gira el cuerpo; la cabeza y los brazos siguen siendo suyos.
+	 */
+	void sujetar(float yaw, int tics) {
+		this.sujetoYaw = yaw;
+		this.sujetoTics = tics;
+	}
+
+	boolean sujeto() {
+		return this.sujetoTics > 0;
+	}
+
+	/** Da un objeto a una mano libre (la derecha si se puede); false si las dos están ocupadas. */
+	boolean dar(ItemStack s) {
+		if (this.jugador == null || this.jugador.isDeadOrDying()) {
+			return false;
+		}
+		for (int l : new int[]{DER, IZQ}) {
+			if (this.jugador.getItemInHand(mano(l)).isEmpty()) {
+				this.jugador.setItemInHand(mano(l), s.copy());
+				return true;
+			}
+		}
+		return false;
+	}
+
+	ItemStack enMano(int l) {
+		return this.jugador == null ? ItemStack.EMPTY : this.jugador.getItemInHand(mano(l));
 	}
 
 	private static ItemEntity objetoCerca(ServerLevel nivel, Vector3d m, double radio, boolean soloComida) {
@@ -985,17 +1679,73 @@ final class Bot {
 	 * lo sostiene mientras no abra esa mano.
 	 */
 	boolean tomar(Bot otro) {
-		if (this.jugador == null || otro.jugador == null || otro == this || this.sostiene != null || this.sostenidoPor == otro
-			|| otro.sostenidoPor != null || otro.jugador.level() != this.jugador.level() || this.jugador.isDeadOrDying()
-			|| otro.jugador.isDeadOrDying() || !this.jugador.getMainHandItem().isEmpty()) {
+		if (this.jugador == null || otro.jugador == null || otro == this || this.sostiene != null || this.enBrazos()
+			|| otro.enBrazos() || otro.jugador.level() != this.jugador.level() || this.jugador.isDeadOrDying()
+			|| otro.jugador.isDeadOrDying() || !this.jugador.getMainHandItem().isEmpty() || this.asiento != null) {
 			return false;
 		}
+		otro.quitarAsiento();
 		this.sostiene = otro;
 		this.manoSostiene = DER;
 		otro.sostenidoPor = this;
 		Ganchos.EN_BRAZOS.add(otro.uuid);
 		CerebroMod.LOG.info("A {} le ponen a {} en la mano derecha", this.nombre, otro.nombre);
 		return true;
+	}
+
+	/** En brazos de otro bot o de la Madre. */
+	boolean enBrazos() {
+		return this.sostenidoPor != null || this.brazosMadre != null;
+	}
+
+	/**
+	 * La Madre lo coge en brazos: deja el asiento y a quien sostenga; desde ahora el cuerpo va
+	 * donde ella lo lleve (Madre.sostener) y no anda.  false si no puede (muerto o ya en brazos).
+	 */
+	boolean cogerEnBrazos(Madre m) {
+		if (this.jugador == null || this.jugador.isDeadOrDying() || this.enBrazos()) {
+			return false;
+		}
+		this.liberar();
+		this.quitarAsiento();
+		for (int l = 0; l < 2; l++) {
+			this.dejarDeRomper(l);
+		}
+		this.brazosMadre = m;
+		Ganchos.EN_BRAZOS.add(this.uuid);
+		this.jugador.setNoGravity(true);
+		this.jugador.setDeltaMovement(Vec3.ZERO);
+		this.cin.reiniciarMarcha();
+		return true;
+	}
+
+	/** La Madre lo suelta (lo deja en algún sitio justo después, o cae de pie). */
+	void dejarBrazosMadre() {
+		if (this.brazosMadre == null) {
+			return;
+		}
+		this.brazosMadre = null;
+		Ganchos.EN_BRAZOS.remove(this.uuid);
+		if (this.jugador != null && this.asiento == null) {
+			this.jugador.setNoGravity(false);
+		}
+	}
+
+	/** Algún ojo abierto (párpado a más de la mitad). */
+	boolean ojosAbiertos() {
+		return this.parpado[0] > 0.5 || this.parpado[1] > 0.5;
+	}
+
+	/** Quita de las manos lo que cumpla la condición (la Madre recoge el sonajero). */
+	void quitarDeLasManos(java.util.function.Predicate<ItemStack> que) {
+		if (this.jugador == null) {
+			return;
+		}
+		for (int l = 0; l < 2; l++) {
+			if (que.test(this.jugador.getItemInHand(mano(l)))) {
+				this.jugador.setItemInHand(mano(l), ItemStack.EMPTY);
+			}
+		}
 	}
 
 	// ---- la boca
@@ -1022,7 +1772,13 @@ final class Bot {
 			this.enBoca = ItemStack.EMPTY;
 			String que = Tablas.nombre(bocado);
 			int antes = p.getFoodData().getFoodLevel();
-			ItemStack resto = bocado.finishUsingItem(nivel, p);
+			this.tragos++;
+			// el biberón de la Madre: un trago de leche; no es el cubo del juego (que quitaría los efectos y dejaría el cubo)
+			boolean biberon = Tablas.esBiberon(bocado);
+			if (biberon) {
+				p.getFoodData().eat(Tablas.TRAGO_BIBERON, 0.5F);
+			}
+			ItemStack resto = biberon ? ItemStack.EMPTY : bocado.finishUsingItem(nivel, p);
 			CerebroMod.LOG.info("{} traga: {} (comida de Minecraft {} -> {} de 20)", this.nombre, que, antes, p.getFoodData().getFoodLevel());
 			if (!resto.isEmpty() && !ItemStack.isSameItem(resto, bocado)) {
 				this.darObjeto(resto);
@@ -1182,26 +1938,24 @@ final class Bot {
 		}
 	}
 
-	/** La parte del cuerpo más cercana a un punto del mundo: {parte, lado}. */
+	/** La parte del cuerpo más cercana a un punto del mundo (por sus cápsulas, en cualquier postura): {parte, lado}. */
 	private String[] parteEn(Vec3 punto) {
-		Vec3 o = this.jugador.position();
-		double h = punto.y - o.y;
-		double lat = (punto.x - o.x) * this.cin.izquierda.x + (punto.z - o.z) * this.cin.izquierda.z;
-		String lado = lat >= 0 ? "I" : "D";
-		double cab = this.cin.cabeza.y;
-		if (h > cab + 0.06) {
-			return new String[]{"V1_oftalmica", lado};
+		Vector3d m = new Vector3d(punto.x, punto.y, punto.z);
+		Capsulas c = new Capsulas();
+		c.desde(this.cin, this.jugador.position());
+		int mejor = Capsulas.TRONCO;
+		double dmin = Double.MAX_VALUE, tMejor = 0.5;
+		for (int i = 0; i < Capsulas.N; i++) {
+			double t = c.parametro(i, m);
+			double d = c.puntoEje(i, t, new Vector3d()).distance(m) - Capsulas.radio(i);
+			if (d < dmin) {
+				dmin = d;
+				mejor = i;
+				tMejor = t;
+			}
 		}
-		if (h > cab - 0.12) {
-			return new String[]{"V2_maxilar", lado};
-		}
-		if (h > this.cin.pelvis.y) {
-			return new String[]{Math.abs(lat) > 0.2 ? "brazo" : "tronco", lado};
-		}
-		if (h > 0.15) {
-			return new String[]{"pierna", lado};
-		}
-		return new String[]{"pie", lado};
+		Object[] pl = c.piel(mejor, tMejor, m);
+		return new String[]{(String) pl[0], (String) pl[1]};
 	}
 
 	/**
@@ -1217,9 +1971,9 @@ final class Bot {
 			this.ofrecido = new Ofrecido(quien, mano, ItemStack.EMPTY, 40);
 			return InteractionResult.SUCCESS;
 		}
-		if (s.isEmpty()) {
+		if (s.isEmpty()) {                                     // una caricia lenta de unos dos segundos
 			String[] pl = this.parteEn(punto);
-			this.caricias.add(new Contacto(pl[0], pl[1], 0.35, 10));
+			this.caricias.add(new Contacto(pl[0], pl[1], 0.3, 40));
 			return InteractionResult.SUCCESS;
 		}
 		for (int l : new int[]{DER, IZQ}) {
@@ -1240,10 +1994,12 @@ final class Bot {
 			return;
 		}
 		this.soltarTodo();
+		this.quitarAsiento();
 		this.jugador.teleportTo(nivel, donde.x, donde.y, donde.z, java.util.Set.of(), yaw, 0.0F, true);
 		this.cin.reiniciarMarcha();
 		this.hayAntes = false;
 		this.vestibuloListo = 0;
+		this.capsulas.olvidar();                                  // el salto no es una velocidad de la piel
 	}
 
 	// ===================================================================== la marioneta
@@ -1374,7 +2130,7 @@ final class Bot {
 		return true;
 	}
 
-	private static float luz(ServerLevel nivel, BlockPos bp) {
+	static float luz(ServerLevel nivel, BlockPos bp) {
 		return 0.03F + 0.97F * Vision.brillo(nivel.getRawBrightness(bp, nivel.getSkyDarken()));
 	}
 
@@ -1453,6 +2209,12 @@ final class Bot {
 
 		obs.add("cabeza", this.vestibulo(cabeza));
 		obs.add("ambiente", this.ambiente(nivel, ojo, llueve));
+		if (!p.isInWater()) {                                   // cómo descansa el cuerpo (en brazos de otro, como sentado y con respaldo)
+			JsonObject pos = new JsonObject();
+			pos.addProperty("tipo", this.enBrazos() ? "sentado" : this.postura());
+			pos.addProperty("respaldo", this.enBrazos() || (this.asiento != null && this.asiento.respaldo()));
+			obs.add("postura", pos);
+		}
 
 		// Minecraft manda en la salud y en las reservas de energía del cuerpo
 		JsonObject interno = new JsonObject();
@@ -1524,6 +2286,12 @@ final class Bot {
 			double d = e.position().distanceTo(new Vec3(nariz.x, nariz.y, nariz.z));
 			c.merge((String) o[0], (Double) o[1] * Math.exp(-d / 3.0), Double::sum);
 		}
+		// la Madre tiene su olor propio (su piel y su leche): un recién nacido lo distingue en pocos días
+		Madre madre = this.bots.madre;
+		if (madre.existe() && madre.nivel() == nivel) {
+			double d = madre.pecho().distanceTo(new Vec3(nariz.x, nariz.y, nariz.z));
+			c.merge(Madre.OLOR, 0.35 * Math.exp(-d / 3.0), Double::sum);
+		}
 		for (int l = 0; l < 2; l++) {
 			String o = Tablas.olorObjeto(this.jugador.getItemInHand(mano(l)));
 			if (o != null) {
@@ -1558,49 +2326,123 @@ final class Bot {
 	}
 
 	private static void contacto(JsonArray t, String parte, String lado, double u, double v, double radio, double presion, Double temp) {
+		contacto(t, parte, lado, u, v, radio, presion, temp, null, null);
+	}
+
+	/**
+	 * Un contacto para el cuerpo.  Con `efusividad`, `temp` es la temperatura del objeto y la piel
+	 * nota la de contacto (la calcula el cuerpo); sin ella, `temp` es la que nota la piel.
+	 * `deslizamiento`: lo que se desliza sobre la piel, en cm/s.
+	 */
+	static JsonObject contacto(JsonArray t, String parte, String lado, double u, double v, double radio, double presion, Double temp,
+		Double efusividad, Double deslizamiento) {
 		JsonObject c = new JsonObject();
 		c.addProperty("parte", parte);
 		c.addProperty("lado", lado);
-		c.addProperty("u", u);
-		c.addProperty("v", v);
-		c.addProperty("radio", radio);
+		c.addProperty("u", Datos.r4(u));
+		c.addProperty("v", Datos.r4(v));
+		c.addProperty("radio", Datos.r4(radio));
 		c.addProperty("presion", Datos.r4(presion));
 		if (temp != null) {
-			c.addProperty("temperatura", temp);
+			c.addProperty("temperatura", Datos.r4(temp));
+			if (efusividad != null) {
+				c.addProperty("efusividad", Datos.r4(efusividad));
+			}
 		}
-		t.add(c);
+		if (deslizamiento != null) {
+			c.addProperty("deslizamiento", Datos.r4(deslizamiento));
+		}
+		if (t != null) {
+			t.add(c);
+		}
+		return c;
 	}
 
-	/** Tacto: los pies en el suelo, las manos contra algo, lo que sostiene, lo que lo sostiene y las caricias. */
+	/**
+	 * Tacto: los apoyos del cuerpo (los pies en el suelo; sentado, el asiento, el respaldo y los pies
+	 * si llegan; tumbado, la cama, la almohada y la manta), las manos contra algo, lo que sostiene, lo
+	 * que lo sostiene, las caricias y los demás bots.  Lo que se toca lleva la temperatura y la
+	 * efusividad de su material: a la misma temperatura la piedra se nota fría y la lana no.  Por
+	 * debajo de la ropa, un tercio de la efusividad; los pies van calzados (solo notan lo que quema o
+	 * hiela).  Un asiento duro carga más (presión 0,65 en piedra, 0,6 en madera, 0,33 en lana) y en el
+	 * suelo, sin asiento, algo más (+0,1): valores elegidos.
+	 */
 	private JsonArray tocar(ServerLevel nivel) {
 		JsonArray t = new JsonArray();
 		ServerPlayer p = this.jugador;
-		if (p.onGround()) {
-			int apoyos = (this.cin.apoyo[0] ? 1 : 0) + (this.cin.apoyo[1] ? 1 : 0);
-			Double temp = temperaturaBloque(nivel.getBlockState(p.getOnPos()));
+		Asiento a = this.asiento;
+		if (a == null) {
+			if (p.onGround()) {
+				Tablas.Material m = Tablas.material(nivel.getBlockState(p.getOnPos()));
+				Double temp = m.temperatura() != null && (m.temperatura() > 40.0 || m.temperatura() < 5.0) ? m.temperatura() : null;
+				Double ef = temp != null && temp < 5.0 ? 0.3 * m.efusividad() : null;   // lo que quema pasa el calzado tal cual
+				int apoyos = (this.cin.apoyo[0] ? 1 : 0) + (this.cin.apoyo[1] ? 1 : 0);
+				double pres = (apoyos == 2 ? 0.45 : 0.8) * (1.0 - 0.3 * m.blandura());
+				for (int l = 0; l < 2; l++) {
+					if (this.cin.apoyo[l] || apoyos == 0) {
+						contacto(t, "pie", Cinematica.LADOS[l], 0.5, 0.5, 0.5, pres, temp, ef, null);
+					}
+				}
+			}
+		} else if (a.postura() == Cinematica.SENTADO) {
+			Tablas.Material m = a.material();
+			double tm = this.temperaturaDe(m), ef = 0.3 * m.efusividad();
+			boolean enSuelo = a.suelo() > -0.05;
+			double pres = 0.65 - 0.35 * m.blandura() + (enSuelo && !a.cama() ? 0.1 : 0.0);
 			for (int l = 0; l < 2; l++) {
-				if (this.cin.apoyo[l] || apoyos == 0) {
-					contacto(t, "pie", Cinematica.LADOS[l], 0.5, 0.5, 0.5, apoyos == 2 ? 0.45 : 0.8, temp);
+				String lado = Cinematica.LADOS[l];
+				contacto(t, "pierna", lado, enSuelo ? 0.5 : 0.8, 0.5, enSuelo ? 0.6 : 0.35, pres, tm, ef, null);
+				contacto(t, "tronco", lado, 0.05, 0.5, 0.3, pres, tm, ef, null);
+				if (a.respaldo()) {
+					contacto(t, "tronco", lado, 0.4, 0.5, 0.4, 0.3, tm, ef, null);
+				}
+				double suela = Math.min(this.cin.tobillo[l].y - Cinematica.TALON, this.cin.punta[l].y - 0.02);
+				if (enSuelo) {
+					contacto(t, "pie", lado, 0.1, 0.5, 0.3, 0.25, null);                  // los talones
+				} else if (suela - a.suelo() < 0.12) {
+					contacto(t, "pie", lado, 0.5, 0.5, 0.5, 0.2, null);                   // los pies en el suelo
+				}
+			}
+		} else {
+			double ef = 0.3 * Tablas.LANA.efusividad();
+			for (String lado : Cinematica.LADOS) {
+				for (String parte : new String[]{"tronco", "pierna", "brazo"}) {
+					contacto(t, parte, lado, 0.5, 0.5, 1.0, 0.25, this.calorCama, ef, null);     // el colchón
+				}
+				contacto(t, "tronco", lado, 1.0, 0.5, 0.3, 0.2, this.calorCama, ef, null);      // la nuca en la almohada
+				for (String parte : new String[]{"tronco", "pierna"}) {
+					contacto(t, parte, lado, 0.5, 0.0, 1.0, 0.08, this.calorCama, ef, null);    // la manta
 				}
 			}
 		}
 		for (int l = 0; l < 2; l++) {
-			if (this.contactoMano[l] > 0.0) {
-				contacto(t, "mano", Cinematica.LADOS[l], 0.85, 0.5, 0.3, this.contactoMano[l], this.temperaturaMano[l]);
+			if (this.contactoMano[l] > 0.0 && !this.dedosEnBot[l]) {
+				contacto(t, "mano", Cinematica.LADOS[l], 0.85, 0.5, 0.3, this.contactoMano[l], this.temperaturaMano[l], this.efusividadMano[l],
+					null);
 			}
 			if (!p.getItemInHand(mano(l)).isEmpty() || this.manoSostiene == l) {
 				contacto(t, "mano", Cinematica.LADOS[l], 0.6, 0.5, 0.4, this.manoSostiene == l ? 0.5 : 0.3, null);
 			}
 		}
 		if (this.sostenidoPor != null) {
-			contacto(t, "tronco", "ambos", 0.5, 0.5, 0.5, 0.5, null);
+			contacto(t, "tronco", "ambos", 0.5, 0.5, 0.5, 0.5, PIEL_CON_PIEL, null, null);
+		}
+		if (this.brazosMadre != null) {
+			// en brazos de la Madre: de frente, pecho con pecho y su mano en la espalda; mirando afuera, la
+			// espalda contra su pecho y su brazo por delante (v: 0 y 1 cara ventral, 0,5 dorsal)
+			boolean frente = this.brazosMadre.deFrente(this);
+			contacto(t, "tronco", "ambos", 0.5, frente ? 0.0 : 0.5, 0.5, 0.4, PIEL_CON_PIEL, null, null);
+			contacto(t, "tronco", "ambos", 0.4, frente ? 0.5 : 0.0, 0.25, 0.3, PIEL_CON_PIEL, null, null);
 		}
 		for (Iterator<Contacto> it = this.caricias.iterator(); it.hasNext(); ) {
 			Contacto c = it.next();
-			contacto(t, c.parte, c.lado, 0.5, 0.5, 0.5, c.presion, null);
+			contacto(t, c.parte, c.lado, c.u(), c.v, c.radio, c.presion, PIEL_CON_PIEL, null, c.deslizamiento);
 			if (--c.tics <= 0) {
 				it.remove();
 			}
+		}
+		for (JsonObject c : this.tactoBots) {
+			t.add(c);
 		}
 		if (p.isInWater()) {
 			contacto(t, "tronco", "ambos", 0.5, 0.5, 1.0, 0.15, null);
@@ -1627,24 +2469,6 @@ final class Bot {
 		return d;
 	}
 
-	/** Temperatura de los bloques que queman o hielan al tocarlos (null: ninguna especial). */
-	private static Double temperaturaBloque(BlockState s) {
-		if (s.is(Blocks.LAVA) || s.is(Blocks.FIRE) || s.is(Blocks.SOUL_FIRE)) {
-			return 60.0;
-		}
-		if (s.is(Blocks.MAGMA_BLOCK) || s.is(Blocks.CAMPFIRE) || s.is(Blocks.SOUL_CAMPFIRE)) {
-			return 50.0;
-		}
-		if (s.is(Blocks.ICE) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.BLUE_ICE) || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.SNOW)
-			|| s.is(Blocks.POWDER_SNOW)) {
-			return 1.0;
-		}
-		if (s.is(Blocks.WATER)) {
-			return 14.0;
-		}
-		return null;
-	}
-
 	/** La piel en contacto con el fuego, la lava, la nieve polvo o el agua. */
 	private JsonObject temperaturaPiel(ServerLevel nivel) {
 		JsonObject t = new JsonObject();
@@ -1657,7 +2481,7 @@ final class Bot {
 		} else if (p.getTicksFrozen() > 0) {
 			todo = 0.0;
 		} else if (p.isInWater()) {
-			todo = Math.max(4.0, this.temperaturaAire(nivel, p.blockPosition()) - 6.0);
+			todo = Math.max(4.0, this.temperaturaExterior(nivel, p.blockPosition()) - 6.0);
 		}
 		if (todo != null) {
 			for (String r : new String[]{"pie", "pierna", "tronco", "brazo", "mano", "cara"}) {
@@ -1669,15 +2493,12 @@ final class Bot {
 		return t;
 	}
 
-	/** °C del aire según el bioma, la hora y la lluvia (aproximación elegida, no un dato del juego). */
-	private double temperaturaAire(ServerLevel nivel, BlockPos bp) {
+	/** °C del aire libre según el bioma, la hora y la lluvia (aproximación elegida, no un dato del juego). */
+	private double temperaturaExterior(ServerLevel nivel, BlockPos bp) {
 		double t = nivel.getBiome(bp).value().getBaseTemperature();
 		double c = t <= 0.8 ? 2.0 + 22.5 * t : 20.0 + 15.0 * (t - 0.8);
-		if (nivel.dimensionType().hasSkyLight()) {
-			double sol = Math.toRadians(nivel.environmentAttributes().getValue(EnvironmentAttributes.SUN_ANGLE, Vec3.atCenterOf(bp)));
-			if (Math.cos(sol) < -0.05) {
-				c -= 5.0;
-			}
+		if (esDeNoche(nivel, bp)) {
+			c -= 5.0;
 		}
 		if (nivel.isRainingAt(bp.above())) {
 			c -= 3.0;
@@ -1685,14 +2506,22 @@ final class Bot {
 		return c;
 	}
 
+	/**
+	 * El aire que nota el cuerpo (ver clima): °C, oxígeno y lo que se lleva el calor de la piel.  El
+	 * balance de calor del cuerpo ya supone ropa ligera, la que lleva el jugador; `ropa` es el abrigo de
+	 * más que le pone la Madre, que mojado abriga mucho menos.
+	 */
 	private JsonObject ambiente(ServerLevel nivel, Vector3d ojo, boolean llueve) {
 		ServerPlayer p = this.jugador;
-		BlockPos bp = BlockPos.containing(ojo.x, ojo.y, ojo.z);
-		boolean sinAire = p.isEyeInFluid(FluidTags.WATER) || p.isEyeInFluid(FluidTags.LAVA) || p.isInWall();
+		// con la cabeza dentro de un bloque, no: eso solo pasa cuando el mod mueve su cuerpo (ver CerebroMod)
+		boolean sinAire = p.isEyeInFluid(FluidTags.WATER) || p.isEyeInFluid(FluidTags.LAVA);
 		JsonObject a = new JsonObject();
-		a.addProperty("temperatura", Datos.r4(p.getTicksFrozen() > 0 ? -10.0 : this.temperaturaAire(nivel, bp)));
+		a.addProperty("temperatura", Datos.r4(p.getTicksFrozen() > 0 ? -10.0 : this.aire));
 		a.addProperty("aire", sinAire ? 0.0 : 1.0);
-		a.addProperty("viento", 1.0 + (llueve ? 0.5 : 0.0) + (p.isInWater() ? 2.0 : 0.0));
+		a.addProperty("viento", Datos.r4(this.viento));
+		if (this.ropa > 0.0) {
+			a.addProperty("ropa", Datos.r4(Datos.acota(this.ropa * (1.0 - 0.7 * this.mojado), 0.0, 0.9)));
+		}
 		return a;
 	}
 
@@ -1768,7 +2597,112 @@ final class Bot {
 		if (this.sostenidoPor != null) {
 			b.append("; en brazos de ").append(this.sostenidoPor.nombre);
 		}
+		if (this.brazosMadre != null) {
+			b.append("; en brazos de la Madre");
+		}
+		if (this.jugador != null) {
+			Asiento a = this.asiento;
+			b.append("; ").append(this.postura().replace('_', ' '));
+			if (a != null) {
+				b.append(a.cama() ? " en la cama" : a.suelo() > -0.05 ? " en el suelo (" + a.material().nombre() + ")"
+					: " en un asiento de " + a.material().nombre()).append(a.respaldo() ? " con respaldo" : "");
+			}
+			b.append(String.format(Locale.ROOT, "; aire %.1f °C (%s, encierro %.2f, viento %.2f%s), piel %.1f °C; piernas %.2f, espalda %.2f",
+				this.aire, this.cieloAbierto ? "a cielo abierto" : "bajo techo", this.encierro, this.viento,
+				this.mojado > 0.05 ? String.format(Locale.ROOT, ", mojado %.2f", this.mojado) : "", this.pielMedia, this.piernas, this.espalda));
+			if (this.bloquesPuestos > 0) {
+				b.append("; ").append(this.bloquesPuestos).append(" bloques puestos");
+			}
+		}
 		return b.toString();
+	}
+
+	/** Lo que se mueve cada pierna y cada mano en este tic (ver tobilloAntes); al cambiar de postura empieza de nuevo. */
+	private void medirMiembros() {
+		String postura = this.enBrazos() ? "brazos" : this.postura();
+		boolean cambio = !postura.equals(this.posturaAntes);
+		this.posturaAntes = postura;
+		double yaw = Math.toRadians(this.cin.yaw), sen = Math.sin(yaw), cos = Math.cos(yaw);
+		for (int l = 0; l < 2; l++) {
+			for (int k = 0; k < 2; k++) {
+				Vector3d[] h = k == 0 ? this.tobilloAntes[l] : this.manoAntes[l];
+				Vector3d v = k == 0 ? new Vector3d(this.cin.tobillo[l]).sub(this.cin.cadera[l]) : new Vector3d(this.cin.mano[l]).sub(this.cin.hombro[l]);
+				// al marco del cuerpo: adelante (-sen, 0, cos) e izquierda (cos, 0, sen)
+				Vector3d c = new Vector3d(-v.x * sen + v.z * cos, v.y, v.x * cos + v.z * sen);
+				if (cambio) {
+					java.util.Arrays.fill(h, null);
+				}
+				System.arraycopy(h, 0, h, 1, 4);
+				h[0] = c;
+				double vel = h[4] == null ? 0.0 : c.distance(h[4]) / 0.2;
+				if (k == 0) {
+					this.pierna[l] = vel;
+				} else {
+					this.sacudida[l] = vel;
+				}
+			}
+		}
+		this.patadaSumaI += this.pierna[Cinematica.IZQ];
+		this.patadaSumaD += this.pierna[Cinematica.DER];
+		this.manoSumaI += this.sacudida[Cinematica.IZQ];
+		this.manoSumaD += this.sacudida[Cinematica.DER];
+		this.patadaN++;
+	}
+
+	/** Columnas del registro (minecraft-server/registros): el orden de fila(). */
+	static final String[] COLUMNAS = {"tic", "hora", "cuidador", "postura", "respaldo", "cama", "x", "y", "z", "encierro", "aire", "viento",
+		"mojado", "ropa", "piel", "temperatura", "hambre", "cansancio", "piernas", "espalda", "salud", "dolor", "distancia", "contactos_bot",
+		"cuerpos_juntos", "caricia", "bloques", "tics_sin_guia", "voz", "madre", "en_brazos", "patada_I", "patada_D", "mano_I", "mano_D", "movil", "sonajero", "mano_sonajero",
+		"dopamina", "habenula", "necesidad_social", "compania", "tacto_afectivo",
+		"amigdala_central", "parabraquial", "crh", "oxitocina_pvn", "DA_accumbens", "OPI", "OXT", "CRF", "CORT", "NA", "5HT"};
+
+	/** Una fila del registro: lo que siente y hace ahora (valores en el orden de COLUMNAS). */
+	List<String> fila(long tic, long hora, String cuidador, double distancia) {
+		List<String> f = new ArrayList<>();
+		ServerPlayer p = this.jugador;
+		Asiento a = this.asiento;
+		f.add(Long.toString(tic));
+		f.add(Long.toString(hora));
+		f.add(cuidador);
+		f.add(this.postura());
+		f.add(a != null && a.respaldo() ? "1" : "0");
+		f.add(a != null && a.cama() ? "1" : "0");
+		f.add(String.format(Locale.ROOT, "%.2f", p.getX()));
+		f.add(String.format(Locale.ROOT, "%.2f", p.getY()));
+		f.add(String.format(Locale.ROOT, "%.2f", p.getZ()));
+		for (double v : new double[]{this.encierro, this.aire, this.viento, this.mojado, this.ropa, this.pielMedia, this.temperatura, this.hambre,
+			this.cansancio, this.piernas, this.espalda, this.salud, this.dolorMedio, distancia}) {
+			f.add(String.format(Locale.ROOT, "%.4f", v));
+		}
+		f.add(Integer.toString(this.tactoBots.size()));
+		f.add(Integer.toString(this.cuerposJuntos));
+		f.add(String.format(Locale.ROOT, "%.4f", this.caricia));
+		f.add(Integer.toString(this.bloquesPuestos));
+		f.add(Integer.toString(this.ticsSinGuia));
+		f.add(String.format(Locale.ROOT, "%.3f", this.voz));
+		// la Madre (distancia de cabeza a cabeza; -1 sin Madre), los brazos, las patadas y los juguetes
+		Madre m = this.bots.madre;
+		f.add(m.existe() && m.nivel() == p.level() ? String.format(Locale.ROOT, "%.2f", m.distanciaA(this)) : "-1");
+		f.add(this.enBrazos() ? "1" : "0");
+		int n = Math.max(1, this.patadaN);
+		f.add(String.format(Locale.ROOT, "%.3f", this.patadaSumaI / n));
+		f.add(String.format(Locale.ROOT, "%.3f", this.patadaSumaD / n));
+		f.add(String.format(Locale.ROOT, "%.3f", this.manoSumaI / n));
+		f.add(String.format(Locale.ROOT, "%.3f", this.manoSumaD / n));
+		this.patadaSumaI = this.patadaSumaD = this.manoSumaI = this.manoSumaD = 0.0;
+		this.patadaN = 0;
+		f.add(this.bots.juguetes.atado(this) ? "1" : "0");
+		f.add(Integer.toString(this.bots.juguetes.sonidosDe(this)));
+		f.add(Juguetes.esSonajero(this.enMano(IZQ)) ? "I" : Juguetes.esSonajero(this.enMano(DER)) ? "D" : "");
+		JsonObject an = this.animo;
+		for (int i = COLUMNAS.length - 16; i < COLUMNAS.length; i++) {
+			f.add(an != null && an.has(COLUMNAS[i]) ? an.get(COLUMNAS[i]).getAsString() : "");
+		}
+		return f;
+	}
+
+	double voz() {
+		return this.voz;
 	}
 
 	boolean conectado() {

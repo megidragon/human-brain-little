@@ -667,9 +667,14 @@ def crecer(t, semilla, n_din, t_act, p_base, BIN, POB, PRO, CRE, SIN, hist,
 
 
 @njit(parallel=True, cache=True)
-def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca):
+def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca, f_azar, k_estable):
     """Elimina sinapsis débiles, aplica recambio aleatorio y retira el exceso
-    respecto al objetivo (las débiles con más probabilidad)."""
+    respecto al objetivo (las débiles con más probabilidad).
+
+    f_azar      multiplica la probabilidad de recambio al azar de cada vía (1 en el desarrollo).
+    k_estable   protección de las sinapsis reforzadas frente al recambio al azar: su probabilidad
+                se multiplica por exp(-k_estable * u), con u = (w - w0) / (wmax - w0), que va de 0
+                (el peso con que nace la sinapsis, o menos) a 1 (el máximo).  0 = sin protección."""
     bin_off, bin_pr, ch_ini = BIN
     pop_ini, pop_n, pop_modo, pop_gidx, pop_alto, pop_cap_e, pop_cap_i = POB
     (pr_src, pr_dst, pr_K, pr_off, pr_coff, pr_eoff, pr_canal, pr_ret,
@@ -690,11 +695,13 @@ def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca):
                 pe = 1.2 * exceso / nsin
                 if pe > 0.5:
                     pe = 0.5
-            prec = pr_prec[p]
+            prec = pr_prec[p] * f_azar
             wpoda = pr_wpoda[p]
             if pe == 0.0 and prec == 0.0 and wpoda <= 0.0:
                 continue
             wmax = pr_wmax[p]
+            w0 = pr_w0[p]
+            dw = wmax - w0
             S = pr_src[p]
             nS = np.int64(pop_n[S])
             K = np.int64(pr_K[p])
@@ -714,7 +721,13 @@ def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca):
                 intento = 0
                 while k < n:
                     w = syn_w[base + k]
-                    pq = prec + pe * (0.25 + 1.75 * (1.0 - w / wmax))
+                    pa = prec
+                    if k_estable > 0.0 and pa > 0.0 and dw > 0.0 and w > w0:
+                        u = (w - w0) / dw
+                        if u > 1.0:
+                            u = 1.0
+                        pa = pa * np.exp(-k_estable * u)
+                    pq = pa + pe * (0.25 + 1.75 * (1.0 - w / wmax))
                     if w < wpoda:
                         pq += 0.5
                     intento += 1

@@ -72,7 +72,7 @@ def poblaciones(G):
         'neuronas cardioinhibidoras del núcleo ambiguo (bradicardia)')
     sal('sal.auto.{h}.simpatico', 'PREGANG', 144, 'medula_espinal', 'columna intermediolateral',
         'neuronas preganglionares simpáticas de la médula toracolumbar', SIMPATICO,
-        homeostasis=0.05)       # sostiene durante horas el tono que le piden (ver LENTA en subcortical.py)
+        homeostasis=0.0)        # sostiene el tono que le piden sin acostumbrarse (ver TERMOSTATO en subcortical.py)
     sal('sal.auto.{h}.sacro', 'PREGANG', 24, 'medula_espinal', 'parasimpático sacro',
         'neuronas preganglionares sacras (micción y defecación)')
     # ---------------- salida neuroendocrina (hipotálamo -> hipófisis) ----------------

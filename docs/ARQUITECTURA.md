@@ -35,7 +35,7 @@ Los identificadores de región son los del atlas 3D (`web/js/data/SCHEMA.md`), d
 | Cerebelo | 6.400.000 | 80,0 |
 | Neocorteza | 1.481.632 | 18,5 |
 | Todo lo demás (tálamo, ganglios basales, límbico, hipotálamo, tronco, interneuronas de la médula) | 99.600 | 1,2 |
-| Entradas (receptoras) | 14.616 | 0,18 |
+| Entradas (receptoras) | 14.856 | 0,19 |
 | Salidas (efectoras) | 4.152 | 0,05 |
 
 El reparto sigue la base de conocimiento (el cerebelo tiene 69 de los 86 mil millones de neuronas; la corteza, 16). La tabla completa, población por población, está en [POBLACIONES.md](POBLACIONES.md).
@@ -46,7 +46,7 @@ El reparto sigue la base de conocimiento (el cerebelo tiene 69 de los 86 mil mil
 |---|---:|---|
 | **Dinámicas** | 1.613.064 | Izhikevich (`v' = 0,04v² + 5v + 140 − u + I`, `u' = a(bv − u)`), paso de 1 ms, sinapsis de conductancia. Más de 50 tipos celulares con sus parámetros (disparo regular, ráfagas, disparo rápido, umbral bajo, talamocortical, marcapasos…) |
 | **Por eventos** | 6.372.320 | Células granulosas del cerebelo: integrador con fuga (τ = 8 ms) que solo se actualiza cuando le llega una espiga. Cada una admite 4 entradas excitadoras (sus ~4 dendritas) y dispara cuando coinciden unas 3 |
-| **Fuentes** | 14.616 | Neuronas receptoras: procesos de Poisson cuya tasa fija el exterior |
+| **Fuentes** | 14.856 | Neuronas receptoras: procesos de Poisson cuya tasa fija el exterior |
 
 Simular las granulosas por eventos es lo que permite llegar a 8 millones: son el 80 % de las neuronas, disparan a 0,3 Hz y casi nunca hay que tocarlas.
 
@@ -60,7 +60,7 @@ Al nacer hay **0 sinapsis**. Cada 200 ms de desarrollo (`nucleo.crecer`):
 2. El punto de destino se elige con una **topografía gaussiana** alrededor de la posición correspondiente (retinotopía, somatotopía, tonotopía…), o al azar si la vía no tiene mapa.
 3. El contacto se acepta si la neurona de destino tiene sitio (cada tipo celular tiene un número máximo de entradas excitadoras e inhibidoras) y, en las vías con crecimiento hebbiano, con cuatro veces más probabilidad si **las dos neuronas han disparado en los últimos 150 ms** («las que disparan juntas se conectan»).
 
-Y cada segundo (`nucleo.podar`): se eliminan las sinapsis cuyo peso ha caído por debajo de un umbral, hay un recambio aleatorio lento y, cuando una vía tiene más sinapsis que su objetivo, se retira el exceso **empezando por las débiles**.
+Y cada segundo (`nucleo.podar`): se eliminan las sinapsis cuyo peso ha caído por debajo de un umbral, hay un recambio al azar (durante el desarrollo, el 0,2 % de las sinapsis plásticas en cada poda, y la mitad en las inhibitorias) y, cuando una vía tiene más sinapsis que su objetivo, se retira el exceso **empezando por las débiles**.
 
 Durante la primera parte del desarrollo el objetivo de cada vía plástica se infla un 35 % (**sobreproducción**) y después vuelve a su valor (**poda**), como en el desarrollo real. Mientras tanto la «experiencia» son parches aleatorios de receptores que se encienden y se apagan, la plasticidad está acelerada y el ruido espontáneo decae.
 
@@ -69,13 +69,31 @@ Resultado medido en la red completa (`resultados/desarrollo_1.md`):
 | | |
 |---|---:|
 | Sinapsis al nacer | 0 |
-| Máximo durante la sobreproducción | 208.465.886 |
-| Sinapsis del adulto | 173.344.183 (99 % del objetivo del genoma) |
-| de ellas, en la corteza | 105.743.043 |
-| de ellas, en el cerebelo | 64.430.172 |
+| Máximo durante la sobreproducción | 208.413.285 |
+| Sinapsis del adulto | 174.372.037 (99,6 % del objetivo del genoma) |
+| de ellas, en la corteza | 106.736.205 |
+| de ellas, en el cerebelo | 64.429.422 |
 | Tiempo simulado | 30 s de desarrollo + 12 s de maduración |
 
-El cableado concreto (qué neurona con cuál) depende de la semilla, de la actividad y de la experiencia; el genoma solo fija la estadística. El resumen de quién puede hablar con quién está en [CONEXIONES.md](CONEXIONES.md), y las 9.033 proyecciones, una por una, en `proyecciones.csv`.
+El cableado concreto (qué neurona con cuál) depende de la semilla, de la actividad y de la experiencia; el genoma solo fija la estadística. El resumen de quién puede hablar con quién está en [CONEXIONES.md](CONEXIONES.md), y las 9.055 proyecciones, una por una, en `proyecciones.csv`.
+
+**En el adulto, las sinapsis reforzadas se quedan.** En la corteza real las espinas pequeñas aparecen y desaparecen en horas o días, y las grandes duran meses o años (Kasai y otros, 2003; Holtmaat y otros, 2005). La probabilidad de que una espina desaparezca baja con su tamaño (Yasumatsu y otros, 2008), y el tamaño sigue a la fuerza de la sinapsis (Matsuzaki y otros, 2004). Algunas de las que se forman al aprender duran toda la vida (Yang, Pan y Gan, 2009). Por eso, en el adulto, el recambio al azar depende de la fuerza de cada sinapsis:
+
+- la que no se ha reforzado (con el peso con que nació, o menos) vive de media un día;
+- reforzarla alarga su vida de forma exponencial, hasta un año cuando llega al peso máximo;
+- las inhibitorias viven el doble.
+
+Esos días son del reloj lento: el del cuerpo si la red tiene uno (la `compresion` de la [interfaz](INTERFAZ.md); en Minecraft, 72 s del cuerpo por segundo de red, así que un día del mundo son 20 minutos de red) y el real si no. Los dos valores, un día y un año, están en `cerebro/simulador.py` (`VIDA_DEBIL_S` y `K_ESTABLE`). Los experimentos de `resultados/` no lo notan, porque congelan el cableado. Lo notan solo los 10 s de actividad adulta de los informes de desarrollo, que ya están rehechos con esta regla: el desarrollo sale idéntico, y en esos 10 s ya no se renuevan sinapsis al azar, así que la red completa acaba con 174,4 millones en vez de 173,3.
+
+Antes el adulto conservaba el recambio del desarrollo, igual para todas. Una sinapsis plástica vivía así unos 8 minutos de red, y los bebés de Minecraft se recableaban varias veces al día. En el cerebro de Ana, tras 18 días del mundo, las sinapsis que siguen al cabo de uno y de diez días son:
+
+| Sinapsis | Antes, al día siguiente | Ahora, al día siguiente | Ahora, a los diez días |
+|---|---:|---:|---:|
+| Hebbianas | 8 % | 79 % | 40 % |
+| Inhibitorias | 30 % | 96 % | 86 % |
+| Del estriado (dopamina) | 9–11 % | 65–78 % | 6–22 % |
+
+Las del estriado duran menos porque la dopamina todavía apenas las ha reforzado. Medido después en Ana y en Beto, al cabo de su primer día del mundo con la regla: siguen el 78–79 % de las hebbianas, el 97 % de las inhibitorias y el 70–83 % de las del estriado.
 
 ## 5. Homeostasis
 
@@ -84,9 +102,9 @@ Ninguna tasa de disparo está impuesta: cada neurona la regula sola hacia la tas
 - **Escalado sináptico** (neuronas gobernadas por sus entradas: piramidales, interneuronas, tálamo, estriado…): un factor multiplicativo sobre toda su excitación.
 - **Excitabilidad intrínseca** (marcapasos: pálido, subtalámico, Purkinje, núcleos moduladores…): una corriente de sesgo.
 - **Plasticidad inhibitoria** (regla de Vogels): las sinapsis GABA sobre una neurona se refuerzan si esta dispara por encima de su objetivo.
-- **Homeostasis lenta.** En el adulto la homeostasis devuelve cada neurona a su tasa objetivo en alrededor de un minuto, y con eso borra cualquier respuesta sostenida. Las poblaciones que defienden la temperatura (preóptico medial, dorsomedial, rafe pálido y preganglionares simpáticas) la tienen 20 veces más lenta (parámetro `homeostasis` de la población), para poder sostener durante horas la respuesta al frío o a la fiebre. Durante el desarrollo todas van al mismo ritmo.
+- **Homeostasis lenta o ninguna.** En el adulto la homeostasis devuelve cada neurona a su tasa objetivo en alrededor de un minuto, y con eso borra cualquier respuesta sostenida. Las poblaciones que defienden la temperatura (preóptico medial, dorsomedial, rafe pálido y preganglionares simpáticas) no la tienen en el adulto (parámetro `homeostasis` de la población a 0): el desarrollo calibra su punto de trabajo y el adulto lo conserva, para poder sostener durante horas la respuesta al frío o a la fiebre. Con una homeostasis 20 veces más lenta se acostumbraban a una cama caliente: subía su punto de consigna, el cuerpo dejaba de sudar y se recalentaba. La aclimatación real al calor tarda días y va en sentido contrario: se empieza a sudar antes (Périard 2015). La necesidad social del preóptico sí la tiene, 20 veces más lenta, porque una soledad dura horas. Durante el desarrollo todas van al mismo ritmo.
 
-Con eso la red adulta de 8 millones queda, sin estímulos, en: piramidales 3,3 Hz, interneuronas 7,3, tálamo 8,9, estriado ≈ 1, pálido externo 40, subtalámico 20, salida de los ganglios basales 60, dopamina 4,3, serotonina 1,7, locus coeruleus 2,2, Purkinje 40, granulosas 0,3 Hz. La actividad cortical fluctúa (coeficiente de variación 0,48) sin un ritmo dominante —la potencia se reparte sobre todo entre 4 y 13 Hz—, y los dos hemisferios van moderadamente acompasados (correlación +0,25).
+Con eso la red adulta de 8 millones queda, sin estímulos, en: piramidales 3,5 Hz, interneuronas 7,9, tálamo 9,3, estriado 1,2 y 1,3 (vías directa e indirecta), pálido externo 40, subtalámico 21, salida de los ganglios basales 60, dopamina 4,1, serotonina 1,6, locus coeruleus 2,3, Purkinje 40, granulosas 0,3 Hz. La actividad cortical fluctúa (coeficiente de variación 0,46) sin un ritmo dominante —la potencia se reparte sobre todo entre 4 y 13 Hz—, y los dos hemisferios están activos a la vez, sin alternarse, aunque casi sin correlación entre ellos: +0,02. En 10 s es una medida ruidosa: antes de rehacer el informe salía +0,16, y el experimento de los hemisferios mide +0,01.
 
 ## 6. Reglas de plasticidad
 
@@ -102,7 +120,7 @@ La hebbiana, la cerebelosa y la de tres factores se ponen a prueba en `resultado
 
 ## 7. Cómo se comunican las partes
 
-Las vías largas están en el genoma con su lateralidad real. La batería de `experimentos/estimulos.py` (32 pruebas) las pone a prueba una por una: en la red de 8 millones se cumplen 162 de sus 192 predicciones, otras 27 van en la dirección correcta sin alcanzar la significación y 3 fallan; 24 de los 26 controles se quedan quietos (`resultados/estimulos_1.md`; lo que falla está resumido en el [README](../README.md)). Algunas de las vías que se comprueban:
+Las vías largas están en el genoma con su lateralidad real. La batería de `experimentos/estimulos.py` (32 pruebas) las pone a prueba una por una: en la red de 8 millones se cumplen 169 de sus 192 predicciones, otras 18 van en la dirección correcta sin alcanzar la significación y 5 fallan; 23 de los 26 controles se quedan quietos (`resultados/estimulos_1.md`; lo que falla está resumido en el [README](../README.md)). Algunas de las vías que se comprueban:
 
 - **Visión**: retina → cuerpo geniculado lateral → V1, con el cruce parcial del quiasma (cada hemisferio ve el campo visual contrario); reflejo pupilar bilateral por el pretecto; vía retinohipotalámica al núcleo supraquiasmático.
 - **Audición**: tonotopía desde la cóclea; bilateral desde la oliva superior.
@@ -110,13 +128,13 @@ Las vías largas están en el genoma con su lateralidad real. La batería de `ex
 - **Gusto, olfato, vestibular, visceral y humoral** (barorreceptores, CO2, grelina, leptina, osmolaridad, temperatura).
 - **Motor**: corteza motora → tracto corticoespinal (88 % cruzado) → motoneuronas; bucle corteza–puente–cerebelo–tálamo; reflejo vestíbulo-ocular.
 - **Ganglios basales**: vías directa, indirecta e hiperdirecta; cinco bucles corticoestriatales.
-- **Límbico**: vía trisináptica del hipocampo, circuito de Papez, amígdala y sus salidas. La entrada entorrinal recorre la cadena giro dentado → CA3 → CA1 → subículo → cuerpos mamilares → tálamo anterior gracias al componente lento (NMDA) de las vías de avance del hipocampo. Sin él, sus células principales solo respondían a las salvas síncronas de la entorrinal: un aumento sostenido de la tasa no las movía, porque los impulsos sueltos no coinciden en los 5 ms de la sinapsis rápida y la inhibición anticipada, que sí sigue a cada impulso, lo cancelaba. La respuesta pierde fuerza de un eslabón al siguiente: en el cerebro adulto actual, aun con 12 ensayos, solo el giro dentado y CA1 la muestran con significación, y el subículo, los cuerpos mamilares y el tálamo anterior no (activado desde CA3, el circuito sí se recorre entero).
+- **Límbico**: vía trisináptica del hipocampo, circuito de Papez, amígdala y sus salidas. La entrada entorrinal recorre la cadena giro dentado → CA3 → CA1 → subículo → cuerpos mamilares → tálamo anterior gracias al componente lento (NMDA) de las vías de avance del hipocampo. Sin él, sus células principales solo respondían a las salvas síncronas de la entorrinal: un aumento sostenido de la tasa no las movía, porque los impulsos sueltos no coinciden en los 5 ms de la sinapsis rápida y la inhibición anticipada, que sí sigue a cada impulso, lo cancelaba. La respuesta pierde fuerza de un eslabón al siguiente (giro dentado ×2,6, CA3 ×2,1, CA1 ×1,9, subículo ×2,1, cuerpos mamilares ×1,7 y tálamo anterior ×1,3), pero en el cerebro adulto actual los seis la muestran con significación con 4 ensayos; en el anterior, aun con 12 ensayos, solo el giro dentado y CA1.
 - **Hipotálamo**: hambre y saciedad, sed, temperatura, estrés (eje con cortisol), sueño y vigilia. La temperatura tiene sus dos defensas: contra el frío, preóptico –| dorsomedial → rafe pálido → simpático de la termogénesis y la vasoconstricción (y TRH); contra el calor, preóptico → simpático de la sudoración.
 - **Reflejos del tronco y la médula**: retirada ante el dolor (interneuronas del asta → flexores del miembro dolorido, inhibición recíproca de sus extensores y extensión cruzada de la otra pierna); orientación de la mirada (colículo superior → neuronas de ráfaga de la formación reticular pontina paramediana del otro lado → abducens y, por el fascículo longitudinal medial, recto medial del ojo contrario, con neuronas omnipausa e inhibidoras de ráfaga); deglución (sabores apetecibles y tacto de la boca → generador del bulbo → faringe de los dos lados, lengua y mandíbula, con una pausa de la respiración). Son reflejos de recién nacido: existen y tienen el signo correcto, pero son toscos.
 
 ## 8. El motor
 
-`cerebro/nucleo.py`, en Python compilado con **numba** (CPU, varios hilos).
+`cerebro/nucleo.py`, en Python compilado con **numba** (CPU, varios hilos). Hay otro igual para la tarjeta gráfica: ver «En la tarjeta gráfica», más abajo.
 
 - Las sinapsis se guardan por proyección, en filas de capacidad fija por neurona de origen. Cada espiga presináptica se visita dos veces: al llegar (entrega su conductancia) y unos milisegundos después (plasticidad, leyendo la historia de espigas de 64 ms de la neurona destino).
 - El reparto se hace en paralelo por grupos de poblaciones destino disjuntas, sin carreras de escritura.
@@ -124,11 +142,41 @@ Las vías largas están en el genoma con su lateralidad real. La batería de `ex
 
 Medido en un PC de 12 hilos: **≈ 14 s reales por segundo simulado** en la red completa (2,3 GB de memoria); la red al 5 % (400.000 neuronas) va casi en tiempo real.
 
+### En la tarjeta gráfica
+
+`cerebro/gpu.py` es el mismo motor para una tarjeta NVIDIA con CUDA, escrito con **numba-cuda** (`pip install "numba-cuda[cu12]"`). Se elige al crear el cerebro y no cambia nada más:
+
+- desde Python, `Cerebro(escala=1.0, dispositivo='gpu')`;
+- en la interfaz, `python -m cerebro.interfaz --dispositivo gpu`;
+- en Minecraft, para cada bot, en el panel o en `config/cerebro.json` ([MINECRAFT.md](MINECRAFT.md));
+- para todo lo demás (experimentos, ejemplos y pruebas), con la variable de entorno `CEREBRO_DISPOSITIVO=gpu`.
+
+La red entera vive en la tarjeta: neuronas, sinapsis, historias de espigas y anillo. La química, los sentidos, el cuerpo y la homeostasis de las granulosas siguen en la CPU. Cada 10 ms la CPU sube a la tarjeta los parámetros de cada población, que es lo que decide la química, y baja el número de espigas de cada población y de las neuronas de los nervios de salida. Lo demás (pesos, conductancias, el estado para guardar) solo se baja cuando alguien lo lee. El estado guardado es el mismo en los dos motores: un cerebro guardado en la GPU se carga en la CPU y al revés.
+
+Cómo reparte el trabajo:
+
+- **Un núcleo por ciclo.** Cada ciclo de 10 ms es un único núcleo cooperativo. En cada milisegundo, todos los hilos entregan las espigas que llegan, se sincronizan, aplican la plasticidad de las que llegaron hace unos milisegundos, se vuelven a sincronizar y actualizan las neuronas. Como en la CPU, la entrega lee el peso de antes de la plasticidad del mismo paso.
+- **Tareas de 16 hilos.** El reparto se divide en tareas: cada una es un tramo de las espigas de una población por una proyección, y la hace un grupo de 16 hilos. Las proyecciones con muchas sinapsis por espiga, como las fibras musgosas y las de Golgi sobre las granulosas (de 1.000 a 2.000), se trocean además por sinapsis.
+- **Sumas en coma fija.** Las entradas de cada paso se suman con escrituras atómicas sobre enteros en coma fija, con una resolución de 10⁻⁶; en la CPU se reparten por grupos de poblaciones destino disjuntas. La suma entera no depende del orden en que llegan las espigas, así que dos simulaciones desde el mismo estado dan exactamente las mismas espigas, igual que en la CPU.
+- **Un tramo de anillo por población.** El anillo de espigas tiene un tramo por población con sitio para toda ella en cada milisegundo: en la corteza, una ráfaga sincrónica llega al 30 % de una población en 1 ms. Las granulosas tienen sitio para un octavo de la suya.
+- **También el resto.** El crecimiento, la poda, la consolidación de la dopamina y la homeostasis corren en la tarjeta.
+
+El azar es la misma función de (neurona, instante, semilla), pero las sumas se redondean de otra manera, así que la GPU no repite al bit la simulación de la CPU: es otra realización de la misma red. Desde el mismo cerebro adulto coinciden con la CPU dentro de lo que la red varía por sí sola: las tasas de los 27 sistemas en 10 s, el número de sinapsis y el peso medio de cada regla. En la red completa ningún sistema se separa más de un 3,5 % del informe del desarrollo. En las redes del 2 y el 5 %, que varían mucho más por sí solas, las diferencias son del orden de lo que cambia la propia CPU de una ventana de 5 s a la siguiente (hasta un 15 o 20 % en el hipocampo y el tálamo). La prueba rápida y la de la interfaz pasan enteras en la GPU.
+
+| Red | CPU | GPU (RTX 3060, 12 GB) |
+|---|---:|---:|
+| 2 % (160.970 neuronas) | 1,0 s por s simulado (2 hilos) | 0,23 s |
+| 5 % (400.000) | casi tiempo real (12 hilos) | 0,33 s |
+| completa (8 millones) | ≈ 14 s (12 hilos) | **2,6 s** (3,4 GB de la tarjeta) |
+
+Varios cerebros pueden compartir la tarjeta, cada uno en su proceso: tres del 5 % a la vez van a 0,75 s cada uno ([MINECRAFT.md](MINECRAFT.md#en-la-gpu)).
+
 | Archivo | Qué es |
 |---|---|
 | `cerebro/genoma/` | el genoma (sección 2) |
 | `cerebro/red.py` | construye los arreglos de la red a partir del genoma, a la escala pedida |
 | `cerebro/nucleo.py` | motor numérico |
+| `cerebro/gpu.py` | el mismo motor en una tarjeta NVIDIA (opcional) |
 | `cerebro/neuroquimica.py` | química por volumen, fármacos y señales de aprendizaje |
 | `cerebro/simulador.py` | la clase `Cerebro`: estimular, avanzar, medir, lesionar, fármacos, guardar |
 | `cerebro/documentar.py` | genera la documentación de `docs/` a partir del genoma |
@@ -143,12 +191,13 @@ Esto es una prueba, no un modelo validado. Conviene tener presente:
 - **Vías abreviadas.** Varias cadenas se resumen en un solo salto (por ejemplo, gusto dulce → recompensa, o dolor → habénula); están marcadas como «abreviada» en el genoma y en `CONEXIONES.md`.
 - **Pesos innatos de los relevos.** Las sinapsis «conductoras» de las vías sensoriales tienen un peso fijo elegido para que la señal no se atenúe al atravesar varias estaciones; ese valor es un ajuste del modelo, no un dato.
 - **Escalas globales.** Una escala común de los pesos excitadores (`AJUSTE` en `red.py`) se ajustó a escala reducida para que la red no sea ni silenciosa ni epiléptica.
-- **Componente lento del hipocampo.** Las vías de avance del hipocampo (entorrinal → giro dentado, CA3 y CA1; CA3 → CA1; CA1 → subículo) llevan, junto a su sinapsis rápida, una proyección NMDA de peso fijo (`W_LENTA` y sus contactos, en `cerebro/genoma/subcortical.py`). La base de conocimiento sitúa el receptor NMDA en la vía perforante y en las colaterales de Schaffer; extenderlo a la vía temporoamónica y a CA1 → subículo, el número de contactos y el peso son decisiones del modelo. Hace al hipocampo sensible a sus entradas, y también más variable en reposo: de una ventana de medio segundo a la siguiente, la tasa del subículo cambia un 50 % (un 27 % sin él) y la de CA1 un 38 % (un 24 %). Hay poco margen para subirlo: en la prueba que se hizo con un peso un 50 % mayor, el reposo se volvió biestable (ráfagas y silencios de segundos) y la red completa, al congelar la homeostasis, cayó hacia el sueño. En el cerebro adulto anterior pareció además proteger del desequilibrio entre hemisferios que provoca la liberación ipsilateral de los núcleos de la vigilia, pero el actual, que también lo lleva, se desequilibra igual ([NEUROQUIMICA.md](NEUROQUIMICA.md#lateralidad-un-solo-estado-de-vigilia)).
-- **Homeostasis congelada.** Los experimentos congelan el cableado, el aprendizaje y la homeostasis para medir efectos agudos. Sin la homeostasis, el interruptor sueño-vigilia, que la red viva mantiene en equilibrio, cae en un segundo del lado de la vigilia: el área preóptica ventrolateral baja de 1,7 a 1,2 Hz y la noradrenalina, la histamina y la serotonina quedan entre un 15 y un 40 % por encima de su nivel tónico. Por eso cada medida se compara con una línea base tomada en ese mismo estado. Congelar conserva además los desequilibrios pasajeros de la red: con la homeostasis congelada, las tasas de reposo del bucle motor de un lado y del otro difieren entre un 10 y un 40 %, y la diferencia cambia de un momento a otro; con la homeostasis viva, al cabo de 20 s quedan a menos de un 10 %.
+- **Componente lento del hipocampo.** Las vías de avance del hipocampo (entorrinal → giro dentado, CA3 y CA1; CA3 → CA1; CA1 → subículo) llevan, junto a su sinapsis rápida, una proyección NMDA de peso fijo (`W_LENTA` y sus contactos, en `cerebro/genoma/subcortical.py`). La base de conocimiento sitúa el receptor NMDA en la vía perforante y en las colaterales de Schaffer; extenderlo a la vía temporoamónica y a CA1 → subículo, el número de contactos y el peso son decisiones del modelo. Hace al hipocampo sensible a sus entradas, y también más variable en reposo: de una ventana de medio segundo a la siguiente, la tasa del subículo cambia un 50 % (un 27 % sin él) y la de CA1 un 38 % (un 24 %). Hay poco margen para subirlo: en la prueba que se hizo con un peso un 50 % mayor, el reposo se volvió biestable (ráfagas y silencios de segundos) y la red completa, al congelar la homeostasis, cayó hacia el sueño. En el cerebro adulto anterior pareció además proteger del desequilibrio entre hemisferios que provoca la liberación ipsilateral de los núcleos de la vigilia, pero el primero con los reflejos del tronco y la médula, que también lo llevaba, se desequilibró igual ([NEUROQUIMICA.md](NEUROQUIMICA.md#lateralidad-un-solo-estado-de-vigilia)).
+- **Homeostasis congelada.** Los experimentos congelan el cableado, el aprendizaje y la homeostasis para medir efectos agudos. Sin la homeostasis, el interruptor sueño-vigilia, que la red viva mantiene en equilibrio, cae en un segundo del lado de la vigilia: la noradrenalina, la histamina y la serotonina quedan entre un 25 y un 60 % por encima de su nivel tónico (en el primer cerebro con los reflejos del tronco y la médula, el área preóptica ventrolateral bajaba además de 1,7 a 1,2 Hz; en el actual no se ha vuelto a medir). Por eso cada medida se compara con una línea base tomada en ese mismo estado. Congelar conserva además los desequilibrios pasajeros de la red: con la homeostasis congelada, las tasas de reposo del bucle motor de un lado y del otro difieren, y la diferencia cambia de un momento a otro. En el primer cerebro con los reflejos diferían entre un 10 y un 40 %, y con la homeostasis viva quedaban a menos de un 10 % al cabo de 20 s; en el actual la diferencia es mayor (en la prueba de la orden motora, las motoneuronas izquierdas reposan a 4,0 Hz y las derechas a 2,0).
 - **Red reducida.** A escala 0,05 las poblaciones del hipocampo tienen entre 30 y 120 neuronas y la vigilia de toda la red oscila más que en la completa (con microepisodios de sueño de uno o dos segundos). El hipocampo amplifica esos vaivenes: viva, su tasa cambia alrededor de un 50 % entre ventanas de 2 s (un 20 % sin el componente lento), y el adulto que se guarda puede quedar por encima o por debajo de su tasa de reposo. Ese ruido alcanza a lo que cuelga del hipocampo, como la dopamina del accumbens.
 - **Sistema de vigilia bilateral.** El locus coeruleus, el tuberomamilar, la orexina y el pedunculopontino liberan por igual en los dos hemisferios. Con liberación solo en su lado, la red caía en una «vigilia de un solo hemisferio» (un lado activo y el otro casi callado); el diagnóstico está en [NEUROQUIMICA.md](NEUROQUIMICA.md#lateralidad-un-solo-estado-de-vigilia).
 - **Tasa de los núcleos lentos.** La homeostasis deja a los núcleos de tasa baja (rafe, locus coeruleus) algo por encima de su objetivo; la química se calibra con la tasa de reposo medida.
 - **No modelado.** Endocannabinoides, óxido nítrico, glicina, sinapsis eléctricas, cotransmisión, glía, y toda la morfología dendrítica.
+- **El recambio del adulto.** La fuerza de la sinapsis hace de tamaño de la espina. La vida de la sinapsis que no se ha reforzado (un día) y la de la reforzada al máximo (un año) son valores elegidos dentro de lo que se mide en espinas de ratón y de mono: en un cerebro humano vivo no se pueden seguir. En el recién nacido el recambio es mayor que en el adulto, y la red no lo distingue.
 - **Reflejos.** La base de conocimiento sitúa los centros de los reflejos (formación reticular pontina paramediana para la mirada horizontal, columna lateral de la formación reticular para la deglución, dorsomedial para la termogénesis) pero no detalla sus circuitos; los del genoma siguen la neuroanatomía clásica, abreviada, con pesos elegidos.
 - **Cuerpo y tarea.** Los experimentos de este documento estimulan receptores y leen efectores directamente. El cuerpo y el mundo los pone la interfaz ([INTERFAZ.md](INTERFAZ.md)).
 - **Tiempo.** El reloj es de 1 ms y la simulación está pensada para minutos de vida, no para horas.

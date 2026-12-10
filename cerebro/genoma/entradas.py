@@ -26,6 +26,7 @@ VISCERAS = ['barorreceptores', 'quimiorreceptores_O2', 'distension_gastrica', 'n
 HUMORAL = ['grelina_hambre', 'leptina_saciedad', 'glucosa', 'osmolaridad',
            'angiotensina_volemia', 'temperatura_central', 'toxinas_sangre', 'CO2_pH']
 PIEL_T = CUERPO + ['cara']
+PIEL_CT = ['pierna', 'tronco', 'brazo', 'cara']        # piel con vello: no hay fibras CT en palmas ni plantas
 
 
 def poblaciones(G):
@@ -83,6 +84,10 @@ def poblaciones(G):
         'termorreceptores de calor de la piel', 3.0, PIEL_T)
     ent('ent.frio.{h}.piel', 180, 'periferia', 'espinotalámico',
         'termorreceptores de frío de la piel', 3.0, PIEL_T)
+    # ---- tacto afectivo: aferentes C táctiles (Olausson 2002; Löken 2009; McGlone 2014)
+    ent('ent.tacto_afectivo.{h}.piel', 120, 'periferia', 'espinotalámico (lámina I)',
+        'aferentes C táctiles (CT) de la piel con vello: responden a la caricia lenta (1-10 cm/s) y suave, '
+        'mejor a la temperatura de la piel; no las hay en la palma ni en la planta', 1.0, PIEL_CT)
     # ---- aferentes viscerales (pares IX y X -> núcleo del tracto solitario)
     ent('ent.visceral.{h}.vago', 192, 'periferia', 'cn9/cn10',
         'aferentes viscerales generales: presión arterial, oxígeno, distensión '

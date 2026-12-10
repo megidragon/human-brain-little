@@ -102,7 +102,8 @@ class Nervios:
         self.canal_idx = {n: k for k, n in enumerate(self.canales)}
         self._neuronas = np.concatenate(tramos)
         self._cortes = np.concatenate([[0], np.cumsum([len(t) for t in tramos])[:-1]])
-        self._previa = r.cuenta[self._neuronas].copy()
+        cerebro.vigilar(self._neuronas)                   # en la GPU, sus cuentas se bajan en cada ciclo
+        self._previa = cerebro.cuentas(self._neuronas).copy()
         self.n_receptoras = int(sum(h.n for h in self.ent.values()))
         self.n_efectoras = int(len(self._neuronas))
 
@@ -129,14 +130,14 @@ class Nervios:
     # ------------------------------------------------------------------ hacia fuera
     def leer(self):
         """Espigas de cada canal de salida desde la lectura anterior (vector alineado con `canales`)."""
-        cu = self.red.cuenta[self._neuronas]
+        cu = self.c.cuentas(self._neuronas)
         d = np.add.reduceat((cu - self._previa).astype(np.float64), self._cortes)
         self._previa = cu
         return d
 
     def sincronizar(self):
         """Olvida las espigas anteriores (tras cargar un estado o saltar en el tiempo)."""
-        self._previa = self.red.cuenta[self._neuronas].copy()
+        self._previa = self.c.cuentas(self._neuronas).copy()
 
     # ------------------------------------------------------------------ descripción
     def manifiesto(self):
