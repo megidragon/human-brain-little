@@ -139,6 +139,7 @@ Las vías largas están en el genoma con su lateralidad real. La batería de `ex
 - Las sinapsis se guardan por proyección, en filas de capacidad fija por neurona de origen. Cada espiga presináptica se visita dos veces: al llegar (entrega su conductancia) y unos milisegundos después (plasticidad, leyendo la historia de espigas de 64 ms de la neurona destino).
 - El reparto se hace en paralelo por grupos de poblaciones destino disjuntas, sin carreras de escritura.
 - El azar no tiene estado: es una función de (neurona, instante, semilla), así que el resultado no depende del número de hilos.
+- La hora de las dos trazas que decaen con el tiempo, la de enseñanza de la fibra trepadora y el potencial de las granulosas, se guarda en float32 módulo 2^24 ms (≈ 4,66 h). Hasta ese valor float32 la representa exacta. Cada 70 minutos simulados, un barrido pone a cero las trazas que ya no cuentan: así ninguna de hace horas pasa por reciente. El barrido no cambia la dinámica, porque el núcleo ya las lee como cero. Antes la hora se guardaba entera, y pasadas 4,66 h simuladas float32 la redondeaba a 2, 4, 8… ms. Las granulosas decaían mal y, a los 8 días simulados, disparaban un 55 % más. Los estados guardados con la hora entera se convierten al cargarlos.
 
 Medido en un PC de 12 hilos: **≈ 14 s reales por segundo simulado** en la red completa (2,3 GB de memoria); la red al 5 % (400.000 neuronas) va casi en tiempo real.
 

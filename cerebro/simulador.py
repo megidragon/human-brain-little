@@ -158,6 +158,7 @@ class Cerebro:
             self.gpu = MotorGPU(self.red, verbose=verbose)
         self.q = Neuroquimica(self.red)
         self.t = 0
+        self._t_barrido = 0           # último barrido de las trazas (nucleo.barrer_trazas)
         self.desbordes = 0
         self.ruido_f = 1.0
         self.fase = 'embrion'
@@ -319,6 +320,12 @@ class Cerebro:
                 self.desbordes += g.ciclo(self.t, CICLO, float(self.ruido_f), float(GR_THETA),
                                           self.fase == 'adulto')
             self.t += CICLO
+            if not 0 <= self.t - self._t_barrido < nk.BARRIDO:
+                if g is None:
+                    nk.barrer_trazas(self.t, r.ens, r.gr)
+                else:
+                    g.barrer(self.t)
+                self._t_barrido = self.t
             q.tick(float(CICLO))
             if not self.aprendizaje:
                 r.pr_eta[:] = 0.0
@@ -638,6 +645,8 @@ class Cerebro:
         with open(os.path.join(carpeta, 'cerebro.json'), encoding='utf-8') as f:
             meta = json.load(f)
         self.t, self.fase, self.ruido_f = meta['t'], meta['fase'], meta['ruido_f']
+        self.red.ajustar_reloj_trazas(self.t)
+        self._t_barrido = self.t
         self.cfg.update(meta['cfg'])
         self.q.plast = meta['plast']
         self.desbordes = meta['desbordes']

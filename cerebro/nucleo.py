@@ -51,6 +51,17 @@ E_INH_B = -90.0
 E_MAX = 4.0               # tope de la traza de elegibilidad
 TAU_ENS = 50.0            # traza de enseñanza de la fibra trepadora (ms)
 TAU_GR = 8.0              # constante de membrana de la célula granulosa (ms)
+# Hora de las trazas (ens: enseñanza de la fibra trepadora; gr: potencial de las granulosas).  Se guarda
+# en float32 módulo RELOJ = 2^24 ms (≈ 4,66 h), que float32 representa sin redondeo, y la edad de una
+# traza es (t - hora) & RELOJ_M.  Esa edad es la verdadera mientras no pase de RELOJ; por eso, cada
+# BARRIDO ms, barrer_trazas pone a cero las trazas que ya no cuentan, y una de hace horas no puede
+# pasar por reciente.  El barrido no cambia la dinámica: el núcleo ya las lee como cero.  Con la hora
+# entera en float32, pasadas 2^24 ms se redondeaba a 2, 4, 8… ms: la edad salía negativa o de más.
+RELOJ = 1 << 24
+RELOJ_M = RELOJ - 1
+BARRIDO = 1 << 22         # ≈ 70 min; ha de ser menor que RELOJ - 256
+EDAD_ENS = 256            # edad desde la que la traza de enseñanza cuenta como cero (ms)
+EDAD_GR = 64              # ídem, el potencial de la granulosa
 
 
 def construir_luts(tau_mas=17.0, tau_menos=34.0, a_menos=0.55, tau_sim=20.0):
@@ -80,8 +91,8 @@ def construir_luts(tau_mas=17.0, tau_menos=34.0, a_menos=0.55, tau_sim=20.0):
             lut_p[b, val] = sp
             lut_d[b, val] = sd
             lut_s[b, val] = ss
-    lut_ens = np.exp(-np.arange(256) / TAU_ENS).astype(np.float32)
-    lut_gr = np.exp(-np.arange(64) / TAU_GR).astype(np.float32)
+    lut_ens = np.exp(-np.arange(EDAD_ENS) / TAU_ENS).astype(np.float32)
+    lut_gr = np.exp(-np.arange(EDAD_GR) / TAU_GR).astype(np.float32)
     return lut_p, lut_d, lut_s, lut_ens, lut_gr
 
 
@@ -156,9 +167,9 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                             j = syn_tgt[base + k]
                             g = j - n_din
                             vv = gr[g, 0]
-                            dtg = t - np.int64(gr[g, 1])
+                            dtg = (t - np.int64(gr[g, 1])) & RELOJ_M
                             if dtg > 0:
-                                if dtg < 64:
+                                if dtg < EDAD_GR:
                                     vv *= lut_gr[dtg]
                                 else:
                                     vv = 0.0
@@ -171,7 +182,7 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                             elif vv < -2.0 * gr_theta:
                                 vv = -2.0 * gr_theta
                             gr[g, 0] = vv
-                            gr[g, 1] = t
+                            gr[g, 1] = t & RELOJ_M
                     gbuf_n[q] = m
                 elif canal == C_EXC:
                     for kk in range(i0, i1):
@@ -210,13 +221,13 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                             j = syn_tgt[base + k]
                             g_a[j] += gan * syn_w[base + k]
                             tr = ens[j, 0]
-                            dte = t - np.int64(ens[j, 1])
-                            if dte < 256:
+                            dte = (t - np.int64(ens[j, 1])) & RELOJ_M
+                            if dte < EDAD_ENS:
                                 tr *= lut_ens[dte]
                             else:
                                 tr = 0.0
                             ens[j, 0] = tr + 1.0
-                            ens[j, 1] = t
+                            ens[j, 1] = t & RELOJ_M
             # ---------------- visita B: plasticidad ----------------
             regla = pr_regla[p]
             if regla == R_FIJA:
@@ -303,8 +314,8 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                         j = syn_tgt[base + k]
                         tr = ens[j, 0]
                         if tr > 0.0:
-                            dte = t - np.int64(ens[j, 1])
-                            if dte < 256:
+                            dte = (t - np.int64(ens[j, 1])) & RELOJ_M
+                            if dte < EDAD_ENS:
                                 tr *= lut_ens[dte]
                             else:
                                 tr = 0.0
@@ -463,6 +474,17 @@ def correr(t0, npasos, semilla, ruido_f, n_fuente, n_din, n_pop_din, gr_theta,
         if pos >= anillo.shape[1]:
             desbordes += 1
     return desbordes
+
+
+@njit(parallel=True, cache=True)
+def barrer_trazas(t, ens, gr):
+    """Pone a cero las trazas que ya no cuentan en t (ver RELOJ).  Hay que llamarlo al menos cada BARRIDO ms."""
+    for j in prange(ens.shape[0]):
+        if ens[j, 0] != 0.0 and ((t - np.int64(ens[j, 1])) & RELOJ_M) >= EDAD_ENS:
+            ens[j, 0] = 0.0
+    for g in prange(gr.shape[0]):
+        if gr[g, 0] != 0.0 and ((t - np.int64(gr[g, 1])) & RELOJ_M) >= EDAD_GR:
+            gr[g, 0] = 0.0
 
 
 # --------------------------------------------------------------------------

@@ -264,10 +264,8 @@ if cuda is not None:
                     if regla == nk.R_CEREBELO:
                         tr = ENS[j, 0]
                         if tr > F0:
-                            dte = t - int64(ENS[j, 1])
-                            if dte < 0:
-                                dte = 0
-                            if dte < 256:
+                            dte = (t - int64(ENS[j, 1])) & nk.RELOJ_M
+                            if dte < nk.EDAD_ENS:
                                 tr *= LUT[6144 + dte]
                             else:
                                 tr = F0
@@ -385,9 +383,9 @@ if cuda is not None:
                     ENT[gi] = 0
                     ent = float32(ei) * F_DEFIJO
                     vv = GR[0, gi]
-                    dtg = t - int64(GR[1, gi])
+                    dtg = (t - int64(GR[1, gi])) & nk.RELOJ_M
                     if dtg > 0:
-                        if dtg < 64:
+                        if dtg < nk.EDAD_GR:
                             vv *= LUT[6400 + dtg]
                         else:
                             vv = F0
@@ -401,7 +399,7 @@ if cuda is not None:
                     elif vv < -F2 * theta:
                         vv = -F2 * theta
                     GR[0, gi] = vv
-                    GR[1, gi] = float32(t)
+                    GR[1, gi] = float32(t & nk.RELOJ_M)
                     continue
                 disparo = False
                 if i < n_fuente:
@@ -433,15 +431,13 @@ if cuda is not None:
                     if qa != 0:                                # fibras trepadoras: la traza de enseñanza
                         ACU[4, i] = 0
                         tr = ENS[i, 0]
-                        dte = t - int64(ENS[i, 1])
-                        if dte < 0:
-                            dte = 0
-                        if dte < 256:
+                        dte = (t - int64(ENS[i, 1])) & nk.RELOJ_M
+                        if dte < nk.EDAD_ENS:
                             tr *= LUT[6144 + dte]
                         else:
                             tr = F0
                         ENS[i, 0] = tr + float32(qa)
-                        ENS[i, 1] = float32(t)
+                        ENS[i, 1] = float32(t & nk.RELOJ_M)
                     if _u01(i, t, semilla) < PAR[o_pp + 5 * P + p]:
                         ga += PAR[o_pp + 6 * P + p] * ruido_f
                     gn = gn * DEC_N + PAR[o_pp + 4 * P + p] * ga
@@ -827,6 +823,19 @@ class _Lanzador:
             self.nucleo[b, h, f](*self.args)
 
 
+@cuda.jit(cache=True)
+def k_barrer(t, ENS, GR):
+    """Pone a cero las trazas que ya no cuentan en t (nucleo.barrer_trazas)."""
+    i0 = cuda.grid(1)
+    paso = cuda.gridsize(1)
+    for i in range(i0, ENS.shape[0], paso):
+        if ENS[i, 0] != F0 and ((t - int64(ENS[i, 1])) & nk.RELOJ_M) >= nk.EDAD_ENS:
+            ENS[i, 0] = F0
+    for i in range(i0, GR.shape[1], paso):
+        if GR[0, i] != F0 and ((t - int64(GR[1, i])) & nk.RELOJ_M) >= nk.EDAD_GR:
+            GR[0, i] = F0
+
+
 class MotorGPU:
     """Estado de una `Red` en la tarjeta y los núcleos que lo hacen avanzar.
 
@@ -1085,6 +1094,12 @@ class MotorGPU:
         self.flujo.synchronize()
         r.pr_nsin += self.h_NS[2]
         self.al_dia -= self.CAMBIA['estructura']
+
+    def barrer(self, t):
+        """Pone a cero las trazas que ya no cuentan en t (nucleo.barrer_trazas)."""
+        k_barrer[self.bloques_aux, BLOQUE, self.flujo](int(t), self.d_ENS, self.d_GR)
+        self.flujo.synchronize()
+        self.al_dia -= {'ens', 'gr'}
 
     def crecer(self, t, semilla, t_act, p_base):
         self._nsin(k_crecer, int(t), int(semilla), int(t_act), float(p_base), self.d_POBI, self.d_PROI,

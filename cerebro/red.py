@@ -172,6 +172,7 @@ class Red:
         self.grado_i = np.zeros(self.N, np.int32)
         self.marca = np.zeros(self.N, np.uint8)
         self.gr = np.zeros((max(1, self.n_gr), 2), f32)
+        self.reloj_guardado = nk.RELOJ     # formato de la hora de las trazas (ajustar_reloj_trazas)
         self.gr_esc = np.ones(max(1, self.n_pop_gr), f32)
 
         # ------------------------------------------------------------ proyecciones
@@ -421,7 +422,8 @@ class Red:
         for nom in self.ESTADO:
             np.save(os.path.join(carpeta, nom + '.npy'), getattr(self, nom))
         with open(os.path.join(carpeta, 'meta.txt'), 'w', encoding='utf-8') as f:
-            f.write(f'escala={self.escala}\nsemilla={self.semilla}\nN={self.N}\nfirma={self.firma()}\n')
+            f.write(f'escala={self.escala}\nsemilla={self.semilla}\nN={self.N}\nfirma={self.firma()}\n'
+                    f'reloj_trazas={nk.RELOJ}\n')
 
     def cargar(self, carpeta):
         with open(os.path.join(carpeta, 'meta.txt'), encoding='utf-8') as f:
@@ -434,3 +436,18 @@ class Red:
             if a.shape != dest.shape:
                 raise ValueError(f'{nom}: forma {a.shape} distinta de {dest.shape} (¿otra escala?)')
             dest[...] = a
+        self.reloj_guardado = int(meta['reloj_trazas']) if 'reloj_trazas' in meta else None
+
+    def ajustar_reloj_trazas(self, t):
+        """Tras cargar un estado en el instante t: pone la hora de las trazas en el reloj módulo nk.RELOJ y
+        barre las que ya no cuentan.  Los estados guardados antes de ese reloj tienen la hora entera en
+        float32: pasadas 2^24 ms está redondeada, y una edad negativa se toma por cero."""
+        for a, edad_max in ((self.ens, nk.EDAD_ENS), (self.gr, nk.EDAD_GR)):
+            hora = a[:, 1].astype(np.int64)
+            if self.reloj_guardado == nk.RELOJ:
+                edad = (t - hora) & nk.RELOJ_M
+            else:
+                edad = np.maximum(t - hora, 0)
+            a[edad >= edad_max, 0] = 0.0
+            a[:, 1] = (t - np.minimum(edad, edad_max)) & nk.RELOJ_M
+        self.reloj_guardado = nk.RELOJ
