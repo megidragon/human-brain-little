@@ -152,7 +152,8 @@ Cada bot tiene su cerebro en `cerebros/NOMBRE/ultimo/`. Es la red entera, con su
 
 - **La escala** es la fracción de la red de 8 millones de neuronas. Por omisión es 0.02 (160.970 neuronas), la recomendada (ver [Cuántas neuronas por bot](#cuántas-neuronas-por-bot)).
 - **La semilla** es el individuo: el mismo genoma cableado con otro azar. Con la misma escala y la misma semilla sale siempre el mismo cerebro. Ana es la semilla 2 y Beto la 3; por omisión se toma 2, 3, 4… según los bots que haya.
-- **La primera vez** que se pide una escala y una semilla, el cerebro se desarrolla (unos 40 s al 2 %) y se guarda en `resultados/estado_adulto_<escala>_s<semilla>/`. Las siguientes veces se carga de ahí.
+- **La primera vez** que se pide una escala y una semilla, el cerebro se desarrolla (unos 40 s al 2 %) y se guarda en `resultados/estado_adulto_<escala>_s<semilla>/` (sin `_s1` para la semilla 1). Las siguientes veces se carga de ahí.
+- **Las plantillas** no van en el repositorio (`resultados/estado_adulto_*` está en `.gitignore`): cada equipo las desarrolla la primera vez. En el de este proyecto hay, con la semilla 1, las escalas 0,01, 0,02, 0,03, 0,04, 0,05, 0,1, 0,25, 0,5, 0,75 y 1, y las semillas 2 y 3 del 2 %. Desarrollar una en la CPU con 8 hilos lleva de 22 s (3 %) a 7 min (75 %). Ocupan de 28 MB (1 %) a 2,3 GB (red completa) en disco. Las tasas de sus sistemas coinciden entre escalas dentro de lo que la red varía por sí sola.
 - **Un nombre que ya tuvo cerebro no nace de nuevo:** si existe `cerebros/NOMBRE/ultimo/`, el bot vuelve con ese cerebro. Para que nazca de cero hay que apartar antes esa carpeta (renombrarla, por ejemplo) con el servidor parado.
 
 Los demás ajustes de cada bot están en su entrada de `config/cerebro.json`: `plasticidad` (ver [Un aprendizaje más intensivo](#un-aprendizaje-más-intensivo)), `hilos`, `deglucion` (`refleja` o `voluntaria`), `dispositivo` (`cpu` o `gpu`, ver [En la GPU](#en-la-gpu)) y `color`. Se cambian con el servidor parado, porque el mod reescribe el archivo cada vez que nace o se quita un bot. En el panel, todos menos el color están en «Ajustes…», en el menú de cada bot.
@@ -749,6 +750,8 @@ Con una tarjeta NVIDIA, el cerebro de cada bot puede correr en ella. Se elige co
 |---|---:|---:|---:|
 | 2 % | 0,13 | 0,16 | 0,23 |
 | 5 % | 0,20 | 0,34 | 0,52 |
+
+Un cerebro solo en la tarjeta, de las demás plantillas: 0,16 s por segundo simulado al 3 %, 0,19 al 4 %, 0,32 al 10 %, 0,61 al 25 %, 0,99 al 50 %, 1,56 al 75 % y 2,0 con la red completa. Ocupa en la tarjeta de 105 MB (3 %) a 3,4 GB (red completa). El 50 % va justo en tiempo real; el 75 % y la red completa, más despacio.
 
 En la CPU, uno solo va a 1,11 y 2,39 (tabla de arriba). Con su cuerpo y por TCP, un cerebro del 2 % en la GPU atendió pasos de 50 ms a 0,36 s por segundo simulado (medido con una versión anterior del motor, que iba a 0,25 sin el cuerpo). Así, en la GPU tres bots del 5 % irían más deprisa que el juego, con una retina de 12 × 5 campos por ojo y tipo en lugar de 8 × 3. Todavía no se ha probado con el servidor. Cada cerebro del 5 % ocupa unos 200 MB de la tarjeta.
 
