@@ -15,7 +15,7 @@ Lo que la define:
 | Poblaciones | 1.065, en 86 regiones del atlas del proyecto |
 | Proyecciones permitidas por el genoma | 9.055 |
 | Sinapsis creadas por la red | 174.372.037 |
-| Memoria / velocidad | 2,3 GB · ≈ 14 s reales por segundo simulado (CPU de 12 hilos) · 2,6 s en una tarjeta RTX 3060 |
+| Memoria / velocidad | 2,3 GB · ≈ 14 s reales por segundo simulado (CPU de 12 hilos) · 1,9 s en una tarjeta RTX 3060 |
 
 ## Inicio rápido
 
@@ -25,7 +25,7 @@ Hace falta Python 3.10 o posterior con `numpy`, `numba` y `matplotlib`:
 pip install numpy numba matplotlib
 ```
 
-Con una tarjeta gráfica NVIDIA la red puede correr en ella: la completa va unas cinco veces más deprisa (2,6 s reales por segundo simulado en una RTX 3060, frente a unos 14 en una CPU de 12 hilos). Hace falta además:
+Con una tarjeta gráfica NVIDIA la red puede correr en ella: la completa va unas siete veces más deprisa (1,9 s reales por segundo simulado en una RTX 3060, frente a unos 14 en una CPU de 12 hilos). Hace falta además:
 
 ```powershell
 pip install "numba-cuda[cu12]"

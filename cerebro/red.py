@@ -439,15 +439,16 @@ class Red:
         self.reloj_guardado = int(meta['reloj_trazas']) if 'reloj_trazas' in meta else None
 
     def ajustar_reloj_trazas(self, t):
-        """Tras cargar un estado en el instante t: pone la hora de las trazas en el reloj módulo nk.RELOJ y
-        barre las que ya no cuentan.  Los estados guardados antes de ese reloj tienen la hora entera en
-        float32: pasadas 2^24 ms está redondeada, y una edad negativa se toma por cero."""
+        """Tras cargar un estado en el instante t.  Los guardados antes del reloj módulo nk.RELOJ tienen la hora
+        de las trazas entera en float32 (pasadas 2^24 ms, redondeada; una edad negativa se toma por cero): la
+        pasa a ese reloj y barre las que ya no cuentan.  Los guardados con él se dejan como están, así que
+        cargar y volver a guardar deja los mismos archivos: los barrieron hace menos de nk.BARRIDO ms, y el
+        barrido siguiente (nk.BARRIDO ms después de cargarlos) llega antes de que la hora de ninguna traza
+        dé la vuelta."""
+        if self.reloj_guardado == nk.RELOJ:
+            return
         for a, edad_max in ((self.ens, nk.EDAD_ENS), (self.gr, nk.EDAD_GR)):
-            hora = a[:, 1].astype(np.int64)
-            if self.reloj_guardado == nk.RELOJ:
-                edad = (t - hora) & nk.RELOJ_M
-            else:
-                edad = np.maximum(t - hora, 0)
+            edad = np.maximum(t - a[:, 1].astype(np.int64), 0)
             a[edad >= edad_max, 0] = 0.0
             a[:, 1] = (t - np.minimum(edad, edad_max)) & nk.RELOJ_M
         self.reloj_guardado = nk.RELOJ

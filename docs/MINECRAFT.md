@@ -747,10 +747,10 @@ Con una tarjeta NVIDIA, el cerebro de cada bot puede correr en ella. Se elige co
 
 | Escala | 1 cerebro | 2 a la vez | 3 a la vez |
 |---|---:|---:|---:|
-| 2 % | 0,25 | 0,37 | 0,45 |
-| 5 % | 0,33 | 0,55 | 0,75 |
+| 2 % | 0,13 | 0,16 | 0,23 |
+| 5 % | 0,20 | 0,34 | 0,52 |
 
-En la CPU, uno solo va a 1,11 y 2,39 (tabla de arriba). Con su cuerpo y por TCP, un cerebro del 2 % en la GPU atendió pasos de 50 ms a 0,36 s por segundo simulado. Así, en la GPU tres bots del 5 % irían más deprisa que el juego, con una retina de 12 × 5 campos por ojo y tipo en lugar de 8 × 3. Todavía no se ha probado con el servidor. Cada cerebro del 5 % ocupa unos 200 MB de la tarjeta.
+En la CPU, uno solo va a 1,11 y 2,39 (tabla de arriba). Con su cuerpo y por TCP, un cerebro del 2 % en la GPU atendió pasos de 50 ms a 0,36 s por segundo simulado (medido con una versión anterior del motor, que iba a 0,25 sin el cuerpo). Así, en la GPU tres bots del 5 % irían más deprisa que el juego, con una retina de 12 × 5 campos por ojo y tipo en lugar de 8 × 3. Todavía no se ha probado con el servidor. Cada cerebro del 5 % ocupa unos 200 MB de la tarjeta.
 
 Un bot puede pasar de la CPU a la GPU, o al revés, entre dos arranques: su cerebro guardado vale en los dos. Si la tarjeta no está disponible, el cerebro lo dice en su registro (`logs/cerebro-NOMBRE.log`) y corre en la CPU.
 

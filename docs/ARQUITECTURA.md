@@ -158,6 +158,9 @@ Cómo reparte el trabajo:
 
 - **Un núcleo por ciclo.** Cada ciclo de 10 ms es un único núcleo cooperativo. En cada milisegundo, todos los hilos entregan las espigas que llegan, se sincronizan, aplican la plasticidad de las que llegaron hace unos milisegundos, se vuelven a sincronizar y actualizan las neuronas. Como en la CPU, la entrega lee el peso de antes de la plasticidad del mismo paso.
 - **Tareas de 16 hilos.** El reparto se divide en tareas: cada una es un tramo de las espigas de una población por una proyección, y la hace un grupo de 16 hilos. Las proyecciones con muchas sinapsis por espiga, como las fibras musgosas y las de Golgi sobre las granulosas (de 1.000 a 2.000), se trocean además por sinapsis.
+- **Solo las tareas con trabajo.** En las redes pequeñas, en cada milisegundo solo tiene espigas que repartir una de cada tres a ocho tareas (en la completa, tres de cada cuatro). Antes de repartir, los hilos apuntan en una lista las tareas que tienen trabajo y luego se reparten solo esas. Si la lista no ahorra (más de la mitad de las tareas activas), el motor deja de hacerla y cada 500 ciclos prueba otra vez; las espigas salen idénticas con lista y sin ella.
+- **Granulosas de 8 en 8.** Solo un 7 % de las granulosas recibe algo en cada paso. Cada hilo mira ocho a la vez y pide de una vez el estado de las que recibieron algo, para no esperar a la memoria una por una.
+- **Poco trabajo fuera del núcleo.** Cada ciclo se lanza y copia sus parámetros y espigas directamente con el controlador de CUDA, con los argumentos preparados una sola vez: unos 0,15 ms por ciclo en lugar de 0,25.
 - **Sumas en coma fija.** Las entradas de cada paso se suman con escrituras atómicas sobre enteros en coma fija, con una resolución de 10⁻⁶; en la CPU se reparten por grupos de poblaciones destino disjuntas. La suma entera no depende del orden en que llegan las espigas, así que dos simulaciones desde el mismo estado dan exactamente las mismas espigas, igual que en la CPU.
 - **Un tramo de anillo por población.** El anillo de espigas tiene un tramo por población con sitio para toda ella en cada milisegundo: en la corteza, una ráfaga sincrónica llega al 30 % de una población en 1 ms. Las granulosas tienen sitio para un octavo de la suya.
 - **También el resto.** El crecimiento, la poda, la consolidación de la dopamina y la homeostasis corren en la tarjeta.
@@ -166,11 +169,11 @@ El azar es la misma función de (neurona, instante, semilla), pero las sumas se 
 
 | Red | CPU | GPU (RTX 3060, 12 GB) |
 |---|---:|---:|
-| 2 % (160.970 neuronas) | 1,0 s por s simulado (2 hilos) | 0,23 s |
-| 5 % (400.000) | casi tiempo real (12 hilos) | 0,33 s |
-| completa (8 millones) | ≈ 14 s (12 hilos) | **2,6 s** (3,4 GB de la tarjeta) |
+| 2 % (160.970 neuronas) | 1,0 s por s simulado (2 hilos) | 0,13 s |
+| 5 % (400.000) | casi tiempo real (12 hilos) | 0,20 s |
+| completa (8 millones) | ≈ 14 s (12 hilos) | **1,9 s** (3,4 GB de la tarjeta) |
 
-Varios cerebros pueden compartir la tarjeta, cada uno en su proceso: tres del 5 % a la vez van a 0,75 s cada uno ([MINECRAFT.md](MINECRAFT.md#en-la-gpu)).
+Varios cerebros pueden compartir la tarjeta, cada uno en su proceso: tres del 5 % a la vez van a 0,52 s cada uno ([MINECRAFT.md](MINECRAFT.md#en-la-gpu)).
 
 | Archivo | Qué es |
 |---|---|

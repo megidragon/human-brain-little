@@ -39,6 +39,11 @@ GS = 16                 # hilos de un grupo del reparto: cada grupo lleva una ta
 CARGA_TAREA = 32.0      # sinapsis por tarea y paso, en media, al trocear las proyecciones con mucho tráfico
 VUELTAS = 4             # vueltas de un grupo sobre las sinapsis de una espiga antes de partirlas entre grupos
 MAX_TROZOS = 4096
+# Lista de tareas activas: se usa mientras tengan espigas menos de UMBRAL_LISTA de las tareas de cada paso (en
+# una RTX 3060 la lista ahorra un 20 % a escala 0,02, con un 12 % de tareas activas, y cuesta un 5 % a escala 1,
+# con un 76 %).  Sin lista se vuelve a medir con ella cada SONDEO_LISTA ciclos.
+UMBRAL_LISTA = 0.5
+SONDEO_LISTA = 500
 CAB = 16                # cabecera del paquete de parámetros
 T0 = 32                 # cabecera del área de trabajo
 
@@ -75,13 +80,16 @@ F_FIJO, F_DEFIJO = _f(2.0 ** 20), _f(2.0 ** -20)
 #                     (como en la CPU, la entrega lee el peso de antes de la plasticidad del mismo paso)
 # PAR (float32):      cabecera CAB | 13 filas por población | 2 por proyección (ganancia, eta) | gr_esc | tasa_ent
 #                     cabecera: 0-1 t (dos trozos de 20 bits), 2 ruido, 3 umbral granulosa, 4 pasos
-# GR (float32, n_gr): 0 potencial, 1 tiempo de la última actualización
+# GR (float32, n_gr × 2): potencial y hora de la última actualización (como red.gr: las dos en el mismo sector)
 # ACU (int32, n_din): entradas del paso en coma fija: 0 g_a, 1 g_n, 2 g_i, 3 g_b; 4 llegadas de fibra trepadora.
 #                     La fase B las pasa a la neurona y las deja a cero
 # ENT (int32, n_gr):  entrada del paso de cada granulosa en coma fija (≠ 0: hay que ponerla al día en la fase B)
 # TRAB (int64):       0 semilla, 1 n_fuente, 2 n_din, 3 n_pop_din, 4 G, 5 n_gr, 6 W, 7 P, 8 Q, 9 tareas de entrega,
-#                     12-13 anillo lleno (paso par/impar) | T0.. vigiladas
-# SAL (int64):        pop_cuenta (P) | desbordes | 3 libres | cuentas de las vigiladas (W)
+#                     10 con lista de tareas activas (1) o sin ella (0), 12-13 anillo lleno (paso par/impar),
+#                     14-15 entregas activas y 16-17 plasticidades activas (paso par/impar) | T0.. vigiladas
+# LIS (int32, NT):    tareas activas del paso: las entregas desde 0 y las plasticidades desde NT0
+# SAL (int64):        pop_cuenta (P) | desbordes | tareas activas en el ciclo (con lista) | 2 libres |
+#                     cuentas de las vigiladas (W)
 FILAS_PP = ('pp_a', 'pp_b', 'pp_c', 'pp_d', 'pp_kn', 'pp_rp', 'pp_rw', 'pp_imod', 'pp_gan', 'pp_ginh',
             'pp_obj', 'pp_hmodo', 'pp_hf')
 NPP = len(FILAS_PP)
@@ -171,6 +179,29 @@ if cuda is not None:
             if TRAB[f] != 0:
                 SAL[P] += 1
                 TRAB[f] = 0
+
+    @cuda.jit(device=True, fastmath=True)
+    def _granulo(gi, ei, vv, hora, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR):
+        """Pone al día una granulosa que recibió entrada en este paso (vv y hora: su estado, ya leído)."""
+        ENT[gi] = 0
+        dtg = (t - int64(hora)) & nk.RELOJ_M
+        if dtg > 0:
+            if dtg < nk.EDAD_GR:
+                vv *= LUT[6400 + dtg]
+            else:
+                vv = F0
+        vv += float32(ei) * F_DEFIJO
+        if vv >= theta:
+            vv = -F05 * theta
+            i = n_din + gi
+            p = n_pop_din
+            while p + 1 < P and POBI[0, p + 1] <= i:
+                p += 1
+            _registrar(i, p, slot, par, POBI, ANI, CNT, TRAB)
+        elif vv < -F2 * theta:
+            vv = -F2 * theta
+        GR[gi, 0] = vv
+        GR[gi, 1] = float32(t & nk.RELOJ_M)
 
     @cuda.jit(device=True)
     def _fijo(x):
@@ -324,7 +355,7 @@ if cuda is not None:
 
     # con 128 registros por hilo caben dos bloques por multiprocesador: mide mejor que dejar al compilador
     @cuda.jit(fastmath=True, cache=True, max_registers=128)
-    def k_ciclo(POBI, PROI, PROF, TAREA, PAR, LUT, EF, EI, HIST, ENS, GR, ACU, ENT, STGT, SW, SE, SCNT,
+    def k_ciclo(POBI, PROI, PROF, TAREA, LIS, PAR, LUT, EF, EI, HIST, ENS, GR, ACU, ENT, STGT, SW, SE, SCNT,
                 ANI, CNT, TRAB, SAL):
         rejilla = cuda.cg.this_grid()
         tid = cuda.grid(1)
@@ -340,6 +371,9 @@ if cuda is not None:
         n_gr = TRAB[5]
         W = TRAB[6]
         NT0 = TRAB[9]
+        lista = TRAB[10]
+        if tid == 0:
+            SAL[P + 1] = 0                                       # tareas activas en este ciclo (solo con lista)
         t0 = int64(PAR[0]) * 1048576 + int64(PAR[1])
         ruido_f = PAR[2]
         theta = PAR[3]
@@ -359,104 +393,112 @@ if cuda is not None:
                 _cuentas(t - 1, tid, nth, P, POBI, CNT, TRAB, SAL)
             for p in range(tid, P, nth):
                 CNT[slot, p] = 0
-            for tk in range(grupo, NT0, ngrupos):                 # entregas
-                S = int64(TAREA[6, tk])
-                r = TAREA[2, tk]
-                if r < CNT[(t - TAREA[7, tk]) & MASCARA, S] and r < POBI[8, S]:
-                    _tarea(t, tk, carril, n_din, o_q, o_g, Q, POBI, PROI, PROF, TAREA, PAR, LUT, ACU, ENT, HIST,
-                           ENS, STGT, SW, SE, SCNT, ANI, CNT)
+            # Con lista: las tareas con espigas en este paso las mira toda la rejilla a la vez (una por hilo) y
+            # apunta las activas en LIS (entregas al principio, plasticidades desde NT0), así ningún grupo recorre
+            # una a una las suyas vacías, que en una red pequeña son casi todas.  Sin lista, cada grupo mira las
+            # suyas: cuando casi todas tienen espigas (la red completa) la lista solo añade trabajo.  Las dos
+            # maneras dan lo mismo: las entregas se suman en coma fija y cada sinapsis tiene una sola visita de
+            # plasticidad por paso, así que el orden no importa.
+            if lista != 0:
+                if tid == 0:                                     # las cuentas del paso siguiente (la otra paridad)
+                    TRAB[14 + 1 - par] = 0
+                    TRAB[16 + 1 - par] = 0
+                for tk in range(tid, NT, nth):
+                    S = int64(TAREA[6, tk])
+                    r = TAREA[2, tk]
+                    if r < CNT[(t - TAREA[7, tk]) & MASCARA, S] and r < POBI[8, S]:
+                        if tk < NT0:
+                            LIS[cuda.atomic.add(TRAB, 14 + par, int64(1))] = tk
+                        else:
+                            LIS[NT0 + cuda.atomic.add(TRAB, 16 + par, int64(1))] = tk
+                rejilla.sync()
+                n_e = TRAB[14 + par]
+                n_p = TRAB[16 + par]
+                if tid == 0:
+                    SAL[P + 1] += n_e + n_p
+            else:
+                n_e = NT0
+                n_p = NT - NT0
+            for k in range(grupo, n_e, ngrupos):                  # entregas
+                if lista != 0:
+                    tk = int64(LIS[k])
+                else:
+                    tk = k
+                    S = int64(TAREA[6, tk])
+                    r = TAREA[2, tk]
+                    if r >= CNT[(t - TAREA[7, tk]) & MASCARA, S] or r >= POBI[8, S]:
+                        continue
+                _tarea(t, tk, carril, n_din, o_q, o_g, Q, POBI, PROI, PROF, TAREA, PAR, LUT, ACU, ENT, HIST, ENS,
+                       STGT, SW, SE, SCNT, ANI, CNT)
             rejilla.sync()
-            for tk in range(NT0 + grupo, NT, ngrupos):            # plasticidad
-                S = int64(TAREA[6, tk])
-                r = TAREA[2, tk]
-                if r < CNT[(t - TAREA[7, tk]) & MASCARA, S] and r < POBI[8, S]:
-                    _tarea(t, tk, carril, n_din, o_q, o_g, Q, POBI, PROI, PROF, TAREA, PAR, LUT, ACU, ENT, HIST,
-                           ENS, STGT, SW, SE, SCNT, ANI, CNT)
+            for k in range(grupo, n_p, ngrupos):                  # plasticidad
+                if lista != 0:
+                    tk = int64(LIS[NT0 + k])
+                else:
+                    tk = NT0 + k
+                    S = int64(TAREA[6, tk])
+                    r = TAREA[2, tk]
+                    if r >= CNT[(t - TAREA[7, tk]) & MASCARA, S] or r >= POBI[8, S]:
+                        continue
+                _tarea(t, tk, carril, n_din, o_q, o_g, Q, POBI, PROI, PROF, TAREA, PAR, LUT, ACU, ENT, HIST, ENS,
+                       STGT, SW, SE, SCNT, ANI, CNT)
             rejilla.sync()
             # ================= fase B: neuronas dinámicas y fuentes, y granulosas que recibieron algo
-            for i in range(tid, n_din + n_gr, nth):
-                if i >= n_din:
-                    gi = i - n_din
-                    ei = ENT[gi]
-                    if ei == 0:
-                        continue
-                    ENT[gi] = 0
-                    ent = float32(ei) * F_DEFIJO
-                    vv = GR[0, gi]
-                    dtg = (t - int64(GR[1, gi])) & nk.RELOJ_M
-                    if dtg > 0:
-                        if dtg < nk.EDAD_GR:
-                            vv *= LUT[6400 + dtg]
-                        else:
-                            vv = F0
-                    vv += ent
-                    if vv >= theta:
-                        vv = -F05 * theta
-                        p = n_pop_din
-                        while p + 1 < P and POBI[0, p + 1] <= i:
-                            p += 1
-                        _registrar(i, p, slot, par, POBI, ANI, CNT, TRAB)
-                    elif vv < -F2 * theta:
-                        vv = -F2 * theta
-                    GR[0, gi] = vv
-                    GR[1, gi] = float32(t & nk.RELOJ_M)
-                    continue
+            # Cada hilo pide de una vez todo lo que va a leer de una neurona y solo después decide y escribe:
+            # una lectura que espera a la anterior deja al hilo parado un viaje entero a la memoria.
+            for i in range(tid, n_din, nth):
                 disparo = False
                 if i < n_fuente:
                     if _u01(i, t, semilla) < PAR[o_te + i] * F_MS:
                         disparo = True
                 else:
                     p = EI[0, i]
+                    vv = EF[0, i]
+                    uu = EF[1, i]
                     ga = EF[2, i]
                     gn = EF[3, i]
                     gin = EF[4, i]
                     gb = EF[5, i]
-                    qa = ACU[0, i]
-                    if qa != 0:
-                        ga += float32(qa) * F_DEFIJO
-                        ACU[0, i] = 0
-                    qa = ACU[1, i]
-                    if qa != 0:
-                        gn += float32(qa) * F_DEFIJO
-                        ACU[1, i] = 0
-                    qa = ACU[2, i]
-                    if qa != 0:
-                        gin += float32(qa) * F_DEFIJO
-                        ACU[2, i] = 0
-                    qa = ACU[3, i]
-                    if qa != 0:
-                        gb += float32(qa) * F_DEFIJO
-                        ACU[3, i] = 0
-                    qa = ACU[4, i]
-                    if qa != 0:                                # fibras trepadoras: la traza de enseñanza
-                        ACU[4, i] = 0
-                        tr = ENS[i, 0]
-                        dte = (t - int64(ENS[i, 1])) & nk.RELOJ_M
-                        if dte < nk.EDAD_ENS:
-                            tr *= LUT[6144 + dte]
-                        else:
-                            tr = F0
-                        ENS[i, 0] = tr + float32(qa)
-                        ENS[i, 1] = float32(t & nk.RELOJ_M)
-                    if _u01(i, t, semilla) < PAR[o_pp + 5 * P + p]:
-                        ga += PAR[o_pp + 6 * P + p] * ruido_f
-                    gn = gn * DEC_N + PAR[o_pp + 4 * P + p] * ga
-                    vv = EF[0, i]
-                    uu = EF[1, i]
+                    esc = EF[6, i]
+                    ib = EF[7, i]
+                    q0 = ACU[0, i]
+                    q1 = ACU[1, i]
+                    q2 = ACU[2, i]
+                    q3 = ACU[3, i]
+                    q4 = ACU[4, i]
+                    pa = PAR[o_pp + p]
+                    pb = PAR[o_pp + P + p]
+                    pkn = PAR[o_pp + 4 * P + p]
+                    prp = PAR[o_pp + 5 * P + p]
+                    prw = PAR[o_pp + 6 * P + p]
+                    pim = PAR[o_pp + 7 * P + p]
+                    pgan = PAR[o_pp + 8 * P + p]
+                    pginh = PAR[o_pp + 9 * P + p]
+                    if q0 != 0:
+                        ga += float32(q0) * F_DEFIJO
+                    if q1 != 0:
+                        gn += float32(q1) * F_DEFIJO
+                    if q2 != 0:
+                        gin += float32(q2) * F_DEFIJO
+                    if q3 != 0:
+                        gb += float32(q3) * F_DEFIJO
+                    if _u01(i, t, semilla) < prp:
+                        ga += prw * ruido_f
+                    gn = gn * DEC_N + pkn * ga
                     x = (vv + F80) * K_NMDA
                     if x < F0:
                         x = F0
                     bm = x * x / (F1 + x * x)                  # desbloqueo del NMDA por voltaje
-                    ge = EF[6, i] * PAR[o_pp + 8 * P + p] * (ga + gn * bm)
-                    gI = PAR[o_pp + 9 * P + p] * gin
+                    ge = esc * pgan * (ga + gn * bm)
+                    gI = pginh * gin
                     gt = F05 * (ge + gI + gb)
-                    i0 = EF[7, i] + PAR[o_pp + 7 * P + p] + gI * E_INH + gb * E_INH_B
+                    i0 = ib + pim + gI * E_INH + gb * E_INH_B
                     vv = (vv + F05 * (IZ_A * vv * vv + IZ_B * vv + IZ_C - uu + i0)) / (F1 + gt)
                     if vv < V_PICO:
                         vv = (vv + F05 * (IZ_A * vv * vv + IZ_B * vv + IZ_C - uu + i0)) / (F1 + gt)
                     if vv < V_SUELO:
                         vv = V_SUELO
-                    uu += PAR[o_pp + p] * (PAR[o_pp + P + p] * vv - uu)
+                    uu += pa * (pb * vv - uu)
                     if vv >= V_PICO:
                         vv = PAR[o_pp + 2 * P + p]
                         uu += PAR[o_pp + 3 * P + p]
@@ -467,6 +509,24 @@ if cuda is not None:
                     EF[3, i] = gn
                     EF[4, i] = gin * DEC_I
                     EF[5, i] = gb * DEC_B
+                    if q0 != 0:
+                        ACU[0, i] = 0
+                    if q1 != 0:
+                        ACU[1, i] = 0
+                    if q2 != 0:
+                        ACU[2, i] = 0
+                    if q3 != 0:
+                        ACU[3, i] = 0
+                    if q4 != 0:                                # fibras trepadoras: la traza de enseñanza
+                        ACU[4, i] = 0
+                        tr = ENS[i, 0]
+                        dte = (t - int64(ENS[i, 1])) & nk.RELOJ_M
+                        if dte < nk.EDAD_ENS:
+                            tr *= LUT[6144 + dte]
+                        else:
+                            tr = F0
+                        ENS[i, 0] = tr + float32(q4)
+                        ENS[i, 1] = float32(t & nk.RELOJ_M)
                 if disparo:
                     bits = HIST[i, 0]
                     dtl = t - int64(HIST[i, 1])
@@ -477,9 +537,103 @@ if cuda is not None:
                     HIST[i, 1] = uint64(t)
                     EI[1, i] += 1
                     _registrar(i, EI[0, i], slot, par, POBI, ANI, CNT, TRAB)
+            # granulosas: casi todas sin entrada en cada paso (a escala 1 la recibe un 7 %).  Se miran de 8 en 8 y el
+            # estado de las que recibieron algo se pide de una vez, antes de ponerlas al día: así cada vuelta espera
+            # dos viajes a la memoria y no nueve (de 8 en 8 mide un 4 % mejor que de 4 en 4 a escala 1)
+            for g0 in range(tid, n_gr, 8 * nth):
+                g1 = g0 + nth
+                g2 = g1 + nth
+                g3 = g2 + nth
+                g4 = g3 + nth
+                g5 = g4 + nth
+                g6 = g5 + nth
+                g7 = g6 + nth
+                e0 = ENT[g0]
+                e1 = int32(0)
+                if g1 < n_gr:
+                    e1 = ENT[g1]
+                e2 = int32(0)
+                if g2 < n_gr:
+                    e2 = ENT[g2]
+                e3 = int32(0)
+                if g3 < n_gr:
+                    e3 = ENT[g3]
+                e4 = int32(0)
+                if g4 < n_gr:
+                    e4 = ENT[g4]
+                e5 = int32(0)
+                if g5 < n_gr:
+                    e5 = ENT[g5]
+                e6 = int32(0)
+                if g6 < n_gr:
+                    e6 = ENT[g6]
+                e7 = int32(0)
+                if g7 < n_gr:
+                    e7 = ENT[g7]
+                v0 = F0
+                h0 = F0
+                v1 = F0
+                h1 = F0
+                v2 = F0
+                h2 = F0
+                v3 = F0
+                h3 = F0
+                v4 = F0
+                h4 = F0
+                v5 = F0
+                h5 = F0
+                v6 = F0
+                h6 = F0
+                v7 = F0
+                h7 = F0
+                if e0 != 0:
+                    v0 = GR[g0, 0]
+                    h0 = GR[g0, 1]
+                if e1 != 0:
+                    v1 = GR[g1, 0]
+                    h1 = GR[g1, 1]
+                if e2 != 0:
+                    v2 = GR[g2, 0]
+                    h2 = GR[g2, 1]
+                if e3 != 0:
+                    v3 = GR[g3, 0]
+                    h3 = GR[g3, 1]
+                if e4 != 0:
+                    v4 = GR[g4, 0]
+                    h4 = GR[g4, 1]
+                if e5 != 0:
+                    v5 = GR[g5, 0]
+                    h5 = GR[g5, 1]
+                if e6 != 0:
+                    v6 = GR[g6, 0]
+                    h6 = GR[g6, 1]
+                if e7 != 0:
+                    v7 = GR[g7, 0]
+                    h7 = GR[g7, 1]
+                if e0 != 0:
+                    _granulo(g0, e0, v0, h0, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR)
+                if e1 != 0:
+                    _granulo(g1, e1, v1, h1, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR)
+                if e2 != 0:
+                    _granulo(g2, e2, v2, h2, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR)
+                if e3 != 0:
+                    _granulo(g3, e3, v3, h3, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR)
+                if e4 != 0:
+                    _granulo(g4, e4, v4, h4, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR)
+                if e5 != 0:
+                    _granulo(g5, e5, v5, h5, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR)
+                if e6 != 0:
+                    _granulo(g6, e6, v6, h6, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR)
+                if e7 != 0:
+                    _granulo(g7, e7, v7, h7, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR)
             rejilla.sync()
         if npasos > 0:
             _cuentas(t0 + npasos - 1, tid, nth, P, POBI, CNT, TRAB, SAL)
+        if tid == 0:                                             # el ciclo siguiente puede empezar en otra paridad
+            TRAB[14] = 0
+            TRAB[15] = 0
+            TRAB[16] = 0
+            TRAB[17] = 0
         for k in range(tid, W, nth):
             SAL[P + 4 + k] = EI[1, TRAB[T0 + k]]
 
@@ -794,14 +948,24 @@ if cuda is not None:
             cuda.atomic.add(CUE, p, n)
 
 
+def _controlador():
+    """El módulo del controlador de CUDA de cuda-python, o None."""
+    try:
+        import cuda.bindings.driver as cu
+        return cu
+    except Exception:
+        return None
+
+
 class _Lanzador:
     """Lanza un núcleo una y otra vez con los mismos argumentos.  numba-cuda prepara los argumentos en cada
-    lanzamiento (unos 7 µs por array); aquí se preparan una vez y luego solo se lanza.  Si la versión de
-    numba-cuda no deja hacerlo, se lanza por el camino normal."""
+    lanzamiento (unos 7 µs por array); aquí se preparan una vez y luego solo se lanza, directamente con el
+    controlador (unos 10 µs) o, si no se puede, con cuda.core (unos 17 µs).  Si la versión de numba-cuda no
+    deja hacer ninguna de las dos cosas, se lanza por el camino normal."""
 
     def __init__(self, nucleo, kd, args, bloques, hilos, flujo):
         self.nucleo, self.args, self.conf = nucleo, args, (bloques, hilos, flujo)
-        self._rapido = None
+        self._rapido = self._directo = None
         try:
             from cuda.core import LaunchConfig, launch
             from numba.cuda.cudadrv import driver as drv
@@ -810,17 +974,63 @@ class _Lanzador:
                 kd._prepare_args(ty, v, flujo, retr, kargs)
             cfg = LaunchConfig(grid=(bloques, 1, 1), block=(hilos, 1, 1), shmem_size=0,
                                is_cooperative=bool(kd.cooperative))
-            self._rapido = (launch, drv._to_core_stream(flujo), cfg, kd._codelibrary.get_cufunc().kernel, kargs)
+            kernel = kd._codelibrary.get_cufunc().kernel
+            self._rapido = (launch, drv._to_core_stream(flujo), cfg, kernel, kargs)
+            cu = _controlador()
+            if cu is not None and kd.cooperative:
+                import ctypes
+                tipos = {4: ctypes.c_uint32, 8: ctypes.c_uint64}
+                info = kernel.arguments_info
+                if len(info) == len(kargs) and all(p.size in tipos for p in info):
+                    self._valores = [tipos[p.size](int(v) & ((1 << (8 * p.size)) - 1)) for p, v in zip(info, kargs)]
+                    self._punteros = (ctypes.c_void_p * len(kargs))(*[ctypes.addressof(a) for a in self._valores])
+                    self._directo = (cu.cuLaunchCooperativeKernel, cu.CUfunction(int(kernel.handle)), bloques,
+                                     hilos, flujo.handle, ctypes.addressof(self._punteros), cu.CUresult.CUDA_SUCCESS)
         except Exception:
-            self._rapido = None
+            self._rapido = self._directo = None
 
     def __call__(self):
-        if self._rapido is not None:
+        if self._directo is not None:
+            lanzar, f, b, h, st, params, ok = self._directo
+            r = lanzar(f, b, 1, 1, h, 1, 1, 0, st, params)
+            if r[0] != ok:
+                raise RuntimeError(f'no se pudo lanzar el ciclo en la GPU: {r[0]}')
+        elif self._rapido is not None:
             launch, st, cfg, kernel, kargs = self._rapido
             launch(st, cfg, kernel, *kargs)
         else:
             b, h, f = self.conf
             self.nucleo[b, h, f](*self.args)
+
+
+class _Copia:
+    """Copia asíncrona entre un array fijado de la CPU y un array de la tarjeta del mismo tamaño, en un flujo.
+    Con el controlador cuesta unos 13 µs; con numba-cuda, que la prepara cada vez, unos 120.  Si no se puede,
+    por el camino normal."""
+
+    def __init__(self, anfitrion, tarjeta, flujo, a_la_tarjeta):
+        self.h, self.d, self.flujo, self.subir = anfitrion, tarjeta, flujo, a_la_tarjeta
+        self._directo = None
+        cu = _controlador()
+        if cu is not None and anfitrion.nbytes == tarjeta.nbytes and anfitrion.flags.c_contiguous:
+            try:
+                fn = cu.cuMemcpyHtoDAsync if a_la_tarjeta else cu.cuMemcpyDtoHAsync
+                pd, ph = int(tarjeta.device_ctypes_pointer.value), int(anfitrion.ctypes.data)
+                origen, destino = (ph, pd) if a_la_tarjeta else (pd, ph)
+                self._directo = (fn, destino, origen, int(anfitrion.nbytes), flujo.handle, cu.CUresult.CUDA_SUCCESS)
+            except Exception:
+                self._directo = None
+
+    def __call__(self):
+        if self._directo is not None:
+            fn, destino, origen, n, st, ok = self._directo
+            r = fn(destino, origen, n, st)
+            if r[0] != ok:
+                raise RuntimeError(f'no se pudo copiar entre la CPU y la GPU: {r[0]}')
+        elif self.subir:
+            self.d.copy_to_device(self.h, stream=self.flujo)
+        else:
+            self.d.copy_to_host(self.h, stream=self.flujo)
 
 
 @cuda.jit(cache=True)
@@ -831,9 +1041,9 @@ def k_barrer(t, ENS, GR):
     for i in range(i0, ENS.shape[0], paso):
         if ENS[i, 0] != F0 and ((t - int64(ENS[i, 1])) & nk.RELOJ_M) >= nk.EDAD_ENS:
             ENS[i, 0] = F0
-    for i in range(i0, GR.shape[1], paso):
-        if GR[0, i] != F0 and ((t - int64(GR[1, i])) & nk.RELOJ_M) >= nk.EDAD_GR:
-            GR[0, i] = F0
+    for i in range(i0, GR.shape[0], paso):
+        if GR[i, 0] != F0 and ((t - int64(GR[i, 1])) & nk.RELOJ_M) >= nk.EDAD_GR:
+            GR[i, 0] = F0
 
 
 class MotorGPU:
@@ -943,11 +1153,12 @@ class MotorGPU:
         nd, ngr = self.nd, self.ngr
         self.d_POBI, self.d_PROI, self.d_PROF = d(POBI, st), d(PROI, st), d(PROF, st)
         self.d_PROD, self.d_TAREA, self.d_LUT = d(PROD, st), d(TAREA, st), d(LUT, st)
+        self.d_LIS = cuda.device_array(max(1, self.n_tareas), np.int32, stream=st)
         self.d_EF = cuda.device_array((len(self.EF), nd), np.float32, stream=st)
         self.d_EI = cuda.device_array((len(self.EI), nd), np.int32, stream=st)
         self.d_HIST = cuda.device_array(r.hist.shape, np.uint64, stream=st)
         self.d_ENS = cuda.device_array(r.ens.shape, np.float32, stream=st)
-        self.d_GR = d(np.zeros((2, ngr), np.float32), st)
+        self.d_GR = d(np.zeros((ngr, 2), np.float32), st)
         self.d_ACU = d(np.zeros((5, nd), np.int32), st)
         self.d_ENT = d(np.zeros(ngr, np.int32), st)
         self.d_GRAD = cuda.device_array((3, r.N), np.int32, stream=st)
@@ -976,6 +1187,9 @@ class MotorGPU:
         self._vig = np.zeros(0, np.int64)
         self._desb = 0
         self.subir()
+        self.lista = True                         # lista de tareas activas (ver UMBRAL_LISTA)
+        self.lista_auto = True                    # False: se queda como esté self.lista (para pruebas)
+        self._sin_lista = 0
         self._vigilancia(self._vig)               # crea TRAB y SAL y prepara el lanzamiento
         self.bloques_aux = self.n_sm * 8
         if verbose:
@@ -987,7 +1201,8 @@ class MotorGPU:
         r, P = self.red, self.P
         W = len(idx)
         TRAB = np.zeros(T0 + W, np.int64)
-        TRAB[:10] = (r.semilla, r.n_fuente, r.n_din, r.n_pop_din, self.G, r.n_gr, W, P, self.Q, self.n_entregas)
+        TRAB[:11] = (r.semilla, r.n_fuente, r.n_din, r.n_pop_din, self.G, r.n_gr, W, P, self.Q, self.n_entregas,
+                     int(self.lista))
         self._semilla = int(r.semilla)
         TRAB[T0:] = idx
         prev = self.h_SAL[P] if hasattr(self, 'h_SAL') else 0
@@ -1001,7 +1216,7 @@ class MotorGPU:
         self.d_TRAB = cuda.to_device(TRAB, self.flujo)
         self.d_SAL = cuda.to_device(self.h_SAL, self.flujo)
         self._vig = np.asarray(idx, np.int64)
-        args = (self.d_POBI, self.d_PROI, self.d_PROF, self.d_TAREA, self.d_PAR, self.d_LUT, self.d_EF,
+        args = (self.d_POBI, self.d_PROI, self.d_PROF, self.d_TAREA, self.d_LIS, self.d_PAR, self.d_LUT, self.d_EF,
                 self.d_EI, self.d_HIST, self.d_ENS, self.d_GR, self.d_ACU, self.d_ENT, self.d_STGT, self.d_SW,
                 self.d_SE, self.d_SCNT,
                 self.d_ANI, self.d_CNT, self.d_TRAB, self.d_SAL)
@@ -1014,6 +1229,14 @@ class MotorGPU:
         self.bloques_max = maximo
         self.flujo.synchronize()
         self._lanzar = _Lanzador(k_ciclo, kd, args, self.bloques, BLOQUE, self.flujo)
+        self._subir_PAR = _Copia(self.h_PAR, self.d_PAR, self.flujo, True)
+        self._bajar_SAL = _Copia(self.h_SAL, self.d_SAL, self.flujo, False)
+
+    def fijar_lista(self, lista):
+        """Usar (True) o no la lista de tareas activas en los ciclos siguientes.  No cambia el resultado."""
+        self.lista = bool(lista)
+        self._sin_lista = 0
+        self.d_TRAB[10:11].copy_to_device(np.array([int(self.lista)], np.int64), stream=self.flujo)
 
     def vigilar(self, idx):
         """Neuronas cuya cuenta de espigas se baja en cada ciclo (las de los nervios de salida)."""
@@ -1054,11 +1277,19 @@ class MotorGPU:
         if int(self.red.semilla) != self._semilla:     # p. ej. otra realización del ruido (experimentos/comun.py)
             self._semilla = int(self.red.semilla)
             self.d_TRAB[0:1].copy_to_device(np.array([self._semilla], np.int64), stream=self.flujo)
-        self.d_PAR.copy_to_device(self.h_PAR, stream=self.flujo)
+        self._subir_PAR()
         self._lanzar()
-        self.d_SAL.copy_to_host(self.h_SAL, stream=self.flujo)
+        self._bajar_SAL()
         self.flujo.synchronize()
         self.al_dia -= self.CAMBIA['ciclo']
+        if self.lista_auto and npasos > 0:
+            if self.lista:
+                if self.h_SAL[self.P + 1] > UMBRAL_LISTA * npasos * self.n_tareas:
+                    self.fijar_lista(False)
+            else:
+                self._sin_lista += 1
+                if self._sin_lista >= SONDEO_LISTA:
+                    self.fijar_lista(True)                 # el ciclo siguiente vuelve a medir
         P = self.P
         self.red.pop_cuenta[:] = self.h_SAL[:P]
         d = int(self.h_SAL[P]) - self._desb
@@ -1147,7 +1378,7 @@ class MotorGPU:
             if n in directos:
                 directos[n].copy_to_device(getattr(r, n), stream=st)
         if 'gr' in nombres:
-            self.d_GR[:2].copy_to_device(np.ascontiguousarray(r.gr.T), stream=st)
+            self.d_GR.copy_to_device(np.ascontiguousarray(r.gr, np.float32), stream=st)
         if 'anillo' in nombres or 'anillo_off' in nombres:
             self._anillo_a_tarjeta()
         if 'pop_cuenta' in nombres and hasattr(self, 'h_SAL'):
@@ -1180,7 +1411,7 @@ class MotorGPU:
             if n in directos:
                 directos[n].copy_to_host(getattr(r, n), stream=st)
         if 'gr' in nombres:
-            r.gr[...] = self.d_GR[:2].copy_to_host(stream=st).T
+            self.d_GR.copy_to_host(r.gr, stream=st)
         st.synchronize()
         if 'anillo' in nombres or 'anillo_off' in nombres:
             self._anillo_a_cpu()

@@ -324,7 +324,7 @@ Con todos los sentidos y el medio interno, en un PC de 12 hilos:
 | 25 % | 2.000.000 | 10 | ≈ 3 |
 | 100 % | 8.000.000 | 40 | ≈ 11 |
 
-La interfaz añade unos 3 ms por tic (2,6 ms al 5 %, 3,2 ms al 25 %); el resto es la red (14 ms y 58 ms por tic). Con la red en una tarjeta gráfica (`--dispositivo gpu`) ese resto baja mucho: la red sola va a 0,33 s por segundo simulado al 5 % y a 2,6 s a escala completa en una RTX 3060 ([ARQUITECTURA.md](ARQUITECTURA.md#en-la-tarjeta-gráfica)). La red del 2 % con su cuerpo atendió por TCP pasos de 50 ms a 0,36 s por segundo simulado. Solo la red del 5 % va en tiempo real, y es también la más ruidosa: con dos motoneuronas por músculo el cuerpo tiembla y los ojos vagan.
+La interfaz añade unos 3 ms por tic (2,6 ms al 5 %, 3,2 ms al 25 %); el resto es la red (14 ms y 58 ms por tic). Con la red en una tarjeta gráfica (`--dispositivo gpu`) ese resto baja mucho: la red sola va a 0,20 s por segundo simulado al 5 % y a 1,9 s a escala completa en una RTX 3060 ([ARQUITECTURA.md](ARQUITECTURA.md#en-la-tarjeta-gráfica)). La red del 2 % con su cuerpo atendió por TCP pasos de 50 ms a 0,36 s por segundo simulado, con una versión anterior del motor que sin el cuerpo iba a 0,25. Solo la red del 5 % va en tiempo real, y es también la más ruidosa: con dos motoneuronas por músculo el cuerpo tiembla y los ojos vagan.
 
 **El buzón del panel.** Se midió con la red del 2 % (160.970 neuronas y 3,5 millones de sinapsis), en pasos de 50 ms como en Minecraft. Hubo cuatro rondas de cuatro bloques de 300 pasos: sin buzón, con el buzón vacío, con el resumen pedido y con el detalle pedido. Se cronometró cada llamada al buzón:
 
