@@ -6,6 +6,9 @@ resultados/estado_adulto_*/
 # Registros de ejecución
 resultados/log_*.txt
 
+# Los alumnos del entrenamiento por imitación (cerebros entrenados, como los adultos guardados)
+entrenamiento/alumnos/
+
 # Python y caché de numba
 __pycache__/
 *.pyc

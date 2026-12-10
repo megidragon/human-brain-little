@@ -106,7 +106,8 @@ Los nombres de las poblaciones son `división.región.lado.población` (`ctx.v1.
 ├── experimentos/        desarrollo, estímulos, fármacos, aprendizaje, hemisferios
 ├── ejemplos/            un mundo con físicas y un juego conectados a la interfaz
 ├── minecraft-server/    servidor de Minecraft con el mod que da a cada cerebro un cuerpo de jugador, y su panel de control
-├── pruebas/             pruebas rápidas de regresión (la red y la interfaz)
+├── entrenamiento/       entrenamiento por imitación (experimento): un mundo ligero, un maestro y un premio, aparte de Minecraft
+├── pruebas/             pruebas rápidas de regresión (la red, la interfaz y el entrenamiento)
 ├── docs/                documentación
 ├── resultados/          informes, figuras y cerebros adultos guardados
 └── brain-map/           base de conocimiento del encéfalo (01-anatomia … 05-recursos) y atlas 3D
@@ -181,6 +182,8 @@ Para un mundo en otro lenguaje, `python -m cerebro.interfaz` sirve el mismo `pas
 Minecraft pone la física, la vida y el hambre. Cada bot es un individuo (otra semilla) de la red del 2 %, de 160.970 neuronas, que vive al ritmo del juego. Los bots viven juntos en una casa y los cría la Madre, una persona con cuerpo que sigue un guion fijo (no tiene cerebro), con la ayuda de un cuidador automático. Les dan de comer, los consuelan, los sacan de paseo, juegan con ellos, les enseñan a poner bloques y los acuestan. Todo lo que les dan les llega por los sentidos. Todo está en [docs/MINECRAFT.md](docs/MINECRAFT.md), también cómo arrancar el servidor, cómo elegir el cerebro de cada bot (uno nuevo o uno ya desarrollado y guardado como versión, con `minecraft-server/versiones.py`) y cómo levantar a la Madre.
 
 **El panel** (`minecraft-server/panel/`, en Rust) hace todo eso sin la consola. Arranca y para el servidor, crea bots con un cerebro recién desarrollado o con la copia de uno guardado, elige si el cerebro de cada uno corre en la CPU o en la GPU, y enciende a la Madre. Además enseña en vivo cómo va cada cerebro: lo que ve, la actividad de su red, su química, su ánimo y su cuerpo. Las lecturas las prepara cada cerebro entre dos tics y solo mientras el panel las pide, para no frenarlo ([docs/MINECRAFT.md](docs/MINECRAFT.md#el-panel)).
+
+**El entrenamiento por imitación** (`entrenamiento/`, un experimento) intenta enseñar a un cerebro, sin pasar por el crecimiento natural, a mirar la comida, comer, andar, ir a por comida y buscarla, volver a casa, descansar y dormir. Es un proceso aparte, sin el servidor y sin tocar a sus bots. El cerebro vive en un mundo ligero que copia las reglas del mod y va más deprisa que el tiempo real. Un maestro, un piloto automático, hace cada cosa con el mismo cuerpo y al principio lo lleva. Cuando lo que manda el cerebro se acerca a lo que hace el maestro, le llega una gota dulce a la lengua, y el maestro va soltando el cuerpo a medida que el cerebro lo hace solo. Cada alumno es una copia de la plantilla de cerebro nuevo. El maestro, sin red, también puede mover un bot propio del servidor, el `Maestro`, para ver sus patrones en el cuerpo del mod. Cómo funciona, cómo se usa y lo que se ha medido está en [docs/ENTRENAMIENTO.md](docs/ENTRENAMIENTO.md).
 
 ## Qué se ha medido en la red de 8 millones
 
@@ -371,6 +374,7 @@ Esto es una prueba, no un modelo validado del cerebro.
 - **Reflejos de recién nacido.** El genoma trae la retirada ante el dolor, la orientación de la mirada, el reflejo vestíbulo-ocular, la deglución y la defensa de la temperatura, pero toscos, como en un recién nacido: los ojos van hacia una mancha de luz a saltos y con desviaciones de unos 5 a 10°, sin seguimiento suave ni integrador que sostenga la posición del ojo. Afinarlos queda para el aprendizaje. Sus circuitos siguen la neuroanatomía clásica (la base de conocimiento solo los sitúa) y sus pesos son valores elegidos.
 - **Termostato sin homeostasis en el adulto.** La homeostasis de la red adulta borra en un minuto cualquier respuesta sostenida. Las poblaciones que defienden la temperatura (preóptico, dorsomedial, rafe pálido y preganglionares simpáticas) no la tienen en el adulto: el desarrollo calibra su punto de trabajo y después se queda así, y por eso pueden sostener un escalofrío o una fiebre durante horas. Con una homeostasis solo 20 veces más lenta se acostumbraban a una cama caliente: subía su punto de consigna, el cuerpo dejaba de sudar y se recalentaba. La necesidad social del preóptico sí tiene homeostasis, 20 veces más lenta que la del resto, porque una soledad dura horas. Las dos son decisiones del modelo.
 - **Efectos agudos.** Las simulaciones duran segundos o minutos: no hay tolerancia a los fármacos, ni memoria a largo plazo, ni sueño completo.
+- **Entrenamiento por imitación.** El control compartido con un maestro y un premio por parecerse a él son atajos de ingeniería, no la forma en que aprende un bebé ([docs/ENTRENAMIENTO.md](docs/ENTRENAMIENTO.md#qué-es-aproximado)).
 - **No modelado.** Glía, sinapsis eléctricas, endocannabinoides, óxido nítrico, glicina, cotransmisión y morfología dendrítica.
 
 ## Documentación
@@ -382,6 +386,7 @@ Esto es una prueba, no un modelo validado del cerebro.
 | [docs/ENTRADAS_Y_SALIDAS.md](docs/ENTRADAS_Y_SALIDAS.md) | todas las neuronas receptoras y efectoras |
 | [docs/INTERFAZ.md](docs/INTERFAZ.md) | el cuerpo, los sentidos, el medio interno y el protocolo para conectarla a un simulador o un juego |
 | [docs/MINECRAFT.md](docs/MINECRAFT.md) | el servidor de Minecraft donde cada cerebro tiene un cuerpo: sentidos, cuerpo articulado, comandos y cuántas neuronas por bot |
+| [docs/ENTRENAMIENTO.md](docs/ENTRENAMIENTO.md) | el entrenamiento por imitación (experimento): el mundo de entrenamiento, el maestro, el premio, las lecciones y lo medido |
 | [docs/POBLACIONES.md](docs/POBLACIONES.md) | las 1.065 poblaciones y los tipos celulares |
 | [docs/CONEXIONES.md](docs/CONEXIONES.md) | quién puede conectarse con quién (y `docs/proyecciones.csv`, las 9.055 proyecciones) |
 | [docs/TABLAS_NEUROQUIMICA.md](docs/TABLAS_NEUROQUIMICA.md) | liberación, receptores por tipo celular y fármacos |

@@ -133,7 +133,7 @@ final class Cuidador {
 		}
 		ServerLevel nivel = this.bots.server.overworld();
 		List<Bot> l = new ArrayList<>();
-		for (Bot b : this.bots.lista()) {
+		for (Bot b : this.bots.criados()) {
 			if (b.jugador != null && !b.jugador.isDeadOrDying() && b.jugador.level() == nivel) {
 				l.add(b);
 			}

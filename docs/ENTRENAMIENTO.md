@@ -1,0 +1,304 @@
+# Entrenamiento por imitación
+
+> **Es un experimento.** Ningún bebé aprende así. El control compartido con un maestro y un premio que depende del parecido con él son atajos de ingeniería para enseñar más deprisa. Cada pieza tiene un parecido biológico, que se dice en su apartado, pero el conjunto es una aproximación. Lo que no se sabe o no ha salido se dice al final, en [Qué se ha medido](#qué-se-ha-medido) y [Qué es aproximado](#qué-es-aproximado).
+
+## Qué es
+
+Es un proceso aparte para enseñar a un cerebro de la red lo que en Minecraft aprendería despacio, o nunca, por su cuenta:
+
+- mirar la comida;
+- llevársela a la boca;
+- andar;
+- ir a por la comida y buscarla;
+- volver a casa;
+- descansar y dormir.
+
+No usa el servidor de Minecraft ni toca a los bots que viven en él. Cada alumno es un cerebro propio: empieza como una copia de la plantilla de cerebro nuevo de su escala y su semilla, que no se toca, y se guarda en `entrenamiento/alumnos/NOMBRE/`.
+
+Tiene tres piezas:
+
+- **Un mundo de entrenamiento ligero.** Reproduce las reglas del mod: el cuerpo, la marcha, los asientos, las manos, la boca y los sentidos. Va más deprisa que el tiempo real.
+- **Un maestro.** Es un piloto automático que hace cada lección con ese mismo cuerpo, por los mismos mandos que el cerebro: el ángulo de las articulaciones, la postura de la cabeza y la apertura de la boca.
+- **Un premio.** Es una gota dulce en la lengua cuando lo que manda el cerebro se acerca a lo que hace el maestro. No hay ningún canal directo a la dopamina: el premio llega por el gusto, como cualquier otro estímulo.
+
+Los archivos están en `entrenamiento/`:
+
+| Archivo | Qué hace |
+|---|---|
+| `__main__.py` | órdenes `entrenar`, `evaluar` y `lecciones` |
+| `mundo.py` | el mundo: prado, árboles, casa con cama, banco y hoguera, mesas y comida; reloj, asientos, manos, boca y sentidos |
+| `cinematica.py` | el cuerpo articulado del mod (`Cinematica.java`), traducido a Python |
+| `vision.py` | la imagen de luminancia del mod (`Vision.java`), con numba |
+| `maestro.py` | el piloto automático: mirar, girar, andar por un camino, alcanzar, llevar a la boca, sentarse, tumbarse |
+| `lecciones.py` | las ocho lecciones |
+| `premio.py` | el premio y sus controles |
+| `sesion.py` | un episodio: el control compartido, la intención del cerebro y lo que se mide |
+| `minecraft.py` | el maestro, sin red, moviendo un bot del servidor de Minecraft (ver [El maestro en Minecraft](#el-maestro-en-minecraft)) |
+
+## Cómo se usa
+
+```
+python -m entrenamiento lecciones
+python -m entrenamiento entrenar --alumno NOMBRE --lecciones mirar,comer --minutos 10 --dispositivo gpu
+python -m entrenamiento evaluar --plantilla --lecciones mirar,comer
+python -m entrenamiento evaluar --alumno NOMBRE --lecciones mirar,comer
+```
+
+**`entrenar`** crea el alumno la primera vez y lo reanuda las siguientes. Para cada lección hace esto:
+
+1. Evalúa al alumno.
+2. Lo entrena los minutos simulados que se pidan, evaluándolo cada pocos episodios.
+3. Lo vuelve a evaluar.
+
+Lo guarda al acabar cada lección y si se interrumpe con Ctrl+C. Sus opciones son estas:
+
+| Opción | Qué es | Por omisión |
+|---|---|---|
+| `--alumno NOMBRE` | el alumno | obligatorio |
+| `--escala E`, `--semilla S` | la plantilla de la que parte un alumno nuevo | 0,02 y 1 |
+| `--lecciones L` | lecciones por orden, separadas por comas | `mirar,comer` |
+| `--minutos M` | minutos simulados de entrenamiento por lección | 10 |
+| `--premio P` | `dulce`, `caricia`, `azar` o `ninguno` | `dulce` |
+| `--evaluar-cada N` | episodios de entrenamiento entre dos evaluaciones | 5 |
+| `--episodios-evaluacion N` | episodios de la evaluación de antes y de después | 2 |
+| `--dispositivo D`, `--hilos N` | dónde corre la red | |
+| `--plasticidad F` | factor de la plasticidad sináptica | 2, como los bots de Minecraft |
+| `--mundo S`, `--azar S` | semillas del mundo y de las situaciones | 1 y 0 |
+
+**`evaluar`** pasa las lecciones con α = 0, sin premio y con la plasticidad sináptica y el crecimiento parados. El cuerpo lo mueve solo el cerebro, y las situaciones son siempre las mismas. Con `--plantilla` evalúa la plantilla sin entrenar, que es la referencia.
+
+Cada alumno tiene:
+
+- `cerebro/`: el cerebro y el cuerpo;
+- `progreso.json`: α y la parte aprendida de cada lección, y los episodios y minutos hechos;
+- `episodios.csv`: una fila por episodio.
+
+La carpeta `entrenamiento/alumnos/` no se versiona.
+
+**Prueba.** `python pruebas/prueba_entrenamiento.py` comprueba en unos 40 s, sin cerebro, que el maestro sigue sabiendo hacer las ocho lecciones. También prueba su rutina de Minecraft, con el mundo de entrenamiento haciendo de mod. Con `--cerebro` vive además 20 s de `comer` con la plantilla de 0,02, para comprobar la sesión entera.
+
+**Velocidad.** A escala 0,02 en la GPU (RTX 3060), un episodio de 60 s simulados tarda unos 15 s, cuatro veces más deprisa que el tiempo real. Con tres alumnos a la vez tarda unos 22-24 s cada uno. El mundo cuesta en la CPU alrededor de 1,5 ms por tic; casi todo el tiempo es del cerebro.
+
+## Un tic
+
+Cada tic dura 50 ms, como en Minecraft:
+
+1. **El maestro dice qué quiere.** En cada articulación que guía da un ángulo; también da la postura de la cabeza (giro, cabeceo y ladeo) y la apertura de la boca. Lo que no guía queda libre. Sus objetivos se suavizan con 100 ms.
+2. **Control compartido.** Cada canal guiado se impone al cuerpo en
+
+   α · maestro + (1 − α) · cerebro,
+
+   como cuando la Madre lleva el brazo de un bot. Lo que el maestro no guía lo mueve el cerebro solo. Los ojos y los párpados nunca se guían.
+3. **El cerebro siente el movimiento guiado.** Le llegan el ángulo impuesto, su velocidad y la carga, por la propiocepción (ver [El error del cerebelo](#el-error-del-cerebelo)). Siente también todo lo demás que da el mundo: la imagen, los olores, el tacto de los pies, del asiento y de lo que tiene en la mano, el vestíbulo, la temperatura y la comida en la boca. Todo llega en el mismo formato que el mod de Minecraft, así que un alumno puede vivir después en cualquiera de los dos mundos.
+4. **La intención del cerebro.** Es lo que haría su cuerpo si nadie lo guiara: un esqueleto virtual que sigue a sus músculos (2,5 · par, con 150 ms, como el esqueleto de la interfaz) y al que nunca se impone nada. Lo mismo vale para la mandíbula.
+5. **Se compara esa intención con el maestro** en los canales que cuentan en la lección. Salen tres cifras:
+   - **acierto** = 1 − el error medio (de 0 a 1): cuánto se parece al maestro;
+   - **ganancia** = cuánto se acerca al maestro más que su postura de costumbre, que es la media de su propia intención en los últimos 10 s. Es positiva si se mueve hacia donde va el maestro, 0 si no hace nada y negativa si va al revés. La ganancia decide el premio;
+   - **parte** = la ganancia sumada en todo el episodio, dividida entre lo que el maestro se aparta de la costumbre del cerebro: la parte del movimiento que el cerebro ya hace solo (1 todo, 0 nada).
+
+**α empieza en 1:** al principio el maestro lleva el cuerpo. Después de cada episodio, α = 1 − parte, con una media móvil y entre 0,2 y 1. El maestro pone lo que el cerebro aún no hace y lo va soltando a medida que el cerebro lo hace solo, como en DAgger, donde el que aprende ve las situaciones a las que le llevan sus propios actos. En la evaluación, α = 0.
+
+## El mundo de entrenamiento
+
+Es un prado de hierba de 40 × 40 m, de día o de noche según la lección, con el reloj de Minecraft: un día dura 20 minutos. Tiene:
+
+- nueve árboles;
+- un patio de tierra con un camino hasta la puerta de la casa;
+- tres mesas fuera;
+- una casa de tablas de 7 × 6 m con puerta, ventanas, cama, un banco (una losa), una hoguera y una mesa.
+
+Reproduce lo que el mod da a un bot, con sus cifras (`Bot.java`, `Vision.java`, `Tablas.java`):
+
+- **El cuerpo.** Es el cuerpo articulado de `Cinematica.java` con la misma regla de la marcha: un pie apoyado que se desplaza empuja el cuerpo.
+- **Los asientos y las posturas.** Se sienta, se tumba en la cama y se levanta según los ángulos de las piernas y el tronco.
+- **Las manos y la boca.** Los dedos cogen y sueltan, y la comida pasa de la mano a los labios.
+- **La vista.** Una imagen de luminancia de 70 × 53 puntos (210 × 160° a 3° por punto) cada 2 tics. Tiene la luz del cielo y de la hoguera, el sombreado de cada cara, la niebla, el sol y la luna, los objetos y el propio cuerpo.
+- **El olfato** cada 4 tics: la comida, la tierra, la hierba, las hojas, la madera y el humo.
+- **El tacto** de los pies, del asiento o la cama y de lo que tiene en la mano, con la blandura y la temperatura de cada material.
+- **El vestíbulo, la temperatura del aire** (más templada dentro de casa), **el calor de la cama y el viento.**
+
+No es Minecraft:
+
+- el suelo es llano, el cuerpo no se sube a los bloques y no hay caídas;
+- no hay sonido, ni dolor, ni otros cuerpos (ni la Madre ni otros bots);
+- la comida no se pudre y cada pieza es un bocado.
+
+El hambre, la saciedad y la digestión son las del medio interno de la interfaz: lo que se traga, alimenta.
+
+## El maestro
+
+Actúa solo como lo haría el propio cerebro, a través del mismo cuerpo, y no tiene otros mandos: no teletransporta el cuerpo ni la comida. Cada lección es un guion de pasos:
+
+- **mirar:** la cabeza hacia un punto;
+- **girar en el sitio:** unos 32°/s, con un pie que barre hacia atrás y el otro hacia delante;
+- **andar por un camino libre:** pasos de 0,8 s, hasta 0,74 m/s, más cortos al llegar;
+- **alcanzar y coger;**
+- **llevarse la mano a la boca y abrirla;**
+- **sentarse, tumbarse y levantarse.**
+
+Sabe dónde está todo sin tener que percibirlo, pero lo que busca está al alcance de los sentidos del cuerpo: la comida se ve y se huele, y la casa y la cama se ven. En `buscar`, la comida está a la espalda, y el maestro gira hacia un lado al azar hasta tenerla delante.
+
+Los patrones de movimiento son de diseño: no salen de la base de conocimiento, sino que se eligieron para que funcionen con la regla de la marcha del mod.
+
+- La marcha y el giro se definen por la posición de los tobillos bajo la cadera, con una cinemática inversa de la pierna.
+- Para pasar de un patrón a otro, los pies se recolocan por el aire, uno cada vez. Si no, el mod contaría como empuje cualquier desplazamiento de un pie apoyado.
+- El brazo se coloca con una búsqueda inversa de ángulos.
+
+## El premio
+
+Cuándo hay premio:
+
+1. La ganancia de cada tic se suaviza con 300 ms.
+2. Hay premio cuando supera el percentil 70 de los últimos 20 s y es mayor que 0: tiene que acercarse al maestro, no basta con no alejarse.
+3. Después hay un periodo refractario de 1,5 s.
+
+Así se premia hacerlo mejor que de costumbre, y el listón sube a medida que el cerebro mejora.
+
+El premio puede ser de cuatro maneras (`--premio`):
+
+| Premio | Qué es | Para qué |
+|---|---|---|
+| `dulce` | una gota dulce en la lengua (0,8, que se desvanece con 400 ms) | el premio normal |
+| `caricia` | una caricia lenta en la espalda (3 cm/s, presión 0,2, 1 s) | comparar; a escala 0,02 no sube la dopamina |
+| `azar` | la misma gota, el mismo número de veces, pero en momentos al azar | control: si se aprende igual, no es por el parecido |
+| `ninguno` | sin premio, solo la guía del maestro | control: lo que da la guía sola |
+
+**La gota dulce llega al sistema de recompensa.** Se midió a escala 0,02 en la lección `comer` con α = 1, alrededor de cada premio:
+
+| Episodio | Premios | Dopamina del accumbens antes | Pico | Cuándo |
+|---|---:|---:|---:|---|
+| primero | 27 | 0,93 | 1,23 | a los 400 ms |
+| segundo | 27 | 0,94 | 1,08 | a los 400 ms |
+
+Las neuronas de dopamina pasan de unos 4,0 a 4,6 Hz (con una media de 1 s). La respuesta del segundo episodio es menor: el premio se habitúa.
+
+En el genoma, la vía del dulce a la recompensa es abreviada (del núcleo del tracto solitario al hipotálamo lateral y al pedunculopontino; ver [CONEXIONES.md](CONEXIONES.md)). La caricia tiene su propia vía abreviada a la dopamina, pero a escala 0,02 no la subió en la prueba.
+
+## El error del cerebelo
+
+Cuando el maestro lleva una articulación a un ángulo que el cerebro no manda, el cerebro nota la carga:
+
+carga = 3 · (intención del cerebro − ángulo impuesto), entre −1 y 1.
+
+La carga se suma a la fuerza que sienten los flexores o los extensores: una carga que extiende la soportan los flexores. En el genoma, la propiocepción del cuerpo llega a la oliva inferior contralateral por la vía espino-olivar (`cerebelo.py`). De ahí sale la fibra trepadora de cada célula de Purkinje, la señal de error del aprendizaje del cerebelo. Así, cuanto más se separa lo que el cerebro manda de lo que hace el cuerpo, más señal de error recibe el cerebelo.
+
+En Minecraft, el mod calcula la carga de una articulación impuesta con el último ángulo que dio el cerebro, y ese ángulo ya era el impuesto. Mientras la Madre lleva un brazo, la carga solo refleja lo deprisa que lo mueve, no el esfuerzo del cerebro en contra. En el entrenamiento se calcula con la intención del esqueleto virtual, que nunca se impone. Llevar esta mejora al mod queda por hacer.
+
+## Las lecciones
+
+Van de la más fácil a la más difícil. «Cuenta» es lo que decide el premio; el maestro guía además lo que haga falta, por ejemplo las piernas de pie mientras come.
+
+| Lección | Duración | Hora (Minecraft) | Qué hace el maestro | Cuenta | Qué se mide |
+|---|---:|---|---|---|---|
+| `mirar` | 60 s | de día | en el patio aparece comida en el suelo, a 1,5-3 m y hasta 80° a un lado, durante 3-5 s; gira la cabeza hacia ella | giro y cabeceo de la cabeza | ángulo medio entre la cabeza y la comida; tiempo a menos de 20° |
+| `comer` | 60 s | de día | le aparece comida en la mano derecha; cierra los dedos, lleva la mano a la boca, gira un poco la cabeza y abre la boca cuando la palma está a menos de 25 cm; baja el brazo y mastica 1 s | hombro, codo, muñeca y dedos derechos; cabeza; boca | bocados por minuto; tiempo con la mano a menos de 25 cm de la boca |
+| `andar` | 60 s | de día | anda hasta sitios al azar a 5-11 m por el prado, y gira en el sitio si el siguiente punto queda a más de 50° | caderas, rodillas y tobillos | metros por minuto |
+| `ir_a_comida` | 45 s | de día | hay comida en una mesa a 3-7 m, a menos de 60° del frente: se gira hacia ella, anda hasta tenerla al alcance, se orienta, la coge y se la come | piernas, tronco, brazo derecho, cabeza y boca | bocados; segundos hasta el primero |
+| `buscar` | 55 s | de día | como la anterior, pero con la comida a la espalda: primero gira en el sitio hacia un lado al azar hasta tenerla delante | lo mismo | lo mismo |
+| `volver_a_casa` | 70 s | de 15 a 18 h | desde un sitio del prado a 2-12 m del patio, anda hasta la puerta mirándola, entra, va junto a la cama mirándola y se sienta en ella | piernas, tronco y cabeza | segundos hasta entrar en casa y hasta sentarse en la cama |
+| `descansar` | 40 s | de día | de pie 2 s, se sienta en el suelo, descansa 10-18 s y se levanta, una y otra vez | piernas y tronco | segundos sentado; veces que se sienta y se levanta |
+| `dormir` | 90 s | de 19 a 20 h | desde la puerta, por dentro, va a la cama, se sienta, se tumba y se queda quieto | todas las articulaciones (quedarse quieto) | segundos tumbado; segundos con los ojos cerrados; cuándo se tumbó |
+
+**El sueño no se enseña.** El maestro lleva el cuerpo a la cama, lo tumba y lo deja quieto, y eso es lo único que se imita. Cerrar los ojos y dormirse lo decide el interruptor de sueño y vigilia del propio cerebro, que el genoma ya trae. Por eso `dormir` mide también el tiempo con los párpados cerrados (más de 0,7), que el maestro no guía nunca.
+
+## Qué se ha medido
+
+### El maestro solo
+
+Se probó con un alumno perfecto: el cuerpo hace exactamente lo que pide el maestro, sin cerebro. Son 3 o 4 situaciones por lección, con el mundo de la semilla 1:
+
+| Lección | Resultado |
+|---|---|
+| `mirar` | la cabeza apunta a la comida con un error medio de 0,02 a 1,6°; a menos de 20° el 100 % del tiempo |
+| `comer` | 15 bocados por minuto |
+| `andar` | de 26 a 33 m por minuto |
+| `ir_a_comida` | come en todas, a los 14-22 s |
+| `buscar` | come en todas, a los 19-28 s |
+| `volver_a_casa` | entra en casa a los 16-28 s y se sienta en la cama a los 30-39 s en todas |
+| `descansar` | sentado 28-33 de los 40 s; se sienta 2 o 3 veces |
+| `dormir` | tumbado desde los 9-12 s, 78-81 de los 90 s |
+
+### Un primer entrenamiento: no aprende en 10 minutos
+
+Se entrenaron tres alumnos a escala 0,02, iguales al empezar, en las mismas situaciones y con el mismo maestro: 10 minutos simulados de `mirar` y luego 10 de `comer`. Solo cambiaba el premio: `dulce`, `azar` y `ninguno`. Cada uno se evaluó antes y después de cada lección, con dos episodios.
+
+| Lección | Medida (evaluación, α = 0) | Antes | Después, dulce | Después, azar | Después, ninguno |
+|---|---|---:|---:|---:|---:|
+| `mirar` | error de la cabeza respecto a la comida | 61,2° | 59,9° | 58,7° | 57,0° |
+| `mirar` | parte del movimiento que hace solo | −0,011 | −0,004 | −0,016 | +0,003 |
+| `comer` | bocados | 0 | 0 | 0 | 0 |
+| `comer` | parte del movimiento que hace solo | de −0,031 a −0,040 | −0,015 | −0,028 | −0,022 |
+
+(En `comer`, la evaluación de antes varía un poco de un alumno a otro porque cada uno ya había pasado por `mirar`).
+
+**No aprendió nada que se pueda medir, con ningún premio.** Las diferencias entre antes y después, y entre los tres alumnos, son del tamaño del ruido de dos episodios. Con la cabeza recta y la comida a 1,5-3 m en el suelo, el error ya es de unos 60°: la cabeza no se orienta hacia la comida ni antes ni después.
+
+Lo que sí se vio:
+
+- **El premio llegaba.** Fueron de 15 a 26 gotas por minuto, cada una con su pico de dopamina (ver [El premio](#el-premio)).
+- **α se quedó en 1 todo el rato.** El maestro no soltó el cuerpo, porque el cerebro no hacía por sí solo ninguna parte del movimiento.
+- **En `comer`, el cerebro se resistía al brazo guiado.** Mientras el maestro lo llevaba, la intención del cerebro iba un 6-9 % hacia el lado contrario, y algo más en la segunda mitad del entrenamiento, con los tres premios. Es lo que haría un reflejo de estiramiento, que se opone al movimiento impuesto, y no depende del premio.
+
+Por qué no basta, en lo que se sabe del modelo:
+
+- **El premio queda lejos de los músculos.** La dopamina solo modula la plasticidad en las sinapsis que llegan al estriado ([NEUROQUIMICA.md](NEUROQUIMICA.md#dopamina-el-tercer-factor)). Lo que cambie allí tiene que llegar a los músculos a través de los ganglios basales, el tálamo motor, la corteza y las motoneuronas.
+- **El error del cerebelo actúa en otro sitio.** Corrige en los núcleos del cerebelo, que tampoco mandan directamente sobre los músculos.
+- **El tiempo es muy corto.** 10 minutos son entre 150 y 220 premios; un bebé tarda meses.
+
+Para saber si el método sirve hace falta entrenar mucho más (horas simuladas), probar a escalas mayores, y quizá subir la plasticidad. Los tres alumnos están en `entrenamiento/alumnos/exp2_*`.
+
+**Un error de diseño encontrado por el camino.** Al principio el premio seguía al acierto, que es el parecido bruto. Pero el acierto es alto cuando el maestro apenas pide movimiento (la comida justo delante), haga lo que haga el cerebro, así que el premio casi no dependía de él. Además, α bajaba por puro ruido. Por eso ahora el premio sigue a la ganancia sobre la postura de costumbre, y α a la parte que el cerebro hace solo. Con el criterio antiguo tampoco hubo cambios en 5 episodios de `mirar`.
+
+## Qué es aproximado
+
+- **El método.** El control compartido y un premio que depende del parecido con un maestro no son como aprende un bebé. Se parecen a ciertas cosas reales, pero solo de lejos: un adulto que lleva la mano del niño, el premio de un caramelo, el error que corrige el cerebelo.
+- **El premio pasa por una vía abreviada.** La gota dulce llega a la dopamina por la vía abreviada del dulce a la recompensa, y el premio se habitúa.
+- **El maestro.** Sus patrones de movimiento son de diseño, no medidos, y sabe dónde está todo sin percibirlo.
+- **El mundo.** Copia las reglas del mod, pero no es Minecraft: el suelo es llano, no hay caídas, ni sonido, ni otros cuerpos.
+- **El tiempo.** Las sesiones duran minutos u horas simuladas. Un bebé tarda meses.
+- **El error del cerebelo.** En el genoma llega a la oliva toda la propiocepción, no solo la discrepancia, y la carga como medida del esfuerzo contra la guía es una decisión del modelo.
+- **La evaluación.** Son siempre las mismas situaciones, y con dos episodios por medida las diferencias pequeñas son ruido.
+
+## El maestro en Minecraft
+
+`entrenamiento/minecraft.py` pone al maestro a mover un bot del servidor de Minecraft, sin red y sin alumno, para ver cómo salen sus patrones en el cuerpo del mod. Es el bot **Maestro** de `config/cerebro.json`, con camiseta roja. El mod lo arranca con `python -m entrenamiento.minecraft` en vez de `cerebro.interfaz`. Es un bot de visita (`"criar": false`): ni el cuidador ni la Madre se ocupan de él, y no toca a Ana ni a Beto. Cómo se pone y se quita está en [Un bot sin red: el maestro](MINECRAFT.md#un-bot-sin-red-el-maestro).
+
+En Minecraft el maestro no sabe dónde está nada. Solo sabe lo que siente el bot:
+
+- **la postura**, por el sentido de la postura;
+- **si lleva algo en una mano**, por el tacto de la mano;
+- **si se ha sentado en una cama**, por el tacto del asiento: la lana roba poco calor (su efusividad térmica es baja);
+- **lo que le llega a los labios;**
+- **cuánto ha girado**, por el vestíbulo: con la cabeza quieta, la velocidad angular de la cabeza es la del cuerpo.
+
+Así que su rutina va a ciegas, en bucle:
+
+1. Si está sentado o tumbado, se levanta.
+2. Mira a la izquierda, a la derecha, arriba y al suelo de delante.
+3. Si lleva algo en una mano, se lo lleva a la boca. Si es comida, entra y se traga sola a los 0,6 s, como con la deglución refleja de la interfaz.
+4. Anda de 3 a 5 s, da media vuelta, vuelve y da otra media vuelta. Así no se aleja.
+5. Se sienta a descansar. Si es en una cama, antes se tumba un rato. Luego se levanta.
+
+Los movimientos son los de `maestro.py`, con los objetivos suavizados como en el entrenamiento (100 ms). El mod pone los ángulos tal cual y aplica sus reglas de la marcha y de la postura. Lo que el maestro no guía vuelve poco a poco a su punto neutro, y los ojos van abiertos.
+
+**Su registro** está en `minecraft-server/logs/cerebro-Maestro.log`. Apunta cada paso con la postura que siente, los bocados, los grados de cada media vuelta y lo que avanza en cada tramo. Lo que avanza sale del vestíbulo del mod, que calcula la aceleración por doble diferencia de la posición de la cabeza: sumándola dos veces vuelve el desplazamiento. Es una medida para comprobar el cuerpo, no algo que haga un oído interno. En el mundo de entrenamiento coincide con el desplazamiento de verdad: 1,86 m medidos por 1,80 m andados, y 175° medidos por 175-177° girados.
+
+**Medido en el servidor** el 10 de diciembre de 2026, en la hierba junto al punto de aparición, durante dos vueltas de la rutina:
+
+| Qué | En el servidor | En el mundo de entrenamiento |
+|---|---|---|
+| Un tramo andado | 1,89 m en 3,8 s y 2,26 m en 4,8 s: unos 0,5 m/s | 1,80 m y 2,10 m |
+| Una media vuelta | 178-179° en 10,2 s | 175-177° en 10,2 s |
+| Sentarse y levantarse | «Maestro se sienta (hierba)» y, 10 s después, «Maestro se levanta» | igual |
+
+Comer y tumbarse en la cama no se han probado todavía en el servidor: hace falta darle comida (`/cerebro dar Maestro manzana`) o llevarlo junto a una cama. En el mundo de entrenamiento, la prueba (`pruebas/prueba_entrenamiento.py`) lo comprueba: come y, sentado en la cama, se tumba unos 19 s y se levanta.
+
+## Los alumnos fuera del entrenamiento
+
+Un alumno es un cerebro guardado como cualquier otro. Se puede conectar a la interfaz:
+
+```
+python -m cerebro.interfaz --estado entrenamiento/alumnos/NOMBRE/cerebro
+```
+
+Llevarlo a Minecraft como un bot más no está hecho a propósito, para que el entrenamiento no toque a los bots del servidor. Haría falta un paso en `minecraft-server/versiones.py` que lo copiara a `cerebros/NOMBRE/ultimo`, como hace `clonar` con el cerebro de otro bot.

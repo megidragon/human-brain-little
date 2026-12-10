@@ -54,6 +54,17 @@ final class Bots {
 		return this.porNombre.values();
 	}
 
+	/** Los bots que cría la casa: el cuidador y la Madre solo se ocupan de estos (no de los de visita, criar = false). */
+	List<Bot> criados() {
+		List<Bot> l = new ArrayList<>();
+		for (Bot b : this.porNombre.values()) {
+			if (b.cfg.criar) {
+				l.add(b);
+			}
+		}
+		return l;
+	}
+
 	Bot buscar(String nombre) {
 		return this.porNombre.get(nombre.toLowerCase(Locale.ROOT));
 	}

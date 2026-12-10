@@ -69,6 +69,14 @@ public final class Config {
 		 * más intensivo.
 		 */
 		public Double plasticidad = null;
+		/**
+		 * El módulo de Python que hace de cerebro (python -m PROGRAMA, con las mismas opciones):
+		 * "cerebro.interfaz", la red; o "entrenamiento.minecraft", el maestro del entrenamiento por
+		 * imitación, un piloto automático sin red que mueve el cuerpo con los patrones de las lecciones.
+		 */
+		public String programa = "cerebro.interfaz";
+		/** false: ni el cuidador ni la Madre se ocupan de él (un bot de visita, como el maestro). */
+		public boolean criar = true;
 	}
 
 	/** La casa de los bots, si se construyó con /cerebro casa (posiciones absolutas del mundo). */

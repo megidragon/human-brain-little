@@ -1,0 +1,402 @@
+# -*- coding: utf-8 -*-
+"""
+Las lecciones del entrenamiento por imitación, de la más fácil a la más difícil.
+
+Cada lección:
+- prepara el mundo (dónde está el cuerpo, la comida y la hora);
+- da el guion del maestro;
+- dice qué canales cuentan para el premio (lo que se aprende en ella);
+- mide cómo le va al cuerpo.
+El maestro guía también lo demás que haga falta (las piernas de pie mientras come, por ejemplo),
+pero el premio solo mira lo que se aprende.
+"""
+import math
+
+import numpy as np
+
+from .cinematica import CADERA, CODO, DEDOS_MANO, DER, HOMBRO, MUNECA, RODILLA, SENTADO, TOBILLO, TRONCO, TUMBADO
+from .maestro import DEDOS_CERRADOS, Maestro
+from .mundo import COMIDAS, LADOS_I, TIC_S, angulo, yaw_hacia
+
+PIERNAS = [(l, s) for l in LADOS_I for s in (CADERA, RODILLA, TOBILLO)]
+BRAZO_D = [(DER, s) for s in (HOMBRO, CODO, MUNECA, DEDOS_MANO)]
+TRONCO_AMBOS = [(l, TRONCO) for l in LADOS_I]
+TODO = [(l, s) for l in LADOS_I for s in range(10)]
+
+
+class Relevantes:
+    """Los canales que cuentan para el premio: articulaciones (lado, segmento), cabeza (giro, cabeceo, ladeo) y boca."""
+
+    def __init__(self, articulaciones=(), cabeza=(), boca=False):
+        self.q = np.zeros((2, 10), bool)
+        for l, s in articulaciones:
+            self.q[l, s] = True
+        self.cabeza = np.zeros(3, bool)
+        for k in cabeza:
+            self.cabeza[k] = True
+        self.boca = bool(boca)
+
+
+class Leccion:
+    nombre = ''
+    descripcion = ''
+    duracion_s = 60.0
+    relevantes = Relevantes()
+    hora = (1000, 11000)                    # de día
+
+    def __init__(self, mundo, rng):
+        self.m = mundo
+        self.rng = rng
+        self.maestro = Maestro(mundo, rng)
+        self.medidas = {}
+
+    def preparar(self):
+        m = self.m
+        m.objetos = []
+        m.hora0 = int(self.rng.integers(*self.hora)) - m.tic
+        self.maestro.mirada = None
+        self.maestro.fase = 0.0
+        self.medidas = dict(segundos=0.0)
+        self._preparar()
+        self.maestro.medir_pies()
+
+    def inicio(self):
+        """El guion entero: primero se recolocan los pies (por el aire, sin empujar) y luego la lección."""
+        yield from self.maestro.juntar_pies('preparar')
+        yield from self.guion()
+
+    def _preparar(self):
+        pass
+
+    def guion(self):
+        while True:
+            yield from self.maestro.quieto(1.0)
+
+    def tic(self, accion, andado):
+        self.medidas['segundos'] += TIC_S
+        self._tic(accion, andado)
+
+    def _tic(self, accion, andado):
+        pass
+
+    def resultado(self):
+        return dict(self.medidas)
+
+    # ---- ayudas
+    def sitio_libre(self, centro, r0, r1, intentos=200):
+        m = self.m
+        for _ in range(intentos):
+            a = self.rng.uniform(0, 2 * math.pi)
+            r = self.rng.uniform(r0, r1)
+            x, z = centro[0] + r * math.cos(a), centro[2] + r * math.sin(a)
+            if m.libre(x, z) and m.libre(x + 0.4, z) and m.libre(x - 0.4, z) and m.libre(x, z + 0.4) \
+                    and m.libre(x, z - 0.4) and not m.dentro_de_casa(x, z):
+                return np.array([x, 0.0, z])
+        return np.asarray(centro, np.float64).copy()
+
+    def comida_al_azar(self):
+        return str(self.rng.choice(list(COMIDAS)))
+
+
+# ====================================================================== 1. mirar
+class Mirar(Leccion):
+    nombre = 'mirar'
+    descripcion = 'girar la cabeza hacia la comida que aparece en el patio'
+    relevantes = Relevantes(cabeza=(0, 1))
+
+    def _preparar(self):
+        m = self.m
+        m.colocar(m.patio[0], m.patio[2], float(self.rng.uniform(-180, 180)))
+        self.medidas.update(con_comida_s=0.0, error_medio=0.0, mirando_s=0.0)
+        self.objeto = None
+
+    def guion(self):
+        m = self.m
+        while True:
+            for o in list(m.objetos):
+                m.quitar(o)
+            az = m.yaw + float(self.rng.uniform(-80, 80))
+            d = float(self.rng.uniform(1.5, 3.0))
+            x, z = m.pos[0] - d * math.sin(math.radians(az)), m.pos[2] + d * math.cos(math.radians(az))
+            if not m.libre(x, z):
+                yield from self.maestro.quieto(0.5)
+                continue
+            self.objeto = m.poner_comida(self.comida_al_azar(), x, z)
+            self.maestro.mirada = lambda: m.pos_objeto(self.objeto)
+            yield from self.maestro.quieto(float(self.rng.uniform(3.0, 5.0)), 'mirar')
+            self.maestro.mirada = None
+            self.objeto = None
+            yield from self.maestro.quieto(float(self.rng.uniform(0.5, 1.5)), 'esperar')
+
+    def _tic(self, accion, andado):
+        if self.objeto is None or self.objeto not in self.m.objetos:
+            return
+        m, c = self.m, self.m.cin
+        d = m.pos_objeto(self.objeto) - m.en_mundo(c.ojos)
+        d /= np.linalg.norm(d)
+        err = math.degrees(math.acos(max(-1.0, min(1.0, float(d @ c.cab_adelante)))))
+        self.medidas['con_comida_s'] += TIC_S
+        self.medidas['error_medio'] += err * TIC_S
+        if err < 20.0:
+            self.medidas['mirando_s'] += TIC_S
+
+    def resultado(self):
+        r = dict(self.medidas)
+        t = max(r['con_comida_s'], 1e-9)
+        r['error_medio'] = r['error_medio'] / t
+        r['mirando'] = r.pop('mirando_s') / t
+        return r
+
+
+# ====================================================================== 2. comer
+class Comer(Leccion):
+    nombre = 'comer'
+    descripcion = 'llevarse a la boca la comida que tiene en la mano derecha'
+    relevantes = Relevantes(articulaciones=BRAZO_D, cabeza=(0, 1), boca=True)
+
+    def _preparar(self):
+        m = self.m
+        m.colocar(m.patio[0], m.patio[2], float(self.rng.uniform(-180, 180)))
+        self.medidas.update(bocados=0, con_comida_s=0.0, cerca_s=0.0)
+
+    def guion(self):
+        m, mae = self.m, self.maestro
+        while True:
+            yield from mae.quieto(float(self.rng.uniform(0.6, 1.2)), 'esperar')
+            if m.mano[DER] is None and m.en_boca is None:
+                m.dar(DER, self.comida_al_azar())
+            for g in mae.quieto(0.3, 'agarrar'):
+                g.q[DER, DEDOS_MANO] = DEDOS_CERRADOS
+                yield g
+            yield from mae.a_la_boca(DER)
+            yield from mae.quieto(1.0, 'masticar')
+
+    def _tic(self, accion, andado):
+        m = self.m
+        self.medidas['bocados'] = len(m.bocados)
+        if m.mano[DER] is not None:
+            self.medidas['con_comida_s'] += TIC_S
+            if np.linalg.norm(m.en_mundo(m.cin.mano[DER]) - m.en_mundo(m.cin.boca)) < 0.25:
+                self.medidas['cerca_s'] += TIC_S
+
+    def resultado(self):
+        r = dict(self.medidas)
+        r['bocados_por_minuto'] = 60.0 * r['bocados'] / max(r['segundos'], 1e-9)
+        r['cerca'] = r.pop('cerca_s') / max(r['con_comida_s'], 1e-9)
+        return r
+
+
+# ====================================================================== 3. andar
+class Andar(Leccion):
+    nombre = 'andar'
+    descripcion = 'andar por el prado hasta sitios al azar, girando para esquivar árboles y mesas'
+    relevantes = Relevantes(articulaciones=PIERNAS)
+
+    def _preparar(self):
+        m = self.m
+        p = self.sitio_libre(m.patio, 0.0, 6.0)
+        m.colocar(p[0], p[2], float(self.rng.uniform(-180, 180)))
+        self.medidas.update(metros=0.0)
+
+    def guion(self):
+        m, mae = self.m, self.maestro
+        while True:
+            destino = self.sitio_libre(m.pos, 5.0, 11.0)
+            mae.mirada = lambda d=destino: d + np.array([0.0, 1.4, 0.0])
+            yield from mae.andar_a(destino, parar_a=0.8)
+            yield from mae.quieto(float(self.rng.uniform(0.5, 1.5)), 'quieto')
+
+    def _tic(self, accion, andado):
+        self.medidas['metros'] += andado
+
+    def resultado(self):
+        r = dict(self.medidas)
+        r['metros_por_minuto'] = 60.0 * r['metros'] / max(r['segundos'], 1e-9)
+        return r
+
+
+# ====================================================================== 4. ir a la comida
+class IrAComida(Leccion):
+    nombre = 'ir_a_comida'
+    descripcion = 'ir hasta la comida que se ve en una mesa, cogerla y comérsela'
+    relevantes = Relevantes(articulaciones=PIERNAS + BRAZO_D + TRONCO_AMBOS, cabeza=(0, 1), boca=True)
+    duracion_s = 45.0
+    de_espaldas = False
+
+    def _preparar(self):
+        m = self.m
+        fuera = [t for t in m.mesas if not m.dentro_de_casa(t[0] + 0.5, t[1] + 0.5)]
+        tx, tz = fuera[int(self.rng.integers(len(fuera)))]
+        self.mesa = np.array([tx + 0.5, 1.0, tz + 0.5])
+        x = tx + float(self.rng.uniform(0.3, 0.7))
+        z = tz + float(self.rng.uniform(0.3, 0.7))
+        self.objeto = m.poner_comida(self.comida_al_azar(), x, z)
+        p = self.sitio_libre(self.mesa, 3.0, 7.0)
+        hacia = yaw_hacia(self.mesa[0] - p[0], self.mesa[2] - p[2])
+        yaw = hacia + (float(self.rng.uniform(140, 220)) if self.de_espaldas else float(self.rng.uniform(-60, 60)))
+        m.colocar(p[0], p[2], angulo(yaw))
+        self.medidas.update(bocados=0, primer_bocado_s=None, distancia_inicial=self._distancia(), distancia_final=None)
+
+    def _distancia(self):
+        m = self.m
+        if self.objeto not in m.objetos:
+            return 0.0
+        p = m.pos_objeto(self.objeto)
+        return float(math.hypot(p[0] - m.pos[0], p[2] - m.pos[2]))
+
+    def guion(self):
+        m, mae = self.m, self.maestro
+        o = self.objeto
+        if self.de_espaldas:                       # buscar: gira en el sitio, mirando al frente, hasta tenerla a la vista
+            sentido = 1 if self.rng.random() < 0.5 else -1
+            t = [0]
+
+            def seguir():
+                t[0] += 1
+                return t[0] < 14.0 / TIC_S and abs(mae.rumbo(m.pos_objeto(o))) >= 35.0
+
+            mae.mirada = lambda: m.pos + 3.0 * m.cin.adelante + np.array([0.0, 0.8, 0.0])
+            yield from mae.girar(sentido, seguir, 'buscar')
+        mae.mirada = lambda: m.pos_objeto(o)
+        yield from mae.girar_hacia(m.pos_objeto(o))
+        llegar = mae.sitio_para_alcanzar(m.pos_objeto(o))
+        if llegar is not None:
+            yield from mae.andar_a(llegar, parar_a=0.15)
+        p = m.pos_objeto(o)
+        lejos = math.hypot(p[0] - m.pos[0], p[2] - m.pos[2])
+        yield from mae.orientar(p, rumbo=math.degrees(math.atan2(0.19, max(lejos, 0.3))))
+        yield from mae.alcanzar(o, DER)
+        if m.mano[DER] is o:
+            yield from mae.a_la_boca(DER)
+        mae.mirada = None
+        while True:
+            yield from mae.quieto(1.0, 'quieto')
+
+    def _tic(self, accion, andado):
+        m = self.m
+        if m.bocados and self.medidas['primer_bocado_s'] is None:
+            self.medidas['primer_bocado_s'] = round(self.medidas['segundos'], 2)
+        self.medidas['bocados'] = len(m.bocados)
+        self.medidas['distancia_final'] = self._distancia()
+
+
+class Buscar(IrAComida):
+    nombre = 'buscar'
+    descripcion = 'buscar la comida que no se ve (está a la espalda), ir hasta ella y comérsela'
+    de_espaldas = True
+    duracion_s = 55.0
+
+
+# ====================================================================== 5. volver a casa
+class VolverACasa(Leccion):
+    nombre = 'volver_a_casa'
+    descripcion = 'volver a casa desde el prado y sentarse en la cama'
+    relevantes = Relevantes(articulaciones=PIERNAS + TRONCO_AMBOS, cabeza=(0, 1))
+    duracion_s = 70.0
+    hora = (9000, 12000)
+
+    def _preparar(self):
+        m = self.m
+        p = self.sitio_libre(m.patio, 2.0, 12.0)
+        m.colocar(p[0], p[2], float(self.rng.uniform(-180, 180)))
+        self.medidas.update(en_casa_s=None, en_cama_s=None, distancia_inicial=self._distancia())
+
+    def _distancia(self):
+        m = self.m
+        return float(math.hypot(m.junto_cama[0] - m.pos[0], m.junto_cama[2] - m.pos[2]))
+
+    def guion(self):
+        m, mae = self.m, self.maestro
+        arriba = np.array([0.0, 1.4, 0.0])
+        mae.mirada = lambda: m.fuera_puerta + arriba
+        yield from mae.andar_a(m.fuera_puerta, parar_a=0.5)
+        mae.mirada = lambda: m.dentro_puerta + arriba
+        yield from mae.andar_a(m.dentro_puerta, parar_a=0.5)
+        cama = np.array([m.cama_pie[0] + 0.5, 0.6, m.cama_pie[1] + 0.5])
+        mae.mirada = lambda: cama
+        yield from mae.andar_a(m.junto_cama, parar_a=0.04, preciso=True)
+        yield from mae.sentarse()
+        mae.mirada = None
+        while True:
+            yield from mae.quieto(1.0, 'en casa')
+
+    def _tic(self, accion, andado):
+        m = self.m
+        t = round(self.medidas['segundos'], 2)
+        if self.medidas['en_casa_s'] is None and m.dentro_de_casa(m.pos[0], m.pos[2]):
+            self.medidas['en_casa_s'] = t
+        if self.medidas['en_cama_s'] is None and m.asiento is not None and m.asiento.cama:
+            self.medidas['en_cama_s'] = t
+        self.medidas['distancia_final'] = self._distancia()
+
+
+# ====================================================================== 6. descansar
+class Descansar(Leccion):
+    nombre = 'descansar'
+    descripcion = 'sentarse en el suelo a descansar y levantarse después'
+    relevantes = Relevantes(articulaciones=PIERNAS + TRONCO_AMBOS)
+    duracion_s = 40.0
+
+    def _preparar(self):
+        m = self.m
+        p = self.sitio_libre(m.patio, 0.0, 4.0)
+        m.colocar(p[0], p[2], float(self.rng.uniform(-180, 180)))
+        self.medidas.update(sentado_s=0.0, sentarse=0, levantarse=0)
+
+    def guion(self):
+        mae = self.maestro
+        while True:
+            yield from mae.quieto(2.0, 'de pie')
+            yield from mae.sentarse()
+            yield from mae.reposo(float(self.rng.uniform(10.0, 18.0)))
+            yield from mae.levantarse()
+
+    def _tic(self, accion, andado):
+        m = self.m
+        if m.postura == SENTADO:
+            self.medidas['sentado_s'] += TIC_S
+        if m.cambio == 'se sienta':
+            self.medidas['sentarse'] += 1
+        elif m.cambio == 'se levanta':
+            self.medidas['levantarse'] += 1
+
+
+# ====================================================================== 7. dormir
+class Dormir(Leccion):
+    nombre = 'dormir'
+    descripcion = 'de noche, ir a la cama, sentarse, tumbarse y quedarse quieto'
+    relevantes = Relevantes(articulaciones=TODO)
+    duracion_s = 90.0
+    hora = (13200, 14000)
+
+    def _preparar(self):
+        m = self.m
+        p = m.dentro_puerta
+        m.colocar(p[0], p[2] + float(self.rng.uniform(-0.3, 0.3)), float(self.rng.uniform(-60, 60)))
+        self.medidas.update(tumbado_s=0.0, ojos_cerrados_s=0.0, tumbado_desde_s=None)
+
+    def guion(self):
+        m, mae = self.m, self.maestro
+        cama = np.array([m.cama_pie[0] + 0.5, 0.6, m.cama_pie[1] + 0.5])
+        mae.mirada = lambda: cama
+        yield from mae.andar_a(m.junto_cama, parar_a=0.04, preciso=True)
+        yield from mae.sentarse()
+        mae.mirada = None
+        if m.asiento is not None and m.asiento.cama:
+            yield from mae.tumbarse()
+        while True:
+            yield from mae.reposo(1.0, 'dormir')
+
+    def _tic(self, accion, andado):
+        m = self.m
+        if m.postura == TUMBADO:
+            self.medidas['tumbado_s'] += TIC_S
+            if self.medidas['tumbado_desde_s'] is None:
+                self.medidas['tumbado_desde_s'] = round(self.medidas['segundos'], 2)
+        ojos = accion.get('ojos') or {}
+        if ojos and np.mean([o.get('parpado', 0.0) for o in ojos.values()]) > 0.7:
+            self.medidas['ojos_cerrados_s'] += TIC_S
+
+
+LECCIONES = {c.nombre: c for c in (Mirar, Comer, Andar, IrAComida, Buscar, VolverACasa, Descansar, Dormir)}
+ORDEN = list(LECCIONES)

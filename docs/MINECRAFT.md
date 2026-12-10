@@ -156,7 +156,7 @@ Cada bot tiene su cerebro en `cerebros/NOMBRE/ultimo/`. Es la red entera, con su
 - **Las plantillas** no van en el repositorio (`resultados/estado_adulto_*` está en `.gitignore`): cada equipo las desarrolla la primera vez. En el de este proyecto hay, con la semilla 1, las escalas 0,01, 0,02, 0,03, 0,04, 0,05, 0,1, 0,25, 0,5, 0,75 y 1, y las semillas 2 y 3 del 2 %. Desarrollar una en la CPU con 8 hilos lleva de 22 s (3 %) a 7 min (75 %). Ocupan de 28 MB (1 %) a 2,3 GB (red completa) en disco. Las tasas de sus sistemas coinciden entre escalas dentro de lo que la red varía por sí sola.
 - **Un nombre que ya tuvo cerebro no nace de nuevo:** si existe `cerebros/NOMBRE/ultimo/`, el bot vuelve con ese cerebro. Para que nazca de cero hay que apartar antes esa carpeta (renombrarla, por ejemplo) con el servidor parado.
 
-Los demás ajustes de cada bot están en su entrada de `config/cerebro.json`: `plasticidad` (ver [Un aprendizaje más intensivo](#un-aprendizaje-más-intensivo)), `hilos`, `deglucion` (`refleja` o `voluntaria`), `dispositivo` (`cpu` o `gpu`, ver [En la GPU](#en-la-gpu)) y `color`. Se cambian con el servidor parado, porque el mod reescribe el archivo cada vez que nace o se quita un bot. En el panel, todos menos el color están en «Ajustes…», en el menú de cada bot.
+Los demás ajustes de cada bot están en su entrada de `config/cerebro.json`: `plasticidad` (ver [Un aprendizaje más intensivo](#un-aprendizaje-más-intensivo)), `hilos`, `deglucion` (`refleja` o `voluntaria`), `dispositivo` (`cpu` o `gpu`, ver [En la GPU](#en-la-gpu)), `color`, y `programa` y `criar` (ver [Un bot sin red: el maestro](#un-bot-sin-red-el-maestro)). Se cambian con el servidor parado, porque el mod reescribe el archivo cada vez que nace o se quita un bot. En el panel, todos menos el color están en «Ajustes…», en el menú de cada bot.
 
 Con el servidor parado, `versiones.py` también crea, copia, quita y devuelve bots. Solo toca `config/cerebro.json` y `cerebros/`, y nunca borra un cerebro:
 
@@ -170,6 +170,27 @@ python versiones.py volver Carla       # vuelve con su cerebro y los ajustes que
 - **`nuevo`** pone el bot en la configuración. Si el nombre ya tenía un cerebro guardado, lo aparta a `cerebros/NOMBRE/anterior_FECHA/`, y el bot nace con el recién desarrollado de esa escala y semilla.
 - **`clonar`** copia el cerebro guardado de un bot, que puede estar en el mundo o fuera de él, con sus ajustes.
 - **Un bot que es nuevo en el mundo** aparece al arrancar en el punto de aparición. `/cerebro traer NOMBRE` lo trae, o la Madre va a por él.
+
+### Un bot sin red: el maestro
+
+Un bot no tiene por qué llevar una red. Dos ajustes de su entrada en `config/cerebro.json` lo permiten:
+
+- **`programa`** es el módulo de Python que el mod arranca con `python -m` para hacer de cerebro, con las mismas opciones que `cerebro.interfaz` (por omisión, `cerebro.interfaz`). Tiene que hablar el protocolo de [INTERFAZ.md](INTERFAZ.md).
+- **`criar`** en `false` lo hace un bot de visita: ni el cuidador ni la Madre se ocupan de él. No lo llevan, no lo cuentan entre los bebés, no le quitan el sonajero y no lo apuntan en `registros/`. Por omisión es `true`.
+
+El bot **Maestro** usa los dos. Es el maestro del [entrenamiento por imitación](ENTRENAMIENTO.md#el-maestro-en-minecraft), un piloto automático sin red, moviendo un cuerpo del mod con los patrones de las lecciones. Sirve para ver cómo salen esos patrones en el cuerpo de verdad:
+
+```json
+{"nombre": "Maestro", "programa": "entrenamiento.minecraft", "criar": false, "puerto": 8779, "hilos": 1,
+ "dispositivo": "cpu", "color": 7, "escala": 0.02, "semilla": 1, "host": "127.0.0.1", "lanzar": true,
+ "deglucion": "refleja"}
+```
+
+- **Se reconoce** por la camiseta roja (color 7).
+- **No tiene red:** la escala no cuenta, no guarda nada en `cerebros/Maestro/` y el panel no recibe lecturas suyas.
+- **Su registro** está en `logs/cerebro-Maestro.log`: cada paso de su rutina, la postura que siente, los bocados, y cuánto avanza y gira según su vestíbulo.
+- **Para quitarlo,** con el servidor parado se borra su entrada; en marcha, `/cerebro quitar Maestro`.
+- **Para darle de comer:** `/cerebro dar Maestro manzana`. Se lo lleva a la boca en su siguiente vuelta de la rutina.
 
 ### Un cerebro ya desarrollado: las versiones
 
@@ -711,7 +732,7 @@ Con la regla nueva, al cabo del primer día del mundo seguía en los dos el 78�
 
 | Dónde | Qué |
 |---|---|
-| `config/cerebro.json` | Los parámetros (`dtMs` 50, `compresion` 72, `gradosPorPixel` 3, `ticsPorImagen` 2, `alcanceVista` 48, cada cuánto se guarda), si el cuidador está encendido (`cuidar`), la casa con sus muebles y sus sitios (`casa`) y la lista de bots: nombre, escala, semilla, puerto, hilos, deglución, dispositivo (`cpu` o `gpu`), color y, si se da, `plasticidad`. |
+| `config/cerebro.json` | Los parámetros (`dtMs` 50, `compresion` 72, `gradosPorPixel` 3, `ticsPorImagen` 2, `alcanceVista` 48, cada cuánto se guarda), si el cuidador está encendido (`cuidar`), la casa con sus muebles y sus sitios (`casa`) y la lista de bots: nombre, escala, semilla, puerto, hilos, deglución, dispositivo (`cpu` o `gpu`), color, `programa`, `criar` y, si se da, `plasticidad`. |
 | `cerebros/NOMBRE/ultimo/` | El cerebro entero, con sus sinapsis, lo aprendido y su química, más el estado del cuerpo. Se guarda en cuatro ocasiones:<br>- cada 12.000 tics (10 minutos);<br>- con `/cerebro guardar`;<br>- al quitar el bot;<br>- al parar el servidor. |
 | `cerebros/NOMBRE/anterior_FECHA/` | El cerebro que tenía un bot antes de montarle otro con `versiones.py montar`. |
 | `versiones/NOMBRE/` | Una versión guardada con `versiones.py guardar`: el código del cerebro, el mod y los cerebros de los bots (ver [Elegir y montar un cerebro](#elegir-y-montar-un-cerebro)). |
@@ -774,6 +795,7 @@ Con dos bots del 2 %, Ana (semilla 2) y Beto (semilla 3), en el servidor:
 
 - **La Madre.** Llega andando a la casa al arrancar el servidor y, según la hora, lleva en brazos a uno o a los dos a la mesa, al patio, al banco o a la cama. Al andar rodea al bebé que no lleva: en los registros nunca pasó a menos de 0,49 m de su cabeza (antes del rodeo, a 0,15 m). Los ha sacado de paseo, ha jugado con ellos a los seis juegos, los ha mecido cuando lloraban, les ha dado el biberón hasta que se han saciado (Ana, 7 tragos en 34 s, con el hambre de 0,46 a 0,15), los ha acostado con una nana y les ha dado los buenos días. A Beto, que se enfría más que Ana, le pone el jersey cuando baja de 36,3 °C y se lo quita cuando pasa de 37,3 °C. La primera vez que llovió de día (el 10 de diciembre, durante el paseo), los llevó en brazos al banco junto al fuego, uno tras otro, en 18 y 21 s. Para entonces estaban mojados un 0,34. Dentro se fueron secando, y la toalla les quitó lo que quedaba (0,21) en unos 2 s a cada uno. Después, a Beto, a 36,1 °C, le puso el jersey.
 - **Los juguetes.** Las cifras de la primera vez con la medida de 200 ms están en [Los juguetes](#los-juguetes).
+- **Los patrones del maestro en el cuerpo del mod.** El bot sin red [Maestro](#un-bot-sin-red-el-maestro) mira a los cuatro lados, anda a unos 0,5 m/s (1,89 m en 3,8 s), da medias vueltas en el sitio de 178-179° en 10 s, se sienta en la hierba y se levanta (ver [El maestro en Minecraft](ENTRENAMIENTO.md#el-maestro-en-minecraft)).
 
 Lo que **no** se ha comprobado:
 
@@ -783,7 +805,7 @@ Lo que **no** se ha comprobado:
   - el clic derecho de un jugador;
   - que el jugador invisible no deje ver su equipo.
 - **Picar, usar bloques, poner bloques y lanzar objetos.** Los mecanismos están, pero el cerebro recién nacido no ha producido esos movimientos.
-- **Andar.** Sin generador de la marcha, los bots no andan.
+- **Que un bot con red ande.** Sin generador de la marcha, los bots con red no andan. El cuerpo sí puede: con los patrones del maestro anda y gira (ver arriba).
 
 ## Qué es aproximado, elegido o hipótesis
 
@@ -824,7 +846,7 @@ En `minecraft-server/mod/src/main/java/cerebro/minecraft/`:
 | `Cinematica.java` | El cuerpo articulado y la marcha. |
 | `Capsulas.java` | El cuerpo como cápsulas, para tocarse. |
 | `Casa.java` | La casa de los bots. |
-| `Cuidador.java` | El cuidador y los registros. |
+| `Cuidador.java` | El cuidador y los registros de los bots que cría. |
 | `Madre.java` | La Madre: su cuerpo, su voz, lo que atiende, sus planes según la hora, los juegos y cómo anda y lleva en brazos. |
 | `Juguetes.java` | El sonajero, el móvil de la cuna y el juguete que flota delante de los ojos. |
 | `Datos.java` | Utilidades de cálculo. |
@@ -834,7 +856,7 @@ En `minecraft-server/mod/src/main/java/cerebro/minecraft/`:
 | `Marioneta.java` | El cuerpo visible. |
 | `Comandos.java` | `/cerebro`. |
 | `Config.java` | `config/cerebro.json`. |
-| `ProcesoCerebro.java`, `Conexion.java` | El proceso de Python y el protocolo TCP. |
+| `ProcesoCerebro.java`, `Conexion.java` | El proceso de Python (`programa`) y el protocolo TCP. |
 | `ConexionSimulada.java` | La conexión de red sin cliente. |
 | `Ganchos.java`, `mixin/` | Los parches de Minecraft. |
 

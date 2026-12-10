@@ -290,7 +290,7 @@ final class Madre {
 
 	private List<Bot> bebes(ServerLevel ow) {
 		List<Bot> l = new ArrayList<>();
-		for (Bot b : this.bots.lista()) {
+		for (Bot b : this.bots.criados()) {
 			if (b.jugador != null && !b.jugador.isDeadOrDying() && b.jugador.level() == ow) {
 				l.add(b);
 			}
@@ -301,7 +301,7 @@ final class Madre {
 	/** Su número en la casa (0 o 1): el sitio que le toca en la mesa, el banco y la cama. */
 	private int k(Bot b) {
 		int i = 0;
-		for (Bot x : this.bots.lista()) {
+		for (Bot x : this.bots.criados()) {
 			if (x == b) {
 				return Math.min(i, 1);
 			}
@@ -328,7 +328,7 @@ final class Madre {
 		this.manoDer = this.manoIzq = ItemStack.EMPTY;
 		this.bots.juguetes.ocultar();
 		this.bots.juguetes.desatarTodo();
-		for (Bot b : this.bots.lista()) {
+		for (Bot b : this.bots.criados()) {
 			b.quitarDeLasManos(Juguetes::esSonajero);
 		}
 		if (!dia(f)) {
@@ -616,7 +616,7 @@ final class Madre {
 			this.bots.juguetes.desatarTodo();
 		}
 		if ("sonajero".equals(this.plan)) {
-			for (Bot b : this.bots.lista()) {
+			for (Bot b : this.bots.criados()) {
 				b.quitarDeLasManos(Juguetes::esSonajero);
 			}
 		}
@@ -1668,7 +1668,7 @@ final class Madre {
 	private Vec3 aLosBebes() {
 		double x = 0.0, y = 0.0, z = 0.0;
 		int n = 0;
-		for (Bot b : this.bots.lista()) {
+		for (Bot b : this.bots.criados()) {
 			if (b.jugador != null && b.jugador.level() == this.nivel && horiz(b.jugador.position(), this.pos) < 5.0) {
 				Vec3 h = cabezaDe(b);
 				x += h.x;

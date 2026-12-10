@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * El proceso de Python de un cerebro: python -m cerebro.interfaz con su escala, su semilla
- * y su puerto.  Su estado (todo lo aprendido) vive en cerebros/NOMBRE/ultimo; si aún no
+ * y su puerto (u otro programa con las mismas opciones, el de la configuración del bot).  Su estado (todo lo aprendido) vive en cerebros/NOMBRE/ultimo; si aún no
  * existe, arranca del cerebro adulto de resultados/ (y lo desarrolla si tampoco existe).
  */
 final class ProcesoCerebro {
@@ -27,7 +27,8 @@ final class ProcesoCerebro {
 		Path raiz = servidor.resolve(cfg.raiz).normalize();
 		Path dir = carpeta(servidor, b.nombre).toAbsolutePath();
 		Files.createDirectories(dir);
-		List<String> orden = new ArrayList<>(List.of(cfg.python, "-m", "cerebro.interfaz",
+		String programa = b.programa == null || b.programa.isBlank() ? "cerebro.interfaz" : b.programa;
+		List<String> orden = new ArrayList<>(List.of(cfg.python, "-m", programa,
 			"--puerto", Integer.toString(b.puerto), "--dt", Integer.toString(cfg.dtMs),
 			"--compresion", Double.toString(cfg.compresion),
 			"--deglucion", b.deglucion, "--guardar-en", dir.toString(), "--hilos", Integer.toString(b.hilos),
