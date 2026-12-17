@@ -1,0 +1,54 @@
+1 · Nervios: ninguna neurona de entrada o salida queda suelta
+  ✔ las receptoras y efectoras de la interfaz son las del genoma  (1568 receptoras, 557 efectoras)
+  ✔ cada neurona receptora la gobierna un órgano de los sentidos  (0 sin dueño)
+  ✔ cada canal efector lo lee un músculo o un órgano  (76 músculos + 47 órganos de 123 canales)
+  ✔ el manifiesto describe la observación y la acción
+2 · Codificación de cada sentido (sin hacer avanzar la red)
+  ✔ un punto a la izquierda cae en la retina nasal izquierda y la temporal derecha  (I nasal 5.2 Hz, I temporal 2.9 Hz, D nasal 2.9 Hz, D temporal 5.2 Hz)
+  ✔ las células con melanopsina miden la luz total  (23.1 Hz con luz, 0.0 a oscuras)
+  ✔ un tono de 4 kHz excita su banda y más el oído del lado de la fuente  (banda de 3756 Hz; D 30.6 Hz, I 24.8 Hz)
+  ✔ cada olor tiene su código y siempre el mismo  (correlación fruta-moho +0.07)
+  ✔ el dulce excita solo la línea del dulce  (dulce 21.0, salado 0.3, acido 0.3, amargo 0.3, umami 0.3)
+  ✔ un contacto en la mano derecha excita solo esa piel; si aprieta demasiado, duele  (tacto 20.5 Hz (otras 2.0); nociceptores 0.5 -> 25.0 Hz)
+  ✔ el calor y el frío van por fibras distintas
+  ✔ flexionar el codo estira los husos del extensor y descarga los del flexor  (extensor 34.0 Hz, flexor 2.0 Hz)
+  ✔ el ángulo que da el mundo manda en ese tic y la articulación queda libre en el siguiente
+  ✔ girar la cabeza a la izquierda excita el canal horizontal izquierdo y frena el derecho
+  ✔ los sensores internos suben y bajan alrededor de su tasa de reposo
+3 · El medio interno por sí solo (órganos en su tono de reposo)
+  ✔ un día en reposo a 22 °C no saca al cuerpo de sus márgenes  (37.00 °C, agua 0.928, glucosa 0.89)
+  ✔ un día sin comer ni beber da hambre y sed  (hambre 0.65, osmolaridad 1.078)
+  ✔ comer y beber los corrige  (glucosa 0.89 -> 0.98, hambre 0.65 -> 0.10, osmolaridad 1.019)
+  ✔ el esfuerzo sostenido cansa el músculo, le quita fuerza y se recupera con el reposo  (fatiga 0.42, fuerza disponible 0.49; tras 3 min 0.03)
+  ✔ una infección da pirógenos, malestar y sueño, sube el punto de ajuste térmico y se cura  (punto de ajuste +1.4 °C, malestar máx 0.34, defensas 0.57)
+  ✔ si el simpático responde (termogénesis y vasoconstricción), la temperatura sube: fiebre  (40.19 °C al cabo de una hora)
+  ✔ una herida duele de forma sostenida y sensibiliza
+  ✔ lo que el mundo le hace al cuerpo se notifica en el tic siguiente, una sola vez  (['herida:mano_D'])
+  ✔ con la boca cerrada no entra nada; abierta, el bocado se saborea y se traga  (3 bocados en 2 s)
+4 · Bucles cerrados con el cerebro real
+  ✔ una gota dulce sube la dopamina del accumbens  (0.91 -> 2.44, media de 4 gotas)
+  ✔ una gota amarga excita la habénula lateral y baja la dopamina  (habénula 9.7 -> 41.0 Hz; dopamina 0.65 -> 0.43, media de 4 gotas)
+  ✔ la señal de hambre excita las neuronas AgRP del arcuato  (3.1 -> 9.4 Hz)
+  ✔ la corteza motora izquierda contrae el brazo derecho (vía cruzada) y empuja el eje x del mando  (activación brazo D 0.166, I 0.084; eje x +0.60)
+  ✔ el mando avisa si la acción no trae los músculos (detalle mínimo)
+  ✔ la luz cierra la pupila y la oscuridad la abre (reflejo fotomotor en bucle cerrado)  (3.12 mm con luz, 4.91 mm a oscuras)
+  ✔ con poco aire sube el CO2 y el cerebro respira más  (ventilación 1.26 -> 2.25; CO2 1.51)
+  ✔ una herida entra por los nociceptores de su región
+  ✔ un campo de observación mal escrito se rechaza
+  ✔ un estímulo nocivo en la mano derecha contrae los flexores de ese brazo y no los del otro (retirada)  (flexores del brazo derecho 0.13 -> 0.32; del izquierdo 0.11 -> 0.11)
+  ✔ con la deglución a cargo de la red, traga los bocados dulces y no los amargos  (dulce: a los 240 ms, a los 360 ms; amargo: no, no)
+  ✔ al girar la cabeza los ojos van en sentido contrario (reflejo vestíbulo-ocular)  (giro a la izquierda: ojos +16.5°; a la derecha: -23.9° (+ = derecha))
+  · no se comprueba con 2 motoneurona(s) por músculo ocular: una mancha de luz a un lado tira de los músculos que llevan los ojos hacia ella (mirada refleja)  (tirón hacia la izquierda +0.03 con la mancha a la izquierda y -0.16 a la derecha; ojos -0.7° y +7.0°)
+  ✘ a 0 °C el cerebro produce y conserva calor y sostiene la temperatura dos horas (sin respuesta caería a 34 °C)  (termogénesis 1.30, vasoconstricción 1.31, 36.0 °C)
+  ✔ con mucha presión de sueño, tumbado y a oscuras, se duerme: cierra los ojos y se queda quieto  (vigilia 1.00 -> 0.00; ojos cerrados 6% -> 100%; movimiento 6.8 -> 1.8)
+  ✔ con poca presión de sueño se despierta y abre los ojos  (vigilia 1.00; ojos cerrados 1%; movimiento 4.8)
+5 · Protocolo por TCP y persistencia
+  ✔ el saludo devuelve el manifiesto
+  ✔ un paso con una imagen empaquetada devuelve la acción y avanza el reloj de la red  (luz 0.51)
+  ✔ una petición incorrecta devuelve un error y la conexión sigue viva
+  ✔ no se puede guardar fuera de la carpeta del servidor
+  ✔ el mundo declara sus sabores y olores (las tablas mal formadas se rechazan) y sus sucesos se notifican  (sucesos ['ingesta'])
+  ✔ guardar deja el cerebro y el cuerpo en disco
+  ✔ al cargar se recupera el mismo cuerpo, y la presión de sueño  (herida {'mano_D': 0.8}; presión de sueño 0.143)
+
+1 FALLO(S): a 0 °C el cerebro produce y conserva calor y sostiene la temperatura dos horas (sin respuesta caería a 34 °C)  (796 s)

@@ -25,6 +25,7 @@ correcta ante estímulos fuertes, pero son toscos (no hay integrador de la posic
 del ojo ni seguimiento suave); afinarlos es cosa del aprendizaje.
 """
 from .salidas import SEGMENTOS
+from .subcortical import INTERRUPTOR
 
 # Relevo sensorial innato.  Es una sinapsis «conductora»: debe pesar más que el
 # ruido de fondo de la neurona de relevo, o la señal se atenúa en cada estación
@@ -49,17 +50,17 @@ def poblaciones(G):
     G.pob('mes.pag.{h}.GABA', 'GABA_VTA', 100, 'midbrain', mni=(-3, -30, -10), doc='interneuronas GABA de la gris periacueductal (sensibles a opioides)')
     G.pob('mes.rojo.{h}.magno', 'GLU_R', 80, 'red_nucleus', doc='núcleo rojo magnocelular (tracto rubroespinal)')
     G.pob('mes.rojo.{h}.parvo', 'GLU', 220, 'red_nucleus', doc='núcleo rojo parvocelular (vía rubro-olivar)')
-    G.pob('mes.ppn.{h}.ACh', 'ACH_TR', 160, 'ppn', doc='pedunculopontino / laterodorsal (Ch5-Ch6): acetilcolina al tálamo')
+    G.pob('mes.ppn.{h}.ACh', 'ACH_TR', 160, 'ppn', **INTERRUPTOR, doc='pedunculopontino / laterodorsal (Ch5-Ch6): acetilcolina al tálamo')
     G.pob('mes.ppn.{h}.glu', 'GLU', 120, 'ppn', doc='pedunculopontino: neuronas glutamatérgicas')
     G.pob('mes.frm.{h}.glu', 'GLU_R', 400, 'midbrain', doc='formación reticular mesencefálica (sistema activador ascendente, mirada vertical)')
     G.pob('mes.pretecto.{h}.glu', 'GLU', 120, 'midbrain', mni=(-5, -30, -4), doc='área pretectal (reflejo fotomotor)')
-    G.pob('mes.rafe_dorsal.M.5HT', 'SER', 240, 'raphe', doc='rafe dorsal (B6-B7): serotonina al prosencéfalo')
-    G.pob('mes.rafe_mediano.M.5HT', 'SER', 120, 'raphe', mni=(0, -32, -24), doc='rafe mediano (B8): serotonina al hipocampo y septum')
+    G.pob('mes.rafe_dorsal.M.5HT', 'SER', 240, 'raphe', **INTERRUPTOR, doc='rafe dorsal (B6-B7): serotonina al prosencéfalo')
+    G.pob('mes.rafe_mediano.M.5HT', 'SER', 120, 'raphe', **INTERRUPTOR, mni=(0, -32, -24), doc='rafe mediano (B8): serotonina al hipocampo y septum')
     # ---------------- puente ----------------
     G.pob('pon.np.{h}.motor', 'GLU', 1500, 'pons', doc='núcleos pontinos, zona sensoriomotora (corteza -> cerebelo contralateral)')
     G.pob('pon.np.{h}.asoc', 'GLU', 1900, 'pons', doc='núcleos pontinos, zona asociativa (prefrontal y parietal)')
     G.pob('pon.np.{h}.visaud', 'GLU', 700, 'pons', doc='núcleos pontinos, zona visual-auditiva')
-    G.pob('pon.lc.{h}.NA', 'NA', 100, 'locus_coeruleus', doc='locus coeruleus (A6): noradrenalina difusa')
+    G.pob('pon.lc.{h}.NA', 'NA', 100, 'locus_coeruleus', **INTERRUPTOR, doc='locus coeruleus (A6): noradrenalina difusa')
     G.pob('pon.pb.{h}.glu', 'GLU', 250, 'pons', mni=(-8, -34, -28), doc='núcleo parabraquial: relevo visceral, gustativo, del dolor y térmico')
     G.pob('pon.frp.{h}.glu', 'GLU_R', 400, 'pons', doc='formación reticular pontina (sobresalto, tono extensor, micción)')
     G.pob('pon.frpp.{h}.exc', 'GLU_R', 120, 'pons', tasa=2.0,
@@ -84,7 +85,7 @@ def poblaciones(G):
     G.pob('bul.rvlm.{h}.glu', 'GLU_T', 80, 'medulla', doc='bulbo rostral ventrolateral (premotor simpático)')
     G.pob('bul.cvlm.{h}.GABA', 'GABA', 60, 'medulla', doc='bulbo caudal ventrolateral (rama inhibidora del barorreflejo)')
     G.pob('bul.prebotzinger.{h}.ritmo', 'RITMO', 80, 'medulla', doc='complejo pre-Bötzinger (ritmo respiratorio)')
-    G.pob('bul.rafe_magno.M.5HT', 'SER', 160, 'raphe', mni=(0, -35, -50), doc='rafe magno / caudal (B1-B3): serotonina descendente')
+    G.pob('bul.rafe_magno.M.5HT', 'SER', 160, 'raphe', **INTERRUPTOR, mni=(0, -35, -50), doc='rafe magno / caudal (B1-B3): serotonina descendente')
     G.pob('bul.rafe_palido.{h}.glu', 'GLU_T', 80, 'raphe', mni=(-1, -36, -52), tasa=5.0,
           homeostasis=0.0,      # sin homeostasis adulta, como el resto del termostato (TERMOSTATO en subcortical.py)
           doc='rafe pálido / bulbo rostral medial: premotor simpático de la termogénesis y la vasoconstricción cutánea')

@@ -53,6 +53,7 @@ class Haz:
         self.y = ((s % self.alto + 0.5) / self.alto).astype(np.float32)   # eje secundario
         if red.pop_modo[i] == nk.M_FUENTE:
             self.base = float(p.extra.get('tasa_base', 2.0))              # tasa espontánea
+            self.presinaptica = float(p.extra.get('presinaptica', 0.0))   # fibras Ib: parte de la fuerza propia que no pasa
             self.activa = float(tasa_activa(self.base))                   # tasa con estímulo intenso
             self.objetivo = self.base
         else:

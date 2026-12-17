@@ -17,11 +17,16 @@ def _repartir(pobs, total):
         p.n = n
 
 
-def construir_genoma():
+def construir_genoma(aprende=True):
+    """aprende=False: el genoma anterior a los cambios de genoma/aprendizaje.py (los cerebros guardados con él)."""
+    from . import aprendizaje
     G = Genoma()
+    G.aprende = bool(aprende)
     modulos = (entradas, corteza, subcortical, tronco, cerebelo, salidas)
     for m in modulos:
         m.poblaciones(G)
+    if aprende:
+        aprendizaje.poblaciones(G)
     # ---- presupuesto: el cerebelo suma exactamente N_CEREBELO y el total N_TOTAL
     pobs = list(G.pobs.values())
     granulos = [p for p in pobs if p.ajustable == 'cerebelo']
@@ -35,6 +40,8 @@ def construir_genoma():
     assert sum(p.n for p in pobs) == N_TOTAL
     for m in (corteza, subcortical, tronco, cerebelo):
         m.conexiones(G)
+    if aprende:
+        aprendizaje.conexiones(G)
     G.quimica = quimica
     G.resolver()
     return G

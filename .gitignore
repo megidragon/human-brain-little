@@ -2,12 +2,18 @@
 # se regeneran con `python experimentos/desarrollo.py <escala>` o los crea
 # el primer experimento que los necesite.
 resultados/estado_adulto_*/
+resultados/genoma_anterior/
 
 # Registros de ejecución
 resultados/log_*.txt
 
 # Los alumnos del entrenamiento por imitación (cerebros entrenados, como los adultos guardados)
 entrenamiento/alumnos/
+
+# Registros de las sesiones de entrenamiento (los guiones de esa carpeta sí se versionan)
+entrenamiento/registros/*.log
+entrenamiento/registros/PARAR
+entrenamiento/registros/anterior/
 
 # Python y caché de numba
 __pycache__/

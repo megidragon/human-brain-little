@@ -7,7 +7,9 @@ Convierte las espigas de las neuronas efectoras en lo que hace el cuerpo:
   * Musculos   motoneuronas -> activación (0-1) de cada músculo.  Cada espiga
                produce una sacudida; la tasa del conjunto de motoneuronas de un
                músculo, filtrada con la constante de la sacudida, da la fuerza
-               por una curva fuerza-frecuencia sigmoidal.
+               por una curva fuerza-frecuencia sigmoidal.  La fuerza que mueve
+               el esqueleto es la de las unidades motoras reclutadas: solo la
+               orden que supera el umbral de reclutamiento (ver Musculos).
   * Ojos       los seis músculos de cada ojo -> dirección de la mirada y párpado.
   * Boca       mandíbula, lengua, deglución y voz.
   * Organos    preganglionares autónomas y neuronas neuroendocrinas -> nivel de
@@ -15,10 +17,19 @@ Convierte las espigas de las neuronas efectoras en lo que hace el cuerpo:
 
 Parámetros del modelo (elegidos, no medidos): constante de la sacudida (80 ms),
 semifuerza a 10 Hz con exponente 2 (dentro del margen de las unidades motoras
-lentas), recorrido y constante de tiempo del ojo, umbrales de la deglución.
+lentas), recorrido y constante de tiempo del ojo, umbrales de la deglución, y
+el margen del umbral de reclutamiento (media desviación del ruido de disparo).
 
-Con pocas motoneuronas por músculo (2 en la red del 5 %, 40 en la de 8 millones)
-la fuerza sale a tirones: es la resolución real de la salida a esa escala.
+Con pocas motoneuronas por músculo (1 en la red del 2 %, 2 en la del 5 %, 40 en
+la de 8 millones) la tasa de cada músculo es casi solo ruido de disparo.  Cada
+motoneurona del modelo hace de un grupo de unidades motoras, y el umbral de
+reclutamiento deja casi todo ese ruido por debajo: un músculo en reposo no hace
+fuerza.  Con 2 motoneuronas por músculo (red del 2 %), tumbado a oscuras, el cuerpo
+despierto se mueve un 10 % de lo que se movía sin umbral, y dormido un 1 %: al dormirse
+las motoneuronas bajan al 23 % de su tasa de reposo.  Con una desviación o más se
+quedaba casi inmóvil también despierto; un recién nacido despierto no está quieto (los
+movimientos generales de Prechtl), y el premio del entrenamiento por imitación necesita
+que el cuerpo varíe.
 """
 import math
 
@@ -62,9 +73,12 @@ class Musculos:
     """Motoneuronas -> activación de cada músculo (0 relajado ... 1 contracción máxima)."""
 
     N_LISO = 20          # motoneuronas por músculo a partir de las cuales basta la constante de la sacudida
+    K_RUIDO = 0.5        # el umbral de reclutamiento: el reposo más media desviación del ruido de disparo (valor elegido)
 
-    def __init__(self, nervios, tau_ms=80.0, r50=10.0, n=2.0):
+    def __init__(self, nervios, tau_ms=80.0, r50=10.0, n=2.0, k_ruido=None):
         self.r50, self.n = float(r50), float(n)
+        if k_ruido is not None:              # el del genoma que aprende (genoma/aprendizaje.py)
+            self.K_RUIDO = float(k_ruido)
         sel = [k for k, c in enumerate(nervios.canales) if c.startswith(MOTORES)]
         self.sel = np.array(sel)
         self.canales = [nervios.canales[k] for k in sel]
@@ -79,6 +93,15 @@ class Musculos:
         self.reposo = self.hz.copy()
         self.act = self._curva(self.hz)
         self.act0 = self.act.copy()                      # activación con la tasa de reposo de cada núcleo
+        # RECLUTAMIENTO (principio del tamaño, Henneman 1957).  Un músculo relajado no hace fuerza: con la
+        # orden de reposo no se recluta ninguna unidad motora (el tono de reposo de un músculo relajado es
+        # el de sus tejidos, sin actividad eléctrica: Simons y Mense 1998).  La orden de reposo de cada
+        # núcleo, con su ruido de disparo, se queda por debajo del umbral; las unidades se reclutan a
+        # medida que la orden lo supera.  El ruido es el de una tasa de Poisson filtrada: desviación
+        # √(tasa / (2·τ·n)) con n motoneuronas.
+        ruido = np.sqrt(self.reposo / (2.0 * self.tau * 1e-3 * self.neuronas))
+        self.umbral = self.reposo + self.K_RUIDO * ruido
+        self.fuerza = np.zeros_like(self.act)            # fuerza de las unidades reclutadas (0-1)
         # los 40 músculos del cuerpo, por lado, en el orden de las motoneuronas (flexor, extensor por segmento)
         self.cuerpo = {lado: np.array([self.idx[f'{m}_{lado}'] for m in MUSCULOS]) for lado in LADOS}
         self.tono = float(np.mean([self.act0[k].mean() for k in self.cuerpo.values()]))   # tono de reposo de los músculos del cuerpo
@@ -91,6 +114,7 @@ class Musculos:
         k = np.exp(-dt_ms / self.tau)
         self.hz = self.hz * k + (espigas[self.sel] / self.neuronas) * (1.0 - k) / (dt_ms * 1e-3)
         self.act = self._curva(self.hz)
+        self.fuerza = self._curva(self.hz - self.umbral)
         return self.act
 
     def __getitem__(self, nombre):
@@ -101,17 +125,30 @@ class Musculos:
         k = self.idx[nombre]
         return float(self.act[k] - self.act0[k])
 
+    def relativa(self, nombre):
+        """Activación de un músculo en proporción a la de su tono de reposo (1 = reposo, 0 = relajado)."""
+        k = self.idx[nombre]
+        return float(self.act[k] / max(self.act0[k], 1e-3))
+
     def par(self, nombres):
         """Media de la activación de un músculo en los dos lados."""
         return 0.5 * (self[nombres + '_I'] + self[nombres + '_D'])
 
+    def f(self, nombre):
+        """Fuerza de las unidades reclutadas de un músculo (0 relajado ... 1)."""
+        return float(self.fuerza[self.idx[nombre]])
+
+    def f_par(self, nombres):
+        """Media de la fuerza de un músculo en los dos lados."""
+        return 0.5 * (self.f(nombres + '_I') + self.f(nombres + '_D'))
+
     def articulaciones(self, capacidad=None):
-        """Par neto y rigidez de cada articulación: par = flexor - extensor (-1 ... +1),
-        rigidez = flexor + extensor (cocontracción).  `capacidad`: fuerza disponible de cada
-        músculo ({lado: vector}, 1 = íntegra), que la fatiga y la enfermedad reducen."""
+        """Par neto y rigidez de cada articulación con la fuerza reclutada: par = flexor - extensor
+        (-1 ... +1), rigidez = flexor + extensor (cocontracción).  `capacidad`: fuerza disponible de
+        cada músculo ({lado: vector}, 1 = íntegra), que la fatiga y la enfermedad reducen."""
         out = {}
         for lado in LADOS:
-            a = self.act[self.cuerpo[lado]]
+            a = self.fuerza[self.cuerpo[lado]]
             if capacidad is not None:
                 a = a * capacidad[lado]
             for s, seg in enumerate(SEGMENTOS):
@@ -129,16 +166,19 @@ class Ojos:
     Convenio: azimut + a la derecha, elevación + arriba (grados, respecto de la cabeza).
     La posición sigue a la diferencia de activación entre agonista y antagonista (como
     la tasa de las motoneuronas oculares codifica la posición del ojo) con una
-    constante de tiempo de 150 ms.  El párpado sigue a lo que el elevador y el orbicular
-    se apartan de su tono de reposo."""
+    constante de tiempo de 150 ms.  El párpado lo abre el tono del elevador, despacio, y lo
+    cierra deprisa el orbicular."""
     AZ_MAX, EL_MAX, GANANCIA, TAU, TAU_PARPADO = 45.0, 35.0, 2.0, 150.0, 60.0
+    TAU_ELEVADOR = 1000.0    # el párpado cae despacio al adormecerse (valor elegido)
+    CIERRE = 0.6             # fracción del tono de reposo del elevador que solo sostiene el párpado (valor elegido)
 
     def __init__(self):
-        self.estado = {lado: dict(azimut=0.0, elevacion=0.0, parpado=0.85) for lado in LADOS}
+        self.estado = {lado: dict(azimut=0.0, elevacion=0.0, parpado=0.85, elevador=1.0) for lado in LADOS}
 
     def paso(self, m, dt_ms):
         k = 1.0 - math.exp(-dt_ms / self.TAU)
         kp = 1.0 - math.exp(-dt_ms / self.TAU_PARPADO)
+        ke = 1.0 - math.exp(-dt_ms / self.TAU_ELEVADOR)
         for lado, e in self.estado.items():
             fuera = -1.0 if lado == 'I' else 1.0                 # la abducción aleja el ojo de la nariz
             az = self.AZ_MAX * self.GANANCIA * fuera * (m[f'ojo_recto_lateral_{lado}'] - m[f'ojo_recto_medial_{lado}'])
@@ -147,8 +187,17 @@ class Ojos:
                 - m[f'ojo_recto_inferior_{lado}'] - m[f'ojo_oblicuo_superior_{lado}'])
             e['azimut'] += k * (_acota(az, -self.AZ_MAX, self.AZ_MAX) - e['azimut'])
             e['elevacion'] += k * (_acota(el, -self.EL_MAX, self.EL_MAX) - e['elevacion'])
-            # párpado: lo que el elevador y el orbicular se apartan de su tono de reposo (el del elevador es alto)
-            ab = 0.85 + 4.0 * (m.sobre_reposo(f'ojo_elevador_parpado_{lado}') - m.sobre_reposo(f'cara_superior_{lado}'))
+            # párpado: el elevador lo abre venciendo lo que lo cierra (su peso, la elasticidad de los tejidos y el
+            # tono del orbicular), que equivale a CIERRE de su tono de reposo; con ese tono, el de la vigilia, el
+            # párpado queda en 0,85.  Si el elevador se relaja, como al dormirse, el párpado cae.  Sigue al tono
+            # del elevador en un segundo: a escala pequeña cada elevador son una o dos motoneuronas, y sin ese
+            # filtro el párpado de un cerebro dormido se abría y se cerraba con el ruido de su disparo.  El
+            # orbicular lo cierra deprisa (el parpadeo) al contraerse por encima de su reposo; relajarse no lo abre.
+            ev = e.get('elevador', 1.0)          # los estados guardados antes no lo tienen
+            ev += ke * (m.relativa(f'ojo_elevador_parpado_{lado}') - ev)
+            e['elevador'] = ev
+            elev = (ev - self.CIERRE) / (1.0 - self.CIERRE)
+            ab = 0.85 * elev - 4.0 * max(0.0, m.sobre_reposo(f'cara_superior_{lado}'))
             e['parpado'] += kp * (_acota(ab, 0.0, 1.0) - e['parpado'])
         return self.estado
 

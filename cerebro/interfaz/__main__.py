@@ -77,7 +77,15 @@ def cerebro_adulto(escala=None, carpeta=None, hilos=None, verbose=True, homeosta
     escala = float(escala if escala is not None else meta.get('escala', 0.05))
     semilla = int(semilla if semilla is not None else meta.get('semilla', 1))
     carpeta = carpeta or carpeta_adulto(escala, semilla)
-    c = Cerebro(escala=escala, semilla=semilla, hilos=hilos, verbose=False, dispositivo=dispositivo)
+    genoma = None
+    meta = leer_meta(carpeta)
+    if meta and 'variante' not in meta:
+        # un cerebro guardado con el genoma anterior a genoma/aprendizaje.py: sigue con el suyo
+        from ..genoma import construir_genoma
+        genoma = construir_genoma(aprende=False)
+        if verbose:
+            print('cerebro del genoma anterior (sin los cambios para aprender): se carga con el suyo', flush=True)
+    c = Cerebro(escala=escala, semilla=semilla, hilos=hilos, verbose=False, dispositivo=dispositivo, genoma=genoma)
     if verbose and c.gpu is not None:
         print(c.gpu.resumen(), flush=True)
     if os.path.exists(os.path.join(carpeta, 'cerebro.json')):

@@ -38,6 +38,7 @@ from .genoma.base import TIPOS
 class Neuroquimica:
     TAU_ELEG = 600.0      # ms: vida de la traza de elegibilidad con serotonina tónica
     TAU_REF = 8000.0      # ms: adaptación de la referencia de dopamina («lo esperado»)
+    TAU_SUBE = 300.0      # ms: con qué se compara la dopamina para saber si está subiendo (sube_da)
     K_ACH = 0.6           # peso de la acetilcolina en la puerta de la STDP
     K_NA = 0.4            # peso de la noradrenalina en la puerta de la STDP
     K_5HT_AVERSIVO = 0.5  # peso del aumento fásico de serotonina como oponente de la dopamina
@@ -114,6 +115,7 @@ class Neuroquimica:
         self.f_lib = np.ones(S)             # factor de liberación (fármacos)
         self.C = self.C0.copy()
         self.extra = np.zeros((S, C))       # aporte exógeno (inyecciones)
+        self.ado_lento = None               # con cuerpo: nivel de adenosina que marca la presión de sueño (sueno.py)
         self.acum = np.zeros((S, C))        # integral de C (para medias por ventana)
         self.n_acum = 0
         self.S, self.NC = S, C
@@ -153,6 +155,19 @@ class Neuroquimica:
         self.d_da = np.zeros(C)             # desviación relativa de dopamina (error de predicción)
         self.plast = 1.0                    # factor global de plasticidad (desarrollo > 1)
         self.k_da = 1.0
+        self.banda_da = 0.0     # ensayo de la memoria (Cerebro.activar_memoria): 0 = como siempre
+        self.banda_na = 0.0
+        self.banda_global = 0.0             # > 0: el permiso lo da la dopamina de todo el cerebro a la vez
+        self.tau_media_da = 0.0             # ms; > 0: a la señal que escribe se le resta su media reciente
+        self._d_media = None
+        self.sube_da = 0.0                  # > 0: la compuerta se cierra también mientras la dopamina sube
+        self._d_lento = None
+        self.d_escribe = None
+        self.d_fasica = None
+        self.fase_da = None
+        self._d_global = 0.0
+        self.permiso = None
+        self.permiso_n = 0
         self.traza_fija = None              # si no es None, vida de la traza de elegibilidad impuesta (ms)
         # compuerta presináptica
         pre = {}
@@ -182,6 +197,9 @@ class Neuroquimica:
             self._dt = dt
             self._dec = np.exp(-dt / (self.tau * self.f_rec))[:, None]
         cinf = ((self.M @ rel).reshape(self.S, self.NC) * self.f_lib[:, None] + self.extra) * self.f_rec[:, None]
+        if self.ado_lento is not None:
+            a = self.s_idx['ADO']
+            cinf[a] = (self.C0[a] * self.ado_lento + self.extra[a]) * self.f_rec[a]
         self.C = cinf + (self.C - cinf) * self._dec
         self.acum += self.C
         self.n_acum += 1
@@ -216,6 +234,43 @@ class Neuroquimica:
         fas5[hay5] = np.maximum(0.0, (c5[hay5] - self.ref_5ht[hay5]) / c05[hay5])
         d = np.clip(d - self.K_5HT_AVERSIVO * fas5 * hay, -1.0, 3.0)
         self.d_da = d
+        fase = np.abs(d) > self.banda_da if self.banda_da > 0.0 else None
+        if fase is not None and self.sube_da > 0.0:
+            # la dopamina que sube ya es el premio que llega: lo que la red hace desde ese momento (la reacción a la
+            # gota: la cara que la chupa, el cuerpo que se para) no lo ha ganado, y no deja marca.  Sin esto la
+            # compuerta se cerraba unas décimas de segundo tarde y cada premio reforzaba la reacción al premio
+            if self._d_lento is None:
+                self._d_lento = d.copy()
+            self._d_lento += (d - self._d_lento) * min(1.0, dt / self.TAU_SUBE)
+            fase = fase | ((d - self._d_lento) > self.sube_da)
+        if fase is not None and self.q_da.size:      # la compuerta de la marca: dopamina en fase en el destino
+            red.pr_puerta[self.q_da] = fase[self.comp_dst[self.q_da]]
+        self.fase_da = fase
+        if self.banda_da > 0.0:                      # ensayo: solo escribe la dopamina fásica (activar_memoria)
+            d = np.sign(d) * np.maximum(np.abs(d) - self.banda_da, 0.0)
+            self.d_fasica = d                        # solo las subidas y bajadas claras, sin restar la media
+            if self.tau_media_da > 0.0:
+                # el premio esperado no enseña: a la señal se le resta su media del último rato (el premio
+                # medio reciente), así que con premios frecuentes la suma de lo que escribe es cero y solo
+                # queda lo que distingue a las sinapsis que estaban marcadas cuando llegó (Niv y otros 2007)
+                if self._d_media is None:
+                    self._d_media = np.zeros_like(d)
+                self._d_media += (d - self._d_media) * (dt / self.tau_media_da)
+                d = d - self._d_media
+        self.d_escribe = d                           # la señal de dopamina que escribe, por compartimento
+        if self.permiso is not None and self.banda_global > 0.0:
+            # ensayo: permiso global.  La media de la señal de dopamina de todos los sitios que la reciben,
+            # suavizada 300 ms; el ruido de cada lado es independiente y se promedia, el premio llega a los dos
+            self._d_global += (float(self.d_da[hay].mean()) - self._d_global) * (dt / 300.0)
+            self.permiso += min(1.0, max(abs(self._d_global) - self.banda_global, 0.0))
+            self.permiso_n += 1
+        elif self.permiso is not None:               # ensayo: lo que autoriza a consolidar el peso lento
+            cna = self.C0[self.i_na]
+            fna = np.zeros_like(d)
+            hna = cna > 0
+            fna[hna] = np.maximum(self.C[self.i_na][hna] / cna[hna] - 1.0 - self.banda_na, 0.0)
+            self.permiso += np.minimum(1.0, np.abs(d) + fna)
+            self.permiso_n += 1
         q = self.q_da
         if q.size:
             cd = self.comp_dst[q]

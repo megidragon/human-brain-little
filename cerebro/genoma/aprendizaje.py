@@ -1,0 +1,396 @@
+# -*- coding: utf-8 -*-
+"""
+Lo que hizo falta para que el cerebro aprenda (docs/ESTUDIO_APRENDIZAJE.md).
+
+El genoma anterior no podía aprender un movimiento por premio: el premio no destacaba sobre el fondo, la
+corteza motora no mandaba sobre un músculo sin mandar a la vez sobre su antagonista, la homeostasis de cada
+neurona de la cadena motora borraba en un minuto cualquier cambio sostenido, y la regla de premio no llegaba
+a las neuronas que deciden el movimiento.  Este módulo reúne los cambios del genoma que lo arreglan; los del
+motor (las reglas que callan, el peso lento y la consigna aprendida) están en Cerebro.activar_memoria, y
+`MEMORIA` son sus valores para este genoma.
+
+`construir_genoma(aprende=False)` da el genoma anterior, sin nada de esto: los cerebros guardados con él
+(los que no dicen `variante` en su meta.txt) siguen cargándose y viviendo como antes.
+
+1. La vía del premio.  Las fibras del gusto en reposo disparan a 0,3 Hz (antes 3): con la boca vacía casi
+   callan (Frank 1973, fibras del nervio de la cuerda del tímpano: espontánea de 0,1 a 1 Hz), y una gota
+   dulce destaca diez veces más.  El dulce y el umami pesan el triple sobre el hipotálamo lateral y el
+   pedunculopontino, que son los que excitan a las neuronas de dopamina.
+2. La capa de salida de la corteza motora dispara en ráfagas (las piramidales de proyección subcortical de
+   L5 son de ráfaga intrínseca: Connors y Gutnick 1990), con recuperación lenta: episodios de unas diez
+   espigas separados por silencios.  Son los movimientos espontáneos sobre los que puede actuar el premio.
+3. Una capa de interneuronas premotoras en la médula, entre la corteza motora y las motoneuronas (la mayor
+   parte de la vía corticoespinal termina en interneuronas: Lemon 2008).  Un grupo excitador por músculo y
+   un grupo de interneuronas inhibidoras Ia que frena al antagonista (el medio centro).  La corteza llega
+   a ella con dos mapas del cuerpo, el de los flexores y el de los extensores, así que puede doblar o
+   estirar una articulación; antes excitaba por igual a los dos músculos.
+4. La cadena medular no tiene homeostasis en el adulto (premotoras, Ia y motoneuronas): transmite la orden
+   que le llega en vez de volver cada una a su tasa.  Las motoneuronas tienen menos ruido propio (0,2): lo
+   que disparan es lo que se les manda.  Las interneuronas del reflejo de retirada callan en reposo (0,2 Hz) y
+   también tienen poco ruido propio: lo poco que disparan se lo dan las fibras del dolor, y un estímulo nocivo
+   las enciende; las fibras del dolor se reparten más sobre ellas y pesan 1,5 veces sobre las motoneuronas, para que el reflejo conserve su fuerza.
+5. El umbral de reclutamiento de los músculos es el reposo más una desviación del ruido de disparo (antes
+   media): un cuerpo quieto no tiembla.
+"""
+import dataclasses
+import os
+
+from .base import TIPOS
+from .salidas import SEGMENTOS
+
+# tipos de neurona que solo existen en esta variante (Red.firma no los cuenta en la anterior)
+TIPOS_NUEVOS = ('PIR_ET_R', 'MOTO_S', 'GLU_S')
+TIPOS['PIR_ET_R'] = dataclasses.replace(TIPOS['PIR_ET'], nombre='PIR_ET_R', abcd=(0.002, 0.2, -50.0, 0.5))
+TIPOS['MOTO_S'] = dataclasses.replace(TIPOS['MOTO'], nombre='MOTO_S', ruido=0.2)
+TIPOS['GLU_S'] = dataclasses.replace(TIPOS['GLU'], nombre='GLU_S', ruido=0.2)
+
+TASA_GUSTO = 0.3         # Hz en reposo de las fibras del gusto
+PESO_DULCE = 3.0         # factor del dulce y el umami sobre el hipotálamo lateral y el pedunculopontino
+TASA_DEGLUCION = 0.06    # Hz en reposo del generador de la deglución (antes 1).  Dispara en ráfagas, y cada ráfaga
+                         # es una deglución: con las fibras del gusto calladas, su homeostasis solo alcanza una tasa
+                         # de reposo a base de degluciones sin motivo.  Con 0,06 Hz son pocas y lo dulce la dispara igual
+TASA_ASTA = 0.2          # Hz en reposo de las interneuronas del reflejo de retirada
+SIGMA_RETIRADA = 0.08    # dispersión de las fibras del dolor sobre ellas (antes 0,03): el miembro entero se retira
+PESO_RETIRADA = 1.5      # factor de su peso sobre las motoneuronas: calladas en reposo, el reflejo conserva su fuerza
+K_RUIDO = 1.0            # umbral de reclutamiento de los músculos, en desviaciones del ruido de disparo
+PREMOTORA, IA = 'med.premotora.{h}.glu', 'med.ia.{h}.GABA'
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Aprender de la guía (docs/ESTUDIO_APRENDIZAJE.md, apartados 15 a 17).  Cuando alguien lleva una articulación,
+# el cerebro lo nota por la carga de sus músculos y aprende a adelantarse:
+#   ib     peso del reflejo tendinoso: los órganos tendinosos de Golgi (fibras Ib), un grupo por músculo,
+#          frenan a su músculo y excitan al antagonista.  El músculo que se opone a la guía queda cargado y
+#          cede: la intención del cerebro sigue a la guía.
+#   zonas  microzonas del cerebelo, una por músculo: la oliva de la microzona recibe la carga del antagonista
+#          (el error que esa microzona corrige), su fibra trepadora deprime las fibras paralelas activas en
+#          ese momento y el núcleo de la microzona manda, por el núcleo rojo, sobre el músculo.  Es el
+#          aprendizaje por error de retroalimentación (Kawato 1987): el reflejo corrige y el cerebelo aprende
+#          a adelantarse.
+#   err    peso de la carga sobre la oliva;  cfw  de la fibra trepadora;  col  de sus colaterales al núcleo;
+#   pfw, pfeta  peso y ritmo de las fibras paralelas;  pcn  Purkinje sobre el núcleo;  nuc  reposo del núcleo;
+#   nr     núcleo sobre el relevo del núcleo rojo;  sal  relevo sobre las premotoras y las interneuronas Ia;
+#   hz     homeostasis adulta de la microzona (0: no borra lo aprendido)
+#   trig   vía trigémino-olivar: el error de la cara (soplo en la córnea) llega a la oliva; faltaba y sin ella
+#          el condicionamiento del parpadeo es imposible (Freeman y Steinmetz 2011)
+#   pre    parte de la descarga Ib de la contracción propia que se filtra antes de llegar a sus dianas (inhibición
+#          presináptica: Zytnicki y cols. 1990; Lafleur y cols. 1992).  Sin el filtro, el reflejo y la oliva tomaban
+#          por error cada movimiento enérgico del propio cerebro (la oliva no responde al movimiento propio:
+#          Gellman, Gibson y Houk 1985)
+#   ib_base  reposo de los órganos tendinosos: callados sin carga (a 2 Hz metían ruido en la capa premotora)
+#   vlm, vlk  la salida de cada microzona llega a la corteza que manda ese músculo (interpósito -> tálamo
+#          ventrolateral -> M1, en una proyección): el cerebelo actúa sobre los miembros a través de la corteza,
+#          como en el humano, y la corteza sabe lo que el cerebelo mueve (el premio puede reforzarla)
+#   sal, salk, salia  la vía directa a la médula (rubroespinal), pequeña como en el humano (Nathan y Smith 1982).  Es
+#          la que enseña con la guía y la que le quita el mando a la corteza: la homeostasis del desarrollo reparte la
+#          excitación de cada premotora entre sus entradas.  Con sal=0,6 la corteza perdía nueve décimas de su mando y
+#          el premio no enseñaba; con 0,3 conservaba la mitad y la guía dejaba un ajuste pequeño que se saturaba en la
+#          primera sesión.  Con 0,1 la guía no enseña y el premio enseña cuatro veces más (la fuerza del músculo crece
+#          con el cuadrado de la orden): estudio, apartados 21 y 22
+#   cstk, pmk  sinapsis corticoespinales por premotora (antes 12) y de cada premotora sobre su músculo (antes 10).  La
+#          homeostasis del desarrollo deja a cada neurona de la médula en su tasa de reposo, así que el mando de la corteza
+#          sobre un músculo es la parte que le toca de esa excitación.  Con el doble, la misma orden de M1 mueve las
+#          motoneuronas un tercio más (de 6,9 a 8,4 Hz con la consigna en 4) y el codo el doble; con el triple no gana más
+#   zmin   neuronas mínimas por microzona en la oliva, las Purkinje, el núcleo y el relevo (al 10 % salían 2, 10, 4 y 3)
+#   nsim   neuronas mínimas por órgano en la salida simpática (al 10 % salían 2)
+#   rojo, pint  ensayados, no adoptados
+#   aud, auds, som, tc   ganancia y finura de los relevos sensoriales: ensayados sin efecto, no adoptados
+# La variable de entorno CEREBRO_GUIA="k=v,..." sustituye estos valores en los ensayos (vacía: sin la guía).
+GUIA_ADOPTADA = dict(ib=0.3, zonas=1.0, nr=0.05, pfw=0.1, sal=0.1, pcn=0.5, nuc=5.0, cfw=0.1, col=0.15, trig=0.08,
+                     pre=1.0, ib_base=0.2, zmin=12, nsim=12, vlm=0.2, vlk=8, cstk=24, pmk=20)
+
+
+def _guia():
+    import os
+    txt = os.environ.get('CEREBRO_GUIA')
+    if txt is None:
+        return dict(GUIA_ADOPTADA)
+    return {k: float(v) for k, v in (x.split('=') for x in txt.split(',') if '=' in x)}
+
+
+def _ensayo():
+    """CEREBRO_ENSAYO="k=v,...": opciones de ensayo que se suman a las adoptadas (sin la variable, nada cambia).
+      pdir   factor del freno directo del estriado sobre la dopamina (accumbens dMSN -> ATV; caudado y putamen -> SNc)
+      pdis   factor de la desinhibición (accumbens dMSN -> neuronas GABA del ATV)"""
+    import os
+    txt = os.environ.get('CEREBRO_ENSAYO', '')
+    return {k: float(v) for k, v in (x.split('=') for x in txt.split(',') if '=' in x)}
+
+
+GUIA = _guia()
+GUIA.update(_ensayo())
+TENDON = 'ent.tendon.{h}.cuerpo'
+OLIVA_Z, PURK_Z, NUC_Z = 'bul.oliva.{h}.zonas', 'cbl.zonas.{h}.purkinje', 'cbl.zonas.{h}.nucleo'
+ROJO_Z = 'mes.rojo.{c}.zonas'      # el núcleo rojo del otro lado: su vía vuelve a cruzar hasta la médula
+if GUIA.get('pint'):
+    # ENSAYO: la capa premotora ajusta su tasa con su umbral (homeostasis intrínseca), no escalando sus sinapsis:
+    # con el escalado, cada entrada nueva (la del cerebelo) le quita mando a la corteza
+    TIPOS_NUEVOS += ('GLU_P',)
+    TIPOS['GLU_P'] = dataclasses.replace(TIPOS['GLU'], nombre='GLU_P', homeo='intrinseca')
+if GUIA.get('zonas'):
+    # el relevo del núcleo rojo: poca adaptación (como las neuronas de los núcleos del cerebelo) y reposo bajo
+    TIPOS_NUEVOS += ('GLU_Z',)
+    TIPOS['GLU_Z'] = dataclasses.replace(TIPOS['DCN'], nombre='GLU_Z', tasa=3.0, clase='glu',
+                                         doc='núcleo rojo magnocelular: relevo de poca adaptación')
+if GUIA.get('paso'):
+    # el marcapasos de la marcha: ráfagas con recurrencia y cansancio lento (p98_medios_centros.py); callado sin impulso
+    TIPOS_NUEVOS += ('RITMO_M',)
+    TIPOS['RITMO_M'] = dataclasses.replace(TIPOS['RITMO'], nombre='RITMO_M', abcd=(0.004, 0.2, -50.0, 2.0), tasa=60.0, ruido=0.2, nmda=5.0, sesgo=GUIA.get('pses', 5.0),
+                                           doc='medio centro del generador de la marcha (médula lumbar)')
+if GUIA.get('mus'):
+    # relevo del sentido muscular: con el objetivo y el ruido del tálamo corriente, la regulación dejaba las entradas en el
+    # 4 % y casi todo lo que disparaba era ruido propio
+    TIPOS_NUEVOS += ('TC_M',)
+    TIPOS['TC_M'] = dataclasses.replace(TIPOS['TC'], nombre='TC_M', tasa=GUIA.get('mtasa', 20.0), ruido=GUIA.get('mruido', 1.0),
+                                        doc='tálamo-cortical del sentido muscular: disparo sostenido, poco ruido')
+MAPA_M = 'tálamo-cortical, mapa muscular: '        # las que explora y ajusta el premio (Cerebro.activar_memoria, explora_mapa)
+RELEVO_M, TALAMO_M = 'bul.musculo.{h}.glu', 'tal.vpl.{h}.musculo'
+CENTRO, FRENO = 'med.marcha.{h}.centro', 'med.marcha.{h}.freno'
+ORDEN = [f'{x}_flexor' for x in SEGMENTOS] + [f'{x}_extensor' for x in SEGMENTOS]
+
+# Valores de Cerebro.activar_memoria para este genoma (los de la sesión en la que aprendió frente a su
+# control: estudios/aprendizaje, p32 y p33).  La consigna la aprenden las neuronas de salida de la corteza
+# motora primaria.  La velocidad de la consigna era 0,003; con 0,01 el operante aprende lo mismo en la tercera parte
+# del tiempo y el control acoplado sigue sin aprender (estudio, apartado 21: p74_c0.01).
+# sube_da: la compuerta de la marca se cierra en cuanto la dopamina empieza a subir.  Sin eso cada gota reforzaba la
+# reacción a la gota (la corteza de la cara sube un 10-14 % en las cuatro décimas siguientes) y, como la consigna se
+# reparte, se lo quitaba a los miembros: lo que aprendía una parte del cuerpo se borraba al premiar otra.
+MEMORIA = dict(n_rafaga=3, banda_da=0.5, banda_na=0.5, tau_vuelta_s=600.0, tau_cons_s=40.0, tau_permiso_s=10.0,
+               k_permiso=1.0, banda_global=0.46, media_da_s=60.0, consigna=0.01, sube_da=0.15,
+               consigna_pobs='ctx.m1.*.L5_ET')
+# CEREBRO_MEMORIA="k=v,..." cambia estos valores en los ensayos
+for _kv in filter(None, os.environ.get('CEREBRO_MEMORIA', '').split(',')):
+    MEMORIA[_kv.split('=')[0].strip()] = float(_kv.split('=')[1])
+
+
+def poblaciones(G):
+    for h in 'ID':
+        G.pobs[f'ent.gusto.{h}.ganglios'].extra['tasa_base'] = TASA_GUSTO
+        G.pobs[f'ctx.m1.{h}.L5_ET'].tipo = 'PIR_ET_R'
+        mot = G.pobs[f'sal.medular.{h}.motoneuronas']
+        mot.tipo = 'MOTO_S'
+        mot.homeostasis = 0.0
+        G.pobs[f'med.asta.{h}.flexora'].tasa = TASA_ASTA
+        G.pobs[f'bul.deglucion.{h}.glu'].tasa = TASA_DEGLUCION
+        G.pobs[f'med.asta.{h}.flexora'].tipo = 'GLU_S'
+    G.pob(PREMOTORA, 'GLU_P' if GUIA.get('pint') else 'GLU', 1000, 'medula_espinal', grupos=ORDEN, forma='columna', n_min=4, tasa=1.5, homeostasis=0.0,
+          doc='interneuronas premotoras de la médula: un grupo por músculo (flexores y después extensores)')
+    G.pob(IA, 'GABA', 600, 'medula_espinal', grupos=ORDEN, forma='columna', n_min=4, tasa=3.0, homeostasis=0.0,
+          doc='interneuronas inhibidoras Ia: inhibición recíproca del antagonista')
+    if GUIA:
+        from .salidas import MUSCULOS
+        G.pob(TENDON, 'RECEPTOR', 400, 'periferia', grupos=MUSCULOS, forma='columna', n_min=4,
+              via='columna dorsal / espinocerebeloso', extra={'tasa_base': GUIA.get('ib_base', 2.0), 'presinaptica': GUIA.get('pre', 0.0)},
+              doc='órganos tendinosos de Golgi (fibras Ib): la fuerza que soporta cada músculo; la que produce su\n'
+                  'propia contracción se filtra en la médula (inhibición presináptica)')
+    if GUIA.get('zonas'):
+        hz = GUIA.get('hz', 0.0)          # homeostasis de las microzonas en el adulto: sin ella, lo aprendido se queda
+        # neuronas mínimas por microzona: con tres o cuatro (lo que sale al 10 %) la descarga suelta de una sola
+        # sacude el músculo entero y el brazo deja de seguir a la corteza
+        zx = {'m_min': int(GUIA['zmin'])} if GUIA.get('zmin') else {}     # neuronas mínimas por microzona
+        G.pob(OLIVA_Z, 'IO', 400, 'inferior_olive', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx),
+              doc='oliva inferior, parte de los miembros: una microzona por músculo')
+        G.pob(PURK_Z, 'PURK', 2000, 'cb_anterior', grupos=ORDEN, forma='columna', n_min=60, extra=dict(zx), division='cerebelo',
+              homeostasis=hz, doc='zona intermedia del cerebelo: células de Purkinje de la microzona de cada músculo')
+        G.pob(NUC_Z, 'DCN', 800, 'interposed', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx), division='cerebelo',
+              tasa=GUIA.get('nuc', 10.0), homeostasis=hz, doc='núcleo interpuesto: la salida de la microzona de cada músculo')
+        G.pob('mes.rojo.{h}.zonas', 'GLU_Z', 600, 'red_nucleus', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx), tasa=GUIA.get('rojo', 3.0),
+              homeostasis=hz, doc='núcleo rojo magnocelular, parte somatotópica: una columna por músculo (rubroespinal)')
+
+
+    if GUIA.get('paso'):
+        dos = ('flexor', 'extensor')
+        G.pob(CENTRO, 'RITMO_M', 400, 'medula_espinal', grupos=dos, forma='columna', tasa=GUIA.get('ptasa', 60.0), homeostasis=0.0, extra={'m_min': 24, 'innata': True},
+              doc='generador de la marcha: los dos medios centros de la pierna, flexor y extensor')
+        G.pob(FRENO, 'GABA', 240, 'medula_espinal', grupos=dos, forma='columna', tasa=40.0, homeostasis=0.0, extra={'m_min': 12, 'innata': True},
+              doc='generador de la marcha: interneuronas que alternan flexor con extensor y una pierna con la otra')
+    if GUIA.get('mus'):
+        G.pob(RELEVO_M, 'GLU', 400, 'medulla', grupos=ORDEN, forma='columna', tasa=15.0, extra={'m_min': 10},
+              doc='relevo bulbar del sentido muscular (núcleo Z y parte rostral del cuneiforme): una columna por músculo')
+        if GUIA.get('mop'):
+            G.pob('bul.musculo.{h}.gaba', 'GABA', 200, 'medulla', grupos=ORDEN, forma='columna', tasa=20.0, extra={'m_min': 6},
+                  doc='interneuronas del relevo muscular: cada músculo frena el relevo de su contrario')
+        G.pob(TALAMO_M, 'TC_M', 400, 'th_vp', grupos=ORDEN, forma='columna', extra={'m_min': 10},
+              doc='ventral posterolateral, parte oral: el sentido muscular, aparte del tacto, hacia el área 3a y la 4')
+        for h in 'ID':
+            G.pobs[f'ent.propio.{h}.cuerpo'].extra['m_min'] = int(GUIA.get('husos', 40))
+    # neuronas mínimas por músculo («mmin») y en la salida de la corteza motora («etmin»): estudio, apartado 24
+    if GUIA.get('mmin'):
+        for h in 'ID':
+            for pob in (f'sal.medular.{h}.motoneuronas', PREMOTORA.format(h=h), IA.format(h=h)):
+                G.pobs[pob].extra['m_min'] = int(GUIA['mmin'])
+    if GUIA.get('etmin'):
+        for h in 'ID':
+            G.pobs[f'ctx.m1.{h}.L5_ET'].n_min = int(GUIA['etmin'])
+
+
+def conexiones(G):
+    from .tronco import musculo
+    # Tamaño mínimo de la salida simpática: con 2 preganglionares por órgano (lo que sale al 10 %), la respuesta al
+    # frío o al calor era ruido de un cerebro a otro.
+    if GUIA.get('nsim'):
+        for h in 'ID':
+            G.pobs[f'sal.auto.{h}.simpatico'].extra['m_min'] = int(GUIA['nsim'])
+    for pr in G.proys:
+        if pr.origen.startswith('bul.nts.') and pr.origen.endswith('.gustativo') \
+                and pr.destino in ('hpt.lh.I.glu', 'hpt.lh.D.glu', 'mes.ppn.I.glu', 'mes.ppn.D.glu'):
+            pr.w *= PESO_DULCE
+            if pr.w0 is not None:
+                pr.w0 *= PESO_DULCE
+        if pr.origen.startswith('ent.dolor.') and pr.destino in ('med.asta.I.flexora', 'med.asta.D.flexora'):
+            pr.sigma = SIGMA_RETIRADA
+        if pr.origen in ('med.asta.I.flexora', 'med.asta.D.flexora') and pr.destino.endswith('.motoneuronas'):
+            pr.w *= PESO_RETIRADA
+            if pr.w0 is not None:
+                pr.w0 *= PESO_RETIRADA
+    # la vía trigémino-olivar («trig») y, solo en ensayos, la ganancia de los relevos del oído y del tacto
+    AUD_O, AUD_D = ('ent.coclea.', 'pon.coclear.', 'pon.oliva_sup.', 'mes.ci.'), ('pon.coclear.', 'pon.oliva_sup.', 'mes.ci.', 'tal.mgn.')
+    SOM_O = ('ent.tacto.', 'bul.gracil.', 'bul.cuneiforme.', 'pon.trigemino.')
+    SOM_D = ('bul.gracil.', 'bul.cuneiforme.', 'pon.trigemino.', 'tal.vpl.', 'tal.vpm.')
+    TC = {'tal.mgn.': 'ctx.a1.', 'tal.vpl.': 'ctx.s1.', 'tal.vpm.': 'ctx.s1.', 'tal.lgn.': 'ctx.v1.'}
+    for pr in G.proys:
+        f = None
+        if pr.origen.startswith(AUD_O) and pr.destino.startswith(AUD_D) and pr.origen[:8] != pr.destino[:8]:
+            f = GUIA.get('aud')
+        elif pr.origen.startswith(SOM_O) and pr.destino.startswith(SOM_D):
+            f = GUIA.get('som')
+        elif pr.origen[:8] in TC and pr.destino.startswith(TC[pr.origen[:8]]):
+            f = GUIA.get('tc')
+        if f and pr.w is not None:
+            pr.w *= f
+            if pr.w0 is not None:
+                pr.w0 *= f
+        if GUIA.get('auds') and pr.origen.startswith(AUD_O[1:]) and pr.destino.startswith(AUD_D[1:]) and pr.origen[:8] != pr.destino[:8]:
+            pr.sigma = GUIA['auds']                    # relevos del oído más finos: no mezclar bandas vecinas
+    # ENSAYO (causa 7): que lo que el accumbens aprende a esperar frene a la dopamina (Houk, Adams y Barto 1995)
+    for pr in G.proys:
+        f = None
+        if pr.origen.endswith('.dMSN') and pr.destino.endswith('.DA'):
+            f = GUIA.get('pdir')
+        elif pr.origen.startswith('gb.accumbens.') and pr.origen.endswith('.dMSN') and pr.destino.endswith('vta.I.GABA') or \
+                pr.origen.startswith('gb.accumbens.') and pr.origen.endswith('.dMSN') and pr.destino.endswith('vta.D.GABA'):
+            f = GUIA.get('pdis')
+        if f is not None and pr.w is not None:
+            pr.w *= f
+            if pr.w0 is not None:
+                pr.w0 *= f
+        if GUIA.get('tub') and pr.origen.startswith('olf.bulbo.') and pr.destino.startswith('gb.accumbens.'):
+            pr.k = GUIA['tub']                         # tubérculo olfatorio: el bulbo llega denso al estriado ventral
+            if GUIA.get('teta'):
+                pr.eta = 0.02 * GUIA['teta']               # y aprende más deprisa (0,02 es el valor de la regla)
+    if GUIA.get('trig'):
+        G.con('bul.trigemino.{h}.espinal', 'bul.oliva.{c}.IO', 3, regla='fija', sigma=1.0, w=GUIA['trig'], via='trigémino-olivar (cruzada)')
+        G.con('pon.trigemino.{h}.principal', 'bul.oliva.{c}.IO', 2, regla='fija', sigma=1.0, w=GUIA['trig'], via='trigémino-olivar (cruzada)')
+    # la corteza motora deja la vía directa y llega a la capa premotora con dos mapas (flexores, extensores)
+    G.proys = [pr for pr in G.proys if not (pr.origen.startswith('ctx.m1.') and pr.origen.endswith('.L5_ET')
+                                            and pr.destino.endswith('.motoneuronas'))]
+    F = dict(regla='fija')
+    cstk = float(GUIA.get('cstk', 12))             # sinapsis corticoespinales por premotora
+    for lado, k in (('{c}', cstk * 0.88), ('{h}', cstk * 0.12)):
+        o = 'ctx.m1.' + lado + '.L5_ET'
+        G.con(o, PREMOTORA, k, o=(0.0, 0.35), d=(0.0, 0.5), sigma=0.03, w=0.10,
+              via='cst sobre las premotoras de los flexores', **F)
+        G.con(o, PREMOTORA, k, o=(0.35, 0.7), d=(0.5, 1.0), sigma=0.03, w=0.10,
+              via='cst sobre las premotoras de los extensores', **F)
+    G.con('mes.rojo.{c}.magno', PREMOTORA, 4, d=(7 / 20.0, 10 / 20.0), sigma=1.0, w=0.10, via='rubroespinal (cruzado)', **F)
+    # dentro de la capa: recurrencia del grupo, y freno del antagonista por las Ia
+    G.con(PREMOTORA, PREMOTORA, 6, sigma=0.012, w=0.10, via='recurrencia del grupo', **F)
+    G.con(PREMOTORA, IA, 6, sigma=0.012, w=0.15, via='local', **F)
+    G.con(IA, PREMOTORA, 6, o=(0.0, 0.5), d=(0.5, 1.0), sigma=0.012, w=0.20, via='inhibición recíproca (medio centro)', **F)
+    G.con(IA, PREMOTORA, 6, o=(0.5, 1.0), d=(0.0, 0.5), sigma=0.012, w=0.20, via='inhibición recíproca (medio centro)', **F)
+    if GUIA.get('paso'):
+        # Generador de la marcha (estudio, apartado 24): el recién nacido da pasos automáticos (Ivanenko, Dominici y cols.
+        # 2013).  Los medios centros se frenan entre sí; los del mismo tipo de las dos piernas, por las comisurales
+        # (Kiehn 2016); que aquí sean inhibidoras es una elección del modelo.  Igual y flojo para los tres músculos de cada lado: afinarlo es cosa de la corteza.
+        mitad = ((0.0, 0.5), (0.5, 1.0))
+        for q in (0, 1):
+            G.con(CENTRO, CENTRO, 8, o=mitad[q], d=mitad[q], sigma=1.0, w=0.24, w0=0.24, via='recurrencia del medio centro', **F)
+            G.con(CENTRO, FRENO, 11, o=mitad[q], d=mitad[q], sigma=1.0, w=0.25, w0=0.25, via='local', **F)
+            G.con(FRENO, CENTRO, 6, o=mitad[q], d=mitad[1 - q], sigma=1.0, w=0.15, via='alternancia de flexor y extensor', **F)
+            G.con(FRENO, 'med.marcha.{c}.centro', 6, o=mitad[q], d=mitad[q], sigma=1.0, w=0.10, via='comisural: alternancia de las piernas', **F)
+            for seg in ('cadera', 'rodilla', 'tobillo'):
+                j = ORDEN.index(seg + ('_extensor' if q else '_flexor'))
+                G.con(CENTRO, PREMOTORA, 6, o=mitad[q], d=(j / 20.0, (j + 1) / 20.0), sigma=1.0, w=GUIA['paso'], via='generador de la marcha', **F)
+        # lo pone en marcha la región locomotora del mesencéfalo, por la reticular, y la planta del pie al apoyar
+        G.con('bul.frb.{h}.glu', CENTRO, 4, sigma=1.0, w=GUIA.get('pimp', 0.10), via='reticuloespinal: orden de andar', **F)
+        G.con('ent.tacto.{h}.cuerpo', CENTRO, 6, o=(0.0, 0.2), sigma=1.0, w=GUIA.get('pimp', 0.10), via='planta del pie: apoyo', **F)
+    if GUIA.get('mus'):
+        # El sentido muscular con vía propia (estudio, apartado 24).  En el genoma de siempre los husos comparten relevo con el
+        # tacto y los del flexor y el extensor, de signo contrario, se juntan: a la corteza no llegaba en qué momento está
+        # el miembro.  Los husos van por su relevo del bulbo a la parte oral del ventral posterolateral y de ahí al área 3a
+        # (en la base de conocimiento: propiocepción muscular) y a la corteza motora, al músculo que se estira
+        for j, nom in enumerate(ORDEN):
+            seg, _, tipo = nom.rpartition('_')
+            ext = tipo == 'extensor'
+            oj, jm = (j / 20.0, (j + 1) / 20.0), j % 10
+            s1 = (jm * 0.07 + (0.035 if ext else 0.0), jm * 0.07 + (0.07 if ext else 0.035))
+            m1 = ((0.35 if ext else 0.0) + jm * 0.035, (0.35 if ext else 0.0) + (jm + 1) * 0.035)
+            G.con('ent.propio.{h}.cuerpo', RELEVO_M, 8, o=musculo(seg, ext), d=oj, sigma=1.0, w=0.30, w0=0.30, via='husos: cordón posterior y espinomedular', **F)
+            if GUIA.get('mop'):
+                op = ORDEN.index(seg + ('_flexor' if ext else '_extensor'))
+                G.con('ent.propio.{h}.cuerpo', 'bul.musculo.{h}.gaba', 8, o=musculo(seg, ext), d=oj, sigma=1.0, w=0.30, w0=0.30, via='husos: cordón posterior', **F)
+                G.con('bul.musculo.{h}.gaba', RELEVO_M, 5, o=oj, d=(op / 20.0, (op + 1) / 20.0), sigma=1.0, w=GUIA['mop'], w0=GUIA['mop'], via='freno entre músculos contrarios', **F)
+            G.con(RELEVO_M, 'tal.vpl.{c}.musculo', 8, o=oj, d=oj, sigma=1.0, w=0.40, w0=0.40, via='lemnisco medial (cruza en el bulbo)', **F)
+            for capa, k in (('L4', 12), ('L23_IT', 4)):
+                G.con(TALAMO_M, 'ctx.s1.{h}.' + capa, k, o=oj, d=s1, sigma=1.0, w=GUIA['mus'], w0=GUIA['mus'], via='tálamo-cortical: área 3a', **F)
+            for capa, k in (('L23_IT', 8), ('L5_ET', 8)):
+                G.con(TALAMO_M, 'ctx.m1.{h}.' + capa, k, o=oj, d=m1, sigma=1.0, w=GUIA['mus'], w0=GUIA['mus'],
+                      via=f'{MAPA_M}{nom}>{nom}' if capa == 'L5_ET' and GUIA.get('msin') else 'tálamo-cortical: área 4', **F)
+        if GUIA.get('msin'):
+            # cada músculo de un miembro siente también a los demás del mismo miembro: es lo que hace falta para que la
+            # corteza mande según el momento del paso (p101_sentido.py).  Nacen flojas; cuánto pesa cada una se aprende
+            for miembro in (('tobillo', 'rodilla', 'cadera'), ('hombro', 'codo', 'muneca')):
+                musc = [f'{x}_{t}' for x in miembro for t in ('flexor', 'extensor')]
+                for a in musc:
+                    for b in musc:
+                        if a == b:
+                            continue
+                        j, k = ORDEN.index(a), ORDEN.index(b)
+                        G.con(TALAMO_M, 'ctx.m1.{h}.L5_ET', 5, o=(j / 20.0, (j + 1) / 20.0), d=(k * 0.035, (k + 1) * 0.035), sigma=1.0,
+                              w=GUIA['msin'], w0=GUIA['msin'], via=f'{MAPA_M}{a}>{b}', **F)
+        G.con('tal.trn.{h}.TRN', TALAMO_M, 6, o=(0.2, 0.295), sigma=1.0, regla='inh', w=0.10, via='retículo-talámica')
+    mot = 'sal.medular.{h}.motoneuronas'
+    for j, nom in enumerate(ORDEN):
+        seg, _, tipo = nom.rpartition('_')
+        ext = tipo == 'extensor'
+        oj = (j / 20.0, (j + 1) / 20.0)
+        G.con(PREMOTORA, mot, int(GUIA.get('pmk', 10)), o=oj, d=musculo(seg, ext), sigma=1.0, w=0.25, via='premotora -> su músculo', **F)
+        G.con(IA, mot, 6, o=oj, d=musculo(seg, not ext), sigma=1.0, w=0.20, via='inhibición recíproca', **F)
+        if GUIA.get('ib'):
+            # la carga del antagonista: excita a las premotoras de este músculo y a sus Ia, que frenan al cargado
+            ant = musculo(seg, not ext)
+            G.con(TENDON, PREMOTORA, 6, o=ant, d=oj, sigma=1.0, w=GUIA['ib'], via='Ib: excita al antagonista del músculo cargado', **F)
+            G.con(TENDON, IA, 6, o=ant, d=oj, sigma=1.0, w=GUIA['ib'], via='Ib: inhibición autógena del músculo cargado', **F)
+        if GUIA.get('zonas'):
+            ant = musculo(seg, not ext)
+            G.con(TENDON, 'bul.oliva.{c}.zonas', 4, o=ant, d=oj, sigma=1.0, w=GUIA.get('err', 0.15),
+                  via='espino-olivar (cruzada): el error que la microzona corrige', **F)
+            G.con('bul.oliva.{c}.zonas', PURK_Z, 1, canal='trepadora', o=oj, d=oj, sigma=1.0, w=GUIA.get('cfw', 0.6), unico=True,
+                  sobre=0.6, vigor=0.6, via='fibra trepadora de la microzona (cruzada)', **F)
+            G.con('bul.oliva.{c}.zonas', NUC_Z, 3, o=oj, d=oj, sigma=1.0, w=GUIA.get('col', 0.05),
+                  via='colaterales trepadoras de la microzona', **F)
+            G.con(PURK_Z, NUC_Z, 20, o=oj, d=oj, sigma=1.0, w=GUIA.get('pcn', 0.15), via='corticonuclear de la microzona', **F)
+            G.con(NUC_Z, ROJO_Z, 10, o=oj, d=oj, sigma=1.0, w=GUIA.get('nr', 0.30), via='interpósito-rúbrica (cruzada)', **F)
+            # «salk»: sinapsis rubroespinales por neurona (muchas y pequeñas en vez de pocas y grandes);
+            # «salia»: peso sobre las Ia (por omisión el mismo que sobre las premotoras)
+            if GUIA.get('sal', 0.30) > 0:
+                G.con(ROJO_Z, PREMOTORA, GUIA.get('salk', 8), o=oj, d=oj, sigma=1.0, w=GUIA.get('sal', 0.30),
+                      via='rubroespinal (cruzado): la microzona sobre su músculo', **F)
+            if GUIA.get('salia', GUIA.get('sal', 0.30)) > 0:
+                G.con(ROJO_Z, IA, GUIA.get('salk', 8), o=oj, d=oj, sigma=1.0, w=GUIA.get('salia', GUIA.get('sal', 0.30)),
+                      via='rubroespinal (cruzado): frena al antagonista por las interneuronas Ia', **F)
+            if GUIA.get('vlm'):
+                # la salida de la microzona llega también a la corteza que manda ese músculo (interpósito ->
+                # tálamo ventrolateral -> M1, aquí en una sola proyección): la corteza sabe lo que el cerebelo mueve
+                e0 = 0.35 if ext else 0.0
+                jm = j % 10
+                G.con(NUC_Z, 'ctx.m1.{c}.L5_ET', int(GUIA.get('vlk', 4)), o=oj, d=(e0 + jm * 0.035, e0 + (jm + 1) * 0.035), sigma=1.0, w=GUIA['vlm'],
+                      via='interpósito-tálamo-cortical (cruzada), resumida', **F)
+    if GUIA.get('zonas'):
+        # las fibras paralelas traen el contexto: el cuerpo y la orden (lóbulo anterior y VIII), y lo que la corteza
+        # ve, oye y se propone (VI y Crus I)
+        for bloque, k in (('ant', 1000), ('VIII', 400), ('VI', 300), ('crusI', 300)):
+            G.con(f'cbl.{bloque}.' + '{h}.granulo', PURK_Z, k, regla='cerebelo', w=GUIA.get('pfw', 0.03),
+                  eta=GUIA.get('pfeta', 0.02), sigma=1.0, sobre=0.0, vigor=0.5, hebb=False, via='fibras paralelas')
+        G.con('pon.np.{c}.motor', NUC_Z, 8, sigma=1.0, w=0.05, via='colaterales musgosas', **F)
+        G.con('ent.propio.{h}.cuerpo', NUC_Z, 4, sigma=1.0, w=0.05, via='colaterales musgosas', **F)

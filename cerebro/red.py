@@ -54,7 +54,8 @@ def _geometria(p, escala):
     """Devuelve (n, alto, [(grupo, ini, fin)]) de una población a la escala dada."""
     if p.grupos:
         g = len(p.grupos)
-        m = max(2, int(round(p.n / g * escala)))
+        # 'm_min' (extra): neuronas mínimas por grupo; sin él, 2 (n_min no cuenta en las poblaciones con grupos)
+        m = max(2, int(p.extra.get('m_min', 0)), int(round(p.n / g * escala)))
         if p.forma == 'columna':
             alto = m
         elif p.forma == 'linea':
@@ -134,7 +135,8 @@ class Red:
                                 for p, t in zip(pobs, tipos)], f32)
         self.pp_hmodo = np.array([1 if t.homeo == 'intrinseca' else 0 for t in tipos], np.int32)
         self.pp_hf = np.array([p.homeostasis for p in pobs], f32)      # solo actúa en la fase adulta
-        self.pp_hf1 = np.ones(P, f32)
+        # 'innata' (extra): circuito que nace con sus valores; tampoco lo ajusta la homeostasis del desarrollo
+        self.pp_hf1 = np.array([0.0 if p.extra.get('innata') else 1.0 for p in pobs], f32)
         self.pp_iext = np.zeros(P, f32)
         self.pop_mni = np.array([p.mni for p in pobs], np.float32)
 
@@ -303,6 +305,7 @@ class Red:
         self.fijar_sobreproduccion(1.0)
         self.lista_da = np.nonzero(pr_eoff >= 0)[0].astype(i32)
         self.pr_fda = np.zeros(Q, f32)
+        self.pr_puerta = np.zeros(Q, f32)      # 1: dopamina en fase en el destino (compuerta de la marca de premio)
         self.pr_dece = np.ones(Q, f32)
 
         # ------------------------------------------------------------ bins (paralelismo sin carreras)
@@ -407,7 +410,11 @@ class Red:
                        VENTANA_INH, ALFA_CB, GR_THETA, VEL_MM_MS)).encode())
         for p in self.pobs:
             h.update(repr((p.nombre, p.tipo, p.n, p.tasa, p.grupos, p.forma, p.homeostasis)).encode())
+        from .genoma.aprendizaje import TIPOS_NUEVOS
+        aprende = getattr(self.genoma, 'aprende', False)
         for t in sorted(TIPOS.values(), key=lambda t: t.nombre):
+            if t.nombre in TIPOS_NUEVOS and not aprende:
+                continue
             h.update(repr((t.nombre, t.abcd, t.signo, t.tasa, t.homeo, t.sesgo, t.nmda, t.ruido)).encode())
         for pr in self.proys:
             h.update(repr((pr.origen, pr.destino, pr.k, pr.canal, pr.regla, pr.w, pr.w0, pr.sigma,
@@ -424,17 +431,20 @@ class Red:
         with open(os.path.join(carpeta, 'meta.txt'), 'w', encoding='utf-8') as f:
             f.write(f'escala={self.escala}\nsemilla={self.semilla}\nN={self.N}\nfirma={self.firma()}\n'
                     f'reloj_trazas={nk.RELOJ}\n')
+            if getattr(self.genoma, 'aprende', False):
+                f.write('variante=aprende\n')
 
-    def cargar(self, carpeta):
+    def cargar(self, carpeta, firma=True):
+        """firma=False: también el estado de otro genoma, si la estructura es la misma (cerebro/adaptar.py)."""
         with open(os.path.join(carpeta, 'meta.txt'), encoding='utf-8') as f:
             meta = dict(l.strip().split('=', 1) for l in f if '=' in l)
-        if meta.get('firma') != self.firma():
+        if firma and meta.get('firma') != self.firma():
             raise ValueError('el estado guardado corresponde a otro genoma, otra escala u otros ajustes')
         for nom in self.ESTADO:
             a = np.load(os.path.join(carpeta, nom + '.npy'))
             dest = getattr(self, nom)
             if a.shape != dest.shape:
-                raise ValueError(f'{nom}: forma {a.shape} distinta de {dest.shape} (¿otra escala?)')
+                raise ValueError(f'{nom}: forma {a.shape} distinta de {dest.shape} (¿otra escala u otra estructura?)')
             dest[...] = a
         self.reloj_guardado = int(meta['reloj_trazas']) if 'reloj_trazas' in meta else None
 

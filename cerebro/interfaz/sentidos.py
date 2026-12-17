@@ -611,8 +611,10 @@ class Propiocepcion:
                 self.antagonista[lado] = 2 * seg + 1 - turno
             self.tendon[lado] = (h.y >= self.TENDON) if h.alto >= 4 else np.zeros(h.n, bool)
         self.mand = {lado: nervios.ent[f'ent.propio.{lado}.mandibula'] for lado in LADOS}
+        # órganos tendinosos por músculo (fibras Ib), si el genoma los tiene: la fuerza que soporta cada uno
+        self.ib = {lado: nervios.ent.get(f'ent.tendon.{lado}.cuerpo') for lado in LADOS}
 
-    def sentir(self, angulos, velocidades, fuerzas, mandibula=0.15, v_mandibula=0.0):
+    def sentir(self, angulos, velocidades, fuerzas, mandibula=0.15, v_mandibula=0.0, propias=None):
         """angulos, velocidades: {lado: vector por segmento};  fuerzas: {lado: vector por músculo}
         (flexor y extensor de cada segmento, en el orden de las motoneuronas)."""
         for lado in LADOS:
@@ -622,10 +624,19 @@ class Propiocepcion:
             huso = np.empty(2 * len(q))
             huso[0::2] = -q + self.K_VEL * np.maximum(-w, 0.0)          # flexores: se estiran al extender
             huso[1::2] = q + self.K_VEL * np.maximum(w, 0.0)            # extensores: se estiran al flexionar
-            f = (np.asarray(fuerzas[lado], np.float64) - 0.08) / 0.6    # 0.08 = tono de reposo
+            f = np.asarray(fuerzas[lado], np.float64) / 0.6             # fuerza reclutada: 0 con el músculo relajado
             m = self.musculo[lado]
             carga = 0.5 * (f[m] + f[self.antagonista[lado]])            # el tendón de una columna compartida
             self.N.fijar(h.nombre, tasa(h, np.where(self.tendon[lado], carga, huso[m])))
+            if self.ib[lado] is not None:
+                # la descarga Ib que provoca la contracción del propio músculo se filtra antes de llegar a sus
+                # dianas (inhibición presináptica: Zytnicki y cols. 1990; Lafleur y cols. 1992): pasa la fuerza
+                # que el músculo soporta por encima de la que él mismo recluta, que es la carga ajena
+                fi = f
+                k = getattr(self.ib[lado], 'presinaptica', 0.0)
+                if k and propias is not None:
+                    fi = np.maximum(f - k * np.asarray(propias[lado], np.float64) / 0.6, 0.0)
+                self.N.fijar(self.ib[lado].nombre, tasa(self.ib[lado], fi[self.ib[lado].g]))
             hm = self.mand[lado]
             self.N.fijar(hm.nombre, tasa(hm, (mandibula - 0.15) / 0.85 + self.K_VEL * max(0.0, v_mandibula)))
 

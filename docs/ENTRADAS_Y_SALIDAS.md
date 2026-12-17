@@ -4,7 +4,7 @@
 
 La red se comunica con el exterior **solo** por estas neuronas:
 
-- **14.856 neuronas de entrada (receptoras)** en 35 poblaciones. Son fuentes de Poisson: no integran nada; el exterior fija su tasa de disparo.
+- **15.656 neuronas de entrada (receptoras)** en 37 poblaciones. Son fuentes de Poisson: no integran nada; el exterior fija su tasa de disparo.
 - **4.152 neuronas de salida (efectoras)** en 49 poblaciones. Son neuronas dinámicas normales cuyo axón «sale» del sistema nervioso central; su tasa de disparo es la salida de la red.
 
 Todo lo demás (1,6 millones de neuronas dinámicas y 6,4 millones de células granulosas del cerebelo) es interno.
@@ -18,10 +18,10 @@ Todo lo demás (1,6 millones de neuronas dinámicas y 6,4 millones de células g
 
 | Bloque | Índices globales | Neuronas |
 |---|---|---:|
-| Entradas (fuentes de Poisson) | 0 – 14.855 | 14.856 |
-| Neuronas dinámicas (Izhikevich) | 14.856 – 1.627.679 | 1.612.824 |
-| &nbsp;&nbsp;de ellas, salidas | 1.623.528 – 1.627.679 | 4.152 |
-| Células granulosas del cerebelo (por eventos) | 1.627.680 – 7.999.999 | 6.372.320 |
+| Entradas (fuentes de Poisson) | 0 – 15.655 | 15.656 |
+| Neuronas dinámicas (Izhikevich) | 15.656 – 1.633.279 | 1.617.624 |
+| &nbsp;&nbsp;de ellas, salidas | 1.618.328 – 1.622.479 | 4.152 |
+| Células granulosas del cerebelo (por eventos) | 1.633.280 – 7.999.999 | 6.366.720 |
 
 ### Cómo se usan
 
@@ -50,7 +50,7 @@ La **tasa basal** es la que tiene cada receptor en reposo; la **tasa activa** es
 | Visión | `ent.retina.{h}.iprgc` | células ganglionares con melanopsina | cn2 | 128 | 1 | 2 | 25 |
 | Audición | `ent.coclea.{h}.ganglio_espiral` | neuronas del ganglio espiral | cn8 | 1.200 | 12 | 10 | 40 |
 | Equilibrio | `ent.vestibular.{h}.ganglio` | neuronas del ganglio vestibular | cn8 | 400 | 5 | 30 | 80 |
-| Gusto | `ent.gusto.{h}.ganglios` | aferentes gustativos | cn7/cn9/cn10 | 400 | 5 | 3 | 25 |
+| Gusto | `ent.gusto.{h}.ganglios` | aferentes gustativos | cn7/cn9/cn10 | 400 | 5 | 0,3 | 25 |
 | Tacto fino | `ent.tacto.{h}.cuerpo` | mecanorreceptores cutáneos | columna dorsal | 2.000 | 5 | 2 | 25 |
 | Tacto fino | `ent.tacto.{h}.cara` | mecanorreceptores de la cara | cn5 | 900 | 3 | 2 | 25 |
 | Propiocepción | `ent.propio.{h}.cuerpo` | husos musculares y órganos tendinosos | columna dorsal / espinocerebeloso | 800 | 5 | 10 | 40 |
@@ -62,9 +62,10 @@ La **tasa basal** es la que tiene cada receptor en reposo; la **tasa activa** es
 | Tacto afectivo (fibras C) | `ent.tacto_afectivo.{h}.piel` | aferentes C táctiles | espinotalámico (lámina I) | 240 | 4 | 1 | 25 |
 | Sensibilidad visceral | `ent.visceral.{h}.vago` | aferentes viscerales generales | cn9/cn10 | 384 | 4 | 4 | 25 |
 | Sensores humorales | `ent.humoral.M.sensores` | neuronas sensibles a señales de la sangre | sangre / LCR | 384 | 8 | 5 | 25 |
-| | | | **Total** | **14.856** | | | |
+| Fuerza muscular (órganos tendinosos) | `ent.tendon.{h}.cuerpo` | órganos tendinosos de Golgi | columna dorsal / espinocerebeloso | 800 | 20 | 0,2 | 25 |
+| | | | **Total** | **15.656** | | | |
 
-Neuronas por modalidad: Olfato 1.600, Visión 4.928, Audición 1.200, Equilibrio 400, Gusto 400, Tacto fino 2.900, Propiocepción 920, Dolor 780, Temperatura (calor) 360, Temperatura (frío) 360, Tacto afectivo (fibras C) 240, Sensibilidad visceral 384, Sensores humorales 384.
+Neuronas por modalidad: Olfato 1.600, Visión 4.928, Audición 1.200, Equilibrio 400, Gusto 400, Tacto fino 2.900, Propiocepción 920, Dolor 780, Temperatura (calor) 360, Temperatura (frío) 360, Tacto afectivo (fibras C) 240, Sensibilidad visceral 384, Sensores humorales 384, Fuerza muscular (órganos tendinosos) 800.
 
 ### `ent.olfato.{h}.orn` — olfato
 
@@ -226,7 +227,7 @@ Aferentes gustativos (cuerda del tímpano, glosofaríngeo y vago), una línea ma
 
 - **Neuronas**: 200 por población (izquierdo `ent.gusto.I.ganglios`, derecho `ent.gusto.D.ganglios`).
 - **Nervio o vía de entrada**: cn7/cn9/cn10. **Región del atlas**: `periferia`.
-- **Tasa basal** 3 Hz · **tasa activa** 25 Hz.
+- **Tasa basal** 0,3 Hz · **tasa activa** 25 Hz.
 - **Disposición**: 5 grupos de 40 neuronas sin orden interno (cada grupo es un canal marcado).
 
 | Grupo | Índices lado I | Índices lado D |
@@ -324,6 +325,7 @@ Husos musculares y órganos tendinosos; llegan al tálamo por la columna dorsal 
 | `cbl.fastigio.I.glu` | mismo lado | 4 | 0,025 | fija | todos | colaterales musgosas |
 | `bul.oliva.D.IO` | lado contrario | 3 | 0,04 | fija | todos | espino-olivar (cruzada) |
 | `bul.lrn.I.glu` | mismo lado | 6 | 0,05 | fija | todos | espinorreticular |
+| `cbl.zonas.I.nucleo` | mismo lado | 4 | 0,025 | fija | todos | colaterales musgosas |
 
 ### `ent.propio.{h}.mandibula` — propiocepción
 
@@ -553,6 +555,104 @@ Neuronas sensibles a señales de la sangre: arcuato (grelina, leptina, glucosa),
 | `pon.lc.I.NA` | línea media | 3 | 0,04 | fija | CO2_pH | — |
 | `pon.lc.D.NA` | línea media | 3 | 0,04 | fija | CO2_pH | — |
 
+### `ent.tendon.{h}.cuerpo` — fuerza muscular (órganos tendinosos)
+
+Órganos tendinosos de Golgi (fibras Ib): la fuerza que soporta cada músculo; la que produce su
+propia contracción se filtra en la médula (inhibición presináptica).
+
+- **Neuronas**: 400 por población (izquierdo `ent.tendon.I.cuerpo`, derecho `ent.tendon.D.cuerpo`).
+- **Nervio o vía de entrada**: columna dorsal / espinocerebeloso. **Región del atlas**: `periferia`.
+- **Tasa basal** 0,2 Hz · **tasa activa** 25 Hz.
+- **Disposición**: 20 grupos de 20 neuronas sin orden interno (cada grupo es un canal marcado).
+
+| Grupo | Índices lado I | Índices lado D |
+|---|---|---|
+| dedos_pie_flexor | 14.856 – 14.875 | 15.256 – 15.275 |
+| dedos_pie_extensor | 14.876 – 14.895 | 15.276 – 15.295 |
+| tobillo_flexor | 14.896 – 14.915 | 15.296 – 15.315 |
+| tobillo_extensor | 14.916 – 14.935 | 15.316 – 15.335 |
+| rodilla_flexor | 14.936 – 14.955 | 15.336 – 15.355 |
+| rodilla_extensor | 14.956 – 14.975 | 15.356 – 15.375 |
+| cadera_flexor | 14.976 – 14.995 | 15.376 – 15.395 |
+| cadera_extensor | 14.996 – 15.015 | 15.396 – 15.415 |
+| tronco_flexor | 15.016 – 15.035 | 15.416 – 15.435 |
+| tronco_extensor | 15.036 – 15.055 | 15.436 – 15.455 |
+| cuello_flexor | 15.056 – 15.075 | 15.456 – 15.475 |
+| cuello_extensor | 15.076 – 15.095 | 15.476 – 15.495 |
+| hombro_flexor | 15.096 – 15.115 | 15.496 – 15.515 |
+| hombro_extensor | 15.116 – 15.135 | 15.516 – 15.535 |
+| codo_flexor | 15.136 – 15.155 | 15.536 – 15.555 |
+| codo_extensor | 15.156 – 15.175 | 15.556 – 15.575 |
+| muneca_flexor | 15.176 – 15.195 | 15.576 – 15.595 |
+| muneca_extensor | 15.196 – 15.215 | 15.596 – 15.615 |
+| dedos_mano_flexor | 15.216 – 15.235 | 15.616 – 15.635 |
+| dedos_mano_extensor | 15.236 – 15.255 | 15.636 – 15.655 |
+
+**Primeras sinapsis centrales** (qué poblaciones pueden recibir de estas neuronas; lateralidad respecto del lado del receptor):
+
+| Destino | Lateralidad | Entradas por neurona destino (k) | Peso máx. | Plasticidad | Grupos de origen | Vía |
+|---|---|---:|---:|---|---|---|
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | dedos_pie_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | dedos_pie_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | dedos_pie_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | tobillo_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | tobillo_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | tobillo_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | rodilla_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | rodilla_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | rodilla_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | cadera_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | cadera_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | cadera_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | tronco_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | tronco_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | tronco_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | cuello_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | cuello_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | cuello_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | hombro_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | hombro_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | hombro_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | codo_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | codo_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | codo_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | muneca_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | muneca_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | muneca_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | dedos_mano_extensor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | dedos_mano_extensor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | dedos_mano_extensor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | dedos_pie_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | dedos_pie_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | dedos_pie_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | tobillo_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | tobillo_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | tobillo_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | rodilla_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | rodilla_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | rodilla_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | cadera_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | cadera_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | cadera_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | tronco_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | tronco_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | tronco_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | cuello_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | cuello_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | cuello_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | hombro_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | hombro_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | hombro_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | codo_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | codo_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | codo_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | muneca_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | muneca_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | muneca_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+| `med.premotora.I.glu` | mismo lado | 6 | 0,15 | fija | dedos_mano_flexor | Ib: excita al antagonista del músculo cargado |
+| `med.ia.I.GABA` | mismo lado | 6 | 0,15 | fija | dedos_mano_flexor | Ib: inhibición autógena del músculo cargado |
+| `bul.oliva.D.zonas` | lado contrario | 4 | 0,075 | fija | dedos_mano_flexor | espino-olivar (cruzada): el error que la microzona corrige |
+
 ## 2. Neuronas de salida (efectoras)
 
 Su tasa de disparo se interpreta así: en las **motoneuronas**, más disparo = más contracción del músculo de su grupo; en las **preganglionares autónomas**, más disparo = más actividad del efector (más constricción pupilar, más frecuencia cardiaca en el simpático, más frenado en el vago cardiaco…); en las **neuroendocrinas**, más disparo = más liberación de su hormona.
@@ -599,11 +699,11 @@ Núcleo oculomotor: músculos extraoculares y elevador del párpado.
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| recto_superior | 1.623.528 – 1.623.551 | 1.623.648 – 1.623.671 |
-| recto_inferior | 1.623.552 – 1.623.575 | 1.623.672 – 1.623.695 |
-| recto_medial | 1.623.576 – 1.623.599 | 1.623.696 – 1.623.719 |
-| oblicuo_inferior | 1.623.600 – 1.623.623 | 1.623.720 – 1.623.743 |
-| elevador_parpado | 1.623.624 – 1.623.647 | 1.623.744 – 1.623.767 |
+| recto_superior | 1.618.328 – 1.618.351 | 1.618.448 – 1.618.471 |
+| recto_inferior | 1.618.352 – 1.618.375 | 1.618.472 – 1.618.495 |
+| recto_medial | 1.618.376 – 1.618.399 | 1.618.496 – 1.618.519 |
+| oblicuo_inferior | 1.618.400 – 1.618.423 | 1.618.520 – 1.618.543 |
+| elevador_parpado | 1.618.424 – 1.618.447 | 1.618.544 – 1.618.567 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.ocular.I.III`; lateralidad respecto del lado de la salida):
 
@@ -626,7 +726,7 @@ Núcleo troclear: oblicuo superior (el nervio decusa: mueve el ojo contrario).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.623.768 – 1.623.791 | 1.623.792 – 1.623.815 |
+| (población completa) | 1.618.568 – 1.618.591 | 1.618.592 – 1.618.615 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.ocular.I.IV`; lateralidad respecto del lado de la salida):
 
@@ -645,7 +745,7 @@ Núcleo abducens: recto lateral (abducción del ojo de ese lado).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.623.816 – 1.623.847 | 1.623.848 – 1.623.879 |
+| (población completa) | 1.618.616 – 1.618.647 | 1.618.648 – 1.618.679 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.ocular.I.VI`; lateralidad respecto del lado de la salida):
 
@@ -666,8 +766,8 @@ Núcleo motor del trigémino: músculos de la masticación.
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| cierre_mandibula | 1.623.880 – 1.623.919 | 1.623.960 – 1.623.999 |
-| apertura_mandibula | 1.623.920 – 1.623.959 | 1.624.000 – 1.624.039 |
+| cierre_mandibula | 1.618.680 – 1.618.719 | 1.618.760 – 1.618.799 |
+| apertura_mandibula | 1.618.720 – 1.618.759 | 1.618.800 – 1.618.839 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.masticacion.I.V`; lateralidad respecto del lado de la salida):
 
@@ -690,8 +790,8 @@ Núcleo motor del facial: mímica (la mitad superior recibe corteza bilateral).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| cara_superior | 1.624.040 – 1.624.099 | 1.624.160 – 1.624.219 |
-| cara_inferior | 1.624.100 – 1.624.159 | 1.624.220 – 1.624.279 |
+| cara_superior | 1.618.840 – 1.618.899 | 1.618.960 – 1.619.019 |
+| cara_inferior | 1.618.900 – 1.618.959 | 1.619.020 – 1.619.079 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.facial.I.VII`; lateralidad respecto del lado de la salida):
 
@@ -716,8 +816,8 @@ Núcleo ambiguo: faringe y laringe (deglución y fonación).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| faringe | 1.624.280 – 1.624.319 | 1.624.360 – 1.624.399 |
-| laringe | 1.624.320 – 1.624.359 | 1.624.400 – 1.624.439 |
+| faringe | 1.619.080 – 1.619.119 | 1.619.160 – 1.619.199 |
+| laringe | 1.619.120 – 1.619.159 | 1.619.200 – 1.619.239 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.faringe.I.ambiguo`; lateralidad respecto del lado de la salida):
 
@@ -742,8 +842,8 @@ Núcleo del accesorio: esternocleidomastoideo y trapecio.
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| esternocleidomastoideo | 1.624.440 – 1.624.469 | 1.624.500 – 1.624.529 |
-| trapecio | 1.624.470 – 1.624.499 | 1.624.530 – 1.624.559 |
+| esternocleidomastoideo | 1.619.240 – 1.619.269 | 1.619.300 – 1.619.329 |
+| trapecio | 1.619.270 – 1.619.299 | 1.619.330 – 1.619.359 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.cuello.I.XI`; lateralidad respecto del lado de la salida):
 
@@ -766,8 +866,8 @@ Núcleo del hipogloso: musculatura de la lengua.
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| protrusion | 1.624.560 – 1.624.599 | 1.624.640 – 1.624.679 |
-| retraccion | 1.624.600 – 1.624.639 | 1.624.680 – 1.624.719 |
+| protrusion | 1.619.360 – 1.619.399 | 1.619.440 – 1.619.479 |
+| retraccion | 1.619.400 – 1.619.439 | 1.619.480 – 1.619.519 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.lengua.I.XII`; lateralidad respecto del lado de la salida):
 
@@ -784,32 +884,33 @@ Núcleo del hipogloso: musculatura de la lengua.
 Motoneuronas alfa del asta anterior, un par flexor/extensor por segmento corporal, en orden somatotópico.
 
 - **Neuronas**: 800 por población (izquierdo `sal.medular.I.motoneuronas`, derecho `sal.medular.D.motoneuronas`).
-- **Tipo celular**: `MOTO` — motoneurona inferior (salida). Tasa de reposo que busca la homeostasis: 3 Hz.
+- **Tipo celular**: `MOTO_S` — motoneurona inferior (salida). Tasa de reposo que busca la homeostasis: 3 Hz.
+- **Homeostasis**: ninguna en el adulto (el desarrollo calibra su punto de trabajo y se queda así), para que pueda sostener durante horas el tono que le piden (frío, fiebre).
 - **Nervio o vía de salida**: cst. **Región del atlas**: `medula_espinal`.
 - **Disposición**: 20 grupos de 40 neuronas (un grupo por efector).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| dedos_pie_flexor | 1.624.720 – 1.624.759 | 1.625.520 – 1.625.559 |
-| dedos_pie_extensor | 1.624.760 – 1.624.799 | 1.625.560 – 1.625.599 |
-| tobillo_flexor | 1.624.800 – 1.624.839 | 1.625.600 – 1.625.639 |
-| tobillo_extensor | 1.624.840 – 1.624.879 | 1.625.640 – 1.625.679 |
-| rodilla_flexor | 1.624.880 – 1.624.919 | 1.625.680 – 1.625.719 |
-| rodilla_extensor | 1.624.920 – 1.624.959 | 1.625.720 – 1.625.759 |
-| cadera_flexor | 1.624.960 – 1.624.999 | 1.625.760 – 1.625.799 |
-| cadera_extensor | 1.625.000 – 1.625.039 | 1.625.800 – 1.625.839 |
-| tronco_flexor | 1.625.040 – 1.625.079 | 1.625.840 – 1.625.879 |
-| tronco_extensor | 1.625.080 – 1.625.119 | 1.625.880 – 1.625.919 |
-| cuello_flexor | 1.625.120 – 1.625.159 | 1.625.920 – 1.625.959 |
-| cuello_extensor | 1.625.160 – 1.625.199 | 1.625.960 – 1.625.999 |
-| hombro_flexor | 1.625.200 – 1.625.239 | 1.626.000 – 1.626.039 |
-| hombro_extensor | 1.625.240 – 1.625.279 | 1.626.040 – 1.626.079 |
-| codo_flexor | 1.625.280 – 1.625.319 | 1.626.080 – 1.626.119 |
-| codo_extensor | 1.625.320 – 1.625.359 | 1.626.120 – 1.626.159 |
-| muneca_flexor | 1.625.360 – 1.625.399 | 1.626.160 – 1.626.199 |
-| muneca_extensor | 1.625.400 – 1.625.439 | 1.626.200 – 1.626.239 |
-| dedos_mano_flexor | 1.625.440 – 1.625.479 | 1.626.240 – 1.626.279 |
-| dedos_mano_extensor | 1.625.480 – 1.625.519 | 1.626.280 – 1.626.319 |
+| dedos_pie_flexor | 1.619.520 – 1.619.559 | 1.620.320 – 1.620.359 |
+| dedos_pie_extensor | 1.619.560 – 1.619.599 | 1.620.360 – 1.620.399 |
+| tobillo_flexor | 1.619.600 – 1.619.639 | 1.620.400 – 1.620.439 |
+| tobillo_extensor | 1.619.640 – 1.619.679 | 1.620.440 – 1.620.479 |
+| rodilla_flexor | 1.619.680 – 1.619.719 | 1.620.480 – 1.620.519 |
+| rodilla_extensor | 1.619.720 – 1.619.759 | 1.620.520 – 1.620.559 |
+| cadera_flexor | 1.619.760 – 1.619.799 | 1.620.560 – 1.620.599 |
+| cadera_extensor | 1.619.800 – 1.619.839 | 1.620.600 – 1.620.639 |
+| tronco_flexor | 1.619.840 – 1.619.879 | 1.620.640 – 1.620.679 |
+| tronco_extensor | 1.619.880 – 1.619.919 | 1.620.680 – 1.620.719 |
+| cuello_flexor | 1.619.920 – 1.619.959 | 1.620.720 – 1.620.759 |
+| cuello_extensor | 1.619.960 – 1.619.999 | 1.620.760 – 1.620.799 |
+| hombro_flexor | 1.620.000 – 1.620.039 | 1.620.800 – 1.620.839 |
+| hombro_extensor | 1.620.040 – 1.620.079 | 1.620.840 – 1.620.879 |
+| codo_flexor | 1.620.080 – 1.620.119 | 1.620.880 – 1.620.919 |
+| codo_extensor | 1.620.120 – 1.620.159 | 1.620.920 – 1.620.959 |
+| muneca_flexor | 1.620.160 – 1.620.199 | 1.620.960 – 1.620.999 |
+| muneca_extensor | 1.620.200 – 1.620.239 | 1.621.000 – 1.621.039 |
+| dedos_mano_flexor | 1.620.240 – 1.620.279 | 1.621.040 – 1.621.079 |
+| dedos_mano_extensor | 1.620.280 – 1.620.319 | 1.621.080 – 1.621.119 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.medular.I.motoneuronas`; lateralidad respecto del lado de la salida):
 
@@ -818,8 +919,6 @@ Motoneuronas alfa del asta anterior, un par flexor/extensor por segmento corpora
 | `mes.cs.D.profundo` | lado contrario | 4 | excitadora (AMPA+NMDA) | 0,04 | fija | cuello_flexor, cuello_extensor | tectoespinal (cruzado) |
 | `ent.propio.I.cuerpo` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,03 | fija | todos | reflejo miotático (arco medular) |
 | `pon.vestibular.I.glu` (tramo 60–100 % del eje) | mismo lado | 4 | excitadora (AMPA+NMDA) | 0,03 | fija | dedos_pie_extensor, tobillo_extensor, rodilla_extensor, cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor, codo_extensor, muneca_extensor, dedos_mano_extensor | vestibuloespinal lateral |
-| `ctx.m1.D.L5_ET` (tramo 0–70 % del eje) | lado contrario | 12,3 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | cst (cruzado en la decusación piramidal) |
-| `ctx.m1.I.L5_ET` (tramo 0–70 % del eje) | mismo lado | 1,7 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | cst (directo, no cruzado) |
 | `ctx.premotor.D.L5_ET` (tramo 0–70 % del eje) | lado contrario | 3,5 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | cst (cruzado en la decusación piramidal) |
 | `ctx.premotor.I.L5_ET` (tramo 0–70 % del eje) | mismo lado | 0,5 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | cst (directo, no cruzado) |
 | `ctx.sma.D.L5_ET` (tramo 0–70 % del eje) | lado contrario | 3,5 | excitadora (AMPA+NMDA) | 0,04 | hebbiana (STDP) | todos | cst (cruzado en la decusación piramidal) |
@@ -833,11 +932,51 @@ Motoneuronas alfa del asta anterior, un par flexor/extensor por segmento corpora
 | `pon.frp.D.glu` | lado contrario | 2 | excitadora (AMPA+NMDA) | 0,03 | fija | cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor | reticuloespinal pontino |
 | `bul.frb.I.glu` | mismo lado | 3 | excitadora (AMPA+NMDA) | 0,03 | fija | cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor | reticuloespinal bulbar |
 | `bul.frb.D.glu` | lado contrario | 2 | excitadora (AMPA+NMDA) | 0,03 | fija | cadera_flexor, tronco_flexor, cuello_flexor, hombro_flexor | reticuloespinal bulbar |
-| `med.asta.I.flexora` (tramo 0–36 % del eje) | mismo lado | 10 | excitadora (AMPA+NMDA) | 0,125 | fija | tobillo_flexor, rodilla_flexor, cadera_flexor | reflejo flexor de retirada |
+| `med.asta.I.flexora` (tramo 0–36 % del eje) | mismo lado | 10 | excitadora (AMPA+NMDA) | 0,188 | fija | tobillo_flexor, rodilla_flexor, cadera_flexor | reflejo flexor de retirada |
 | `med.asta.I.inhibidora` (tramo 0–36 % del eje) | mismo lado | 8 | inhibidora (GABA-A) | 0,2 | fija | tobillo_extensor, rodilla_extensor, cadera_extensor | inhibición recíproca |
-| `med.asta.I.flexora` (tramo 64–100 % del eje) | mismo lado | 10 | excitadora (AMPA+NMDA) | 0,125 | fija | hombro_flexor, codo_flexor, muneca_flexor | reflejo flexor de retirada |
+| `med.asta.I.flexora` (tramo 64–100 % del eje) | mismo lado | 10 | excitadora (AMPA+NMDA) | 0,188 | fija | hombro_flexor, codo_flexor, muneca_flexor | reflejo flexor de retirada |
 | `med.asta.I.inhibidora` (tramo 64–100 % del eje) | mismo lado | 8 | inhibidora (GABA-A) | 0,2 | fija | hombro_extensor, codo_extensor, muneca_extensor | inhibición recíproca |
-| `med.asta.D.flexora` (tramo 0–36 % del eje) | lado contrario | 6 | excitadora (AMPA+NMDA) | 0,1 | fija | rodilla_extensor, cadera_extensor | reflejo de extensión cruzada |
+| `med.asta.D.flexora` (tramo 0–36 % del eje) | lado contrario | 6 | excitadora (AMPA+NMDA) | 0,15 | fija | rodilla_extensor, cadera_extensor | reflejo de extensión cruzada |
+| `med.premotora.I.glu` (dedos_pie_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | dedos_pie_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (dedos_pie_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | dedos_pie_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (tobillo_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | tobillo_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (tobillo_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | tobillo_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (rodilla_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | rodilla_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (rodilla_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | rodilla_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (cadera_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | cadera_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (cadera_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | cadera_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (tronco_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | tronco_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (tronco_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | tronco_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (cuello_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | cuello_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (cuello_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | cuello_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (hombro_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | hombro_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (hombro_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | hombro_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (codo_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | codo_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (codo_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | codo_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (muneca_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | muneca_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (muneca_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | muneca_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (dedos_mano_flexor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | dedos_mano_flexor | premotora -> su músculo |
+| `med.ia.I.GABA` (dedos_mano_flexor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | dedos_mano_extensor | inhibición recíproca |
+| `med.premotora.I.glu` (dedos_pie_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | dedos_pie_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (dedos_pie_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | dedos_pie_flexor | inhibición recíproca |
+| `med.premotora.I.glu` (tobillo_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | tobillo_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (tobillo_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | tobillo_flexor | inhibición recíproca |
+| `med.premotora.I.glu` (rodilla_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | rodilla_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (rodilla_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | rodilla_flexor | inhibición recíproca |
+| `med.premotora.I.glu` (cadera_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | cadera_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (cadera_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | cadera_flexor | inhibición recíproca |
+| `med.premotora.I.glu` (tronco_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | tronco_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (tronco_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | tronco_flexor | inhibición recíproca |
+| `med.premotora.I.glu` (cuello_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | cuello_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (cuello_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | cuello_flexor | inhibición recíproca |
+| `med.premotora.I.glu` (hombro_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | hombro_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (hombro_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | hombro_flexor | inhibición recíproca |
+| `med.premotora.I.glu` (codo_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | codo_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (codo_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | codo_flexor | inhibición recíproca |
+| `med.premotora.I.glu` (muneca_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | muneca_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (muneca_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | muneca_flexor | inhibición recíproca |
+| `med.premotora.I.glu` (dedos_mano_extensor) | mismo lado | 20 | excitadora (AMPA+NMDA) | 0,125 | fija | dedos_mano_extensor | premotora -> su músculo |
+| `med.ia.I.GABA` (dedos_mano_extensor) | mismo lado | 6 | inhibidora (GABA-A) | 0,2 | fija | dedos_mano_flexor | inhibición recíproca |
 
 ### `sal.respiracion.{h}.frenico` — respiración
 
@@ -849,7 +988,7 @@ Motoneuronas frénicas (diafragma).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.626.320 – 1.626.359 | 1.626.360 – 1.626.399 |
+| (población completa) | 1.621.120 – 1.621.159 | 1.621.160 – 1.621.199 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.respiracion.I.frenico`; lateralidad respecto del lado de la salida):
 
@@ -869,8 +1008,8 @@ Núcleo de Edinger-Westphal (parasimpático): pupila y cristalino.
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| constriccion_pupilar | 1.626.400 – 1.626.415 | 1.626.432 – 1.626.447 |
-| acomodacion | 1.626.416 – 1.626.431 | 1.626.448 – 1.626.463 |
+| constriccion_pupilar | 1.621.200 – 1.621.215 | 1.621.232 – 1.621.247 |
+| acomodacion | 1.621.216 – 1.621.231 | 1.621.248 – 1.621.263 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.auto.I.edinger_westphal`; lateralidad respecto del lado de la salida):
 
@@ -890,9 +1029,9 @@ Núcleos salivatorios superior e inferior (parasimpático).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| lagrimal | 1.626.464 – 1.626.479 | 1.626.512 – 1.626.527 |
-| salival_submandibular | 1.626.480 – 1.626.495 | 1.626.528 – 1.626.543 |
-| salival_parotida | 1.626.496 – 1.626.511 | 1.626.544 – 1.626.559 |
+| lagrimal | 1.621.264 – 1.621.279 | 1.621.312 – 1.621.327 |
+| salival_submandibular | 1.621.280 – 1.621.295 | 1.621.328 – 1.621.343 |
+| salival_parotida | 1.621.296 – 1.621.311 | 1.621.344 – 1.621.359 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.auto.I.salivatorio`; lateralidad respecto del lado de la salida):
 
@@ -913,8 +1052,8 @@ Núcleo motor dorsal del vago (parasimpático visceral).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| motilidad_gastrica | 1.626.560 – 1.626.599 | 1.626.640 – 1.626.679 |
-| secrecion_digestiva | 1.626.600 – 1.626.639 | 1.626.680 – 1.626.719 |
+| motilidad_gastrica | 1.621.360 – 1.621.399 | 1.621.440 – 1.621.479 |
+| secrecion_digestiva | 1.621.400 – 1.621.439 | 1.621.480 – 1.621.519 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.auto.I.vago_dorsal`; lateralidad respecto del lado de la salida):
 
@@ -935,7 +1074,7 @@ Neuronas cardioinhibidoras del núcleo ambiguo (bradicardia).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.626.720 – 1.626.751 | 1.626.752 – 1.626.783 |
+| (población completa) | 1.621.520 – 1.621.551 | 1.621.552 – 1.621.583 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.auto.I.vago_cardiaco`; lateralidad respecto del lado de la salida):
 
@@ -955,12 +1094,12 @@ Neuronas preganglionares simpáticas de la médula toracolumbar.
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| dilatacion_pupilar | 1.626.784 – 1.626.807 | 1.626.928 – 1.626.951 |
-| cardioacelerador | 1.626.808 – 1.626.831 | 1.626.952 – 1.626.975 |
-| vasoconstriccion | 1.626.832 – 1.626.855 | 1.626.976 – 1.626.999 |
-| sudoracion | 1.626.856 – 1.626.879 | 1.627.000 – 1.627.023 |
-| medula_adrenal | 1.626.880 – 1.626.903 | 1.627.024 – 1.627.047 |
-| termogenesis | 1.626.904 – 1.626.927 | 1.627.048 – 1.627.071 |
+| dilatacion_pupilar | 1.621.584 – 1.621.607 | 1.621.728 – 1.621.751 |
+| cardioacelerador | 1.621.608 – 1.621.631 | 1.621.752 – 1.621.775 |
+| vasoconstriccion | 1.621.632 – 1.621.655 | 1.621.776 – 1.621.799 |
+| sudoracion | 1.621.656 – 1.621.679 | 1.621.800 – 1.621.823 |
+| medula_adrenal | 1.621.680 – 1.621.703 | 1.621.824 – 1.621.847 |
+| termogenesis | 1.621.704 – 1.621.727 | 1.621.848 – 1.621.871 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.auto.I.simpatico`; lateralidad respecto del lado de la salida):
 
@@ -982,7 +1121,7 @@ Neuronas preganglionares sacras (micción y defecación).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.627.072 – 1.627.095 | 1.627.096 – 1.627.119 |
+| (población completa) | 1.621.872 – 1.621.895 | 1.621.896 – 1.621.919 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.auto.I.sacro`; lateralidad respecto del lado de la salida):
 
@@ -1000,7 +1139,7 @@ Neuronas parvocelulares de CRH del núcleo paraventricular: eje hipotálamo-hip�
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.627.120 – 1.627.159 | 1.627.160 – 1.627.199 |
+| (población completa) | 1.621.920 – 1.621.959 | 1.621.960 – 1.621.999 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.endo.I.CRH`; lateralidad respecto del lado de la salida):
 
@@ -1024,7 +1163,7 @@ Neuronas de TRH (eje tiroideo).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.627.200 – 1.627.223 | 1.627.224 – 1.627.247 |
+| (población completa) | 1.622.000 – 1.622.023 | 1.622.024 – 1.622.047 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.endo.I.TRH`; lateralidad respecto del lado de la salida):
 
@@ -1044,7 +1183,7 @@ Neuronas de GnRH del área preóptica (eje gonadal).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.627.248 – 1.627.271 | 1.627.272 – 1.627.295 |
+| (población completa) | 1.622.048 – 1.622.071 | 1.622.072 – 1.622.095 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.endo.I.GnRH`; lateralidad respecto del lado de la salida):
 
@@ -1063,7 +1202,7 @@ Neuronas de GHRH del arcuato (hormona del crecimiento).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.627.296 – 1.627.319 | 1.627.320 – 1.627.343 |
+| (población completa) | 1.622.096 – 1.622.119 | 1.622.120 – 1.622.143 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.endo.I.GHRH`; lateralidad respecto del lado de la salida):
 
@@ -1081,7 +1220,7 @@ Neuronas de somatostatina periventriculares (frenan la GH).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.627.344 – 1.627.367 | 1.627.368 – 1.627.391 |
+| (población completa) | 1.622.144 – 1.622.167 | 1.622.168 – 1.622.191 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.endo.I.somatostatina`; lateralidad respecto del lado de la salida):
 
@@ -1099,7 +1238,7 @@ Neuronas dopaminérgicas tuberoinfundibulares (A12): inhiben la prolactina.
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.627.392 – 1.627.415 | 1.627.416 – 1.627.439 |
+| (población completa) | 1.622.192 – 1.622.215 | 1.622.216 – 1.622.239 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.endo.I.TIDA`; lateralidad respecto del lado de la salida):
 
@@ -1116,7 +1255,7 @@ Neuronas magnocelulares de vasopresina (supraóptico y paraventricular).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.627.440 – 1.627.487 | 1.627.488 – 1.627.535 |
+| (población completa) | 1.622.240 – 1.622.287 | 1.622.288 – 1.622.335 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.endo.I.vasopresina`; lateralidad respecto del lado de la salida):
 
@@ -1135,7 +1274,7 @@ Neuronas magnocelulares de oxitocina (supraóptico y paraventricular).
 
 | Grupo | Índices lado I | Índices lado D |
 |---|---|---|
-| (población completa) | 1.627.536 – 1.627.583 | 1.627.584 – 1.627.631 |
+| (población completa) | 1.622.336 – 1.622.383 | 1.622.384 – 1.622.431 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.endo.I.oxitocina`; lateralidad respecto del lado de la salida):
 
@@ -1155,7 +1294,7 @@ Salida pineal (melatonina); activa en oscuridad.
 
 | Grupo | Índices lado M |
 |---|---|
-| (población completa) | 1.627.632 – 1.627.679 |
+| (población completa) | 1.622.432 – 1.622.479 |
 
 **Aferencias** (qué poblaciones pueden gobernar a `sal.endo.M.pineal`; lateralidad respecto del lado de la salida):
 
@@ -1170,6 +1309,6 @@ Las neuronas moduladoras (dopamina, serotonina, noradrenalina, acetilcolina, his
 
 ## 4. Ficheros por neurona
 
-- `entradas_neuronas.csv`: 14.856 filas, una por neurona receptora (índice global, población, lado, modalidad, grupo, columna, fila, posición x-y dentro del grupo, tasas, vía).
+- `entradas_neuronas.csv`: 15.656 filas, una por neurona receptora (índice global, población, lado, modalidad, grupo, columna, fila, posición x-y dentro del grupo, tasas, vía).
 - `salidas_neuronas.csv`: 4.152 filas, una por neurona de salida (índice global, población, lado, sistema, grupo, posición en el grupo, tipo, tasa de reposo, vía).
 - `entradas_salidas.json`: las mismas poblaciones con sus grupos, rangos de índices, destinos y aferencias.

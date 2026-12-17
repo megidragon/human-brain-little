@@ -1,0 +1,23 @@
+Red: 801.409 neuronas (1.568 de entrada, 163.167 dinámicas, 636.674 granulosas por eventos) | 1079 poblaciones | 9565 proyecciones | capacidad 25.5 M sinapsis | 245 MB | 12 hilos (desequilibrio 1.00) | 0.3 s
+GPU NVIDIA GeForce RTX 3060: 359 MB de la red, 10.6 de 12.0 GB libres | 56 bloques de 256 hilos (máx. 56) | 19865 tareas de reparto
+t=    1.5 s | sinapsis   17.934 M ( 81.3 % del objetivo) | Hz: pir 7.84, int 15.11, tal 40.53, MSN 2.64, DA 4.53, Purk 118.5, gran 0.45, moto 20.61 | esc 0.77 |    2.7 s reales
+t=    3.0 s | sinapsis   20.135 M ( 91.2 % del objetivo) | Hz: pir 5.43, int 12.77, tal 34.89, MSN 1.18, DA 7.49, Purk 97.8, gran 0.27, moto 20.53 | esc 0.61 |    5.3 s reales
+t=    4.5 s | sinapsis   20.678 M ( 93.7 % del objetivo) | Hz: pir 2.87, int 7.54, tal 24.45, MSN 0.69, DA 7.15, Purk 70.1, gran 0.28, moto 12.71 | esc 0.60 |    7.4 s reales
+t=    6.0 s | sinapsis   20.883 M ( 94.6 % del objetivo) | Hz: pir 1.30, int 4.28, tal 15.14, MSN 0.56, DA 7.27, Purk 54.0, gran 0.27, moto 6.87 | esc 0.70 |    9.0 s reales
+t=    7.5 s | sinapsis   21.030 M ( 95.3 % del objetivo) | Hz: pir 1.31, int 3.98, tal 11.04, MSN 0.93, DA 5.39, Purk 48.9, gran 0.31, moto 5.22 | esc 0.86 |   10.4 s reales
+t=    9.0 s | sinapsis   21.200 M ( 96.1 % del objetivo) | Hz: pir 2.46, int 6.34, tal 10.06, MSN 1.25, DA 4.66, Purk 41.5, gran 0.27, moto 3.90 | esc 0.93 |   12.1 s reales
+t=   10.5 s | sinapsis   21.355 M ( 96.8 % del objetivo) | Hz: pir 3.19, int 7.01, tal 8.09, MSN 0.80, DA 3.31, Purk 41.7, gran 0.27, moto 2.12 | esc 0.93 |   14.0 s reales
+t=   12.0 s | sinapsis   21.452 M ( 97.2 % del objetivo) | Hz: pir 3.68, int 8.00, tal 8.91, MSN 1.48, DA 8.12, Purk 40.2, gran 0.29, moto 1.71 | esc 0.89 |   16.1 s reales
+t=   13.5 s | sinapsis   21.517 M ( 97.5 % del objetivo) | Hz: pir 3.02, int 6.45, tal 7.23, MSN 0.65, DA 3.10, Purk 39.9, gran 0.30, moto 2.08 | esc 0.88 |   18.0 s reales
+t=   15.0 s | sinapsis   21.558 M ( 97.7 % del objetivo) | Hz: pir 3.10, int 6.69, tal 8.81, MSN 1.16, DA 6.00, Purk 40.7, gran 0.32, moto 2.23 | esc 0.89 |   19.9 s reales
+t=   16.5 s | sinapsis   21.606 M ( 97.9 % del objetivo) | Hz: pir 3.00, int 6.31, tal 8.59, MSN 0.94, DA 3.47, Purk 37.2, gran 0.29, moto 2.34 | esc 0.89 |   21.7 s reales
+t=   18.0 s | sinapsis   21.624 M ( 98.0 % del objetivo) | Hz: pir 3.00, int 6.62, tal 8.51, MSN 0.85, DA 3.61, Purk 42.7, gran 0.33, moto 2.96 | esc 0.91 |   23.5 s reales
+t=   19.5 s | sinapsis   21.661 M ( 98.1 % del objetivo) | Hz: pir 3.40, int 7.42, tal 9.64, MSN 1.64, DA 4.79, Purk 38.6, gran 0.29, moto 3.89 | esc 0.90 |   25.5 s reales
+t=   21.0 s | sinapsis   21.330 M ( 99.2 % del objetivo) | Hz: pir 2.60, int 5.44, tal 6.48, MSN 0.67, DA 3.88, Purk 38.4, gran 0.32, moto 2.92 | esc 0.92 |   27.2 s reales
+t=   22.5 s | sinapsis   20.786 M (100.1 % del objetivo) | Hz: pir 3.16, int 6.79, tal 8.81, MSN 1.10, DA 4.67, Purk 41.3, gran 0.31, moto 3.31 | esc 0.95 |   29.1 s reales
+t=   24.0 s | sinapsis   19.963 M ( 99.6 % del objetivo) | Hz: pir 2.76, int 5.49, tal 6.66, MSN 0.83, DA 2.89, Purk 37.6, gran 0.29, moto 3.20 | esc 0.95 |   30.9 s reales
+t=   25.5 s | sinapsis   19.402 M (100.4 % del objetivo) | Hz: pir 2.53, int 5.32, tal 7.66, MSN 0.52, DA 2.13, Purk 38.1, gran 0.29, moto 3.17 | esc 0.99 |   32.6 s reales
+t=   27.0 s | sinapsis   18.553 M ( 99.7 % del objetivo) | Hz: pir 3.02, int 6.69, tal 8.96, MSN 1.35, DA 4.53, Purk 37.8, gran 0.30, moto 2.70 | esc 1.00 |   34.3 s reales
+t=   28.5 s | sinapsis   18.424 M ( 99.8 % del objetivo) | Hz: pir 3.22, int 7.33, tal 8.94, MSN 1.15, DA 5.30, Purk 41.8, gran 0.30, moto 3.31 | esc 1.00 |   36.1 s reales
+t=   30.0 s | sinapsis   18.347 M ( 99.4 % del objetivo) | Hz: pir 3.05, int 6.57, tal 6.66, MSN 1.11, DA 4.48, Purk 39.8, gran 0.32, moto 4.54 | esc 1.00 |   37.9 s reales
+Informe: C:\Users\Agustin\Proyects\brain\resultados\desarrollo_0.1.md | tiempo real total 73.4 s

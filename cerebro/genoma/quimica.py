@@ -172,13 +172,19 @@ PERFIL = {
     'da':       {'D2': 0.8, 'N': 0.8, 'OX': 0.8, 'A1': 0.4, '5HT2A': 0.2, 'OXTR': 0.5},
     'gaba_vta': {'MOR': 1.0, 'N': 0.4},
     '5ht':      {'5HT1A': 1.0, 'A1': 1.0, 'OX': 0.8, 'H1': 0.5, 'CRF1': 0.4},
-    'na':       {'A2': 1.0, 'OX': 1.0, '5HT1A': 0.4, 'MOR': 0.6, 'H1': 0.4, 'CRF1': 1.0},
-    'ach_bf':   {'AD1': 1.0, 'OX': 0.8, 'H1': 0.6, 'A1': 0.6, '5HT1A': 0.5, 'CRF1': 0.4},
-    'ach_ppn':  {'M2': 0.8, 'A2': 0.6, '5HT1A': 0.8, 'OX': 0.6, 'H1': 0.4},
-    'his':      {'OX': 1.0, 'H3': 0.8, 'AD1': 0.4},
-    'orx':      {'A2': 0.5, '5HT1A': 0.6, 'AD1': 0.6},
+    # La adenosina lleva la presión de sueño al interruptor sueño-vigilia (cerebro/sueno.py).  Por receptores
+    # A1 frena a los núcleos de la vigilia: el prosencéfalo basal (Arrigoni y otros 2006), el tuberomamilar
+    # (Oishi y otros 2008), las neuronas de orexina (Liu y Gao 2007), el locus coeruleus (Regenold e Illes
+    # 1990) y los colinérgicos del tegmento mesopontino (Rainnie y otros 1994).  Por A2A excita al VLPO
+    # (Gallopin y otros 2005).  Densidades elegidas: con la mitad, el interruptor apenas dependía de ella y
+    # en la mitad de los cerebros nuevos el sueño no llegaba ni con la presión al máximo.
+    'na':       {'A2': 1.0, 'OX': 1.0, '5HT1A': 0.4, 'MOR': 0.6, 'H1': 0.4, 'CRF1': 1.0, 'AD1': 1.2},
+    'ach_bf':   {'AD1': 2.0, 'OX': 0.8, 'H1': 0.6, 'A1': 0.6, '5HT1A': 0.5, 'CRF1': 0.4},
+    'ach_ppn':  {'M2': 0.8, 'A2': 0.6, '5HT1A': 0.8, 'OX': 0.6, 'H1': 0.4, 'AD1': 1.6},
+    'his':      {'OX': 1.0, 'H3': 0.8, 'AD1': 0.8},
+    'orx':      {'A2': 0.5, '5HT1A': 0.6, 'AD1': 1.2},
     'pept':     {},
-    'vlpo':     {'A2': 1.0, '5HT1A': 0.6, 'M2': 0.5, 'AD2A': 1.0},
+    'vlpo':     {'A2': 1.0, '5HT1A': 0.6, 'M2': 0.5, 'AD2A': 2.0},
     'agrp':     {'MOR': 0.3},
     # necesidad social: los opioides la calman (Panksepp 1978); la compañía, con oxitocina (Liu 2025)
     'social':   {'MOR': 1.0, 'A1': 0.3},

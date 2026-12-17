@@ -1,0 +1,611 @@
+{
+ "sinapsis_por_regla": {
+  "cerebelo": [
+   425510,
+   12.07
+  ],
+  "da_d1": [
+   8837,
+   0.25
+  ],
+  "da_d2": [
+   8843,
+   0.25
+  ],
+  "fija": [
+   1105282,
+   31.35
+  ],
+  "inh": [
+   471758,
+   13.38
+  ],
+  "stdp": [
+   1505570,
+   42.7
+  ]
+ },
+ "neuronas": {
+  "ctx.m1.I.L23_IT": 132,
+  "ctx.m1.I.L5_IT": 56,
+  "ctx.m1.I.L5_ET": 36,
+  "ctx.sma.I.L5_ET": 22,
+  "ctx.premotor.I.L5_ET": 43,
+  "gb.putamen.I.dMSN": 37,
+  "gb.putamen.I.iMSN": 37,
+  "gb.caudate.I.dMSN": 28,
+  "gb.accumbens.I.dMSN": 15,
+  "gb.gpe.I.GABA": 10,
+  "gb.stn.I.glu": 6,
+  "gb.gpi.I.GABA": 6,
+  "gb.snr.I.GABA": 7,
+  "tal.vl.I.TC": 20,
+  "tal.va.I.TC": 14,
+  "gb.snc.I.DA": 6,
+  "gb.vta.I.DA": 6,
+  "sal.medular.D.motoneuronas": 40,
+  "hip.ca3.I.pir": 22,
+  "amg.bla.I.pir": 24
+ },
+ "lazo": {
+  "ctx.m1.I.L5_IT -> gb.putamen.I.dMSN": {
+   "origen": 56,
+   "destino": 37,
+   "sinapsis": 324,
+   "regla": [
+    "da_d1"
+   ],
+   "origenes_por_destino": 8.8,
+   "fraccion_del_origen": 0.16,
+   "solapamiento_medio": 0.08
+  },
+  "ctx.m1.I.L5_ET -> gb.putamen.I.dMSN": {
+   "origen": 36,
+   "destino": 37,
+   "sinapsis": 132,
+   "regla": [
+    "da_d1"
+   ],
+   "origenes_por_destino": 3.6,
+   "fraccion_del_origen": 0.1,
+   "solapamiento_medio": 0.04
+  },
+  "ctx.sma.I.L5_IT -> gb.putamen.I.dMSN": {
+   "origen": 34,
+   "destino": 37,
+   "sinapsis": 218,
+   "regla": [
+    "da_d1"
+   ],
+   "origenes_por_destino": 6.1,
+   "fraccion_del_origen": 0.18,
+   "solapamiento_medio": 0.1
+  },
+  "ctx.premotor.I.L5_IT -> gb.putamen.I.dMSN": {
+   "origen": 67,
+   "destino": 37,
+   "sinapsis": 255,
+   "regla": [
+    "da_d1"
+   ],
+   "origenes_por_destino": 6.9,
+   "fraccion_del_origen": 0.1,
+   "solapamiento_medio": 0.05
+  },
+  "ctx.s1.I.L5_IT -> gb.putamen.I.dMSN": {
+   "origen": 39,
+   "destino": 37,
+   "sinapsis": 254,
+   "regla": [
+    "da_d1"
+   ],
+   "origenes_por_destino": 6.9,
+   "fraccion_del_origen": 0.18,
+   "solapamiento_medio": 0.09
+  },
+  "gb.putamen.I.dMSN -> gb.gpi.I.GABA": {
+   "origen": 37,
+   "destino": 6,
+   "sinapsis": 181,
+   "regla": [
+    "fija"
+   ],
+   "origenes_por_destino": 13.2,
+   "fraccion_del_origen": 0.36,
+   "solapamiento_medio": 0.2
+  },
+  "gb.putamen.I.iMSN -> gb.gpe.I.GABA": {
+   "origen": 37,
+   "destino": 10,
+   "sinapsis": 200,
+   "regla": [
+    "fija"
+   ],
+   "origenes_por_destino": 10.7,
+   "fraccion_del_origen": 0.29,
+   "solapamiento_medio": 0.15
+  },
+  "gb.gpe.I.GABA -> gb.gpi.I.GABA": {
+   "origen": 10,
+   "destino": 6,
+   "sinapsis": 48,
+   "regla": [
+    "fija"
+   ],
+   "origenes_por_destino": 3.6,
+   "fraccion_del_origen": 0.36,
+   "solapamiento_medio": 0.16
+  },
+  "gb.stn.I.glu -> gb.gpi.I.GABA": {
+   "origen": 6,
+   "destino": 6,
+   "sinapsis": 60,
+   "regla": [
+    "fija"
+   ],
+   "origenes_por_destino": 4.8,
+   "fraccion_del_origen": 0.81,
+   "solapamiento_medio": 0.63
+  },
+  "gb.gpi.I.GABA -> tal.vl.I.TC": {
+   "origen": 6,
+   "destino": 20,
+   "sinapsis": 120,
+   "regla": [
+    "fija"
+   ],
+   "origenes_por_destino": 1.6,
+   "fraccion_del_origen": 0.26,
+   "solapamiento_medio": 0.17
+  },
+  "gb.gpi.I.GABA -> tal.va.I.TC": {
+   "origen": 6,
+   "destino": 14,
+   "sinapsis": 140,
+   "regla": [
+    "fija"
+   ],
+   "origenes_por_destino": 2.4,
+   "fraccion_del_origen": 0.4,
+   "solapamiento_medio": 0.26
+  },
+  "tal.vl.I.TC -> ctx.m1.I.L5_IT": {
+   "origen": 20,
+   "destino": 56,
+   "sinapsis": 266,
+   "regla": [
+    "stdp"
+   ],
+   "origenes_por_destino": 2.5,
+   "fraccion_del_origen": 0.13,
+   "solapamiento_medio": 0.07
+  },
+  "tal.vl.I.TC -> ctx.m1.I.L23_IT": {
+   "origen": 20,
+   "destino": 132,
+   "sinapsis": 1106,
+   "regla": [
+    "stdp"
+   ],
+   "origenes_por_destino": 3.4,
+   "fraccion_del_origen": 0.17,
+   "solapamiento_medio": 0.11
+  },
+  "tal.vl.I.TC -> ctx.m1.I.L5_ET": {
+   "origen": 20,
+   "destino": 36,
+   "sinapsis": 86,
+   "regla": [
+    "stdp"
+   ],
+   "origenes_por_destino": 1.8,
+   "fraccion_del_origen": 0.09,
+   "solapamiento_medio": 0.04
+  },
+  "ctx.m1.I.L23_IT -> ctx.m1.I.L5_ET": {
+   "origen": 132,
+   "destino": 36,
+   "sinapsis": 496,
+   "regla": [
+    "stdp"
+   ],
+   "origenes_por_destino": 13.8,
+   "fraccion_del_origen": 0.1,
+   "solapamiento_medio": 0.05
+  },
+  "ctx.m1.I.L5_IT -> ctx.m1.I.L5_ET": {
+   "origen": 56,
+   "destino": 36,
+   "sinapsis": 359,
+   "regla": [
+    "stdp"
+   ],
+   "origenes_por_destino": 6.3,
+   "fraccion_del_origen": 0.11,
+   "solapamiento_medio": 0.06
+  },
+  "ctx.m1.I.L5_ET -> sal.medular.D.motoneuronas": {
+   "origen": 36,
+   "destino": 40,
+   "sinapsis": 490,
+   "regla": [
+    "stdp"
+   ],
+   "origenes_por_destino": 3.0,
+   "fraccion_del_origen": 0.08,
+   "solapamiento_medio": 0.09
+  }
+ },
+ "motoneuronas": {
+  "hombro_flexor": {
+   "neuronas": 2,
+   "entradas": {
+    "ent.propio.D.cuerpo": [
+     4,
+     "fija",
+     0.11999999731779099
+    ],
+    "ctx.m1.I.L5_ET": [
+     44,
+     "stdp",
+     1.4343901872634888
+    ],
+    "ctx.m1.D.L5_ET": [
+     7,
+     "stdp",
+     0.15185832977294922
+    ],
+    "ctx.premotor.I.L5_ET": [
+     1,
+     "stdp",
+     0.01991560496389866
+    ],
+    "ctx.sma.I.L5_ET": [
+     5,
+     "stdp",
+     0.081411212682724
+    ],
+    "ctx.sma.D.L5_ET": [
+     2,
+     "stdp",
+     0.03992968052625656
+    ],
+    "ctx.s1.I.L5_ET": [
+     1,
+     "stdp",
+     0.020058486610651016
+    ],
+    "ctx.spl.I.L5_ET": [
+     5,
+     "stdp",
+     0.10165301710367203
+    ],
+    "ctx.spl.D.L5_ET": [
+     2,
+     "stdp",
+     0.039660196751356125
+    ],
+    "bul.frb.D.glu": [
+     6,
+     "fija",
+     0.17999999225139618
+    ],
+    "bul.frb.I.glu": [
+     4,
+     "fija",
+     0.11999999731779099
+    ],
+    "med.asta.D.flexora": [
+     16,
+     "fija",
+     2.0
+    ]
+   }
+  },
+  "hombro_extensor": {
+   "neuronas": 2,
+   "entradas": {
+    "ent.propio.D.cuerpo": [
+     7,
+     "fija",
+     0.20999999344348907
+    ],
+    "pon.vestibular.D.glu": [
+     6,
+     "fija",
+     0.17999999225139618
+    ],
+    "ctx.m1.I.L5_ET": [
+     14,
+     "stdp",
+     0.5065087676048279
+    ],
+    "ctx.m1.D.L5_ET": [
+     2,
+     "stdp",
+     0.023998897522687912
+    ],
+    "ctx.premotor.I.L5_ET": [
+     13,
+     "stdp",
+     0.40798598527908325
+    ],
+    "ctx.premotor.D.L5_ET": [
+     1,
+     "stdp",
+     0.024308284744620323
+    ],
+    "ctx.sma.I.L5_ET": [
+     13,
+     "stdp",
+     0.44520121812820435
+    ],
+    "ctx.sma.D.L5_ET": [
+     1,
+     "stdp",
+     0.028175069019198418
+    ],
+    "ctx.s1.I.L5_ET": [
+     6,
+     "stdp",
+     0.1446722447872162
+    ],
+    "ctx.s1.D.L5_ET": [
+     1,
+     "stdp",
+     0.020998723804950714
+    ],
+    "ctx.spl.I.L5_ET": [
+     2,
+     "stdp",
+     0.032617345452308655
+    ],
+    "pon.frp.D.glu": [
+     6,
+     "fija",
+     0.17999999225139618
+    ],
+    "pon.frp.I.glu": [
+     4,
+     "fija",
+     0.11999999731779099
+    ],
+    "med.asta.D.inhibidora": [
+     16,
+     "fija",
+     3.200000047683716
+    ]
+   }
+  },
+  "codo_flexor": {
+   "neuronas": 2,
+   "entradas": {
+    "ent.propio.D.cuerpo": [
+     4,
+     "fija",
+     0.11999999731779099
+    ],
+    "ctx.m1.I.L5_ET": [
+     6,
+     "stdp",
+     0.09753790497779846
+    ],
+    "ctx.m1.D.L5_ET": [
+     2,
+     "stdp",
+     0.04283566027879715
+    ],
+    "ctx.premotor.I.L5_ET": [
+     6,
+     "stdp",
+     0.12675073742866516
+    ],
+    "ctx.premotor.D.L5_ET": [
+     1,
+     "stdp",
+     0.018857665359973907
+    ],
+    "ctx.sma.I.L5_ET": [
+     12,
+     "stdp",
+     0.16677290201187134
+    ],
+    "ctx.sma.D.L5_ET": [
+     1,
+     "stdp",
+     0.021556755527853966
+    ],
+    "ctx.s1.I.L5_ET": [
+     5,
+     "stdp",
+     0.09177713096141815
+    ],
+    "ctx.s1.D.L5_ET": [
+     1,
+     "stdp",
+     0.023355908691883087
+    ],
+    "mes.rojo.I.magno": [
+     8,
+     "fija",
+     0.3199999928474426
+    ],
+    "med.asta.D.flexora": [
+     16,
+     "fija",
+     2.0
+    ]
+   }
+  },
+  "codo_extensor": {
+   "neuronas": 2,
+   "entradas": {
+    "ent.propio.D.cuerpo": [
+     7,
+     "fija",
+     0.20999999344348907
+    ],
+    "pon.vestibular.D.glu": [
+     6,
+     "fija",
+     0.17999999225139618
+    ],
+    "ctx.m1.I.L5_ET": [
+     23,
+     "stdp",
+     0.7988680601119995
+    ],
+    "ctx.m1.D.L5_ET": [
+     3,
+     "stdp",
+     0.06944262981414795
+    ],
+    "ctx.premotor.I.L5_ET": [
+     5,
+     "stdp",
+     0.09931512176990509
+    ],
+    "ctx.premotor.D.L5_ET": [
+     2,
+     "stdp",
+     0.040031798183918
+    ],
+    "ctx.sma.I.L5_ET": [
+     15,
+     "stdp",
+     0.3610830307006836
+    ],
+    "ctx.s1.I.L5_ET": [
+     5,
+     "stdp",
+     0.10834602266550064
+    ],
+    "ctx.s1.D.L5_ET": [
+     1,
+     "stdp",
+     0.01917663961648941
+    ],
+    "ctx.spl.I.L5_ET": [
+     4,
+     "stdp",
+     0.085420623421669
+    ],
+    "med.asta.D.inhibidora": [
+     16,
+     "fija",
+     3.200000047683716
+    ]
+   }
+  }
+ },
+ "da_por_territorio": {
+  "putamen dMSN": 4094,
+  "putamen iMSN": 4089,
+  "caudate dMSN": 2718,
+  "caudate iMSN": 2724,
+  "accumbens dMSN": 2025,
+  "accumbens iMSN": 2030
+ },
+ "homeostasis": {
+  "ctx.m1.I.L23_IT": {
+   "objetivo_hz": 3.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "ctx.m1.I.L5_IT": {
+   "objetivo_hz": 3.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "ctx.m1.I.L5_ET": {
+   "objetivo_hz": 4.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "ctx.sma.I.L5_ET": {
+   "objetivo_hz": 4.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "ctx.premotor.I.L5_ET": {
+   "objetivo_hz": 4.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "gb.putamen.I.dMSN": {
+   "objetivo_hz": 1.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "gb.putamen.I.iMSN": {
+   "objetivo_hz": 1.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "gb.caudate.I.dMSN": {
+   "objetivo_hz": 1.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "gb.accumbens.I.dMSN": {
+   "objetivo_hz": 1.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "gb.gpe.I.GABA": {
+   "objetivo_hz": 40.0,
+   "modo": "intrinseca",
+   "factor": 1.0
+  },
+  "gb.stn.I.glu": {
+   "objetivo_hz": 20.0,
+   "modo": "intrinseca",
+   "factor": 1.0
+  },
+  "gb.gpi.I.GABA": {
+   "objetivo_hz": 60.0,
+   "modo": "intrinseca",
+   "factor": 1.0
+  },
+  "gb.snr.I.GABA": {
+   "objetivo_hz": 60.0,
+   "modo": "intrinseca",
+   "factor": 1.0
+  },
+  "tal.vl.I.TC": {
+   "objetivo_hz": 8.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "tal.va.I.TC": {
+   "objetivo_hz": 8.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "gb.snc.I.DA": {
+   "objetivo_hz": 4.0,
+   "modo": "intrinseca",
+   "factor": 1.0
+  },
+  "gb.vta.I.DA": {
+   "objetivo_hz": 4.0,
+   "modo": "intrinseca",
+   "factor": 1.0
+  },
+  "sal.medular.D.motoneuronas": {
+   "objetivo_hz": 3.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "hip.ca3.I.pir": {
+   "objetivo_hz": 2.0,
+   "modo": "escala",
+   "factor": 1.0
+  },
+  "amg.bla.I.pir": {
+   "objetivo_hz": 2.0,
+   "modo": "escala",
+   "factor": 1.0
+  }
+ }
+}

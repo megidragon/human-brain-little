@@ -41,6 +41,8 @@ Cóclea (células ciliadas internas; tonotopía en la membrana basilar) → nerv
 
 **S1** (giro poscentral; áreas 3a, 3b, 1, 2) posee un mapa somatotópico (homúnculo de Penfield) con magnificación de mano y cara. **S2** (opérculo parietal) y la corteza parietal posterior integran. El dolor tiene una matriz distribuida (S1/S2, ínsula, cíngulo anterior) que separa componentes sensorial-discriminativo y afectivo.
 
+**El sentido muscular tiene su propio camino hasta la corteza.** Las señales de los husos no se mezclan con las del tacto: el área 3a (fondo del surco central) recibe la propiocepción muscular y la 3b el tacto. En el mono, las señales de las terminaciones primarias y secundarias de los husos llegan también a la corteza motora (área 4), con umbrales de estiramiento más altos que en la 3a (Lucier, Rüegg y Wiesendanger, en *Cebus*). Las neuronas de la parte oral del ventral posterolateral (VPLo) responden con latencia corta a los tirones del miembro, lo que apunta a un relevo directo desde la periferia a la corteza motora (Vitek et al. 1994, citado en la bibliografía sobre las conexiones de la 3a). En el gato, las interneuronas inhibidoras del núcleo cuneiforme frenan la señal muscular de otras articulaciones del mismo miembro.
+
 ### 1.4 Olfato
 
 Neuronas receptoras olfatorias (cada una expresa un tipo de receptor; familia génica descubierta por Buck & Axel, 1991) → **bulbo olfatorio** (glomérulos) → tracto olfatorio → **corteza piriforme**, núcleo olfatorio anterior, amígdala cortical, corteza entorrinal → orbitofrontal (vía directa y vía tálamo mediodorsal). Es el **único sentido cuya vía principal no hace relevo obligatorio en el tálamo** antes de la corteza primaria; tiene acceso directo a estructuras límbicas (emoción, memoria).
@@ -59,6 +61,10 @@ Células receptoras de botones gustativos (dulce, salado, ácido, amargo, umami)
 | **Ganglios basales** | Selección/inhibición de acciones, aprendizaje por refuerzo, hábitos | Bucles córtico-estriado-tálamo-corticales; vía **directa** (D1, facilita) vs. **indirecta** (D2, inhibe); dopamina nigroestriatal; núcleo subtalámico (vía hiperdirecta) | Parkinson (hipocinesia, por pérdida dopaminérgica de la sustancia negra compacta), Huntington (corea) |
 | **Cerebelo** | Coordinación, temporización, calibración y aprendizaje motor por error; también funciones cognitivas | Circuito: fibras musgosas → granulares → fibras paralelas → **Purkinje** (única salida cortical, inhibitoria) → núcleos profundos; fibras trepadoras (oliva inferior) como señal de error | Ataxia ipsilateral, dismetría, temblor intencional; síndrome cerebeloso cognitivo-afectivo |
 | **Tronco y médula** | Reflejos, patrones motores rítmicos (generadores centrales de patrón), postura | Vías rubroespinal, reticuloespinal, vestibuloespinal, tectoespinal | — |
+
+### 2.1 El generador de la marcha
+
+La alternancia de flexores y extensores y la de las dos piernas no las construye la corteza: salen de circuitos de la **médula** (Kiehn 2016), con un sistema de neuronas **comisurales** que coordina los dos lados. La región locomotora del mesencéfalo los pone en marcha a través de las neuronas reticuloespinales. El **recién nacido** ya da pasos automáticos si se le sostiene de pie; la actividad de sus músculos se describe con dos patrones básicos, que se conservan durante el desarrollo (Dominici et al. 2011; Ivanenko et al. 2013). Andar solo, hacia el año de vida, exige además aprender a modular ese ritmo.
 
 ## 3. Lenguaje
 
@@ -119,6 +125,8 @@ El concepto histórico de "sistema límbico" (Papez 1937, MacLean) es hoy consid
 
 ## 7. Sueño y vigilia
 
+La regulación, las fases, las funciones y el sueño del recién nacido, con más detalle y sus fuentes, están en [06-sueno.md](06-sueno.md).
+
 | Elemento | Función |
 |---|---|
 | **Sistema activador ascendente** | Neuronas colinérgicas (tegmento pedunculopontino/laterodorsal, prosencéfalo basal), monoaminérgicas (locus coeruleus–noradrenalina, rafe–serotonina, tuberomamilar–histamina, dopamina) y glutamatérgicas (parabraquial) → tálamo y corteza |
@@ -171,3 +179,7 @@ El concepto histórico de "sistema límbico" (Papez 1937, MacLean) es hoy consid
 - Cogitate Consortium, Ferrante O. et al. (2025). Adversarial testing of global neuronal workspace and integrated information theories of consciousness. *Nature* 642(8066):133–142. https://doi.org/10.1038/s41586-025-08888-1
 - IIT-Concerned, Klincewicz M. et al. (2025). What makes a theory of consciousness unscientific? *Nature Neuroscience* 28:689–693. https://doi.org/10.1038/s41593-025-01881-x
 - Lenharo M. (2023). Consciousness theory slammed as 'pseudoscience' — sparking uproar. *Nature* (news). https://www.nature.com/articles/d41586-023-02971-1
+- Dominici N., Ivanenko Y.P., Cappellini G. et al. (2011). Locomotor primitives in newborn babies and their development. *Science* 334(6058):997–999. https://pubmed.ncbi.nlm.nih.gov/22096202/
+- Ivanenko Y.P., Dominici N., Cappellini G. et al. (2013). Changes in the spinal segmental motor output for stepping during development from infant to adult. *Journal of Neuroscience*. https://infoscience.epfl.ch/record/185357/files/Ivanenko%20et%20al%202013.pdf
+- Kiehn O. (2016). Decoding the organization of spinal circuits that control locomotion. *Nature Reviews Neuroscience* 17(4):224–238. https://doi.org/10.1038/nrn.2016.9
+- Huffman K.J., Krubitzer L. (2001). Thalamo-cortical connections of areas 3a and M1 in marmoset monkeys. *Journal of Comparative Neurology*. https://enpubs.faculty.ucdavis.edu/wp-content/uploads/sites/209/2015/03/Huffman_Krubitzer_2001-Thalamo-cortical-connections-of-areas-3a-and-M1.pdf

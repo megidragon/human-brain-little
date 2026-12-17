@@ -1,0 +1,794 @@
+{
+ "0.5": {
+  "cerebelo": {
+   "perturbadas": 42469,
+   "medidas": 22495,
+   "sobreviven": 1.0,
+   "queda": 0.7859456539154053,
+   "queda_subidas": 0.7869685888290405,
+   "queda_bajadas": 0.7832344770431519,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 1.0,
+   "queda_lento": 0.9960165619850159
+  },
+  "da_d1": {
+   "perturbadas": 919,
+   "medidas": 882,
+   "sobreviven": 0.989,
+   "queda": 0.9751936793327332,
+   "queda_subidas": 0.9815797805786133,
+   "queda_bajadas": 0.9601932168006897,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.978,
+   "queda_lento": 0.9975669980049133
+  },
+  "da_d2": {
+   "perturbadas": 914,
+   "medidas": 868,
+   "sobreviven": 0.984,
+   "queda": 0.9748755097389221,
+   "queda_subidas": 0.9666263461112976,
+   "queda_bajadas": 0.9852787256240845,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.967,
+   "queda_lento": 0.999457061290741
+  },
+  "inh": {
+   "perturbadas": 47491,
+   "medidas": 14490,
+   "sobreviven": 0.998,
+   "queda": 0.40129321813583374,
+   "queda_subidas": 0.6418225765228271,
+   "queda_bajadas": 0.38191142678260803,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.998,
+   "queda_lento": 0.9933056831359863
+  },
+  "stdp · corteza": {
+   "perturbadas": 147858,
+   "medidas": 108912,
+   "sobreviven": 0.991,
+   "queda": 0.9919438362121582,
+   "queda_subidas": 0.9953027963638306,
+   "queda_bajadas": 0.9887261986732483,
+   "sobreviven_subidas": 0.999,
+   "sobreviven_bajadas": 0.983,
+   "queda_lento": 0.9977321624755859
+  },
+  "stdp · corteza -> motoneuronas": {
+   "perturbadas": 248,
+   "medidas": 55,
+   "sobreviven": 0.988,
+   "queda": 0.9850800037384033,
+   "queda_subidas": 0.9845336079597473,
+   "queda_bajadas": 0.9854332208633423,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.98,
+   "queda_lento": 0.991144061088562
+  },
+  "stdp · hipocampo": {
+   "perturbadas": 603,
+   "medidas": 386,
+   "sobreviven": 0.995,
+   "queda": 0.9899027943611145,
+   "queda_subidas": 0.9939010143280029,
+   "queda_bajadas": 0.988709568977356,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.992,
+   "queda_lento": 0.9997560977935791
+  },
+  "stdp · resto": {
+   "perturbadas": 2013,
+   "medidas": 1760,
+   "sobreviven": 0.991,
+   "queda": 0.9826116561889648,
+   "queda_subidas": 0.9839248657226562,
+   "queda_bajadas": 0.9817587733268738,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.983,
+   "queda_lento": 0.9976507425308228
+  }
+ },
+ "1": {
+  "cerebelo": {
+   "perturbadas": 42469,
+   "medidas": 22495,
+   "sobreviven": 1.0,
+   "queda": 0.6707779169082642,
+   "queda_subidas": 0.6693800091743469,
+   "queda_bajadas": 0.6744826436042786,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 1.0,
+   "queda_lento": 0.9901469349861145
+  },
+  "da_d1": {
+   "perturbadas": 919,
+   "medidas": 876,
+   "sobreviven": 0.983,
+   "queda": 0.9476597905158997,
+   "queda_subidas": 0.9525659084320068,
+   "queda_bajadas": 0.9358892440795898,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.965,
+   "queda_lento": 0.996573805809021
+  },
+  "da_d2": {
+   "perturbadas": 914,
+   "medidas": 856,
+   "sobreviven": 0.969,
+   "queda": 0.9521050453186035,
+   "queda_subidas": 0.9468076825141907,
+   "queda_bajadas": 0.9589588642120361,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.939,
+   "queda_lento": 0.9984676241874695
+  },
+  "inh": {
+   "perturbadas": 47491,
+   "medidas": 14448,
+   "sobreviven": 0.996,
+   "queda": 0.2671215236186981,
+   "queda_subidas": 0.34897395968437195,
+   "queda_bajadas": 0.26049014925956726,
+   "sobreviven_subidas": 0.999,
+   "sobreviven_bajadas": 0.995,
+   "queda_lento": 0.9844435453414917
+  },
+  "stdp · corteza": {
+   "perturbadas": 147858,
+   "medidas": 107694,
+   "sobreviven": 0.981,
+   "queda": 0.9840194582939148,
+   "queda_subidas": 0.9909086227416992,
+   "queda_bajadas": 0.9772769808769226,
+   "sobreviven_subidas": 0.999,
+   "sobreviven_bajadas": 0.966,
+   "queda_lento": 0.995370090007782
+  },
+  "stdp · corteza -> motoneuronas": {
+   "perturbadas": 248,
+   "medidas": 55,
+   "sobreviven": 0.988,
+   "queda": 0.986790657043457,
+   "queda_subidas": 0.9888909459114075,
+   "queda_bajadas": 0.9854332208633423,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.98,
+   "queda_lento": 0.9910346269607544
+  },
+  "stdp · hipocampo": {
+   "perturbadas": 603,
+   "medidas": 383,
+   "sobreviven": 0.992,
+   "queda": 0.9789468050003052,
+   "queda_subidas": 0.9840739965438843,
+   "queda_bajadas": 0.9774050712585449,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.987,
+   "queda_lento": 0.9993730187416077
+  },
+  "stdp · resto": {
+   "perturbadas": 2013,
+   "medidas": 1741,
+   "sobreviven": 0.981,
+   "queda": 0.9695015549659729,
+   "queda_subidas": 0.9742472171783447,
+   "queda_bajadas": 0.9663522243499756,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.962,
+   "queda_lento": 0.9945228695869446
+  }
+ },
+ "2": {
+  "cerebelo": {
+   "perturbadas": 42469,
+   "medidas": 22495,
+   "sobreviven": 1.0,
+   "queda": 0.5275417566299438,
+   "queda_subidas": 0.5078038573265076,
+   "queda_bajadas": 0.5798566937446594,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 1.0,
+   "queda_lento": 0.9638533592224121
+  },
+  "da_d1": {
+   "perturbadas": 919,
+   "medidas": 860,
+   "sobreviven": 0.964,
+   "queda": 0.9033849835395813,
+   "queda_subidas": 0.9100942611694336,
+   "queda_bajadas": 0.8868429660797119,
+   "sobreviven_subidas": 0.996,
+   "sobreviven_bajadas": 0.933,
+   "queda_lento": 0.9909338355064392
+  },
+  "da_d2": {
+   "perturbadas": 914,
+   "medidas": 836,
+   "sobreviven": 0.947,
+   "queda": 0.9046647548675537,
+   "queda_subidas": 0.8983964920043945,
+   "queda_bajadas": 0.9133001565933228,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.895,
+   "queda_lento": 0.9932718276977539
+  },
+  "inh": {
+   "perturbadas": 47491,
+   "medidas": 14402,
+   "sobreviven": 0.992,
+   "queda": 0.15882006287574768,
+   "queda_subidas": 0.10473818331956863,
+   "queda_bajadas": 0.16324754059314728,
+   "sobreviven_subidas": 0.999,
+   "sobreviven_bajadas": 0.991,
+   "queda_lento": 0.9677945375442505
+  },
+  "stdp · corteza": {
+   "perturbadas": 147858,
+   "medidas": 105312,
+   "sobreviven": 0.964,
+   "queda": 0.9699615836143494,
+   "queda_subidas": 0.9822124242782593,
+   "queda_bajadas": 0.9574280381202698,
+   "sobreviven_subidas": 0.998,
+   "sobreviven_bajadas": 0.934,
+   "queda_lento": 0.9907220602035522
+  },
+  "stdp · corteza -> motoneuronas": {
+   "perturbadas": 248,
+   "medidas": 55,
+   "sobreviven": 0.988,
+   "queda": 0.986790657043457,
+   "queda_subidas": 0.9888909459114075,
+   "queda_bajadas": 0.9854332208633423,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.98,
+   "queda_lento": 0.9907499551773071
+  },
+  "stdp · hipocampo": {
+   "perturbadas": 603,
+   "medidas": 371,
+   "sobreviven": 0.968,
+   "queda": 0.9533769488334656,
+   "queda_subidas": 0.9717235565185547,
+   "queda_bajadas": 0.9474623203277588,
+   "sobreviven_subidas": 0.996,
+   "sobreviven_bajadas": 0.952,
+   "queda_lento": 0.9899804592132568
+  },
+  "stdp · resto": {
+   "perturbadas": 2013,
+   "medidas": 1709,
+   "sobreviven": 0.963,
+   "queda": 0.9563536643981934,
+   "queda_subidas": 0.9603670835494995,
+   "queda_bajadas": 0.9535765051841736,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.929,
+   "queda_lento": 0.9906132221221924
+  }
+ },
+ "5": {
+  "cerebelo": {
+   "perturbadas": 42469,
+   "medidas": 22495,
+   "sobreviven": 1.0,
+   "queda": 0.33369025588035583,
+   "queda_subidas": 0.3007357120513916,
+   "queda_bajadas": 0.42103588581085205,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 1.0,
+   "queda_lento": 0.8630236983299255
+  },
+  "da_d1": {
+   "perturbadas": 919,
+   "medidas": 799,
+   "sobreviven": 0.894,
+   "queda": 0.7632449269294739,
+   "queda_subidas": 0.7815114259719849,
+   "queda_bajadas": 0.7109081745147705,
+   "sobreviven_subidas": 0.996,
+   "sobreviven_bajadas": 0.795,
+   "queda_lento": 0.9509665369987488
+  },
+  "da_d2": {
+   "perturbadas": 914,
+   "medidas": 775,
+   "sobreviven": 0.88,
+   "queda": 0.7665884494781494,
+   "queda_subidas": 0.7537647485733032,
+   "queda_bajadas": 0.7871427536010742,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.76,
+   "queda_lento": 0.9544854760169983
+  },
+  "inh": {
+   "perturbadas": 47491,
+   "medidas": 14208,
+   "sobreviven": 0.982,
+   "queda": 0.09582950174808502,
+   "queda_subidas": -0.08986455947160721,
+   "queda_bajadas": 0.11166676133871078,
+   "sobreviven_subidas": 0.997,
+   "sobreviven_bajadas": 0.979,
+   "queda_lento": 0.9237245321273804
+  },
+  "stdp · corteza": {
+   "perturbadas": 147858,
+   "medidas": 99343,
+   "sobreviven": 0.918,
+   "queda": 0.939948320388794,
+   "queda_subidas": 0.9658455848693848,
+   "queda_bajadas": 0.9100383520126343,
+   "sobreviven_subidas": 0.995,
+   "sobreviven_bajadas": 0.851,
+   "queda_lento": 0.9730846881866455
+  },
+  "stdp · corteza -> motoneuronas": {
+   "perturbadas": 248,
+   "medidas": 56,
+   "sobreviven": 0.984,
+   "queda": 0.8688321113586426,
+   "queda_subidas": 0.9840068221092224,
+   "queda_bajadas": 0.8053949475288391,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.973,
+   "queda_lento": 0.8820521831512451
+  },
+  "stdp · hipocampo": {
+   "perturbadas": 603,
+   "medidas": 342,
+   "sobreviven": 0.912,
+   "queda": 0.8893258571624756,
+   "queda_subidas": 0.9540600776672363,
+   "queda_bajadas": 0.8635528087615967,
+   "sobreviven_subidas": 0.996,
+   "sobreviven_bajadas": 0.861,
+   "queda_lento": 0.9435648322105408
+  },
+  "stdp · resto": {
+   "perturbadas": 2013,
+   "medidas": 1605,
+   "sobreviven": 0.911,
+   "queda": 0.9218621253967285,
+   "queda_subidas": 0.9368541240692139,
+   "queda_bajadas": 0.9100549221038818,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.827,
+   "queda_lento": 0.9766495823860168
+  }
+ },
+ "10": {
+  "cerebelo": {
+   "perturbadas": 42469,
+   "medidas": 22495,
+   "sobreviven": 1.0,
+   "queda": 0.22036312520503998,
+   "queda_subidas": 0.1831575483083725,
+   "queda_bajadas": 0.3189760148525238,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 1.0,
+   "queda_lento": 0.7122543454170227
+  },
+  "da_d1": {
+   "perturbadas": 919,
+   "medidas": 717,
+   "sobreviven": 0.807,
+   "queda": 0.6308651566505432,
+   "queda_subidas": 0.6550961136817932,
+   "queda_bajadas": 0.5445123314857483,
+   "sobreviven_subidas": 0.996,
+   "sobreviven_bajadas": 0.622,
+   "queda_lento": 0.8698524236679077
+  },
+  "da_d2": {
+   "perturbadas": 914,
+   "medidas": 703,
+   "sobreviven": 0.8,
+   "queda": 0.6275987029075623,
+   "queda_subidas": 0.6218506097793579,
+   "queda_bajadas": 0.6392514705657959,
+   "sobreviven_subidas": 0.993,
+   "sobreviven_bajadas": 0.608,
+   "queda_lento": 0.8708914518356323
+  },
+  "inh": {
+   "perturbadas": 47491,
+   "medidas": 13943,
+   "sobreviven": 0.965,
+   "queda": 0.07921438664197922,
+   "queda_subidas": -0.11667151749134064,
+   "queda_bajadas": 0.09665155410766602,
+   "sobreviven_subidas": 0.993,
+   "sobreviven_bajadas": 0.96,
+   "queda_lento": 0.847122073173523
+  },
+  "stdp · corteza": {
+   "perturbadas": 147858,
+   "medidas": 91330,
+   "sobreviven": 0.857,
+   "queda": 0.9070844054222107,
+   "queda_subidas": 0.9509198069572449,
+   "queda_bajadas": 0.8461834192276001,
+   "sobreviven_subidas": 0.991,
+   "sobreviven_bajadas": 0.74,
+   "queda_lento": 0.9435163140296936
+  },
+  "stdp · corteza -> motoneuronas": {
+   "perturbadas": 248,
+   "medidas": 56,
+   "sobreviven": 0.964,
+   "queda": 0.6766873598098755,
+   "queda_subidas": 0.8763893842697144,
+   "queda_bajadas": 0.5680646896362305,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.939,
+   "queda_lento": 0.7101584076881409
+  },
+  "stdp · hipocampo": {
+   "perturbadas": 603,
+   "medidas": 327,
+   "sobreviven": 0.881,
+   "queda": 0.8668817281723022,
+   "queda_subidas": 0.9496251940727234,
+   "queda_bajadas": 0.825554370880127,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.807,
+   "queda_lento": 0.9170928597450256
+  },
+  "stdp · resto": {
+   "perturbadas": 2013,
+   "medidas": 1448,
+   "sobreviven": 0.829,
+   "queda": 0.870556652545929,
+   "queda_subidas": 0.9056755304336548,
+   "queda_bajadas": 0.8367751240730286,
+   "sobreviven_subidas": 0.998,
+   "sobreviven_bajadas": 0.671,
+   "queda_lento": 0.9373371601104736
+  }
+ },
+ "20": {
+  "cerebelo": {
+   "perturbadas": 42469,
+   "medidas": 22495,
+   "sobreviven": 1.0,
+   "queda": 0.15809126198291779,
+   "queda_subidas": 0.10957799106836319,
+   "queda_bajadas": 0.28667500615119934,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 1.0,
+   "queda_lento": 0.47630536556243896
+  },
+  "da_d1": {
+   "perturbadas": 919,
+   "medidas": 641,
+   "sobreviven": 0.723,
+   "queda": 0.47423896193504333,
+   "queda_subidas": 0.5101239085197449,
+   "queda_bajadas": 0.3065556585788727,
+   "sobreviven_subidas": 0.989,
+   "sobreviven_bajadas": 0.46,
+   "queda_lento": 0.6994847655296326
+  },
+  "da_d2": {
+   "perturbadas": 914,
+   "medidas": 635,
+   "sobreviven": 0.723,
+   "queda": 0.44315826892852783,
+   "queda_subidas": 0.43054699897766113,
+   "queda_bajadas": 0.47680696845054626,
+   "sobreviven_subidas": 0.989,
+   "sobreviven_bajadas": 0.46,
+   "queda_lento": 0.6904566287994385
+  },
+  "inh": {
+   "perturbadas": 47491,
+   "medidas": 13474,
+   "sobreviven": 0.937,
+   "queda": 0.07302157580852509,
+   "queda_subidas": -0.09278173744678497,
+   "queda_bajadas": 0.08932185918092728,
+   "sobreviven_subidas": 0.986,
+   "sobreviven_bajadas": 0.928,
+   "queda_lento": 0.7189843058586121
+  },
+  "stdp · corteza": {
+   "perturbadas": 147858,
+   "medidas": 80853,
+   "sobreviven": 0.776,
+   "queda": 0.8629825115203857,
+   "queda_subidas": 0.9369586110115051,
+   "queda_bajadas": 0.7217100262641907,
+   "sobreviven_subidas": 0.985,
+   "sobreviven_bajadas": 0.594,
+   "queda_lento": 0.8918930292129517
+  },
+  "stdp · corteza -> motoneuronas": {
+   "perturbadas": 248,
+   "medidas": 61,
+   "sobreviven": 0.948,
+   "queda": 0.5486301779747009,
+   "queda_subidas": 0.8762979507446289,
+   "queda_bajadas": 0.3639887571334839,
+   "sobreviven_subidas": 1.0,
+   "sobreviven_bajadas": 0.912,
+   "queda_lento": 0.5751519203186035
+  },
+  "stdp · hipocampo": {
+   "perturbadas": 603,
+   "medidas": 297,
+   "sobreviven": 0.819,
+   "queda": 0.7889403104782104,
+   "queda_subidas": 0.948682963848114,
+   "queda_bajadas": 0.6927106380462646,
+   "sobreviven_subidas": 0.987,
+   "sobreviven_bajadas": 0.716,
+   "queda_lento": 0.828087568283081
+  },
+  "stdp · resto": {
+   "perturbadas": 2013,
+   "medidas": 1256,
+   "sobreviven": 0.722,
+   "queda": 0.816144585609436,
+   "queda_subidas": 0.8837189078330994,
+   "queda_bajadas": 0.7249346971511841,
+   "sobreviven_subidas": 0.988,
+   "sobreviven_bajadas": 0.473,
+   "queda_lento": 0.8736267685890198
+  }
+ },
+ "sin_tocar": {
+  "0.5": {
+   "cerebelo": {
+    "siguen": 1.0,
+    "correlacion": 0.863,
+    "cambio_medio": 0.0435,
+    "desviacion": 0.1355
+   },
+   "da_d1": {
+    "siguen": 0.985,
+    "correlacion": 0.996,
+    "cambio_medio": 0.0055,
+    "desviacion": 0.0862
+   },
+   "da_d2": {
+    "siguen": 0.991,
+    "correlacion": 0.996,
+    "cambio_medio": 0.0067,
+    "desviacion": 0.1079
+   },
+   "inh": {
+    "siguen": 1.0,
+    "correlacion": 0.915,
+    "cambio_medio": 0.0709,
+    "desviacion": 0.2395
+   },
+   "stdp · corteza": {
+    "siguen": 0.993,
+    "correlacion": 0.999,
+    "cambio_medio": 0.0014,
+    "desviacion": 0.2018
+   },
+   "stdp · corteza -> motoneuronas": {
+    "siguen": 0.993,
+    "correlacion": 0.999,
+    "cambio_medio": 0.0006,
+    "desviacion": 0.1667
+   },
+   "stdp · hipocampo": {
+    "siguen": 0.996,
+    "correlacion": 0.999,
+    "cambio_medio": 0.0027,
+    "desviacion": 0.2439
+   },
+   "stdp · resto": {
+    "siguen": 0.994,
+    "correlacion": 0.996,
+    "cambio_medio": 0.0024,
+    "desviacion": 0.1507
+   }
+  },
+  "1.5": {
+   "cerebelo": {
+    "siguen": 1.0,
+    "correlacion": 0.738,
+    "cambio_medio": 0.0689,
+    "desviacion": 0.1355
+   },
+   "da_d1": {
+    "siguen": 0.961,
+    "correlacion": 0.984,
+    "cambio_medio": 0.0109,
+    "desviacion": 0.0862
+   },
+   "da_d2": {
+    "siguen": 0.974,
+    "correlacion": 0.987,
+    "cambio_medio": 0.0126,
+    "desviacion": 0.1079
+   },
+   "inh": {
+    "siguen": 0.999,
+    "correlacion": 0.853,
+    "cambio_medio": 0.0898,
+    "desviacion": 0.2395
+   },
+   "stdp · corteza": {
+    "siguen": 0.979,
+    "correlacion": 0.996,
+    "cambio_medio": 0.0036,
+    "desviacion": 0.2018
+   },
+   "stdp · corteza -> motoneuronas": {
+    "siguen": 0.987,
+    "correlacion": 0.998,
+    "cambio_medio": 0.0009,
+    "desviacion": 0.1667
+   },
+   "stdp · hipocampo": {
+    "siguen": 0.988,
+    "correlacion": 0.993,
+    "cambio_medio": 0.0069,
+    "desviacion": 0.2439
+   },
+   "stdp · resto": {
+    "siguen": 0.984,
+    "correlacion": 0.99,
+    "cambio_medio": 0.0054,
+    "desviacion": 0.1507
+   }
+  },
+  "4.5": {
+   "cerebelo": {
+    "siguen": 1.0,
+    "correlacion": 0.6,
+    "cambio_medio": 0.0921,
+    "desviacion": 0.1355
+   },
+   "da_d1": {
+    "siguen": 0.896,
+    "correlacion": 0.925,
+    "cambio_medio": 0.0265,
+    "desviacion": 0.0862
+   },
+   "da_d2": {
+    "siguen": 0.92,
+    "correlacion": 0.947,
+    "cambio_medio": 0.027,
+    "desviacion": 0.1079
+   },
+   "inh": {
+    "siguen": 0.996,
+    "correlacion": 0.789,
+    "cambio_medio": 0.1085,
+    "desviacion": 0.2395
+   },
+   "stdp · corteza": {
+    "siguen": 0.941,
+    "correlacion": 0.989,
+    "cambio_medio": 0.0071,
+    "desviacion": 0.2018
+   },
+   "stdp · corteza -> motoneuronas": {
+    "siguen": 0.963,
+    "correlacion": 0.994,
+    "cambio_medio": 0.0022,
+    "desviacion": 0.1667
+   },
+   "stdp · hipocampo": {
+    "siguen": 0.968,
+    "correlacion": 0.986,
+    "cambio_medio": 0.0121,
+    "desviacion": 0.2439
+   },
+   "stdp · resto": {
+    "siguen": 0.953,
+    "correlacion": 0.973,
+    "cambio_medio": 0.0105,
+    "desviacion": 0.1507
+   }
+  },
+  "9.5": {
+   "cerebelo": {
+    "siguen": 1.0,
+    "correlacion": 0.508,
+    "cambio_medio": 0.1059,
+    "desviacion": 0.1355
+   },
+   "da_d1": {
+    "siguen": 0.804,
+    "correlacion": 0.852,
+    "cambio_medio": 0.0378,
+    "desviacion": 0.0862
+   },
+   "da_d2": {
+    "siguen": 0.846,
+    "correlacion": 0.883,
+    "cambio_medio": 0.0394,
+    "desviacion": 0.1079
+   },
+   "inh": {
+    "siguen": 0.991,
+    "correlacion": 0.766,
+    "cambio_medio": 0.1137,
+    "desviacion": 0.2395
+   },
+   "stdp · corteza": {
+    "siguen": 0.889,
+    "correlacion": 0.98,
+    "cambio_medio": 0.0104,
+    "desviacion": 0.2018
+   },
+   "stdp · corteza -> motoneuronas": {
+    "siguen": 0.936,
+    "correlacion": 0.983,
+    "cambio_medio": 0.0039,
+    "desviacion": 0.1667
+   },
+   "stdp · hipocampo": {
+    "siguen": 0.941,
+    "correlacion": 0.966,
+    "cambio_medio": 0.0183,
+    "desviacion": 0.2439
+   },
+   "stdp · resto": {
+    "siguen": 0.911,
+    "correlacion": 0.952,
+    "cambio_medio": 0.0153,
+    "desviacion": 0.1507
+   }
+  },
+  "19.5": {
+   "cerebelo": {
+    "siguen": 1.0,
+    "correlacion": 0.455,
+    "cambio_medio": 0.115,
+    "desviacion": 0.1355
+   },
+   "da_d1": {
+    "siguen": 0.688,
+    "correlacion": 0.652,
+    "cambio_medio": 0.0588,
+    "desviacion": 0.0862
+   },
+   "da_d2": {
+    "siguen": 0.747,
+    "correlacion": 0.73,
+    "cambio_medio": 0.0578,
+    "desviacion": 0.1079
+   },
+   "inh": {
+    "siguen": 0.983,
+    "correlacion": 0.749,
+    "cambio_medio": 0.1163,
+    "desviacion": 0.2395
+   },
+   "stdp · corteza": {
+    "siguen": 0.811,
+    "correlacion": 0.966,
+    "cambio_medio": 0.0151,
+    "desviacion": 0.2018
+   },
+   "stdp · corteza -> motoneuronas": {
+    "siguen": 0.909,
+    "correlacion": 0.958,
+    "cambio_medio": 0.0095,
+    "desviacion": 0.1667
+   },
+   "stdp · hipocampo": {
+    "siguen": 0.9,
+    "correlacion": 0.945,
+    "cambio_medio": 0.0234,
+    "desviacion": 0.2439
+   },
+   "stdp · resto": {
+    "siguen": 0.842,
+    "correlacion": 0.925,
+    "cambio_medio": 0.0202,
+    "desviacion": 0.1507
+   }
+  }
+ }
+}

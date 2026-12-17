@@ -60,6 +60,7 @@ IZ_A, IZ_B, IZ_C = _f(0.04), _f(5.0), _f(140.0)
 F80 = _f(80.0)
 F2 = _f(2.0)
 F_EPS = _f(1e-3)
+F_CONS_MIN, F_CONS_MAX = _f(nk.CONS_MIN), _f(nk.CONS_MAX)
 # Las entradas de cada paso se suman en coma fija (enteros de 32 bits, resolución 2^-20 ≈ 1e-6, techo ±2048 por
 # neurona y paso; una espiga aporta como mucho 0,63).  La suma entera no depende del orden en que llegan las
 # espigas, así que dos simulaciones desde el mismo estado dan las mismas espigas; con sumas atómicas en coma
@@ -226,6 +227,8 @@ if cuda is not None:
         vis = TAREA[1, tk]
         regla = PROI[8, p]
         eta = PAR[o_q + Q + p]
+        n_raf = int64(PAR[5])
+        s_ld = PAR[6]
         if vis == 1 and eta <= F0 and regla != nk.R_DA_D1 and regla != nk.R_DA_D2:
             return
         paso = int64(TAREA[3, tk])
@@ -329,6 +332,11 @@ if cuda is not None:
                         SW[base + k] = w
                         continue
                     if h == 0:
+                        if s_ld > F0 and alfa > F0 and regla != nk.R_STDP:   # umbral de la coincidencia sin signo
+                            e = SE[eb + k] - alfa
+                            if e < -E_MAX:
+                                e = -E_MAX
+                            SE[eb + k] = e
                         continue
                     lp = F0
                     ld = F0
@@ -338,6 +346,8 @@ if cuda is not None:
                             lp += LUT[bb * 256 + by]
                             ld += LUT[2048 + bb * 256 + by]
                     if regla == nk.R_STDP:
+                        if n_raf > 1 and cuda.popc(h) < n_raf:      # ensayo de la memoria: sin ráfaga no escribe
+                            continue
                         w = SW[base + k]
                         w += eta * (lp * (wmax - w) - ld * w)
                         if w < F0:
@@ -346,7 +356,9 @@ if cuda is not None:
                             w = wmax
                         SW[base + k] = w
                     else:                       # R_DA_D1 / R_DA_D2: traza de elegibilidad
-                        e = SE[eb + k] + (lp - ld)
+                        e = SE[eb + k] + (lp + s_ld * ld)
+                        if s_ld > F0:
+                            e -= alfa
                         if e > E_MAX:
                             e = E_MAX
                         elif e < -E_MAX:
@@ -639,7 +651,7 @@ if cuda is not None:
 
     # ----------------------------------------------------------------------------------- de vez en cuando
     @cuda.jit(fastmath=True, cache=True)
-    def k_consolidar(LDA, DPOS, PROI, PROF, PARQ, SW, SE, SCNT):
+    def k_consolidar(LDA, DPOS, PROI, PROF, PARQ, SW, SE, SCNT, SE2, dec1):
         nl = LDA.shape[0]
         tot = DPOS[nl]
         for g in range(cuda.grid(1), tot, cuda.gridsize(1)):
@@ -662,6 +674,41 @@ if cuda is not None:
             f = PARQ[0, p]
             dec = PARQ[1, p]
             wmax = PROF[0, p]
+            if dec1 > F0:                              # traza en dos etapas (nucleo.consolidar)
+                abierta = PARQ[2, p] == F0
+                for k in range(n):
+                    e1 = SE[eb + k]
+                    e2 = SE2[eb + k]
+                    if e1 != F0:
+                        tr = e1 * (float32(1.0) - dec1)
+                        e1 -= tr
+                        if abs(e1) < F_EPS:
+                            e1 = F0
+                        SE[eb + k] = e1
+                        if abierta:
+                            e2 += tr
+                            if e2 > E_MAX:
+                                e2 = E_MAX
+                            elif e2 < -E_MAX:
+                                e2 = -E_MAX
+                    if e2 != F0:
+                        if f != F0:
+                            w = SW[base + k]
+                            dw = f * e2
+                            if dw > F0:
+                                w += dw * (wmax - w)
+                            else:
+                                w += dw * w
+                            if w < F0:
+                                w = F0
+                            elif w > wmax:
+                                w = wmax
+                            SW[base + k] = w
+                        e2 *= dec
+                        if abs(e2) < F_EPS:
+                            e2 = F0
+                        SE2[eb + k] = e2
+                continue
             for k in range(n):
                 e = SE[eb + k]
                 if e != F0:
@@ -683,7 +730,67 @@ if cuda is not None:
                     SE[eb + k] = e
 
     @cuda.jit(fastmath=True, cache=True)
-    def k_homeostasis(T_ms, alfa, eta_e, eta_i, PAR, EF, EI, TRAB):
+    def k_asentar(LPL, DPOS, PROI, KC, KV, SW, SL, SCNT):
+        """Peso lento (nucleo.asentar): un hilo por neurona de origen de las proyecciones plásticas."""
+        nl = LPL.shape[0]
+        tot = DPOS[nl]
+        for g in range(cuda.grid(1), tot, cuda.gridsize(1)):
+            lo = int64(0)
+            hi = int64(nl - 1)
+            while lo < hi:
+                mid = (lo + hi + 1) >> 1
+                if DPOS[mid] <= g:
+                    lo = mid
+                else:
+                    hi = mid - 1
+            p = int64(LPL[lo])
+            s = g - DPOS[lo]
+            n = int64(SCNT[PROI[4, p] + s])
+            if n == 0:
+                continue
+            base = PROI[3, p] + s * PROI[2, p]
+            kc = KC[p]
+            kv = KV[p]
+            for k in range(n):
+                w = SW[base + k]
+                wl = SL[base + k]
+                wl += kc * (w - wl)
+                SL[base + k] = wl
+                SW[base + k] = w + kv * (wl - w)
+
+    @cuda.jit(fastmath=True, cache=True)
+    def k_consigna(T_ms, dec1, dec2, PPF, EF, EI, TRAB, CPREV, Z, CONS):
+        """La consigna aprendida (nucleo.consigna).  PPF: fila 0 la dopamina por población, fila 1 su compuerta."""
+        n_fuente = TRAB[1]
+        n_din = TRAB[2]
+        k = float32(T_ms * 1e-3)
+        for i in range(cuda.grid(1), n_din, cuda.gridsize(1)):
+            if i < n_fuente:
+                continue
+            p = EI[0, i]
+            c = EI[1, i]
+            x = float32(c - CPREV[i])
+            CPREV[i] = c
+            f = PPF[0, p]
+            if f == F0 and PPF[1, p] < F0:
+                continue
+            a = Z[0, i] + x - EF[8, i] * k
+            tr = a * (float32(1.0) - dec1)
+            Z[0, i] = a - tr
+            b = Z[1, i]
+            if PPF[1, p] == F0:
+                b += tr
+            if f != F0:
+                m = CONS[i] * float32(math.exp(f * b))
+                if m < F_CONS_MIN:
+                    m = F_CONS_MIN
+                elif m > F_CONS_MAX:
+                    m = F_CONS_MAX
+                CONS[i] = m
+            Z[1, i] = b * dec2
+
+    @cuda.jit(cache=True)
+    def k_homeostasis(T_ms, alfa, eta_e, eta_i, f_sube, f_baja, PAR, EF, EI, TRAB, CONS):
         n_fuente = TRAB[1]
         n_din = TRAB[2]
         P = TRAB[7]
@@ -697,13 +804,13 @@ if cuda is not None:
             if i < n_fuente or EI[3, i] != 0:
                 continue
             p = EI[0, i]
-            obj = float64(PAR[CAB + 10 * P + p])
+            obj = float64(PAR[CAB + 10 * P + p] * CONS[i])
             if obj <= 0.0:
                 continue
             err = (obj - float64(EF[8, i])) / obj
             if err < -1.5:
                 err = -1.5
-            err *= float64(PAR[CAB + 12 * P + p])
+            err *= float64(PAR[CAB + 12 * P + p]) * (f_sube if err > 0.0 else f_baja)
             if PAR[CAB + 11 * P + p] == F0:
                 if eta_e > 0.0:
                     e = float64(EF[6, i]) * math.exp(eta_e * err)
@@ -722,7 +829,7 @@ if cuda is not None:
                     EF[7, i] = bb
 
     @cuda.jit(cache=True)
-    def k_crecer(t, semilla, t_act, p_base, POBI, PROI, PROF, PROD, NS, HIST, GRAD, STGT, SW, SE, SCNT):
+    def k_crecer(t, semilla, t_act, p_base, POBI, PROI, PROF, PROD, NS, HIST, GRAD, STGT, SW, SE, SCNT, SL, lento):
         """Un hilo por neurona de origen y proyección; el resto, como nucleo.crecer."""
         Q = PROI.shape[1]
         nfil = SCNT.shape[0]
@@ -854,6 +961,8 @@ if cuda is not None:
                     continue
                 STGT[base + n] = jg
                 SW[base + n] = w0
+                if lento != 0:
+                    SL[base + n] = w0
                 if eoff >= 0:
                     SE[eoff + s * K + n] = 0.0
                 n += 1
@@ -865,7 +974,7 @@ if cuda is not None:
                 cuda.atomic.add(NS, (2, p), nuevos)
 
     @cuda.jit(cache=True)
-    def k_podar(t, semilla, f_azar, k_estable, POBI, PROI, PROF, NS, GRAD, STGT, SW, SE, SCNT):
+    def k_podar(t, semilla, f_azar, k_estable, POBI, PROI, PROF, NS, GRAD, STGT, SW, SE, SCNT, SL, lento):
         """Un hilo por neurona de origen y proyección; el resto, como nucleo.podar."""
         Q = PROI.shape[1]
         nfil = SCNT.shape[0]
@@ -904,8 +1013,11 @@ if cuda is not None:
             while k < n:
                 w = SW[base + k]
                 pa = prec
-                if k_estable > 0.0 and pa > 0.0 and dw > 0.0 and w > w0:
-                    u = (w - w0) / dw
+                wp = w
+                if lento != 0:                      # la protección lee el peso lento
+                    wp = SL[base + k]
+                if k_estable > 0.0 and pa > 0.0 and dw > 0.0 and wp > w0:
+                    u = (wp - w0) / dw
                     if u > 1.0:
                         u = 1.0
                     pa = pa * math.exp(-k_estable * u)
@@ -921,6 +1033,8 @@ if cuda is not None:
                     n -= 1
                     STGT[base + k] = STGT[base + n]
                     SW[base + k] = SW[base + n]
+                    if lento != 0:
+                        SL[base + k] = SL[base + n]
                     if eoff >= 0:
                         SE[eoff + s * K + k] = SE[eoff + s * K + n]
                     quitados += 1
@@ -1172,8 +1286,11 @@ class MotorGPU:
         self.h_PAR = cuda.pinned_array(self.n_par, np.float32)
         self.h_PAR[:] = 0.0
         self.d_PAR = d(self.h_PAR, st)
-        self.h_PARQ = cuda.pinned_array((2, Q), np.float32)
-        self.d_PARQ = d(np.zeros((2, Q), np.float32), st)
+        self.h_PARQ = cuda.pinned_array((3, Q), np.float32)
+        self.d_PARQ = d(np.zeros((3, Q), np.float32), st)
+        self.d_SE2 = d(np.zeros(1, np.float32), st)      # la traza de la segunda etapa (activar_marca)
+        self.d_CONS = d(np.ones(nd, np.float32), st)     # la consigna de cada neurona (activar_consigna)
+        self.dec1 = 0.0
         self.d_LDA = d(r.lista_da.astype(np.int64) if r.lista_da.size else np.zeros(1, np.int64), st)
         dpos = np.zeros(r.lista_da.size + 1, np.int64)
         dpos[1:] = np.cumsum(r.pop_n[pr_src[r.lista_da]])
@@ -1183,6 +1300,10 @@ class MotorGPU:
         self.d_SUMA = cuda.device_array(Q, np.float64, stream=st)
         self.d_CUE = cuda.device_array(Q, np.int64, stream=st)
         self.al_dia = set()                       # nombres cuya copia en la CPU está al día
+        self.n_raf = 1                            # ensayo de la memoria (Cerebro.activar_memoria): apagado
+        self.s_ld = -1.0                          # signo de la coincidencia inversa en la traza de premio
+        self.lento = 0
+        self.d_SL = d(np.zeros(1, np.float32), st)
         self._bloques_pedidos = bloques
         self._vig = np.zeros(0, np.int64)
         self._desb = 0
@@ -1258,6 +1379,8 @@ class MotorGPU:
         h[2] = ruido_f
         h[3] = gr_theta
         h[4] = npasos
+        h[5] = self.n_raf
+        h[6] = self.s_ld
         o = CAB
         for nombre in FILAS_PP:
             if nombre == 'pp_hf' and not adulto:
@@ -1303,16 +1426,46 @@ class MotorGPU:
             return
         self.h_PARQ[0] = r.pr_fda
         self.h_PARQ[1] = r.pr_dece
+        self.h_PARQ[2] = r.pr_puerta
         self.d_PARQ.copy_to_device(self.h_PARQ, stream=self.flujo)
         k_consolidar[self.bloques_aux, BLOQUE, self.flujo](self.d_LDA, self.d_DPOS, self.d_PROI, self.d_PROF,
-                                                            self.d_PARQ, self.d_SW, self.d_SE, self.d_SCNT)
+                                                            self.d_PARQ, self.d_SW, self.d_SE, self.d_SCNT,
+                                                            self.d_SE2, np.float32(self.dec1))
         self.al_dia -= self.CAMBIA['consolidar']
 
-    def homeostasis(self, T_ms, alfa, eta_e, eta_i):
+    def homeostasis(self, T_ms, alfa, eta_e, eta_i, f_sube=1.0, f_baja=1.0):
         """Usa pp_obj, pp_hmodo y pp_hf (o pp_hf1) tal como se subieron en el último ciclo."""
         k_homeostasis[self.bloques_aux, BLOQUE, self.flujo](float(T_ms), float(alfa), float(eta_e), float(eta_i),
-                                                             self.d_PAR, self.d_EF, self.d_EI, self.d_TRAB)
+                                                             float(f_sube), float(f_baja),
+                                                             self.d_PAR, self.d_EF, self.d_EI, self.d_TRAB,
+                                                             self.d_CONS)
         self.al_dia -= self.CAMBIA['homeostasis']
+
+    def activar_consigna(self, cons):
+        """La consigna aprendida (Cerebro.activar_memoria, consigna)."""
+        st = self.flujo
+        self.bajar(['cuenta'])
+        self.d_CONS = cuda.to_device(np.ascontiguousarray(cons, np.float32), st)
+        self.d_CPREV = cuda.to_device(np.ascontiguousarray(self.red.cuenta[:self.nd]), st)
+        self.d_Z = cuda.to_device(np.zeros((2, self.nd), np.float32), st)
+        self.h_PPF = np.zeros((2, self.red.n_pop), np.float32)
+        self.d_PPF = cuda.to_device(self.h_PPF, st)
+        st.synchronize()
+
+    def consigna(self, T_ms, dec1, dec2, pp_f, pp_puerta):
+        self.h_PPF[0] = pp_f
+        self.h_PPF[1] = pp_puerta
+        self.d_PPF.copy_to_device(self.h_PPF, stream=self.flujo)
+        k_consigna[self.bloques_aux, BLOQUE, self.flujo](float(T_ms), np.float32(dec1), np.float32(dec2), self.d_PPF,
+                                                          self.d_EF, self.d_EI, self.d_TRAB, self.d_CPREV, self.d_Z,
+                                                          self.d_CONS)
+
+    def subir_consigna(self, cons):
+        self.d_CONS.copy_to_device(np.ascontiguousarray(cons, np.float32), stream=self.flujo)
+
+    def bajar_consigna(self, destino):
+        self.d_CONS.copy_to_host(destino, stream=self.flujo)
+        self.flujo.synchronize()
 
     def _nsin(self, kernel, *args):
         r = self.red
@@ -1335,11 +1488,52 @@ class MotorGPU:
     def crecer(self, t, semilla, t_act, p_base):
         self._nsin(k_crecer, int(t), int(semilla), int(t_act), float(p_base), self.d_POBI, self.d_PROI,
                    self.d_PROF, self.d_PROD, self.d_NS, self.d_HIST, self.d_GRAD, self.d_STGT, self.d_SW,
-                   self.d_SE, self.d_SCNT)
+                   self.d_SE, self.d_SCNT, self.d_SL, self.lento)
 
     def podar(self, t, semilla, f_azar, k_estable):
         self._nsin(k_podar, int(t), int(semilla), float(f_azar), float(k_estable), self.d_POBI, self.d_PROI,
-                   self.d_PROF, self.d_NS, self.d_GRAD, self.d_STGT, self.d_SW, self.d_SE, self.d_SCNT)
+                   self.d_PROF, self.d_NS, self.d_GRAD, self.d_STGT, self.d_SW, self.d_SE, self.d_SCNT,
+                   self.d_SL, self.lento)
+
+    # ------------------------------------------------------------------ ensayo de la memoria
+    def activar_memoria(self, n_raf, lista, syn_l):
+        """Enciende el filtro de ráfaga y el peso lento (Cerebro.activar_memoria)."""
+        r, st = self.red, self.flujo
+        self.n_raf = int(n_raf)
+        self.lento = 1
+        self.d_SL = cuda.to_device(np.ascontiguousarray(syn_l, np.float32), st)
+        self.d_LPL = cuda.to_device(lista.astype(np.int64), st)
+        dpos = np.zeros(lista.size + 1, np.int64)
+        dpos[1:] = np.cumsum(r.pop_n[r.pr_src[lista]])
+        self.d_DPL = cuda.to_device(dpos, st)
+        self.d_KC = cuda.to_device(np.zeros(self.Q, np.float32), st)
+        self.d_KV = cuda.to_device(np.zeros(self.Q, np.float32), st)
+        st.synchronize()
+
+    def subir_umbral(self):
+        """Sube pr_alfa: el umbral de la coincidencia sin signo de la regla de premio (Cerebro.activar_memoria)."""
+        self.d_PROF[1].copy_to_device(np.ascontiguousarray(self.red.PRO[13], np.float32), stream=self.flujo)
+
+    def activar_marca(self, dec1):
+        """Traza de premio en dos etapas (Cerebro.activar_memoria, marca_s)."""
+        self.dec1 = float(dec1)
+        self.d_SE2 = cuda.to_device(np.zeros(self.red.syn_e.shape, np.float32), self.flujo)
+        self.flujo.synchronize()
+
+    def asentar(self, pr_kv, pr_kc):
+        self.d_KC.copy_to_device(np.ascontiguousarray(pr_kc, np.float32), stream=self.flujo)
+        self.d_KV.copy_to_device(np.ascontiguousarray(pr_kv, np.float32), stream=self.flujo)
+        k_asentar[self.bloques_aux, BLOQUE, self.flujo](self.d_LPL, self.d_DPL, self.d_PROI, self.d_KC,
+                                                         self.d_KV, self.d_SW, self.d_SL, self.d_SCNT)
+        self.al_dia -= {'syn_w'}
+
+    def bajar_lento(self, destino):
+        self.d_SL.copy_to_host(destino, stream=self.flujo)
+        self.flujo.synchronize()
+
+    def subir_lento(self, origen):
+        self.d_SL.copy_to_device(np.ascontiguousarray(origen, np.float32), stream=self.flujo)
+        self.flujo.synchronize()
 
     def pesos(self):
         """(suma de pesos, número de sinapsis) por proyección, como nucleo.estadistica_pesos."""
@@ -1386,6 +1580,13 @@ class MotorGPU:
             self.d_SAL[:self.P].copy_to_device(np.ascontiguousarray(r.pop_cuenta, np.int64), stream=st)
         st.synchronize()
         self.al_dia |= set(nombres)
+
+    def subir_tramos(self, nombre, tramos):
+        """Copia a la tarjeta solo esos tramos [(desde, hasta)] de un array por neurona (en coma flotante)."""
+        fila, v = self.d_EF[self.EF[nombre]], getattr(self.red, nombre)
+        for a, b in tramos:
+            fila[a:b].copy_to_device(np.ascontiguousarray(v[a:b], np.float32), stream=self.flujo)
+        self.flujo.synchronize()
 
     def bajar(self, nombres=None):
         """Pone al día en la CPU los arrays con esos nombres (todos si None); los que ya lo están no se copian."""

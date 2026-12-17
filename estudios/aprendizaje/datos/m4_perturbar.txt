@@ -1,0 +1,67 @@
+
++0.5 min
+  cerebelo                         n   42490  sobreviven 100.0 % (↑ 100.0, ↓ 100.0)  queda del cambio 0.78 (↑ 0.77, ↓ 0.79)
+  da_d1                            n     877  sobreviven  99.1 % (↑  99.8, ↓  98.4)  queda del cambio 0.58 (↑ 0.57, ↓ 0.61)
+  da_d2                            n     932  sobreviven  98.9 % (↑ 100.0, ↓  98.0)  queda del cambio 0.60 (↑ 0.59, ↓ 0.61)
+  inh                              n   47388  sobreviven  99.9 % (↑  99.9, ↓  99.9)  queda del cambio 0.37 (↑ 0.66, ↓ 0.35)
+  stdp · corteza                   n  147164  sobreviven  98.8 % (↑  99.3, ↓  98.3)  queda del cambio 0.21 (↑ 0.26, ↓ 0.17)
+  stdp · corteza -> motoneuronas   n     231  sobreviven 100.0 % (↑ 100.0, ↓ 100.0)  queda del cambio 0.27 (↑ 0.20, ↓ 0.30)
+  stdp · hipocampo                 n     549  sobreviven  95.6 % (↑  97.1, ↓  94.7)  queda del cambio 0.22 (↑ 0.43, ↓ 0.15)
+  stdp · resto                     n    1952  sobreviven  99.4 % (↑  99.8, ↓  99.1)  queda del cambio 0.20 (↑ 0.21, ↓ 0.19)
+
++1 min
+  cerebelo                         n   42490  sobreviven 100.0 % (↑ 100.0, ↓ 100.0)  queda del cambio 0.67 (↑ 0.66, ↓ 0.69)
+  da_d1                            n     877  sobreviven  97.7 % (↑  99.8, ↓  95.7)  queda del cambio 0.35 (↑ 0.33, ↓ 0.40)
+  da_d2                            n     932  sobreviven  98.4 % (↑ 100.0, ↓  97.0)  queda del cambio 0.37 (↑ 0.39, ↓ 0.35)
+  inh                              n   47388  sobreviven  99.8 % (↑  99.9, ↓  99.8)  queda del cambio 0.25 (↑ 0.36, ↓ 0.24)
+  stdp · corteza                   n  147164  sobreviven  97.6 % (↑  98.1, ↓  97.1)  queda del cambio 0.10 (↑ 0.13, ↓ 0.08)
+  stdp · corteza -> motoneuronas   n     231  sobreviven 100.0 % (↑ 100.0, ↓ 100.0)  queda del cambio 0.09 (↑ 0.10, ↓ 0.08)
+  stdp · hipocampo                 n     549  sobreviven  92.5 % (↑  92.3, ↓  92.7)  queda del cambio 0.19 (↑ 0.45, ↓ 0.11)
+  stdp · resto                     n    1952  sobreviven  98.6 % (↑  99.1, ↓  98.2)  queda del cambio 0.11 (↑ 0.13, ↓ 0.10)
+
++2 min
+  cerebelo                         n   42490  sobreviven 100.0 % (↑ 100.0, ↓ 100.0)  queda del cambio 0.54 (↑ 0.53, ↓ 0.56)
+  da_d1                            n     877  sobreviven  95.3 % (↑  98.6, ↓  92.0)  queda del cambio 0.16 (↑ 0.17, ↓ 0.12)
+  da_d2                            n     932  sobreviven  97.2 % (↑  99.5, ↓  95.1)  queda del cambio 0.17 (↑ 0.17, ↓ 0.17)
+  inh                              n   47388  sobreviven  99.7 % (↑  99.7, ↓  99.7)  queda del cambio 0.16 (↑ 0.08, ↓ 0.17)
+  stdp · corteza                   n  147164  sobreviven  95.4 % (↑  95.3, ↓  95.5)  queda del cambio 0.06 (↑ 0.08, ↓ 0.05)
+  stdp · corteza -> motoneuronas   n     231  sobreviven  99.6 % (↑ 100.0, ↓  99.3)  queda del cambio 0.02 (↑ 0.02, ↓ 0.02)
+  stdp · hipocampo                 n     549  sobreviven  90.5 % (↑  91.8, ↓  89.8)  queda del cambio 0.15 (↑ 0.36, ↓ 0.08)
+  stdp · resto                     n    1952  sobreviven  97.8 % (↑  98.2, ↓  97.5)  queda del cambio 0.06 (↑ 0.08, ↓ 0.05)
+
++5 min
+  cerebelo                         n   42490  sobreviven 100.0 % (↑ 100.0, ↓ 100.0)  queda del cambio 0.35 (↑ 0.33, ↓ 0.41)
+  da_d1                            n     877  sobreviven  90.8 % (↑  94.3, ↓  87.2)  queda del cambio 0.06 (↑ 0.09, ↓ 0.01)
+  da_d2                            n     932  sobreviven  93.2 % (↑  95.9, ↓  90.9)  queda del cambio 0.05 (↑ 0.06, ↓ 0.05)
+  inh                              n   47388  sobreviven  99.3 % (↑  98.3, ↓  99.5)  queda del cambio 0.10 (↑ -0.08, ↓ 0.11)
+  stdp · corteza                   n  147164  sobreviven  90.9 % (↑  89.6, ↓  91.9)  queda del cambio 0.06 (↑ 0.07, ↓ 0.05)
+  stdp · corteza -> motoneuronas   n     231  sobreviven  98.7 % (↑  97.6, ↓  99.3)  queda del cambio 0.03 (↑ -0.01, ↓ 0.05)
+  stdp · hipocampo                 n     549  sobreviven  84.3 % (↑  84.5, ↓  84.2)  queda del cambio 0.11 (↑ 0.32, ↓ 0.06)
+  stdp · resto                     n    1952  sobreviven  95.6 % (↑  95.6, ↓  95.7)  queda del cambio 0.07 (↑ 0.09, ↓ 0.06)
+
++10 min
+  cerebelo                         n   42490  sobreviven 100.0 % (↑ 100.0, ↓ 100.0)  queda del cambio 0.22 (↑ 0.19, ↓ 0.32)
+  da_d1                            n     877  sobreviven  84.4 % (↑  87.7, ↓  81.1)  queda del cambio 0.06 (↑ 0.09, ↓ -0.02)
+  da_d2                            n     932  sobreviven  86.8 % (↑  88.6, ↓  85.2)  queda del cambio 0.04 (↑ 0.04, ↓ 0.04)
+  inh                              n   47388  sobreviven  98.6 % (↑  96.1, ↓  99.0)  queda del cambio 0.10 (↑ -0.11, ↓ 0.11)
+  stdp · corteza                   n  147164  sobreviven  85.7 % (↑  83.8, ↓  87.4)  queda del cambio 0.06 (↑ 0.08, ↓ 0.05)
+  stdp · corteza -> motoneuronas   n     231  sobreviven  98.3 % (↑  96.4, ↓  99.3)  queda del cambio -0.03 (↑ -0.08, ↓ -0.01)
+  stdp · hipocampo                 n     549  sobreviven  78.3 % (↑  78.7, ↓  78.1)  queda del cambio 0.15 (↑ 0.44, ↓ 0.07)
+  stdp · resto                     n    1952  sobreviven  91.7 % (↑  91.2, ↓  92.2)  queda del cambio 0.07 (↑ 0.07, ↓ 0.07)
+
++20 min
+  cerebelo                         n   42490  sobreviven 100.0 % (↑ 100.0, ↓ 100.0)  queda del cambio 0.17 (↑ 0.14, ↓ 0.25)
+  da_d1                            n     877  sobreviven  74.6 % (↑  76.1, ↓  73.1)  queda del cambio 0.06 (↑ 0.09, ↓ -0.00)
+  da_d2                            n     932  sobreviven  79.6 % (↑  79.7, ↓  79.5)  queda del cambio 0.05 (↑ 0.07, ↓ 0.03)
+  inh                              n   47388  sobreviven  97.3 % (↑  92.1, ↓  98.1)  queda del cambio 0.11 (↑ -0.09, ↓ 0.12)
+  stdp · corteza                   n  147164  sobreviven  78.7 % (↑  75.6, ↓  81.3)  queda del cambio 0.06 (↑ 0.09, ↓ 0.05)
+  stdp · corteza -> motoneuronas   n     231  sobreviven  96.5 % (↑  95.2, ↓  97.3)  queda del cambio -0.02 (↑ -0.15, ↓ 0.04)
+  stdp · hipocampo                 n     549  sobreviven  73.0 % (↑  72.5, ↓  73.4)  queda del cambio 0.13 (↑ 0.45, ↓ 0.06)
+  stdp · resto                     n    1952  sobreviven  84.7 % (↑  83.7, ↓  85.7)  queda del cambio 0.07 (↑ 0.13, ↓ 0.04)
+
+Sinapsis sin tocar: correlación del peso con el de la primera foto (y cuántas siguen)
+  +0.5 min: cerebelo r 0.84 (100 %, |Δw| 0.047); da_d1 r 0.61 (99 %, |Δw| 0.043); da_d2 r 0.65 (100 %, |Δw| 0.049); inh r 0.90 (100 %, |Δw| 0.075); stdp · corteza r 0.80 (98 %, |Δw| 0.101); stdp · corteza -> motoneuronas r 0.70 (97 %, |Δw| 0.084); stdp · hipocampo r 0.58 (95 %, |Δw| 0.142); stdp · resto r 0.68 (99 %, |Δw| 0.099)
+  +1.5 min: cerebelo r 0.71 (100 %, |Δw| 0.073); da_d1 r 0.26 (97 %, |Δw| 0.060); da_d2 r 0.34 (98 %, |Δw| 0.062); inh r 0.82 (99 %, |Δw| 0.102); stdp · corteza r 0.74 (95 %, |Δw| 0.115); stdp · corteza -> motoneuronas r 0.52 (96 %, |Δw| 0.105); stdp · hipocampo r 0.52 (90 %, |Δw| 0.153); stdp · resto r 0.60 (98 %, |Δw| 0.110)
+  +4.5 min: cerebelo r 0.53 (100 %, |Δw| 0.098); da_d1 r 0.13 (92 %, |Δw| 0.065); da_d2 r 0.18 (95 %, |Δw| 0.069); inh r 0.74 (97 %, |Δw| 0.120); stdp · corteza r 0.71 (90 %, |Δw| 0.119); stdp · corteza -> motoneuronas r 0.55 (94 %, |Δw| 0.107); stdp · hipocampo r 0.54 (84 %, |Δw| 0.142); stdp · resto r 0.58 (94 %, |Δw| 0.112)
+  +9.5 min: cerebelo r 0.42 (100 %, |Δw| 0.111); da_d1 r 0.09 (85 %, |Δw| 0.065); da_d2 r 0.13 (89 %, |Δw| 0.071); inh r 0.70 (94 %, |Δw| 0.126); stdp · corteza r 0.69 (83 %, |Δw| 0.121); stdp · corteza -> motoneuronas r 0.51 (90 %, |Δw| 0.110); stdp · hipocampo r 0.46 (79 %, |Δw| 0.153); stdp · resto r 0.56 (90 %, |Δw| 0.113)
+  +19.5 min: cerebelo r 0.37 (100 %, |Δw| 0.118); da_d1 r 0.11 (73 %, |Δw| 0.066); da_d2 r 0.18 (80 %, |Δw| 0.071); inh r 0.65 (89 %, |Δw| 0.129); stdp · corteza r 0.68 (74 %, |Δw| 0.123); stdp · corteza -> motoneuronas r 0.53 (81 %, |Δw| 0.112); stdp · hipocampo r 0.48 (74 %, |Δw| 0.150); stdp · resto r 0.55 (82 %, |Δw| 0.115)

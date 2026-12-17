@@ -1,0 +1,254 @@
+{
+ "m1_et_brazo_I (+4)": {
+  "antes": {
+   "put_d1_I": 0.967027027027027,
+   "put_d2_I": 1.1135135135135135,
+   "gpi_I": 60.232,
+   "vl_I": 8.844,
+   "m1_l23_I": 3.3007552870090633,
+   "m1_et_I": 4.381666666666667,
+   "m1_et_brazo_I": 4.3428571428571425,
+   "moto_hombro_flexor_D": 3.625,
+   "moto_codo_flexor_D": 3.55,
+   "moto_hombro_extensor_D": 3.625,
+   "moto_codo_extensor_D": 3.775
+  },
+  "con": {
+   "put_d1_I": 1.0854054054054054,
+   "put_d2_I": 1.0762162162162163,
+   "gpi_I": 60.0,
+   "vl_I": 8.941,
+   "m1_l23_I": 3.129154078549849,
+   "m1_et_I": 6.7877777777777775,
+   "m1_et_brazo_I": 14.294285714285714,
+   "moto_hombro_flexor_D": 7.75,
+   "moto_codo_flexor_D": 7.125,
+   "moto_hombro_extensor_D": 7.65,
+   "moto_codo_extensor_D": 6.775
+  },
+  "mano": [
+   -0.00102025,
+   0.01115225
+  ],
+  "control": [
+   -0.01021875,
+   0.010931
+  ]
+ },
+ "vl_I (+3)": {
+  "antes": {
+   "put_d1_I": 1.0967567567567567,
+   "put_d2_I": 0.9832432432432432,
+   "gpi_I": 59.744,
+   "vl_I": 8.745,
+   "m1_l23_I": 3.21012084592145,
+   "m1_et_I": 4.915555555555556,
+   "m1_et_brazo_I": 4.5,
+   "moto_hombro_flexor_D": 3.675,
+   "moto_codo_flexor_D": 4.2,
+   "moto_hombro_extensor_D": 3.85,
+   "moto_codo_extensor_D": 4.05
+  },
+  "con": {
+   "put_d1_I": 1.1135135135135135,
+   "put_d2_I": 0.9518918918918919,
+   "gpi_I": 59.864,
+   "vl_I": 24.549,
+   "m1_l23_I": 3.8537764350453174,
+   "m1_et_I": 5.19,
+   "m1_et_brazo_I": 4.585714285714285,
+   "moto_hombro_flexor_D": 3.975,
+   "moto_codo_flexor_D": 4.2,
+   "moto_hombro_extensor_D": 4.1,
+   "moto_codo_extensor_D": 4.025
+  },
+  "mano": [
+   -0.0021460000000000003,
+   -0.0022517499999999994
+  ],
+  "control": [
+   -0.006528000000000001,
+   -0.0038640000000000002
+  ]
+ },
+ "put_d1_I (+4)": {
+  "antes": {
+   "put_d1_I": 0.9902702702702703,
+   "put_d2_I": 1.4675675675675677,
+   "gpi_I": 60.08,
+   "vl_I": 7.548,
+   "m1_l23_I": 2.9901812688821754,
+   "m1_et_I": 4.2427777777777775,
+   "m1_et_brazo_I": 4.022857142857143,
+   "moto_hombro_flexor_D": 3.3,
+   "moto_codo_flexor_D": 3.325,
+   "moto_hombro_extensor_D": 3.25,
+   "moto_codo_extensor_D": 3.6
+  },
+  "con": {
+   "put_d1_I": 8.81891891891892,
+   "put_d2_I": 1.2497297297297296,
+   "gpi_I": 44.096,
+   "vl_I": 12.487,
+   "m1_l23_I": 3.416918429003021,
+   "m1_et_I": 4.904444444444445,
+   "m1_et_brazo_I": 4.5685714285714285,
+   "moto_hombro_flexor_D": 4.4,
+   "moto_codo_flexor_D": 3.9,
+   "moto_hombro_extensor_D": 3.9,
+   "moto_codo_extensor_D": 4.05
+  },
+  "mano": [
+   -0.0012714999999999998,
+   0.003806249999999999
+  ],
+  "control": [
+   0.0005922500000000003,
+   0.0029334999999999995
+  ]
+ },
+ "rojo_I (+3)": {
+  "antes": {
+   "put_d1_I": 0.7691891891891892,
+   "put_d2_I": 0.9637837837837838,
+   "gpi_I": 61.388,
+   "vl_I": 7.16,
+   "m1_l23_I": 2.9720543806646527,
+   "m1_et_I": 4.576666666666667,
+   "m1_et_brazo_I": 4.42,
+   "moto_hombro_flexor_D": 3.625,
+   "moto_codo_flexor_D": 3.575,
+   "moto_hombro_extensor_D": 4.0,
+   "moto_codo_extensor_D": 3.775
+  },
+  "con": {
+   "put_d1_I": 1.1275675675675676,
+   "put_d2_I": 1.0308108108108107,
+   "gpi_I": 60.784,
+   "vl_I": 8.039,
+   "m1_l23_I": 3.1522658610271903,
+   "m1_et_I": 4.857777777777778,
+   "m1_et_brazo_I": 4.797142857142857,
+   "moto_hombro_flexor_D": 3.875,
+   "moto_codo_flexor_D": 4.175,
+   "moto_hombro_extensor_D": 4.225,
+   "moto_codo_extensor_D": 3.725
+  },
+  "mano": [
+   -0.007002749999999999,
+   0.0016242499999999998
+  ],
+  "control": [
+   -0.0044842499999999995,
+   0.00460675
+  ]
+ },
+ "interp_D (+3)": {
+  "antes": {
+   "put_d1_I": 0.8713513513513513,
+   "put_d2_I": 1.1562162162162162,
+   "gpi_I": 60.668,
+   "vl_I": 7.479,
+   "m1_l23_I": 2.9717522658610274,
+   "m1_et_I": 4.345555555555555,
+   "m1_et_brazo_I": 4.151428571428571,
+   "moto_hombro_flexor_D": 3.225,
+   "moto_codo_flexor_D": 3.45,
+   "moto_hombro_extensor_D": 2.725,
+   "moto_codo_extensor_D": 3.15
+  },
+  "con": {
+   "put_d1_I": 1.0816216216216217,
+   "put_d2_I": 1.0156756756756757,
+   "gpi_I": 60.188,
+   "vl_I": 9.735,
+   "m1_l23_I": 3.18202416918429,
+   "m1_et_I": 4.500555555555556,
+   "m1_et_brazo_I": 4.371428571428571,
+   "moto_hombro_flexor_D": 3.875,
+   "moto_codo_flexor_D": 3.575,
+   "moto_hombro_extensor_D": 3.5,
+   "moto_codo_extensor_D": 3.5
+  },
+  "mano": [
+   0.0003585000000000005,
+   0.00506925
+  ],
+  "control": [
+   -0.0024615,
+   -0.0083565
+  ]
+ },
+ "frp_D (+3)": {
+  "antes": {
+   "put_d1_I": 0.798918918918919,
+   "put_d2_I": 0.9978378378378379,
+   "gpi_I": 60.836,
+   "vl_I": 7.24,
+   "m1_l23_I": 2.885347432024169,
+   "m1_et_I": 4.020555555555555,
+   "m1_et_brazo_I": 4.065714285714286,
+   "moto_hombro_flexor_D": 3.225,
+   "moto_codo_flexor_D": 2.9,
+   "moto_hombro_extensor_D": 3.375,
+   "moto_codo_extensor_D": 3.1
+  },
+  "con": {
+   "put_d1_I": 1.1210810810810812,
+   "put_d2_I": 1.1654054054054055,
+   "gpi_I": 60.468,
+   "vl_I": 8.717,
+   "m1_l23_I": 3.2138972809667674,
+   "m1_et_I": 4.592222222222222,
+   "m1_et_brazo_I": 4.457142857142857,
+   "moto_hombro_flexor_D": 3.525,
+   "moto_codo_flexor_D": 3.175,
+   "moto_hombro_extensor_D": 3.4,
+   "moto_codo_extensor_D": 3.6
+  },
+  "mano": [
+   -0.0025324999999999996,
+   -0.0041087499999999996
+  ],
+  "control": [
+   -0.001964,
+   0.00295825
+  ]
+ },
+ "flexores_D (+2)": {
+  "antes": {
+   "put_d1_I": 0.9897297297297297,
+   "put_d2_I": 0.9627027027027028,
+   "gpi_I": 60.332,
+   "vl_I": 8.274,
+   "m1_l23_I": 3.0238670694864047,
+   "m1_et_I": 4.5505555555555555,
+   "m1_et_brazo_I": 4.445714285714286,
+   "moto_hombro_flexor_D": 3.975,
+   "moto_codo_flexor_D": 3.6,
+   "moto_hombro_extensor_D": 3.525,
+   "moto_codo_extensor_D": 3.725
+  },
+  "con": {
+   "put_d1_I": 0.8924324324324324,
+   "put_d2_I": 0.9654054054054054,
+   "gpi_I": 60.572,
+   "vl_I": 7.73,
+   "m1_l23_I": 2.952416918429003,
+   "m1_et_I": 4.298333333333333,
+   "m1_et_brazo_I": 4.2542857142857144,
+   "moto_hombro_flexor_D": 5.425,
+   "moto_codo_flexor_D": 6.0,
+   "moto_hombro_extensor_D": 3.1,
+   "moto_codo_extensor_D": 3.775
+  },
+  "mano": [
+   -0.0009490000000000001,
+   0.063324
+  ],
+  "control": [
+   -0.01050675,
+   -0.00188525
+  ]
+ }
+}

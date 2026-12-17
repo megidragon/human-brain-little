@@ -1,0 +1,20 @@
+cadena_via_base0.3_wd3: 40 gotas, 120 s de reposo
+eslabón                             n   reposo  d.t. 50 ms  d.t. 0,5 s  máx. tras la gota  máx./reposo
+ganglio dulce I                    40     0.30        0.39        0.12              19.69         64.6
+tracto solitario (dulce) I         30     5.02        2.36        0.55              37.40          7.5
+pedunculopontino I                120     5.02        2.62        0.58              25.29          5.0
+hipotálamo lateral I              200     5.03        2.62        0.46              19.97          4.0
+tegmental ventral DA I            200     4.00        3.77        0.70              21.00          5.3
+sustancia negra DA I              250     3.94        3.07        0.57              17.90          4.5
+freno rostromedial I               80    14.52        9.85        2.14              20.61          1.4
+ganglio dulce D                    40     0.30        0.38        0.12              20.21         68.0
+tracto solitario (dulce) D         30     5.00        2.27        0.58              38.88          7.8
+pedunculopontino D                120     5.02        2.57        0.57              26.29          5.2
+hipotálamo lateral D              200     5.04        2.47        0.45              20.79          4.1
+tegmental ventral DA D            200     4.02        3.73        0.76              24.55          6.1
+sustancia negra DA D              250     3.98        3.06        0.57              19.17          4.8
+freno rostromedial D               80    14.47        9.75        1.95              21.74          1.5
+señal de dopamina, putamen I    ruido 0.146  subida +0.491  = 3.4 veces;  gota > azar 1.00;  gotas por encima del 95 % del reposo: 100 %
+señal de dopamina, putamen D    ruido 0.139  subida +0.468  = 3.4 veces;  gota > azar 0.99;  gotas por encima del 95 % del reposo: 98 %
+señal de dopamina, accumbens I  ruido 0.175  subida +0.695  = 4.0 veces;  gota > azar 1.00;  gotas por encima del 95 % del reposo: 100 %
+señal de dopamina, accumbens D  ruido 0.171  subida +0.682  = 4.0 veces;  gota > azar 1.00;  gotas por encima del 95 % del reposo: 98 %

@@ -13,8 +13,9 @@ márgenes amplios:
   2. la codificación de cada sentido (lado, lugar y cualidad correctos);
   3. el medio interno por sí solo (energía, sed, cansancio, infección y fiebre);
   4. los bucles cerrados con el cerebro real (sabor y dopamina, pupila,
-     respiración, hambre, orden motora cruzada y mando de juego) y los reflejos
-     innatos (retirada, deglución, vestíbulo-ocular, mirada y defensa del frío);
+     respiración, hambre, orden motora cruzada y mando de juego), los reflejos
+     innatos (retirada, deglución, vestíbulo-ocular, mirada y defensa del frío)
+     y el sueño (con mucha presión de sueño se duerme; con poca, se despierta);
   5. el protocolo por TCP y la persistencia.
 
 Termina con código 0 si todo pasa y 1 si algo falla.
@@ -36,6 +37,7 @@ from cerebro.interfaz import Cuerpo, MedioInterno  # noqa: E402
 from cerebro.interfaz.efectores import Boca  # noqa: E402
 from cerebro.interfaz.juego import Jugador, Mando, musculos_de  # noqa: E402
 from cerebro.interfaz.protocolo import Cliente, Servidor  # noqa: E402
+from cerebro.sueno import PRESION_TONICA  # noqa: E402
 
 FALLOS = []
 DT = 20
@@ -50,6 +52,7 @@ def comprobar(nombre, ok, detalle=''):
 def cargar(escala, carpeta):
     c = Cerebro(escala=escala, semilla=1, verbose=False)
     c.cargar(carpeta)
+    c.sueno.fija = PRESION_TONICA        # la presión de sueño quieta, con la adenosina tónica (el sueño, aparte)
     return c
 
 
@@ -287,17 +290,24 @@ def bucles(escala, carpeta):
     c = cargar(escala, carpeta)
     cu = Cuerpo(c, dt_ms=DT, fisiologia=False)
     da = lambda a: [c.q.nivel('DA', 'accumbens')]          # noqa: E731
-    correr(cu, 2.0)
-    base, _, _ = correr(cu, 2.0, None, da)
-    dulce, _, marca = correr(cu, 2.0, {'gusto': {'dulce': 0.9}}, da)
-    correr(cu, 2.0)
-    base2, _, marca0 = correr(cu, 2.0, None, da)
-    hab0 = tasa_de(c, 'epi.habenula.*.lateral', *marca0)
-    amargo, _, marca = correr(cu, 2.0, {'gusto': {'amargo': 0.9}}, da)
-    hab1 = tasa_de(c, 'epi.habenula.*.lateral', *marca)
-    comprobar('una gota dulce sube la dopamina del accumbens', dulce[0] > 1.08 * base[0], f'{base[0]:.2f} -> {dulce[0]:.2f}')
-    comprobar('una gota amarga excita la habénula lateral y baja la dopamina',
-              hab1 > 1.25 * hab0 and amargo[0] < base2[0], f'habénula {hab0:.1f} -> {hab1:.1f} Hz; dopamina {base2[0]:.2f} -> {amargo[0]:.2f}')
+    hab = lambda marca: tasa_de(c, 'epi.habenula.*.lateral', *marca)  # noqa: E731
+    # la dopamina del accumbens varía sola, de un par de segundos a otro, casi tanto como la mueve una gota (en la
+    # red del 5 %, el amargo la baja una décima de media y alguna gota apenas nada): cada sabor se da 4 veces,
+    # alternando, y cada gota se compara con los 2 s de antes, tras 6 s sin sabor
+    gotas = {'dulce': [], 'amargo': []}
+    for _ in range(4):
+        for sabor, medidas in gotas.items():
+            correr(cu, 6.0)
+            antes, _, marca0 = correr(cu, 2.0, None, da)
+            hab0 = hab(marca0)
+            durante, _, marca = correr(cu, 2.0, {'gusto': {sabor: 0.9}}, da)
+            medidas.append((antes[0], durante[0], hab0, hab(marca)))
+    base, dulce, _, _ = np.mean(gotas['dulce'], axis=0)
+    base2, amargo, hab0, hab1 = np.mean(gotas['amargo'], axis=0)
+    comprobar('una gota dulce sube la dopamina del accumbens', dulce > 1.08 * base,
+              f'{base:.2f} -> {dulce:.2f}, media de 4 gotas')
+    comprobar('una gota amarga excita la habénula lateral y baja la dopamina', hab1 > 1.25 * hab0 and amargo < base2,
+              f'habénula {hab0:.1f} -> {hab1:.1f} Hz; dopamina {base2:.2f} -> {amargo:.2f}, media de 4 gotas')
     # hambre impuesta en los sensores
     _, _, marca = correr(cu, 3.0)
     a0 = tasa_de(c, 'hpt.arc.*.AgRP', *marca)
@@ -349,6 +359,7 @@ def bucles(escala, carpeta):
     except KeyError:
         comprobar('un campo de observación mal escrito se rechaza', True)
     reflejos(escala, carpeta)
+    sueno(escala, carpeta)
     return cu
 
 
@@ -428,6 +439,36 @@ def reflejos(escala, carpeta):
               org[0] > 1.15 and org[1] > 1.15 and T > 36.3, f'termogénesis {org[0]:.2f}, vasoconstricción {org[1]:.2f}, {T:.1f} °C')
 
 
+def sueno(escala, carpeta):
+    """El interruptor sueño-vigilia con el cuerpo (cerebro/sueno.py): tumbado y a oscuras, con mucha presión
+    de sueño (adenosina 3,6 veces la tónica) se duerme, y con poca (la mitad de la tónica) se despierta."""
+    c = cargar(escala, carpeta)
+    cu = Cuerpo(c, dt_ms=DT, fisiologia=False)
+    cama = {'vista': {'imagen': np.full((16, 16), 0.01, np.float32)}, 'postura': {'tipo': 'tumbado', 'respaldo': False}}
+    previo = [None]
+
+    def medida(a):
+        ang = np.array([x['angulo'] for x in a['articulaciones'].values()])
+        mov = 0.0 if previo[0] is None else float(np.abs(ang - previo[0]).sum()) / (DT * 1e-3)
+        previo[0] = ang
+        return [mov, max(a['ojos'][l]['parpado'] for l in ('I', 'D')) < 0.35]
+
+    def tramo(presion, seg):
+        c.sueno.fija = presion
+        correr(cu, seg - 20.0, cama)
+        m, _, _ = correr(cu, 20.0, cama, medida)
+        return m[0], m[1], c.sueno.vigilia
+
+    m0, ojos0, v0 = tramo(PRESION_TONICA, 30.0)
+    m1, ojos1, v1 = tramo(0.9, 80.0)
+    m2, ojos2, v2 = tramo(0.0, 80.0)
+    comprobar('con mucha presión de sueño, tumbado y a oscuras, se duerme: cierra los ojos y se queda quieto',
+              v1 < 0.3 and ojos1 > 0.7 and m1 < 0.5 * m0,
+              f'vigilia {v0:.2f} -> {v1:.2f}; ojos cerrados {ojos0:.0%} -> {ojos1:.0%}; movimiento {m0:.1f} -> {m1:.1f}')
+    comprobar('con poca presión de sueño se despierta y abre los ojos', v2 > 0.7 and ojos2 < 0.3,
+              f'vigilia {v2:.2f}; ojos cerrados {ojos2:.0%}; movimiento {m2:.1f}')
+
+
 def protocolo(cu):
     print('5 · Protocolo por TCP y persistencia')
     tmp = tempfile.mkdtemp(prefix='cerebro_interfaz_')
@@ -478,8 +519,9 @@ def protocolo(cu):
         cu2 = Cuerpo(c2, dt_ms=DT)
         cu2.cargar(os.path.join(tmp, 'sesion'))
         despues = cu2.medio.estado()
-        comprobar('al cargar se recupera el mismo cuerpo', c2.t == cu.c.t and antes['dolor'] == despues['dolor']
-                  and antes['energia'] == despues['energia'], f"herida {despues['dolor']['heridas']}")
+        comprobar('al cargar se recupera el mismo cuerpo, y la presión de sueño', c2.t == cu.c.t and antes['dolor'] == despues['dolor']
+                  and antes['energia'] == despues['energia'] and abs(c2.sueno.presion - cu.c.sueno.presion) < 1e-5,
+                  f"herida {despues['dolor']['heridas']}; presión de sueño {c2.sueno.presion:.3f}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

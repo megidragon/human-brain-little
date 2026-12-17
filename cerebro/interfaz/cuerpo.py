@@ -19,8 +19,15 @@ retardo, del orden del retardo de conducción de un nervio).
 
 LO QUE FALTE EN LA OBSERVACIÓN queda en reposo: sin imagen la retina dispara a
 su tasa espontánea, sin sonido la cóclea también, etc.  Si el mundo no simula
-articulaciones, el cuerpo lleva un esqueleto propio sin masa para que la
-propiocepción sea coherente con lo que ordenan los músculos.
+articulaciones, el cuerpo lleva un esqueleto propio con peso (inercia, la
+postura en la que descansa cada miembro y rozamiento) para que la propiocepción
+sea coherente con lo que ordenan los músculos.
+
+EL PESO DEL CUERPO.  El mundo dice en qué se apoya el cuerpo y cómo de blando es
+(un contacto con 'apoyo'); la presión la pone el cuerpo, según su postura y la
+parte que carga (PRESION_APOYO): en la cama el peso se reparte, en el suelo o en
+un asiento de piedra se concentra en los huesos que apoyan, y sostenida acaba
+molestando.
 
 NO HAY CANAL DE RECOMPENSA.  Lo bueno y lo malo entran por los sentidos (un
 sabor dulce, un amargo, un dolor, el hambre que cede) y es la red la que los
@@ -43,6 +50,29 @@ from .sentidos import Gusto, Interocepcion, Oido, Olfato, Piel, Propiocepcion, V
 LADOS = ('I', 'D')
 VERSION = 1
 
+# Presión de pico de cada apoyo sobre una superficie dura, en la escala del tacto (1 = 250 mmHg, para que
+# 0,4, la presión que sostenida acaba molestando en fisiologia.py, sean unos 100 mmHg).  Tumbado sobre
+# algo duro el sacro, los talones y la nuca soportan 100-200 mmHg; en un colchón, 40-60.  Sentado en
+# un asiento duro, los isquiones, 150-300 mmHg; en un cojín, 40-80 (Kosiak 1959; Defloor 2000; las
+# medidas de presión de contacto de colchones y cojines).  Lo blando reparte el peso: la presión baja a
+# (1 - 0,65·blandura), y en la lana de una cama (0,9) queda en un 40 %.  Valores redondeados.
+PRESION_APOYO = {
+    'tumbado': dict(cabeza=0.5, espalda=0.6, nalgas=0.6, pierna=0.6, brazo=0.3),
+    'sentado': dict(cabeza=0.3, espalda=0.3, nalgas=0.8, pierna=0.5, brazo=0.3),
+    'de_pie': dict(cabeza=0.3, espalda=0.3, nalgas=0.3, pierna=0.3, brazo=0.3),
+}
+REPARTO_BLANDO = 0.65
+
+
+def presion_de_apoyo(postura, parte, u, blandura):
+    """Presión de un apoyo que lleva el peso del cuerpo (ver PRESION_APOYO)."""
+    zona, grupo = parte_y_grupo(parte)
+    if grupo == 'tronco':
+        grupo = 'cabeza' if u >= 0.9 else 'nalgas' if u <= 0.15 else 'espalda'
+    tabla = PRESION_APOYO.get(postura or 'tumbado', PRESION_APOYO['tumbado'])
+    duro = tabla.get(grupo, 0.3)
+    return duro * (1.0 - REPARTO_BLANDO * min(1.0, max(0.0, float(blandura))))
+
 OBSERVACION = {
     'vista': "{'I': imagen, 'D': imagen} o {'imagen': imagen} para los dos ojos; opcionales 'campo' [h, v] en grados, "
              "'proyeccion' ('perspectiva' | 'angular'), 'mirada' ('recorte' | 'mundo'). Imagen: luminancia o RGB, "
@@ -55,7 +85,9 @@ OBSERVACION = {
             "'temperatura'}}: lo que el mundo acerca a los labios en este tic",
     'tacto': "[{'parte', 'lado', 'u', 'v', 'radio', 'presion', 'temperatura', 'efusividad', 'deslizamiento', 'vibracion'}]; "
              "presión 0-1 inocua, > 1 duele; con 'efusividad' (W·s^½/m²·K: lana 60, madera 400, piedra 2000, hierro 14000, "
-             "piel 1100) 'temperatura' es la del objeto y la piel nota la de contacto; 'deslizamiento' en cm/s (caricia)",
+             "piel 1100) 'temperatura' es la del objeto y la piel nota la de contacto; 'deslizamiento' en cm/s (caricia). "
+             "Con 'apoyo': true y 'blandura' (0 duro ... 1 mullido) el contacto lleva el peso del cuerpo: la presión la "
+             "calcula el cuerpo con su postura (un apoyo del tronco con u ≥ 0,9 es la cabeza; con u ≤ 0,15, las nalgas)",
     'dolor': "[{'parte', 'lado', 'intensidad', 'u', 'v', 'radio'}]: estímulos nocivos directos",
     'temperatura_piel': "{región: °C} (p. ej. 'mano_D', 'cara_I'); lo que falte lo pone el medio interno",
     'articulaciones': "{'codo_D': {'angulo' -1..+1 (+ flexión), 'velocidad' 1/s, 'carga' -1..+1}} o {'codo_D': ángulo}",
@@ -84,7 +116,8 @@ ACCION = {
     'animo': 'lectura para registrar (no es un canal de recompensa): tasas medias en Hz de la dopamina del ATV, la '
              'habénula lateral, la necesidad social, la compañía, las fibras C táctiles, la amígdala central, el '
              'parabraquial, CRH y oxitocina; niveles de DA en el accumbens, opioides, oxitocina, CRF, cortisol, NA y 5-HT '
-             '(1 = tónico)',
+             '(1 = tónico); y el sueño: vigilia (1 despierto, 0 dormido), presion_sueno (0-1), parpados (abertura '
+             'media) y movimiento (velocidad media de las articulaciones del cuerpo, 1/s)',
 }
 
 
@@ -134,23 +167,79 @@ class Animo:
 
 
 class Esqueleto:
-    """Articulaciones sin masa para los mundos que no simulan un cuerpo: cada una se va
-    al ángulo de equilibrio que fija el par neto de sus dos músculos."""
-    GANANCIA, TAU = 2.5, 150.0
+    """Articulaciones con peso para los mundos que no simulan un cuerpo.
+
+    Cada articulación es un segmento con inercia (ángulo q de -1, extensión, a +1, flexión) sobre el que
+    actúan tres cosas:
+      * los músculos: el par G·(flexor - extensor) con la fuerza que reclutan (Musculos.fuerza);
+      * los tejidos, la gravedad y el apoyo: un muelle que devuelve el segmento a la postura en la que se
+        queda cuando los músculos se relajan (REPOSO, según la postura del cuerpo), más rígido cuanto
+        más se cocontraen los músculos (k = 1 + C·cocontracción, la fuerza que hacen los dos a la vez);
+      * el rozamiento de los tejidos, y tumbado el del colchón: amortiguamiento.
+
+        q'' = ω²·(G·par - k·(q - q0)) - 2·ζ·ω·√k·q'
+
+    En equilibrio q = q0 + G·par / k: sin cocontracción, el par lleva el segmento a G·par desde el
+    reposo.  Un músculo relajado no hace fuerza, así que el segmento descansa en q0 sin
+    temblar; una orden sigue moviéndolo, con la inercia de su masa.
+
+    La gravedad y el apoyo entran simplificados: no se calcula la orientación de cada segmento, solo
+    la postura de reposo en cada postura del cuerpo.  De pie los brazos cuelgan; sentado y tumbado
+    descansan en la postura de flexión del recién nacido (q = 0: caderas a 30°, rodillas a 40°, codos
+    a 60°).  Frecuencias propias de cada segmento con los músculos relajados de 1 a 4 Hz (los
+    segmentos grandes, más lentos), ζ = 0,8 y 1,5 tumbado: valores elegidos."""
+    # GANANCIA: lo que mueve un músculo con toda su fuerza, en recorridos de la articulación (de -1 a +1).  Era 2,5 y
+    # con la rigidez contando la fuerza de un músculo solo: ni con toda la fuerza del bíceps llegaba la mano a la boca
+    # desde el brazo colgando (1,56), cosa que un recién nacido hace.  Con 5, un tercio de la fuerza basta
+    GANANCIA, C_RIGIDEZ = 5.0, 1.0
+    # frecuencia propia (Hz) de cada segmento, en el orden de SEGMENTOS
+    HZ = dict(dedos_pie=4.0, tobillo=3.0, rodilla=1.5, cadera=1.2, tronco=1.0, cuello=2.0,
+              hombro=1.2, codo=1.8, muneca=3.0, dedos_mano=4.0)
+    ZETA, ZETA_TUMBADO = 0.8, 1.5
+    # postura de reposo con los músculos relajados (lo que no figura, q = 0); de pie, los brazos cuelgan:
+    # el hombro a 0° y el codo a 25°
+    REPOSO = {'de_pie': dict(hombro=-20.0 / 70.0, codo=-35.0 / 60.0)}
+    SUBPASO_MS = 10.0
 
     def __init__(self):
         self.q = {lado: np.zeros(len(SEGMENTOS)) for lado in LADOS}       # -1 extensión ... +1 flexión
         self.w = {lado: np.zeros(len(SEGMENTOS)) for lado in LADOS}
         self.carga = {lado: np.zeros(len(SEGMENTOS)) for lado in LADOS}
         self.externo = {lado: np.zeros(len(SEGMENTOS), bool) for lado in LADOS}
+        self.omega = 2.0 * math.pi * np.array([self.HZ[s] for s in SEGMENTOS])
 
-    def paso(self, par, dt_ms):
-        k = 1.0 - math.exp(-dt_ms / self.TAU)
+    def reposo(self, postura):
+        r = self.REPOSO.get(postura, {})
+        return np.array([r.get(s, 0.0) for s in SEGMENTOS])
+
+    def paso(self, par, dt_ms, rigidez=None, postura=None):
+        q0 = self.reposo(postura)
+        zeta = self.ZETA_TUMBADO if postura == 'tumbado' else self.ZETA
+        n = max(1, int(round(dt_ms / self.SUBPASO_MS)))
+        h = dt_ms * 1e-3 / n
+        om = self.omega
         for lado in LADOS:
-            obj = np.clip(self.GANANCIA * par[lado], -1.0, 1.0)
-            nuevo = np.where(self.externo[lado], self.q[lado], self.q[lado] + k * (obj - self.q[lado]))
-            self.w[lado] = np.where(self.externo[lado], self.w[lado], (nuevo - self.q[lado]) / (dt_ms * 1e-3))
-            self.q[lado] = nuevo
+            # la rigidez que endurece la articulación es la de la cocontracción: la fuerza que los dos músculos hacen
+            # a la vez, uno contra otro (flexor + extensor - |flexor - extensor|).  Un músculo solo mueve, no endurece
+            p = np.asarray(par[lado])
+            co = np.zeros(len(SEGMENTOS)) if rigidez is None else np.maximum(np.asarray(rigidez[lado]) - np.abs(p), 0.0)
+            k = 1.0 + self.C_RIGIDEZ * co
+            amort = 2.0 * zeta * om * np.sqrt(k)
+            empuje = self.GANANCIA * p
+            q, w = self.q[lado].copy(), self.w[lado].copy()
+            for _ in range(n):                                # Euler semiimplícito
+                w = w + h * (om * om * (empuje - k * (q - q0)) - amort * w)
+                q = q + h * w
+                tope = np.abs(q) > 1.0                        # el final del recorrido de la articulación
+                q = np.clip(q, -1.0, 1.0)
+                w = np.where(tope, 0.0, w)
+            ext = self.externo[lado]
+            self.q[lado] = np.where(ext, self.q[lado], q)
+            self.w[lado] = np.where(ext, self.w[lado], w)
+
+    def movimiento(self):
+        """Velocidad media de las articulaciones del cuerpo (1/s; recorrido completo = 2)."""
+        return float(np.mean([np.abs(self.w[lado]).mean() for lado in LADOS]))
 
     def imponer(self, articulaciones):
         """Ángulos que da el mundo en este tic: sustituyen a los del esqueleto propio (las
@@ -199,7 +288,8 @@ class Cuerpo:
         self.propio = Propiocepcion(self.N, SEGMENTOS)
         self.vestibulo = Vestibulo(self.N)
         self.intero = Interocepcion(self.N)
-        self.musculos = Musculos(self.N)
+        from ..genoma import aprendizaje as _apr
+        self.musculos = Musculos(self.N, k_ruido=_apr.K_RUIDO if getattr(cerebro.red.genoma, 'aprende', False) else None)
         self.organos = Organos(self.N)
         self.ojos = Ojos()
         self.boca = Boca(deglucion)
@@ -208,6 +298,7 @@ class Cuerpo:
         self._diafragma = [self.musculos.idx[f'diafragma_{lado}'] for lado in LADOS]
         self.animo = Animo(cerebro)
         self._presiones = {}
+        self.postura = None             # 'de_pie' | 'sentado' | 'tumbado', la última que dijo el mundo
         self.pasos = 0
         self.resumen = {}
         self.vista_obs = None           # la última imagen que llegó a los ojos (para el panel)
@@ -230,6 +321,8 @@ class Cuerpo:
                 m.fijar(obs['interno'])
             if 'postura' in obs:
                 m.fijar_postura(obs['postura'])
+        if 'postura' in obs:
+            self.postura = (obs['postura'] or {}).get('tipo')
         alimento = (obs.get('boca') or {}).get('alimento')
         # ---- 1. el mundo actúa sobre los órganos de los sentidos
         self._ver(obs.get('vista'), dt)
@@ -253,8 +346,12 @@ class Cuerpo:
         tragado = self.boca.paso(self.musculos, dt, alimento)
         capacidad = m.capacidad() if m is not None else None
         act = {lado: self.musculos.act[self.musculos.cuerpo[lado]] for lado in LADOS}
-        fuerza = {lado: act[lado] * (capacidad[lado] if capacidad else 1.0) for lado in LADOS}
-        self.esqueleto.paso({lado: fuerza[lado][0::2] - fuerza[lado][1::2] for lado in LADOS}, dt)
+        # lo que mueve el esqueleto es la fuerza de las unidades reclutadas, con la que deja la fatiga
+        fuerza = {lado: self.musculos.fuerza[self.musculos.cuerpo[lado]] * (capacidad[lado] if capacidad else 1.0)
+                  for lado in LADOS}
+        self.esqueleto.paso({lado: fuerza[lado][0::2] - fuerza[lado][1::2] for lado in LADOS}, dt,
+                            rigidez={lado: fuerza[lado][0::2] + fuerza[lado][1::2] for lado in LADOS},
+                            postura=self.postura)
         # ---- 4. el cuerpo por dentro
         if m is not None:
             if tragado:
@@ -319,7 +416,14 @@ class Cuerpo:
 
     def _tocar(self, obs, alimento, dt):
         m = self.medio
-        contactos = list(obs.get('tacto') or ())
+        contactos = []
+        for c in obs.get('tacto') or ():
+            if c.get('apoyo'):                           # el peso del cuerpo sobre lo que lo sostiene
+                c = dict(c)
+                blandura = float(c.get('blandura', 0.0))
+                c['presion'] = presion_de_apoyo(self.postura, c['parte'], float(c.get('u', 0.5)), blandura)
+                c['radio'] = float(c.get('radio', 0.5)) * (1.0 + 0.5 * blandura)   # lo blando envuelve: más piel apoyada
+            contactos.append(c)
         # presión de los apoyos por región (la que, sostenida sobre lo duro, acaba molestando)
         pres = {}
         for c in contactos:
@@ -344,14 +448,15 @@ class Cuerpo:
         e = self.esqueleto
         e.imponer(articulaciones)
         cap = self.medio.capacidad() if self.medio is not None else None
-        fuerza = {}
+        fuerza, propia = {}, {}
         for lado in LADOS:
-            f = self.musculos.act[self.musculos.cuerpo[lado]] * (cap[lado] if cap else 1.0)
+            f = self.musculos.fuerza[self.musculos.cuerpo[lado]] * (cap[lado] if cap else 1.0)
+            propia[lado] = f
             f = f.copy()
             f[0::2] += np.maximum(e.carga[lado], 0.0)    # una carga que extiende la soportan los flexores
             f[1::2] += np.maximum(-e.carga[lado], 0.0)
             fuerza[lado] = f
-        self.propio.sentir(e.q, e.w, fuerza, self.boca.apertura, self.boca.v_apertura)
+        self.propio.sentir(e.q, e.w, fuerza, self.boca.apertura, self.boca.v_apertura, propias=propia)
 
     def _suceso(self, s):
         m, tipo = self.medio, s.get('tipo')
@@ -370,7 +475,7 @@ class Cuerpo:
     def accion(self, fuerza=None, tragado=None):
         mu = self.musculos
         if fuerza is None:
-            fuerza = {lado: mu.act[mu.cuerpo[lado]] for lado in LADOS}
+            fuerza = {lado: mu.fuerza[mu.cuerpo[lado]] for lado in LADOS}
         art = {}
         for lado in LADOS:
             f = fuerza[lado]
@@ -384,15 +489,23 @@ class Cuerpo:
                               pupila=round(self.medio.pupila[lado], 2) if self.medio is not None else 4.0)
         boca = self.boca.estado(mu)
         boca['tragado'] = bool(tragado)
-        lad = (mu['cuello_flexor_I'] + mu['cuello_extensor_I'] + mu['trapecio_I']
-               - mu['cuello_flexor_D'] - mu['cuello_extensor_D'] - mu['trapecio_D']) / 3.0
-        cabeza = dict(giro=round(float(np.clip(2.0 * (mu['esternocleidomastoideo_I'] - mu['esternocleidomastoideo_D']), -1, 1)), 4),
-                      cabeceo=round(float(np.clip(2.0 * (mu.par('cuello_extensor') - mu.par('cuello_flexor')), -1, 1)), 4),
+        f = mu.f                                         # la cabeza también la mueven las unidades reclutadas
+        lad = (f('cuello_flexor_I') + f('cuello_extensor_I') + f('trapecio_I')
+               - f('cuello_flexor_D') - f('cuello_extensor_D') - f('trapecio_D')) / 3.0
+        cabeza = dict(giro=round(float(np.clip(2.0 * (f('esternocleidomastoideo_I') - f('esternocleidomastoideo_D')), -1, 1)), 4),
+                      cabeceo=round(float(np.clip(2.0 * (mu.f_par('cuello_extensor') - mu.f_par('cuello_flexor')), -1, 1)), 4),
                       ladeo=round(float(np.clip(2.0 * lad, -1, 1)), 4))
+        animo = self.animo.leer()
+        su = getattr(self.c, 'sueno', None)
+        if su is not None:
+            animo['vigilia'] = round(float(su.vigilia), 3)
+            animo['presion_sueno'] = round(float(su.presion), 3)
+        animo['parpados'] = round(float(np.mean([e['parpado'] for e in self.ojos.estado.values()])), 3)
+        animo['movimiento'] = round(self.esqueleto.movimiento(), 4)
         a = dict(t_ms=int(self.c.t), articulaciones=art, ojos=ojos, boca=boca, cabeza=cabeza,
                  respiracion=dict(diafragma=round(mu.par('diafragma'), 4),
                                   ventilacion=round(self.medio.ventilacion, 3) if self.medio is not None else None),
-                 sentidos=dict(self.resumen), animo=self.animo.leer())
+                 sentidos=dict(self.resumen), animo=animo)
         if self.detalle == 'completo':
             a['musculos'] = mu.como_dict()
             a['organos'] = self.organos.como_dict()
@@ -433,7 +546,7 @@ class Cuerpo:
         """Guarda el cerebro (con todo lo aprendido) y el estado del cuerpo."""
         os.makedirs(carpeta, exist_ok=True)
         self.c.guardar(carpeta)
-        e = dict(pasos=self.pasos, ojos=self.ojos.estado,
+        e = dict(pasos=self.pasos, ojos=self.ojos.estado, postura=self.postura,
                  esqueleto={lado: self.esqueleto.q[lado].tolist() for lado in LADOS})
         if self.medio is not None:
             e['medio'] = {k: v for k, v in vars(self.medio).items() if k != 'fatiga'}
@@ -453,6 +566,7 @@ class Cuerpo:
             e = json.load(f)
         self.pasos = e.get('pasos', 0)
         self.ojos.estado = e.get('ojos', self.ojos.estado)
+        self.postura = e.get('postura', self.postura)
         for lado, q in e.get('esqueleto', {}).items():
             self.esqueleto.q[lado] = np.array(q)
         if self.medio is not None and 'medio' in e:

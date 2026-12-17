@@ -1,7 +1,7 @@
 {
  "escala": 1.0,
  "n_total": 8000000,
- "n_entradas": 14856,
+ "n_entradas": 15656,
  "n_salidas": 4152,
  "entradas": [
   {
@@ -877,7 +877,7 @@
    "forma": "columna",
    "filas": 40,
    "columnas": 5,
-   "tasa_basal_hz": 3.0,
+   "tasa_basal_hz": 0.3,
    "tasa_activa_hz": 25.0,
    "grupos": [
     {
@@ -940,7 +940,7 @@
    "forma": "columna",
    "filas": 40,
    "columnas": 5,
-   "tasa_basal_hz": 3.0,
+   "tasa_basal_hz": 0.3,
    "tasa_activa_hz": 25.0,
    "grupos": [
     {
@@ -1390,6 +1390,15 @@
      "plasticidad": "fija",
      "grupos_origen": "todos",
      "via": "espinorreticular"
+    },
+    {
+     "destino": "cbl.zonas.I.nucleo",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "colaterales musgosas"
     }
    ]
   },
@@ -1543,6 +1552,15 @@
      "plasticidad": "fija",
      "grupos_origen": "todos",
      "via": "espinorreticular"
+    },
+    {
+     "destino": "cbl.zonas.D.nucleo",
+     "lateralidad": "mismo lado",
+     "k": 4.0,
+     "peso_max": 0.025,
+     "plasticidad": "fija",
+     "grupos_origen": "todos",
+     "via": "colaterales musgosas"
     }
    ]
   },
@@ -2883,6 +2901,1326 @@
      "via": "—"
     }
    ]
+  },
+  {
+   "nombre": "ent.tendon.I.cuerpo",
+   "modalidad": "Fuerza muscular (órganos tendinosos)",
+   "lado": "I",
+   "descripcion": "órganos tendinosos de Golgi (fibras Ib): la fuerza que soporta cada músculo; la que produce su\npropia contracción se filtra en la médula (inhibición presináptica)",
+   "via": "columna dorsal / espinocerebeloso",
+   "region": "periferia",
+   "n": 400,
+   "indice_ini": 14856,
+   "indice_fin": 15256,
+   "forma": "columna",
+   "filas": 20,
+   "columnas": 20,
+   "tasa_basal_hz": 0.2,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "dedos_pie_flexor",
+     "indice_ini": 14856,
+     "indice_fin": 14876
+    },
+    {
+     "nombre": "dedos_pie_extensor",
+     "indice_ini": 14876,
+     "indice_fin": 14896
+    },
+    {
+     "nombre": "tobillo_flexor",
+     "indice_ini": 14896,
+     "indice_fin": 14916
+    },
+    {
+     "nombre": "tobillo_extensor",
+     "indice_ini": 14916,
+     "indice_fin": 14936
+    },
+    {
+     "nombre": "rodilla_flexor",
+     "indice_ini": 14936,
+     "indice_fin": 14956
+    },
+    {
+     "nombre": "rodilla_extensor",
+     "indice_ini": 14956,
+     "indice_fin": 14976
+    },
+    {
+     "nombre": "cadera_flexor",
+     "indice_ini": 14976,
+     "indice_fin": 14996
+    },
+    {
+     "nombre": "cadera_extensor",
+     "indice_ini": 14996,
+     "indice_fin": 15016
+    },
+    {
+     "nombre": "tronco_flexor",
+     "indice_ini": 15016,
+     "indice_fin": 15036
+    },
+    {
+     "nombre": "tronco_extensor",
+     "indice_ini": 15036,
+     "indice_fin": 15056
+    },
+    {
+     "nombre": "cuello_flexor",
+     "indice_ini": 15056,
+     "indice_fin": 15076
+    },
+    {
+     "nombre": "cuello_extensor",
+     "indice_ini": 15076,
+     "indice_fin": 15096
+    },
+    {
+     "nombre": "hombro_flexor",
+     "indice_ini": 15096,
+     "indice_fin": 15116
+    },
+    {
+     "nombre": "hombro_extensor",
+     "indice_ini": 15116,
+     "indice_fin": 15136
+    },
+    {
+     "nombre": "codo_flexor",
+     "indice_ini": 15136,
+     "indice_fin": 15156
+    },
+    {
+     "nombre": "codo_extensor",
+     "indice_ini": 15156,
+     "indice_fin": 15176
+    },
+    {
+     "nombre": "muneca_flexor",
+     "indice_ini": 15176,
+     "indice_fin": 15196
+    },
+    {
+     "nombre": "muneca_extensor",
+     "indice_ini": 15196,
+     "indice_fin": 15216
+    },
+    {
+     "nombre": "dedos_mano_flexor",
+     "indice_ini": 15216,
+     "indice_fin": 15236
+    },
+    {
+     "nombre": "dedos_mano_extensor",
+     "indice_ini": 15236,
+     "indice_fin": 15256
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.I.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.I.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.D.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    }
+   ]
+  },
+  {
+   "nombre": "ent.tendon.D.cuerpo",
+   "modalidad": "Fuerza muscular (órganos tendinosos)",
+   "lado": "D",
+   "descripcion": "órganos tendinosos de Golgi (fibras Ib): la fuerza que soporta cada músculo; la que produce su\npropia contracción se filtra en la médula (inhibición presináptica)",
+   "via": "columna dorsal / espinocerebeloso",
+   "region": "periferia",
+   "n": 400,
+   "indice_ini": 15256,
+   "indice_fin": 15656,
+   "forma": "columna",
+   "filas": 20,
+   "columnas": 20,
+   "tasa_basal_hz": 0.2,
+   "tasa_activa_hz": 25.0,
+   "grupos": [
+    {
+     "nombre": "dedos_pie_flexor",
+     "indice_ini": 15256,
+     "indice_fin": 15276
+    },
+    {
+     "nombre": "dedos_pie_extensor",
+     "indice_ini": 15276,
+     "indice_fin": 15296
+    },
+    {
+     "nombre": "tobillo_flexor",
+     "indice_ini": 15296,
+     "indice_fin": 15316
+    },
+    {
+     "nombre": "tobillo_extensor",
+     "indice_ini": 15316,
+     "indice_fin": 15336
+    },
+    {
+     "nombre": "rodilla_flexor",
+     "indice_ini": 15336,
+     "indice_fin": 15356
+    },
+    {
+     "nombre": "rodilla_extensor",
+     "indice_ini": 15356,
+     "indice_fin": 15376
+    },
+    {
+     "nombre": "cadera_flexor",
+     "indice_ini": 15376,
+     "indice_fin": 15396
+    },
+    {
+     "nombre": "cadera_extensor",
+     "indice_ini": 15396,
+     "indice_fin": 15416
+    },
+    {
+     "nombre": "tronco_flexor",
+     "indice_ini": 15416,
+     "indice_fin": 15436
+    },
+    {
+     "nombre": "tronco_extensor",
+     "indice_ini": 15436,
+     "indice_fin": 15456
+    },
+    {
+     "nombre": "cuello_flexor",
+     "indice_ini": 15456,
+     "indice_fin": 15476
+    },
+    {
+     "nombre": "cuello_extensor",
+     "indice_ini": 15476,
+     "indice_fin": 15496
+    },
+    {
+     "nombre": "hombro_flexor",
+     "indice_ini": 15496,
+     "indice_fin": 15516
+    },
+    {
+     "nombre": "hombro_extensor",
+     "indice_ini": 15516,
+     "indice_fin": 15536
+    },
+    {
+     "nombre": "codo_flexor",
+     "indice_ini": 15536,
+     "indice_fin": 15556
+    },
+    {
+     "nombre": "codo_extensor",
+     "indice_ini": 15556,
+     "indice_fin": 15576
+    },
+    {
+     "nombre": "muneca_flexor",
+     "indice_ini": 15576,
+     "indice_fin": 15596
+    },
+    {
+     "nombre": "muneca_extensor",
+     "indice_ini": 15596,
+     "indice_fin": 15616
+    },
+    {
+     "nombre": "dedos_mano_flexor",
+     "indice_ini": 15616,
+     "indice_fin": 15636
+    },
+    {
+     "nombre": "dedos_mano_extensor",
+     "indice_ini": 15636,
+     "indice_fin": 15656
+    }
+   ],
+   "destinos": [
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_extensor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_extensor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_extensor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_pie_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "tobillo_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "rodilla_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "cadera_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "tronco_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "cuello_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "hombro_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "codo_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "muneca_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    },
+    {
+     "destino": "med.premotora.D.glu",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_flexor",
+     "via": "Ib: excita al antagonista del músculo cargado"
+    },
+    {
+     "destino": "med.ia.D.GABA",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "peso_max": 0.15,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_flexor",
+     "via": "Ib: inhibición autógena del músculo cargado"
+    },
+    {
+     "destino": "bul.oliva.I.zonas",
+     "lateralidad": "lado contrario",
+     "k": 4.0,
+     "peso_max": 0.075,
+     "plasticidad": "fija",
+     "grupos_origen": "dedos_mano_flexor",
+     "via": "espino-olivar (cruzada): el error que la microzona corrige"
+    }
+   ]
   }
  ],
  "salidas": [
@@ -2895,34 +4233,34 @@
    "region": "midbrain",
    "tipo": "MOTO",
    "n": 120,
-   "indice_ini": 1623528,
-   "indice_fin": 1623648,
+   "indice_ini": 1618328,
+   "indice_fin": 1618448,
    "tasa_reposo_hz": 6.0,
    "grupos": [
     {
      "nombre": "recto_superior",
-     "indice_ini": 1623528,
-     "indice_fin": 1623552
+     "indice_ini": 1618328,
+     "indice_fin": 1618352
     },
     {
      "nombre": "recto_inferior",
-     "indice_ini": 1623552,
-     "indice_fin": 1623576
+     "indice_ini": 1618352,
+     "indice_fin": 1618376
     },
     {
      "nombre": "recto_medial",
-     "indice_ini": 1623576,
-     "indice_fin": 1623600
+     "indice_ini": 1618376,
+     "indice_fin": 1618400
     },
     {
      "nombre": "oblicuo_inferior",
-     "indice_ini": 1623600,
-     "indice_fin": 1623624
+     "indice_ini": 1618400,
+     "indice_fin": 1618424
     },
     {
      "nombre": "elevador_parpado",
-     "indice_ini": 1623624,
-     "indice_fin": 1623648
+     "indice_ini": 1618424,
+     "indice_fin": 1618448
     }
    ],
    "aferencias": [
@@ -3003,34 +4341,34 @@
    "region": "midbrain",
    "tipo": "MOTO",
    "n": 120,
-   "indice_ini": 1623648,
-   "indice_fin": 1623768,
+   "indice_ini": 1618448,
+   "indice_fin": 1618568,
    "tasa_reposo_hz": 6.0,
    "grupos": [
     {
      "nombre": "recto_superior",
-     "indice_ini": 1623648,
-     "indice_fin": 1623672
+     "indice_ini": 1618448,
+     "indice_fin": 1618472
     },
     {
      "nombre": "recto_inferior",
-     "indice_ini": 1623672,
-     "indice_fin": 1623696
+     "indice_ini": 1618472,
+     "indice_fin": 1618496
     },
     {
      "nombre": "recto_medial",
-     "indice_ini": 1623696,
-     "indice_fin": 1623720
+     "indice_ini": 1618496,
+     "indice_fin": 1618520
     },
     {
      "nombre": "oblicuo_inferior",
-     "indice_ini": 1623720,
-     "indice_fin": 1623744
+     "indice_ini": 1618520,
+     "indice_fin": 1618544
     },
     {
      "nombre": "elevador_parpado",
-     "indice_ini": 1623744,
-     "indice_fin": 1623768
+     "indice_ini": 1618544,
+     "indice_fin": 1618568
     }
    ],
    "aferencias": [
@@ -3111,8 +4449,8 @@
    "region": "midbrain",
    "tipo": "MOTO",
    "n": 24,
-   "indice_ini": 1623768,
-   "indice_fin": 1623792,
+   "indice_ini": 1618568,
+   "indice_fin": 1618592,
    "tasa_reposo_hz": 6.0,
    "grupos": [],
    "aferencias": [
@@ -3149,8 +4487,8 @@
    "region": "midbrain",
    "tipo": "MOTO",
    "n": 24,
-   "indice_ini": 1623792,
-   "indice_fin": 1623816,
+   "indice_ini": 1618592,
+   "indice_fin": 1618616,
    "tasa_reposo_hz": 6.0,
    "grupos": [],
    "aferencias": [
@@ -3187,8 +4525,8 @@
    "region": "pons",
    "tipo": "MOTO",
    "n": 32,
-   "indice_ini": 1623816,
-   "indice_fin": 1623848,
+   "indice_ini": 1618616,
+   "indice_fin": 1618648,
    "tasa_reposo_hz": 6.0,
    "grupos": [],
    "aferencias": [
@@ -3236,8 +4574,8 @@
    "region": "pons",
    "tipo": "MOTO",
    "n": 32,
-   "indice_ini": 1623848,
-   "indice_fin": 1623880,
+   "indice_ini": 1618648,
+   "indice_fin": 1618680,
    "tasa_reposo_hz": 6.0,
    "grupos": [],
    "aferencias": [
@@ -3285,19 +4623,19 @@
    "region": "pons",
    "tipo": "MOTO",
    "n": 80,
-   "indice_ini": 1623880,
-   "indice_fin": 1623960,
+   "indice_ini": 1618680,
+   "indice_fin": 1618760,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "cierre_mandibula",
-     "indice_ini": 1623880,
-     "indice_fin": 1623920
+     "indice_ini": 1618680,
+     "indice_fin": 1618720
     },
     {
      "nombre": "apertura_mandibula",
-     "indice_ini": 1623920,
-     "indice_fin": 1623960
+     "indice_ini": 1618720,
+     "indice_fin": 1618760
     }
    ],
    "aferencias": [
@@ -3367,19 +4705,19 @@
    "region": "pons",
    "tipo": "MOTO",
    "n": 80,
-   "indice_ini": 1623960,
-   "indice_fin": 1624040,
+   "indice_ini": 1618760,
+   "indice_fin": 1618840,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "cierre_mandibula",
-     "indice_ini": 1623960,
-     "indice_fin": 1624000
+     "indice_ini": 1618760,
+     "indice_fin": 1618800
     },
     {
      "nombre": "apertura_mandibula",
-     "indice_ini": 1624000,
-     "indice_fin": 1624040
+     "indice_ini": 1618800,
+     "indice_fin": 1618840
     }
    ],
    "aferencias": [
@@ -3449,19 +4787,19 @@
    "region": "pons",
    "tipo": "MOTO",
    "n": 120,
-   "indice_ini": 1624040,
-   "indice_fin": 1624160,
+   "indice_ini": 1618840,
+   "indice_fin": 1618960,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "cara_superior",
-     "indice_ini": 1624040,
-     "indice_fin": 1624100
+     "indice_ini": 1618840,
+     "indice_fin": 1618900
     },
     {
      "nombre": "cara_inferior",
-     "indice_ini": 1624100,
-     "indice_fin": 1624160
+     "indice_ini": 1618900,
+     "indice_fin": 1618960
     }
    ],
    "aferencias": [
@@ -3553,19 +4891,19 @@
    "region": "pons",
    "tipo": "MOTO",
    "n": 120,
-   "indice_ini": 1624160,
-   "indice_fin": 1624280,
+   "indice_ini": 1618960,
+   "indice_fin": 1619080,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "cara_superior",
-     "indice_ini": 1624160,
-     "indice_fin": 1624220
+     "indice_ini": 1618960,
+     "indice_fin": 1619020
     },
     {
      "nombre": "cara_inferior",
-     "indice_ini": 1624220,
-     "indice_fin": 1624280
+     "indice_ini": 1619020,
+     "indice_fin": 1619080
     }
    ],
    "aferencias": [
@@ -3657,19 +4995,19 @@
    "region": "medulla",
    "tipo": "MOTO",
    "n": 80,
-   "indice_ini": 1624280,
-   "indice_fin": 1624360,
+   "indice_ini": 1619080,
+   "indice_fin": 1619160,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "faringe",
-     "indice_ini": 1624280,
-     "indice_fin": 1624320
+     "indice_ini": 1619080,
+     "indice_fin": 1619120
     },
     {
      "nombre": "laringe",
-     "indice_ini": 1624320,
-     "indice_fin": 1624360
+     "indice_ini": 1619120,
+     "indice_fin": 1619160
     }
    ],
    "aferencias": [
@@ -3761,19 +5099,19 @@
    "region": "medulla",
    "tipo": "MOTO",
    "n": 80,
-   "indice_ini": 1624360,
-   "indice_fin": 1624440,
+   "indice_ini": 1619160,
+   "indice_fin": 1619240,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "faringe",
-     "indice_ini": 1624360,
-     "indice_fin": 1624400
+     "indice_ini": 1619160,
+     "indice_fin": 1619200
     },
     {
      "nombre": "laringe",
-     "indice_ini": 1624400,
-     "indice_fin": 1624440
+     "indice_ini": 1619200,
+     "indice_fin": 1619240
     }
    ],
    "aferencias": [
@@ -3865,19 +5203,19 @@
    "region": "medula_espinal",
    "tipo": "MOTO",
    "n": 60,
-   "indice_ini": 1624440,
-   "indice_fin": 1624500,
+   "indice_ini": 1619240,
+   "indice_fin": 1619300,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "esternocleidomastoideo",
-     "indice_ini": 1624440,
-     "indice_fin": 1624470
+     "indice_ini": 1619240,
+     "indice_fin": 1619270
     },
     {
      "nombre": "trapecio",
-     "indice_ini": 1624470,
-     "indice_fin": 1624500
+     "indice_ini": 1619270,
+     "indice_fin": 1619300
     }
    ],
    "aferencias": [
@@ -3947,19 +5285,19 @@
    "region": "medula_espinal",
    "tipo": "MOTO",
    "n": 60,
-   "indice_ini": 1624500,
-   "indice_fin": 1624560,
+   "indice_ini": 1619300,
+   "indice_fin": 1619360,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "esternocleidomastoideo",
-     "indice_ini": 1624500,
-     "indice_fin": 1624530
+     "indice_ini": 1619300,
+     "indice_fin": 1619330
     },
     {
      "nombre": "trapecio",
-     "indice_ini": 1624530,
-     "indice_fin": 1624560
+     "indice_ini": 1619330,
+     "indice_fin": 1619360
     }
    ],
    "aferencias": [
@@ -4029,19 +5367,19 @@
    "region": "medulla",
    "tipo": "MOTO",
    "n": 80,
-   "indice_ini": 1624560,
-   "indice_fin": 1624640,
+   "indice_ini": 1619360,
+   "indice_fin": 1619440,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "protrusion",
-     "indice_ini": 1624560,
-     "indice_fin": 1624600
+     "indice_ini": 1619360,
+     "indice_fin": 1619400
     },
     {
      "nombre": "retraccion",
-     "indice_ini": 1624600,
-     "indice_fin": 1624640
+     "indice_ini": 1619400,
+     "indice_fin": 1619440
     }
    ],
    "aferencias": [
@@ -4111,19 +5449,19 @@
    "region": "medulla",
    "tipo": "MOTO",
    "n": 80,
-   "indice_ini": 1624640,
-   "indice_fin": 1624720,
+   "indice_ini": 1619440,
+   "indice_fin": 1619520,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "protrusion",
-     "indice_ini": 1624640,
-     "indice_fin": 1624680
+     "indice_ini": 1619440,
+     "indice_fin": 1619480
     },
     {
      "nombre": "retraccion",
-     "indice_ini": 1624680,
-     "indice_fin": 1624720
+     "indice_ini": 1619480,
+     "indice_fin": 1619520
     }
    ],
    "aferencias": [
@@ -4191,111 +5529,111 @@
    "descripcion": "motoneuronas alfa del asta anterior, un par flexor/extensor por segmento corporal, en orden somatotópico",
    "via": "cst",
    "region": "medula_espinal",
-   "tipo": "MOTO",
+   "tipo": "MOTO_S",
    "n": 800,
-   "indice_ini": 1624720,
-   "indice_fin": 1625520,
+   "indice_ini": 1619520,
+   "indice_fin": 1620320,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "dedos_pie_flexor",
-     "indice_ini": 1624720,
-     "indice_fin": 1624760
+     "indice_ini": 1619520,
+     "indice_fin": 1619560
     },
     {
      "nombre": "dedos_pie_extensor",
-     "indice_ini": 1624760,
-     "indice_fin": 1624800
+     "indice_ini": 1619560,
+     "indice_fin": 1619600
     },
     {
      "nombre": "tobillo_flexor",
-     "indice_ini": 1624800,
-     "indice_fin": 1624840
+     "indice_ini": 1619600,
+     "indice_fin": 1619640
     },
     {
      "nombre": "tobillo_extensor",
-     "indice_ini": 1624840,
-     "indice_fin": 1624880
+     "indice_ini": 1619640,
+     "indice_fin": 1619680
     },
     {
      "nombre": "rodilla_flexor",
-     "indice_ini": 1624880,
-     "indice_fin": 1624920
+     "indice_ini": 1619680,
+     "indice_fin": 1619720
     },
     {
      "nombre": "rodilla_extensor",
-     "indice_ini": 1624920,
-     "indice_fin": 1624960
+     "indice_ini": 1619720,
+     "indice_fin": 1619760
     },
     {
      "nombre": "cadera_flexor",
-     "indice_ini": 1624960,
-     "indice_fin": 1625000
+     "indice_ini": 1619760,
+     "indice_fin": 1619800
     },
     {
      "nombre": "cadera_extensor",
-     "indice_ini": 1625000,
-     "indice_fin": 1625040
+     "indice_ini": 1619800,
+     "indice_fin": 1619840
     },
     {
      "nombre": "tronco_flexor",
-     "indice_ini": 1625040,
-     "indice_fin": 1625080
+     "indice_ini": 1619840,
+     "indice_fin": 1619880
     },
     {
      "nombre": "tronco_extensor",
-     "indice_ini": 1625080,
-     "indice_fin": 1625120
+     "indice_ini": 1619880,
+     "indice_fin": 1619920
     },
     {
      "nombre": "cuello_flexor",
-     "indice_ini": 1625120,
-     "indice_fin": 1625160
+     "indice_ini": 1619920,
+     "indice_fin": 1619960
     },
     {
      "nombre": "cuello_extensor",
-     "indice_ini": 1625160,
-     "indice_fin": 1625200
+     "indice_ini": 1619960,
+     "indice_fin": 1620000
     },
     {
      "nombre": "hombro_flexor",
-     "indice_ini": 1625200,
-     "indice_fin": 1625240
+     "indice_ini": 1620000,
+     "indice_fin": 1620040
     },
     {
      "nombre": "hombro_extensor",
-     "indice_ini": 1625240,
-     "indice_fin": 1625280
+     "indice_ini": 1620040,
+     "indice_fin": 1620080
     },
     {
      "nombre": "codo_flexor",
-     "indice_ini": 1625280,
-     "indice_fin": 1625320
+     "indice_ini": 1620080,
+     "indice_fin": 1620120
     },
     {
      "nombre": "codo_extensor",
-     "indice_ini": 1625320,
-     "indice_fin": 1625360
+     "indice_ini": 1620120,
+     "indice_fin": 1620160
     },
     {
      "nombre": "muneca_flexor",
-     "indice_ini": 1625360,
-     "indice_fin": 1625400
+     "indice_ini": 1620160,
+     "indice_fin": 1620200
     },
     {
      "nombre": "muneca_extensor",
-     "indice_ini": 1625400,
-     "indice_fin": 1625440
+     "indice_ini": 1620200,
+     "indice_fin": 1620240
     },
     {
      "nombre": "dedos_mano_flexor",
-     "indice_ini": 1625440,
-     "indice_fin": 1625480
+     "indice_ini": 1620240,
+     "indice_fin": 1620280
     },
     {
      "nombre": "dedos_mano_extensor",
-     "indice_ini": 1625480,
-     "indice_fin": 1625520
+     "indice_ini": 1620280,
+     "indice_fin": 1620320
     }
    ],
    "aferencias": [
@@ -4331,28 +5669,6 @@
      "plasticidad": "fija",
      "grupos_destino": "dedos_pie_extensor, tobillo_extensor, rodilla_extensor, cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor, codo_extensor, muneca_extensor, dedos_mano_extensor",
      "via": "vestibuloespinal lateral"
-    },
-    {
-     "origen": "ctx.m1.D.L5_ET",
-     "tramo_origen": "tramo 0–70 % del eje",
-     "lateralidad": "lado contrario",
-     "k": 12.32,
-     "canal": "exc",
-     "peso_max": 0.04,
-     "plasticidad": "stdp",
-     "grupos_destino": "todos",
-     "via": "cst (cruzado en la decusación piramidal)"
-    },
-    {
-     "origen": "ctx.m1.I.L5_ET",
-     "tramo_origen": "tramo 0–70 % del eje",
-     "lateralidad": "mismo lado",
-     "k": 1.68,
-     "canal": "exc",
-     "peso_max": 0.04,
-     "plasticidad": "stdp",
-     "grupos_destino": "todos",
-     "via": "cst (directo, no cruzado)"
     },
     {
      "origen": "ctx.premotor.D.L5_ET",
@@ -4503,7 +5819,7 @@
      "lateralidad": "mismo lado",
      "k": 10.0,
      "canal": "exc",
-     "peso_max": 0.125,
+     "peso_max": 0.1875,
      "plasticidad": "fija",
      "grupos_destino": "tobillo_flexor, rodilla_flexor, cadera_flexor",
      "via": "reflejo flexor de retirada"
@@ -4525,7 +5841,7 @@
      "lateralidad": "mismo lado",
      "k": 10.0,
      "canal": "exc",
-     "peso_max": 0.125,
+     "peso_max": 0.1875,
      "plasticidad": "fija",
      "grupos_destino": "hombro_flexor, codo_flexor, muneca_flexor",
      "via": "reflejo flexor de retirada"
@@ -4547,10 +5863,450 @@
      "lateralidad": "lado contrario",
      "k": 6.0,
      "canal": "exc",
-     "peso_max": 0.1,
+     "peso_max": 0.15,
      "plasticidad": "fija",
      "grupos_destino": "rodilla_extensor, cadera_extensor",
      "via": "reflejo de extensión cruzada"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "dedos_pie_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "dedos_pie_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "tobillo_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "tobillo_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "rodilla_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "rodilla_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "cadera_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "cadera_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "tronco_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tronco_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "tronco_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tronco_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "cuello_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "cuello_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "hombro_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "hombro_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "codo_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "codo_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "muneca_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "muneca_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "muneca_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "muneca_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "dedos_mano_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_mano_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "dedos_mano_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_mano_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "dedos_pie_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "dedos_pie_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "tobillo_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "tobillo_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "rodilla_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "rodilla_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "cadera_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "cadera_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "tronco_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tronco_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "tronco_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tronco_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "cuello_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "cuello_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "hombro_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "hombro_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "codo_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "codo_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "muneca_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "muneca_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "muneca_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "muneca_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.I.glu",
+     "tramo_origen": "dedos_mano_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_mano_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.I.GABA",
+     "tramo_origen": "dedos_mano_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_mano_flexor",
+     "via": "inhibición recíproca"
     }
    ]
   },
@@ -4561,111 +6317,111 @@
    "descripcion": "motoneuronas alfa del asta anterior, un par flexor/extensor por segmento corporal, en orden somatotópico",
    "via": "cst",
    "region": "medula_espinal",
-   "tipo": "MOTO",
+   "tipo": "MOTO_S",
    "n": 800,
-   "indice_ini": 1625520,
-   "indice_fin": 1626320,
+   "indice_ini": 1620320,
+   "indice_fin": 1621120,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "dedos_pie_flexor",
-     "indice_ini": 1625520,
-     "indice_fin": 1625560
+     "indice_ini": 1620320,
+     "indice_fin": 1620360
     },
     {
      "nombre": "dedos_pie_extensor",
-     "indice_ini": 1625560,
-     "indice_fin": 1625600
+     "indice_ini": 1620360,
+     "indice_fin": 1620400
     },
     {
      "nombre": "tobillo_flexor",
-     "indice_ini": 1625600,
-     "indice_fin": 1625640
+     "indice_ini": 1620400,
+     "indice_fin": 1620440
     },
     {
      "nombre": "tobillo_extensor",
-     "indice_ini": 1625640,
-     "indice_fin": 1625680
+     "indice_ini": 1620440,
+     "indice_fin": 1620480
     },
     {
      "nombre": "rodilla_flexor",
-     "indice_ini": 1625680,
-     "indice_fin": 1625720
+     "indice_ini": 1620480,
+     "indice_fin": 1620520
     },
     {
      "nombre": "rodilla_extensor",
-     "indice_ini": 1625720,
-     "indice_fin": 1625760
+     "indice_ini": 1620520,
+     "indice_fin": 1620560
     },
     {
      "nombre": "cadera_flexor",
-     "indice_ini": 1625760,
-     "indice_fin": 1625800
+     "indice_ini": 1620560,
+     "indice_fin": 1620600
     },
     {
      "nombre": "cadera_extensor",
-     "indice_ini": 1625800,
-     "indice_fin": 1625840
+     "indice_ini": 1620600,
+     "indice_fin": 1620640
     },
     {
      "nombre": "tronco_flexor",
-     "indice_ini": 1625840,
-     "indice_fin": 1625880
+     "indice_ini": 1620640,
+     "indice_fin": 1620680
     },
     {
      "nombre": "tronco_extensor",
-     "indice_ini": 1625880,
-     "indice_fin": 1625920
+     "indice_ini": 1620680,
+     "indice_fin": 1620720
     },
     {
      "nombre": "cuello_flexor",
-     "indice_ini": 1625920,
-     "indice_fin": 1625960
+     "indice_ini": 1620720,
+     "indice_fin": 1620760
     },
     {
      "nombre": "cuello_extensor",
-     "indice_ini": 1625960,
-     "indice_fin": 1626000
+     "indice_ini": 1620760,
+     "indice_fin": 1620800
     },
     {
      "nombre": "hombro_flexor",
-     "indice_ini": 1626000,
-     "indice_fin": 1626040
+     "indice_ini": 1620800,
+     "indice_fin": 1620840
     },
     {
      "nombre": "hombro_extensor",
-     "indice_ini": 1626040,
-     "indice_fin": 1626080
+     "indice_ini": 1620840,
+     "indice_fin": 1620880
     },
     {
      "nombre": "codo_flexor",
-     "indice_ini": 1626080,
-     "indice_fin": 1626120
+     "indice_ini": 1620880,
+     "indice_fin": 1620920
     },
     {
      "nombre": "codo_extensor",
-     "indice_ini": 1626120,
-     "indice_fin": 1626160
+     "indice_ini": 1620920,
+     "indice_fin": 1620960
     },
     {
      "nombre": "muneca_flexor",
-     "indice_ini": 1626160,
-     "indice_fin": 1626200
+     "indice_ini": 1620960,
+     "indice_fin": 1621000
     },
     {
      "nombre": "muneca_extensor",
-     "indice_ini": 1626200,
-     "indice_fin": 1626240
+     "indice_ini": 1621000,
+     "indice_fin": 1621040
     },
     {
      "nombre": "dedos_mano_flexor",
-     "indice_ini": 1626240,
-     "indice_fin": 1626280
+     "indice_ini": 1621040,
+     "indice_fin": 1621080
     },
     {
      "nombre": "dedos_mano_extensor",
-     "indice_ini": 1626280,
-     "indice_fin": 1626320
+     "indice_ini": 1621080,
+     "indice_fin": 1621120
     }
    ],
    "aferencias": [
@@ -4701,28 +6457,6 @@
      "plasticidad": "fija",
      "grupos_destino": "dedos_pie_extensor, tobillo_extensor, rodilla_extensor, cadera_extensor, tronco_extensor, cuello_extensor, hombro_extensor, codo_extensor, muneca_extensor, dedos_mano_extensor",
      "via": "vestibuloespinal lateral"
-    },
-    {
-     "origen": "ctx.m1.I.L5_ET",
-     "tramo_origen": "tramo 0–70 % del eje",
-     "lateralidad": "lado contrario",
-     "k": 12.32,
-     "canal": "exc",
-     "peso_max": 0.04,
-     "plasticidad": "stdp",
-     "grupos_destino": "todos",
-     "via": "cst (cruzado en la decusación piramidal)"
-    },
-    {
-     "origen": "ctx.m1.D.L5_ET",
-     "tramo_origen": "tramo 0–70 % del eje",
-     "lateralidad": "mismo lado",
-     "k": 1.68,
-     "canal": "exc",
-     "peso_max": 0.04,
-     "plasticidad": "stdp",
-     "grupos_destino": "todos",
-     "via": "cst (directo, no cruzado)"
     },
     {
      "origen": "ctx.premotor.I.L5_ET",
@@ -4873,7 +6607,7 @@
      "lateralidad": "mismo lado",
      "k": 10.0,
      "canal": "exc",
-     "peso_max": 0.125,
+     "peso_max": 0.1875,
      "plasticidad": "fija",
      "grupos_destino": "tobillo_flexor, rodilla_flexor, cadera_flexor",
      "via": "reflejo flexor de retirada"
@@ -4895,7 +6629,7 @@
      "lateralidad": "mismo lado",
      "k": 10.0,
      "canal": "exc",
-     "peso_max": 0.125,
+     "peso_max": 0.1875,
      "plasticidad": "fija",
      "grupos_destino": "hombro_flexor, codo_flexor, muneca_flexor",
      "via": "reflejo flexor de retirada"
@@ -4917,10 +6651,450 @@
      "lateralidad": "lado contrario",
      "k": 6.0,
      "canal": "exc",
-     "peso_max": 0.1,
+     "peso_max": 0.15,
      "plasticidad": "fija",
      "grupos_destino": "rodilla_extensor, cadera_extensor",
      "via": "reflejo de extensión cruzada"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "dedos_pie_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "dedos_pie_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "tobillo_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "tobillo_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "rodilla_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "rodilla_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "cadera_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "cadera_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "tronco_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tronco_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "tronco_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tronco_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "cuello_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "cuello_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "hombro_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "hombro_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "codo_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "codo_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "muneca_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "muneca_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "muneca_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "muneca_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "dedos_mano_flexor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_mano_flexor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "dedos_mano_flexor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_mano_extensor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "dedos_pie_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "dedos_pie_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_pie_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "tobillo_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "tobillo_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tobillo_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "rodilla_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "rodilla_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "rodilla_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "cadera_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "cadera_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "cadera_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "tronco_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "tronco_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "tronco_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "tronco_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "cuello_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "cuello_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "cuello_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "hombro_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "hombro_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "hombro_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "codo_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "codo_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "codo_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "muneca_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "muneca_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "muneca_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "muneca_flexor",
+     "via": "inhibición recíproca"
+    },
+    {
+     "origen": "med.premotora.D.glu",
+     "tramo_origen": "dedos_mano_extensor",
+     "lateralidad": "mismo lado",
+     "k": 20.0,
+     "canal": "exc",
+     "peso_max": 0.125,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_mano_extensor",
+     "via": "premotora -> su músculo"
+    },
+    {
+     "origen": "med.ia.D.GABA",
+     "tramo_origen": "dedos_mano_extensor",
+     "lateralidad": "mismo lado",
+     "k": 6.0,
+     "canal": "inh",
+     "peso_max": 0.2,
+     "plasticidad": "fija",
+     "grupos_destino": "dedos_mano_flexor",
+     "via": "inhibición recíproca"
     }
    ]
   },
@@ -4933,8 +7107,8 @@
    "region": "medula_espinal",
    "tipo": "MOTO",
    "n": 40,
-   "indice_ini": 1626320,
-   "indice_fin": 1626360,
+   "indice_ini": 1621120,
+   "indice_fin": 1621160,
    "tasa_reposo_hz": 3.0,
    "grupos": [],
    "aferencias": [
@@ -4971,8 +7145,8 @@
    "region": "medula_espinal",
    "tipo": "MOTO",
    "n": 40,
-   "indice_ini": 1626360,
-   "indice_fin": 1626400,
+   "indice_ini": 1621160,
+   "indice_fin": 1621200,
    "tasa_reposo_hz": 3.0,
    "grupos": [],
    "aferencias": [
@@ -5009,19 +7183,19 @@
    "region": "midbrain",
    "tipo": "PREGANG",
    "n": 32,
-   "indice_ini": 1626400,
-   "indice_fin": 1626432,
+   "indice_ini": 1621200,
+   "indice_fin": 1621232,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "constriccion_pupilar",
-     "indice_ini": 1626400,
-     "indice_fin": 1626416
+     "indice_ini": 1621200,
+     "indice_fin": 1621216
     },
     {
      "nombre": "acomodacion",
-     "indice_ini": 1626416,
-     "indice_fin": 1626432
+     "indice_ini": 1621216,
+     "indice_fin": 1621232
     }
    ],
    "aferencias": [
@@ -5058,19 +7232,19 @@
    "region": "midbrain",
    "tipo": "PREGANG",
    "n": 32,
-   "indice_ini": 1626432,
-   "indice_fin": 1626464,
+   "indice_ini": 1621232,
+   "indice_fin": 1621264,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "constriccion_pupilar",
-     "indice_ini": 1626432,
-     "indice_fin": 1626448
+     "indice_ini": 1621232,
+     "indice_fin": 1621248
     },
     {
      "nombre": "acomodacion",
-     "indice_ini": 1626448,
-     "indice_fin": 1626464
+     "indice_ini": 1621248,
+     "indice_fin": 1621264
     }
    ],
    "aferencias": [
@@ -5107,24 +7281,24 @@
    "region": "pons",
    "tipo": "PREGANG",
    "n": 48,
-   "indice_ini": 1626464,
-   "indice_fin": 1626512,
+   "indice_ini": 1621264,
+   "indice_fin": 1621312,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "lagrimal",
-     "indice_ini": 1626464,
-     "indice_fin": 1626480
+     "indice_ini": 1621264,
+     "indice_fin": 1621280
     },
     {
      "nombre": "salival_submandibular",
-     "indice_ini": 1626480,
-     "indice_fin": 1626496
+     "indice_ini": 1621280,
+     "indice_fin": 1621296
     },
     {
      "nombre": "salival_parotida",
-     "indice_ini": 1626496,
-     "indice_fin": 1626512
+     "indice_ini": 1621296,
+     "indice_fin": 1621312
     }
    ],
    "aferencias": [
@@ -5172,24 +7346,24 @@
    "region": "pons",
    "tipo": "PREGANG",
    "n": 48,
-   "indice_ini": 1626512,
-   "indice_fin": 1626560,
+   "indice_ini": 1621312,
+   "indice_fin": 1621360,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "lagrimal",
-     "indice_ini": 1626512,
-     "indice_fin": 1626528
+     "indice_ini": 1621312,
+     "indice_fin": 1621328
     },
     {
      "nombre": "salival_submandibular",
-     "indice_ini": 1626528,
-     "indice_fin": 1626544
+     "indice_ini": 1621328,
+     "indice_fin": 1621344
     },
     {
      "nombre": "salival_parotida",
-     "indice_ini": 1626544,
-     "indice_fin": 1626560
+     "indice_ini": 1621344,
+     "indice_fin": 1621360
     }
    ],
    "aferencias": [
@@ -5237,19 +7411,19 @@
    "region": "medulla",
    "tipo": "PREGANG",
    "n": 80,
-   "indice_ini": 1626560,
-   "indice_fin": 1626640,
+   "indice_ini": 1621360,
+   "indice_fin": 1621440,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "motilidad_gastrica",
-     "indice_ini": 1626560,
-     "indice_fin": 1626600
+     "indice_ini": 1621360,
+     "indice_fin": 1621400
     },
     {
      "nombre": "secrecion_digestiva",
-     "indice_ini": 1626600,
-     "indice_fin": 1626640
+     "indice_ini": 1621400,
+     "indice_fin": 1621440
     }
    ],
    "aferencias": [
@@ -5308,19 +7482,19 @@
    "region": "medulla",
    "tipo": "PREGANG",
    "n": 80,
-   "indice_ini": 1626640,
-   "indice_fin": 1626720,
+   "indice_ini": 1621440,
+   "indice_fin": 1621520,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "motilidad_gastrica",
-     "indice_ini": 1626640,
-     "indice_fin": 1626680
+     "indice_ini": 1621440,
+     "indice_fin": 1621480
     },
     {
      "nombre": "secrecion_digestiva",
-     "indice_ini": 1626680,
-     "indice_fin": 1626720
+     "indice_ini": 1621480,
+     "indice_fin": 1621520
     }
    ],
    "aferencias": [
@@ -5379,8 +7553,8 @@
    "region": "medulla",
    "tipo": "PREGANG",
    "n": 32,
-   "indice_ini": 1626720,
-   "indice_fin": 1626752,
+   "indice_ini": 1621520,
+   "indice_fin": 1621552,
    "tasa_reposo_hz": 3.0,
    "grupos": [],
    "aferencias": [
@@ -5406,8 +7580,8 @@
    "region": "medulla",
    "tipo": "PREGANG",
    "n": 32,
-   "indice_ini": 1626752,
-   "indice_fin": 1626784,
+   "indice_ini": 1621552,
+   "indice_fin": 1621584,
    "tasa_reposo_hz": 3.0,
    "grupos": [],
    "aferencias": [
@@ -5433,39 +7607,39 @@
    "region": "medula_espinal",
    "tipo": "PREGANG",
    "n": 144,
-   "indice_ini": 1626784,
-   "indice_fin": 1626928,
+   "indice_ini": 1621584,
+   "indice_fin": 1621728,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "dilatacion_pupilar",
-     "indice_ini": 1626784,
-     "indice_fin": 1626808
+     "indice_ini": 1621584,
+     "indice_fin": 1621608
     },
     {
      "nombre": "cardioacelerador",
-     "indice_ini": 1626808,
-     "indice_fin": 1626832
+     "indice_ini": 1621608,
+     "indice_fin": 1621632
     },
     {
      "nombre": "vasoconstriccion",
-     "indice_ini": 1626832,
-     "indice_fin": 1626856
+     "indice_ini": 1621632,
+     "indice_fin": 1621656
     },
     {
      "nombre": "sudoracion",
-     "indice_ini": 1626856,
-     "indice_fin": 1626880
+     "indice_ini": 1621656,
+     "indice_fin": 1621680
     },
     {
      "nombre": "medula_adrenal",
-     "indice_ini": 1626880,
-     "indice_fin": 1626904
+     "indice_ini": 1621680,
+     "indice_fin": 1621704
     },
     {
      "nombre": "termogenesis",
-     "indice_ini": 1626904,
-     "indice_fin": 1626928
+     "indice_ini": 1621704,
+     "indice_fin": 1621728
     }
    ],
    "aferencias": [
@@ -5535,39 +7709,39 @@
    "region": "medula_espinal",
    "tipo": "PREGANG",
    "n": 144,
-   "indice_ini": 1626928,
-   "indice_fin": 1627072,
+   "indice_ini": 1621728,
+   "indice_fin": 1621872,
    "tasa_reposo_hz": 3.0,
    "grupos": [
     {
      "nombre": "dilatacion_pupilar",
-     "indice_ini": 1626928,
-     "indice_fin": 1626952
+     "indice_ini": 1621728,
+     "indice_fin": 1621752
     },
     {
      "nombre": "cardioacelerador",
-     "indice_ini": 1626952,
-     "indice_fin": 1626976
+     "indice_ini": 1621752,
+     "indice_fin": 1621776
     },
     {
      "nombre": "vasoconstriccion",
-     "indice_ini": 1626976,
-     "indice_fin": 1627000
+     "indice_ini": 1621776,
+     "indice_fin": 1621800
     },
     {
      "nombre": "sudoracion",
-     "indice_ini": 1627000,
-     "indice_fin": 1627024
+     "indice_ini": 1621800,
+     "indice_fin": 1621824
     },
     {
      "nombre": "medula_adrenal",
-     "indice_ini": 1627024,
-     "indice_fin": 1627048
+     "indice_ini": 1621824,
+     "indice_fin": 1621848
     },
     {
      "nombre": "termogenesis",
-     "indice_ini": 1627048,
-     "indice_fin": 1627072
+     "indice_ini": 1621848,
+     "indice_fin": 1621872
     }
    ],
    "aferencias": [
@@ -5637,8 +7811,8 @@
    "region": "medula_espinal",
    "tipo": "PREGANG",
    "n": 24,
-   "indice_ini": 1627072,
-   "indice_fin": 1627096,
+   "indice_ini": 1621872,
+   "indice_fin": 1621896,
    "tasa_reposo_hz": 3.0,
    "grupos": [],
    "aferencias": [
@@ -5664,8 +7838,8 @@
    "region": "medula_espinal",
    "tipo": "PREGANG",
    "n": 24,
-   "indice_ini": 1627096,
-   "indice_fin": 1627120,
+   "indice_ini": 1621896,
+   "indice_fin": 1621920,
    "tasa_reposo_hz": 3.0,
    "grupos": [],
    "aferencias": [
@@ -5691,8 +7865,8 @@
    "region": "hypothalamus",
    "tipo": "CRH",
    "n": 40,
-   "indice_ini": 1627120,
-   "indice_fin": 1627160,
+   "indice_ini": 1621920,
+   "indice_fin": 1621960,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -5784,8 +7958,8 @@
    "region": "hypothalamus",
    "tipo": "CRH",
    "n": 40,
-   "indice_ini": 1627160,
-   "indice_fin": 1627200,
+   "indice_ini": 1621960,
+   "indice_fin": 1622000,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -5877,8 +8051,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627200,
-   "indice_fin": 1627224,
+   "indice_ini": 1622000,
+   "indice_fin": 1622024,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -5926,8 +8100,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627224,
-   "indice_fin": 1627248,
+   "indice_ini": 1622024,
+   "indice_fin": 1622048,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -5975,8 +8149,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627248,
-   "indice_fin": 1627272,
+   "indice_ini": 1622048,
+   "indice_fin": 1622072,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6013,8 +8187,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627272,
-   "indice_fin": 1627296,
+   "indice_ini": 1622072,
+   "indice_fin": 1622096,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6051,8 +8225,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627296,
-   "indice_fin": 1627320,
+   "indice_ini": 1622096,
+   "indice_fin": 1622120,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6078,8 +8252,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627320,
-   "indice_fin": 1627344,
+   "indice_ini": 1622120,
+   "indice_fin": 1622144,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6105,8 +8279,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627344,
-   "indice_fin": 1627368,
+   "indice_ini": 1622144,
+   "indice_fin": 1622168,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6132,8 +8306,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627368,
-   "indice_fin": 1627392,
+   "indice_ini": 1622168,
+   "indice_fin": 1622192,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6159,8 +8333,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627392,
-   "indice_fin": 1627416,
+   "indice_ini": 1622192,
+   "indice_fin": 1622216,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": []
@@ -6174,8 +8348,8 @@
    "region": "hypothalamus",
    "tipo": "NEUROEND",
    "n": 24,
-   "indice_ini": 1627416,
-   "indice_fin": 1627440,
+   "indice_ini": 1622216,
+   "indice_fin": 1622240,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": []
@@ -6189,8 +8363,8 @@
    "region": "hypothalamus",
    "tipo": "MAGNO",
    "n": 48,
-   "indice_ini": 1627440,
-   "indice_fin": 1627488,
+   "indice_ini": 1622240,
+   "indice_fin": 1622288,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6227,8 +8401,8 @@
    "region": "hypothalamus",
    "tipo": "MAGNO",
    "n": 48,
-   "indice_ini": 1627488,
-   "indice_fin": 1627536,
+   "indice_ini": 1622288,
+   "indice_fin": 1622336,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6265,8 +8439,8 @@
    "region": "hypothalamus",
    "tipo": "MAGNO",
    "n": 48,
-   "indice_ini": 1627536,
-   "indice_fin": 1627584,
+   "indice_ini": 1622336,
+   "indice_fin": 1622384,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6314,8 +8488,8 @@
    "region": "hypothalamus",
    "tipo": "MAGNO",
    "n": 48,
-   "indice_ini": 1627584,
-   "indice_fin": 1627632,
+   "indice_ini": 1622384,
+   "indice_fin": 1622432,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [
@@ -6363,8 +8537,8 @@
    "region": "pineal",
    "tipo": "NEUROEND",
    "n": 48,
-   "indice_ini": 1627632,
-   "indice_fin": 1627680,
+   "indice_ini": 1622432,
+   "indice_fin": 1622480,
    "tasa_reposo_hz": 2.0,
    "grupos": [],
    "aferencias": [

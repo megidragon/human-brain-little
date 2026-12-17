@@ -15,6 +15,10 @@ Es un proceso aparte para enseñar a un cerebro de la red lo que en Minecraft ap
 
 No usa el servidor de Minecraft ni toca a los bots que viven en él. Cada alumno es un cerebro propio: empieza como una copia de la plantilla de cerebro nuevo de su escala y su semilla, que no se toca, y se guarda en `entrenamiento/alumnos/NOMBRE/`.
 
+**Quién aprende.** El que aprende es el alumno, un cerebro de la red. El maestro no aprende nada: es un programa fijo, sin red, que ya sabe hacer las ocho lecciones. Tampoco aprende el bot `Maestro` del servidor de Minecraft: es el mismo maestro moviendo un cuerpo del mod, sin alumno (ver [El maestro en Minecraft](#el-maestro-en-minecraft)).
+
+**Lo conseguido hasta ahora (16 de diciembre de 2026, por la noche).** El alumno todavía no aprende las lecciones. El cerebro aprende del premio y lo conserva (par operante: de 25 a 57–62 respuestas por minuto; con las mismas gotas sin relación con la mano baja a 9), y el premio puesto en una sola parte del cuerpo enseña en una lección tranquila (`descansar`, brazo derecho, 20 min: +0,05 de acierto frente a +0,005 con gotas al azar). Una lección entera con el entrenador «partes» todavía no mejora de forma que se distinga del azar. Las causas encontradas, lo arreglado y los siguientes pasos están en [ESTUDIO_APRENDIZAJE.md](ESTUDIO_APRENDIZAJE.md), apartado 22. El entrenamiento largo de Claudio sigue parado hasta que la prueba corta salga bien.
+
 Tiene tres piezas:
 
 - **Un mundo de entrenamiento ligero.** Reproduce las reglas del mod: el cuerpo, la marcha, los asientos, las manos, la boca y los sentidos. Va más deprisa que el tiempo real.
@@ -34,6 +38,7 @@ Los archivos están en `entrenamiento/`:
 | `premio.py` | el premio y sus controles |
 | `sesion.py` | un episodio: el control compartido, la intención del cerebro y lo que se mide |
 | `minecraft.py` | el maestro, sin red, moviendo un bot del servidor de Minecraft (ver [El maestro en Minecraft](#el-maestro-en-minecraft)) |
+| `operante.py` | condicionamiento operante: una gota dulce cuando el cerebro hace por sí solo un movimiento (ver [Condicionamiento operante](#condicionamiento-operante)) |
 
 ## Cómo se usa
 
@@ -59,6 +64,11 @@ Lo guarda al acabar cada lección y si se interrumpe con Ctrl+C. Sus opciones so
 | `--lecciones L` | lecciones por orden, separadas por comas | `mirar,comer` |
 | `--minutos M` | minutos simulados de entrenamiento por lección | 10 |
 | `--premio P` | `dulce`, `caricia`, `azar` o `ninguno` | `dulce` |
+| `--metodo M` | `partes`: el premio mira una parte del cuerpo en cada episodio. `guia`: el maestro lleva el cuerpo y el premio mira todo | `partes` |
+| `--bloque K` | con `partes`, episodios seguidos con la misma parte del cuerpo antes de pasar a la siguiente | 1 |
+| `--alfa-partes A` | con `partes`, cuánto lleva el maestro el cuerpo al entrenar (0: suelto; 1: lo lleva él) | 0 |
+| `--demostracion N` | con `partes`, uno de cada N episodios lo hace el maestro con el cuerpo del alumno, sin premio | 0 (ninguno) |
+| `--alfa-evaluacion A` | 0: se evalúa con el cuerpo suelto. 1: el maestro lleva el cuerpo y se mide lo que manda el cerebro; la lección es siempre la misma y la nota se puede comparar | 0 |
 | `--evaluar-cada N` | episodios de entrenamiento entre dos evaluaciones | 5 |
 | `--episodios-evaluacion N` | episodios de la evaluación de antes y de después | 2 |
 | `--dispositivo D`, `--hilos N` | dónde corre la red | |
@@ -90,7 +100,7 @@ Cada tic dura 50 ms, como en Minecraft:
 
    como cuando la Madre lleva el brazo de un bot. Lo que el maestro no guía lo mueve el cerebro solo. Los ojos y los párpados nunca se guían.
 3. **El cerebro siente el movimiento guiado.** Le llegan el ángulo impuesto, su velocidad y la carga, por la propiocepción (ver [El error del cerebelo](#el-error-del-cerebelo)). Siente también todo lo demás que da el mundo: la imagen, los olores, el tacto de los pies, del asiento y de lo que tiene en la mano, el vestíbulo, la temperatura y la comida en la boca. Todo llega en el mismo formato que el mod de Minecraft, así que un alumno puede vivir después en cualquiera de los dos mundos.
-4. **La intención del cerebro.** Es lo que haría su cuerpo si nadie lo guiara: un esqueleto virtual que sigue a sus músculos (2,5 · par, con 150 ms, como el esqueleto de la interfaz) y al que nunca se impone nada. Lo mismo vale para la mandíbula.
+4. **La intención del cerebro.** Es lo que haría su cuerpo si nadie lo guiara: un esqueleto virtual que sigue a la fuerza que reclutan sus músculos (el mismo esqueleto con peso de la interfaz) y al que nunca se impone nada. Lo mismo vale para la mandíbula.
 5. **Se compara esa intención con el maestro** en los canales que cuentan en la lección. Salen tres cifras:
    - **acierto** = 1 − el error medio (de 0 a 1): cuánto se parece al maestro;
    - **ganancia** = cuánto se acerca al maestro más que su postura de costumbre, que es la media de su propia intención en los últimos 10 s. Es positiva si se mueve hacia donde va el maestro, 0 si no hace nada y negativa si va al revés. La ganancia decide el premio;
@@ -199,7 +209,9 @@ Van de la más fácil a la más difícil. «Cuenta» es lo que decide el premio;
 | `descansar` | 40 s | de día | de pie 2 s, se sienta en el suelo, descansa 10-18 s y se levanta, una y otra vez | piernas y tronco | segundos sentado; veces que se sienta y se levanta |
 | `dormir` | 90 s | de 19 a 20 h | desde la puerta, por dentro, va a la cama, se sienta, se tumba y se queda quieto | todas las articulaciones (quedarse quieto) | segundos tumbado; segundos con los ojos cerrados; cuándo se tumbó |
 
-**El sueño no se enseña.** El maestro lleva el cuerpo a la cama, lo tumba y lo deja quieto, y eso es lo único que se imita. Cerrar los ojos y dormirse lo decide el interruptor de sueño y vigilia del propio cerebro, que el genoma ya trae. Por eso `dormir` mide también el tiempo con los párpados cerrados (más de 0,7), que el maestro no guía nunca.
+**El sueño no se enseña.** El maestro lleva el cuerpo a la cama, lo tumba y lo deja quieto, y eso es lo único que se imita. Cerrar los ojos y dormirse lo decide el interruptor de sueño y vigilia del propio cerebro, que el genoma ya trae. Por eso `dormir` mide también el tiempo con los párpados cerrados (los dos por debajo de 0,35, como los pinta el mod), que el maestro no guía nunca.
+
+**La presión de sueño es la de la hora de la lección.** El entrenamiento no tiene días ni noches. Si la presión de sueño subiera mientras el alumno está despierto, como en Minecraft (`cerebro/sueno.py`), a los pocos minutos se dormiría en mitad de las lecciones. Por eso cada lección la deja fija: la de un cerebro descansado en las de día, y la de una noche tras un día despierto (0,9 de 1) en `dormir`, para que el cuerpo tumbado a oscuras se pueda dormir.
 
 ## Qué se ha medido
 
@@ -247,7 +259,71 @@ Por qué no basta, en lo que se sabe del modelo:
 
 Para saber si el método sirve hace falta entrenar mucho más (horas simuladas), probar a escalas mayores, y quizá subir la plasticidad. Los tres alumnos están en `entrenamiento/alumnos/exp2_*`.
 
+### Un entrenamiento largo: 12 horas simuladas, tampoco
+
+El 13 de diciembre de 2026 se entrenaron dos alumnos desde la plantilla de 0,02 (semilla 1), en la GPU y a la vez, durante 5 horas y media de reloj: `Claudio`, con la plasticidad de los bots (×2), y `Claudio_p6`, con ×6. Hicieron 15 rondas de las ocho lecciones, 6 minutos simulados de cada una por ronda: 741 minutos simulados (12,4 horas) y 780 episodios cada uno. Ya con el cuerpo nuevo (el reclutamiento de los músculos y el esqueleto con peso de [INTERFAZ.md](INTERFAZ.md#control-corporal)).
+
+| Lección | Medida (evaluación, α = 0) | Primera ronda | Última, ×2 | Última, ×6 |
+|---|---|---:|---:|---:|
+| `mirar` | error de la cabeza respecto a la comida | 61,6° | 60,5° | 60,9° |
+| `comer` | bocados | 0 | 0 | 0 |
+| `andar` | metros en 60 s | 1,3-1,4 | 1,6 | 1,5 |
+| `ir_a_comida`, `buscar` | bocados | 0 | 0 | 0 |
+| `volver_a_casa` | entra en casa | no | no | no |
+| `descansar` | segundos sentado | 0 | 0 | 0 |
+| `dormir` | segundos tumbado | 0 | 0 | 0 |
+
+**No aprendieron nada.** La parte del movimiento que el cerebro hace solo se quedó en torno a 0 (entre −0,02 y +0,001) en todas las lecciones, y α en 1 en todas menos `dormir` (0,86): ahí basta con quedarse quieto, y el cuerpo nuevo ya se queda quieto solo. El premio llegó, unas 22 gotas por minuto (12 en `descansar` y `dormir`), pero la dopamina media del accumbens se quedó en 1,0. Con el umbral de reclutamiento, el brazo o la cabeza del alumno apenas se mueven por sí solos, así que la ganancia sobre su costumbre son variaciones mínimas: el premio iba con el ruido, no con un movimiento suyo. Copiar trayectorias enteras de un maestro le pide a un cerebro de 160.000 neuronas, cuyo único aprendizaje por premio está en el estriado, demasiado a la vez.
+
 **Un error de diseño encontrado por el camino.** Al principio el premio seguía al acierto, que es el parecido bruto. Pero el acierto es alto cuando el maestro apenas pide movimiento (la comida justo delante), haga lo que haga el cerebro, así que el premio casi no dependía de él. Además, α bajaba por puro ruido. Por eso ahora el premio sigue a la ganancia sobre la postura de costumbre, y α a la parte que el cerebro hace solo. Con el criterio antiguo tampoco hubo cambios en 5 episodios de `mirar`.
+
+## Condicionamiento operante
+
+Si copiar al maestro le pide demasiado, se puede premiar algo que el cerebro ya hace por sí solo. Es como aprenden los recién nacidos en sus primeros días: a girar la cabeza hacia el lado que les trae algo dulce (Siqueland y Lipsitt 1966; Papoušek 1961) y, a los pocos meses, a patalear más si el pataleo mueve un móvil (Rovee-Collier 1969). No hay maestro ni control compartido: el cuerpo es solo suyo, y el premio llega en el acto, por el gusto, como en [El premio](#el-premio).
+
+```
+python -m entrenamiento.operante --alumno NOMBRE --modo contingente|azar|nada --minutos M
+    [--objetivo mano|cabeza] [--ritmo GOTAS_POR_MINUTO] [--plasticidad F] [--dispositivo gpu] [--hasta HH:MM]
+```
+
+- **La situación.** El alumno está sentado en un banco con respaldo, descansado (sin presión de sueño) y mirando una pared gris con una mancha de luz que va y viene. Con la presión de sueño tónica y una pared uniforme se dormía en 5 minutos (vigilia de 0,9 a 0,01). Antes de empezar se le despierta, hasta 2 minutos: un alumno guardado dormido no se despierta solo, porque el interruptor del sueño tiene histéresis.
+- **El objetivo, `mano`.** Subir la mano derecha: la media de los ángulos del hombro y el codo derechos, el gesto de llevársela a la boca. La mano izquierda es el control dentro del mismo cerebro: si el premio enseña, sube la derecha y no la izquierda. También se puede premiar girar la cabeza (`cabeza`), pero en la red del 2 % el cuello casi no se mueve: cada músculo tiene una sola motoneurona.
+- **`contingente`.** Cae una gota dulce (0,8, que se desvanece con 400 ms) cuando el objetivo cruza hacia arriba un listón: el percentil 90 de sus valores del último minuto, con un mínimo de 0,005. El periodo refractario es de 1,5 s. Si el cerebro sube más la mano, el listón sube con ella: se premia hacerlo más de lo que suele (moldeado).
+- **`azar`.** El control entre cerebros: gotas al azar al mismo ritmo que tuvo el contingente, sin relación con lo que hace el cuerpo.
+- **`nada`.** Sin gotas: la línea de base, o la extinción.
+- **Lo que se mide,** por bloques de 5 minutos simulados y en `operante.csv`: la media del objetivo y del control, la fracción del tiempo con cada mano subida (más de 0,05), las gotas por minuto, la dopamina del accumbens y la vigilia.
+
+### Lo medido: 5 horas simuladas sin aprendizaje
+
+El 13 de diciembre de 2026 se probaron tres alumnos a la vez en la GPU, unas 3 veces más rápido que el tiempo real. Los tres son copias de `Claudio`, el alumno de las 12 horas de imitación. Cada uno empezó con 10 minutos sin gotas, la línea de base, y luego siguió así:
+
+- `Claudio_op`: contingente, con la plasticidad de los bots (×2).
+- `Claudio_op6`: contingente, con ×6.
+- `Claudio_ctl`: gotas al azar, ×2, al mismo ritmo efectivo que los contingentes (13-14 por minuto).
+
+Los alumnos contingentes llegaron a 315 minutos simulados y el de control a 250.
+
+La tabla da la diferencia entre la mano derecha (la premiada) y la izquierda, por hora simulada. Si el premio enseñara, en los contingentes subiría y en el de azar no.
+
+| Alumno | Base | Hora 1 | Hora 2 | Hora 3 | Hora 4 | Hora 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| `Claudio_op` (contingente, ×2) | −0,004 | −0,006 | −0,014 | −0,016 | −0,015 | −0,010 |
+| `Claudio_op6` (contingente, ×6) | +0,021 | +0,006 | −0,002 | +0,005 | +0,002 | +0,000 |
+| `Claudio_ctl` (azar, ×2) | +0,004 | −0,008 | −0,007 | −0,004 | −0,008 | — |
+
+La desviación típica de cada media horaria es de unas 0,002 a 0,003.
+
+**No aprendió ninguno.** La mano derecha no subió más que la izquierda, ni con el premio contingente ni con más plasticidad. Lo que sí pasó en los tres, con premio contingente o al azar, es que el movimiento espontáneo bajó: la mano derecha pasó de 0,036-0,058 a 0,024-0,034. Es habituación a una situación sin novedad, no aprendizaje. El alumno siguió despierto todo el tiempo (vigilia 1,00).
+
+**La gota sí llega a la dopamina.** En una prueba aparte, con una gota cada 5 s, la dopamina del accumbens sube de 0,89 a 1,5 durante un segundo, y la frecuencia del área tegmental ventral de 3,6 a 5,0 Hz. Sale igual en la CPU que en la GPU. Pero la media por bloque se queda en 0,98-0,99 con premio contingente, con premio al azar y casi igual sin gotas. Una ráfaga breve de dopamina después de un movimiento no basta para que el estriado de la red del 2 %, con su regla de tres factores, refuerce ese movimiento. Las causas posibles no se han investigado:
+
+- la traza de elegibilidad dura poco;
+- hay muy pocas motoneuronas por músculo;
+- el premio se habitúa.
+
+Los tres alumnos están en `entrenamiento/alumnos/Claudio_op`, `Claudio_op6` y `Claudio_ctl`.
+
+**El porqué está medido aparte.** El 14 de diciembre de 2026 se estudió por qué el cerebro no aprende, eslabón a eslabón: las reglas de plasticidad no guardan lo que escriben, la homeostasis deshace en un minuto cualquier cambio sostenido, el movimiento premiado nace del azar de las motoneuronas y el estriado no llega a mover el cuerpo. Está en [ESTUDIO_APRENDIZAJE.md](ESTUDIO_APRENDIZAJE.md), con las propuestas.
 
 ## Qué es aproximado
 
@@ -279,6 +355,8 @@ Así que su rutina va a ciegas, en bucle:
 4. Anda de 3 a 5 s, da media vuelta, vuelve y da otra media vuelta. Así no se aleja.
 5. Se sienta a descansar. Si es en una cama, antes se tumba un rato. Luego se levanta.
 
+Esa rutina es la parte de las lecciones que se puede hacer sin saber dónde están las cosas: mirar alrededor sin una comida a la que mirar (`mirar`), comer lo que tenga en la mano (`comer`), andar sin destino (`andar`), y sentarse, descansar y tumbarse si está en una cama (`descansar` y `dormir`). Ir a por comida, buscarla y volver a casa necesitan saber dónde están la comida, la puerta y la cama, y en Minecraft el maestro no lo sabe. Nadie aprende de esta rutina: el bot `Maestro` no tiene alumno.
+
 Los movimientos son los de `maestro.py`, con los objetivos suavizados como en el entrenamiento (100 ms). El mod pone los ángulos tal cual y aplica sus reglas de la marcha y de la postura. Lo que el maestro no guía vuelve poco a poco a su punto neutro, y los ojos van abiertos.
 
 **Su registro** está en `minecraft-server/logs/cerebro-Maestro.log`. Apunta cada paso con la postura que siente, los bocados, los grados de cada media vuelta y lo que avanza en cada tramo. Lo que avanza sale del vestíbulo del mod, que calcula la aceleración por doble diferencia de la posición de la cabeza: sumándola dos veces vuelve el desplazamiento. Es una medida para comprobar el cuerpo, no algo que haga un oído interno. En el mundo de entrenamiento coincide con el desplazamiento de verdad: 1,86 m medidos por 1,80 m andados, y 175° medidos por 175-177° girados.
@@ -301,4 +379,28 @@ Un alumno es un cerebro guardado como cualquier otro. Se puede conectar a la int
 python -m cerebro.interfaz --estado entrenamiento/alumnos/NOMBRE/cerebro
 ```
 
-Llevarlo a Minecraft como un bot más no está hecho a propósito, para que el entrenamiento no toque a los bots del servidor. Haría falta un paso en `minecraft-server/versiones.py` que lo copiara a `cerebros/NOMBRE/ultimo`, como hace `clonar` con el cerebro de otro bot.
+No hay un paso automático para llevarlo a Minecraft como un bot más, para que el entrenamiento no toque a los bots del servidor. Se hace a mano, con el servidor parado:
+
+1. Copiar la carpeta `cerebro` del alumno a `minecraft-server/cerebros/NOMBRE/ultimo`. Lleva su `meta.txt`, con la escala y la semilla.
+2. Añadir el bot a `minecraft-server/config/cerebro.json` con esa escala y esa semilla.
+
+Así se hizo con Claudio.
+
+### Claudio
+
+**Claudio** fue el bot del servidor con el cerebro del alumno `Claudio_op`. Estuvo en el mundo el 13 de diciembre de 2026 de las 12:54 a las 13:17. Se quitó con `/cerebro quitar Claudio` cuando se abortó el entrenamiento, porque ni la imitación ni el operante daban señal de aprendizaje. Lo que sigue describe cómo se preparó. Desde la plantilla de 0,02 con la semilla 1, ese cerebro pasó por dos entrenamientos:
+
+- 741 minutos simulados de imitación, en [Un entrenamiento largo](#un-entrenamiento-largo-12-horas-simuladas-tampoco);
+- 280 minutos de condicionamiento operante (premio por subir la mano derecha), en [Lo medido](#lo-medido-5-horas-simuladas-sin-aprendizaje).
+
+Se guardó con la plasticidad ×2 de los bots, despierto y descansado, porque el operante lo mantiene sin presión de sueño. En el servidor la presión volvía a acumularse con normalidad.
+
+**Ninguno de los dos entrenamientos le enseñó nada medible.** Todo lo que hiciera en el servidor salía de lo innato:
+
+- ir a por comida;
+- comer cuando tiene hambre;
+- tumbarse en la cama;
+- sentarse;
+- salir y volver.
+
+Era un bot de visita (`"criar": false`): ni el cuidador ni la Madre se ocupaban de él. Su cerebro sigue guardado en `minecraft-server/cerebros/Claudio/ultimo/`, y lo que hizo esos minutos sale en el seguimiento del mod; ver [El seguimiento](MINECRAFT.md#el-seguimiento).

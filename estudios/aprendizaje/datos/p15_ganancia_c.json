@@ -1,0 +1,182 @@
+{
+ "M1, las que proyectan a los flexores": {
+  "antes": {
+   "put_d1_I": 1.0248648648648648,
+   "put_d2_I": 1.0508108108108107,
+   "gpi_I": 60.228,
+   "vl_I": 9.887,
+   "m1_l23_I": 3.483534743202417,
+   "m1_et_I": 4.586666666666667,
+   "m1_et_brazo_I": 4.421212121212121,
+   "moto_hombro_flexor_D": 3.425,
+   "moto_codo_flexor_D": 3.625,
+   "moto_hombro_extensor_D": 3.4,
+   "moto_codo_extensor_D": 2.975
+  },
+  "con": {
+   "put_d1_I": 1.045945945945946,
+   "put_d2_I": 0.8756756756756757,
+   "gpi_I": 59.936,
+   "vl_I": 8.785,
+   "m1_l23_I": 3.133081570996979,
+   "m1_et_I": 5.657777777777778,
+   "m1_et_brazo_I": 12.166666666666666,
+   "moto_hombro_flexor_D": 5.7,
+   "moto_codo_flexor_D": 6.175,
+   "moto_hombro_extensor_D": 6.0,
+   "moto_codo_extensor_D": 4.225
+  },
+  "mano": [
+   -0.00011675000000000002,
+   0.028559
+  ],
+  "control": [
+   0.00268575,
+   0.0020150000000000003
+  ]
+ },
+ "M1, toda la salida": {
+  "antes": {
+   "put_d1_I": 0.9481081081081081,
+   "put_d2_I": 0.8616216216216216,
+   "gpi_I": 59.808,
+   "vl_I": 8.331,
+   "m1_l23_I": 3.0663141993957703,
+   "m1_et_I": 4.016666666666667,
+   "m1_et_brazo_I": 3.5515151515151517,
+   "moto_hombro_flexor_D": 2.825,
+   "moto_codo_flexor_D": 2.95,
+   "moto_hombro_extensor_D": 2.45,
+   "moto_codo_extensor_D": 2.425
+  },
+  "con": {
+   "put_d1_I": 1.1616216216216215,
+   "put_d2_I": 0.8729729729729729,
+   "gpi_I": 59.952,
+   "vl_I": 8.878,
+   "m1_l23_I": 2.9273413897280967,
+   "m1_et_I": 9.58388888888889,
+   "m1_et_brazo_I": 8.860606060606061,
+   "moto_hombro_flexor_D": 4.95,
+   "moto_codo_flexor_D": 4.95,
+   "moto_hombro_extensor_D": 5.175,
+   "moto_codo_extensor_D": 4.825
+  },
+  "mano": [
+   0.0016947499999999999,
+   0.0029265000000000003
+  ],
+  "control": [
+   -2.8999999999999997e-05,
+   0.0003217500000000001
+  ]
+ },
+ "tálamo motor": {
+  "antes": {
+   "put_d1_I": 0.9108108108108108,
+   "put_d2_I": 1.1967567567567567,
+   "gpi_I": 59.876,
+   "vl_I": 8.618,
+   "m1_l23_I": 3.0527190332326284,
+   "m1_et_I": 3.631111111111111,
+   "m1_et_brazo_I": 3.5757575757575757,
+   "moto_hombro_flexor_D": 2.825,
+   "moto_codo_flexor_D": 3.15,
+   "moto_hombro_extensor_D": 2.85,
+   "moto_codo_extensor_D": 2.7
+  },
+  "con": {
+   "put_d1_I": 1.1864864864864866,
+   "put_d2_I": 1.058918918918919,
+   "gpi_I": 59.428,
+   "vl_I": 25.783,
+   "m1_l23_I": 3.7948640483383684,
+   "m1_et_I": 4.329444444444444,
+   "m1_et_brazo_I": 4.3090909090909095,
+   "moto_hombro_flexor_D": 3.65,
+   "moto_codo_flexor_D": 3.875,
+   "moto_hombro_extensor_D": 3.675,
+   "moto_codo_extensor_D": 3.375
+  },
+  "mano": [
+   0.0017912499999999999,
+   0.0027132500000000004
+  ],
+  "control": [
+   -0.00017025,
+   0.00231975
+  ]
+ },
+ "putamen, vía directa": {
+  "antes": {
+   "put_d1_I": 1.072972972972973,
+   "put_d2_I": 1.1367567567567567,
+   "gpi_I": 59.688,
+   "vl_I": 7.006,
+   "m1_l23_I": 2.864954682779456,
+   "m1_et_I": 3.8305555555555557,
+   "m1_et_brazo_I": 3.8181818181818183,
+   "moto_hombro_flexor_D": 2.925,
+   "moto_codo_flexor_D": 3.125,
+   "moto_hombro_extensor_D": 2.9,
+   "moto_codo_extensor_D": 2.525
+  },
+  "con": {
+   "put_d1_I": 9.226486486486486,
+   "put_d2_I": 1.0627027027027027,
+   "gpi_I": 43.408,
+   "vl_I": 13.542,
+   "m1_l23_I": 3.4856495468277946,
+   "m1_et_I": 4.385555555555555,
+   "m1_et_brazo_I": 4.457575757575758,
+   "moto_hombro_flexor_D": 3.625,
+   "moto_codo_flexor_D": 3.975,
+   "moto_hombro_extensor_D": 3.525,
+   "moto_codo_extensor_D": 3.725
+  },
+  "mano": [
+   0.0006204999999999998,
+   0.0019095000000000002
+  ],
+  "control": [
+   -5.225000000000008e-05,
+   0.00012875
+  ]
+ },
+ "motoneuronas de los flexores": {
+  "antes": {
+   "put_d1_I": 0.7113513513513513,
+   "put_d2_I": 1.1091891891891892,
+   "gpi_I": 61.628,
+   "vl_I": 6.84,
+   "m1_l23_I": 2.9058912386706948,
+   "m1_et_I": 3.9161111111111113,
+   "m1_et_brazo_I": 3.893939393939394,
+   "moto_hombro_flexor_D": 2.7,
+   "moto_codo_flexor_D": 2.975,
+   "moto_hombro_extensor_D": 2.775,
+   "moto_codo_extensor_D": 2.675
+  },
+  "con": {
+   "put_d1_I": 0.9291891891891891,
+   "put_d2_I": 1.0140540540540541,
+   "gpi_I": 61.068,
+   "vl_I": 7.357,
+   "m1_l23_I": 3.018882175226586,
+   "m1_et_I": 3.9716666666666667,
+   "m1_et_brazo_I": 3.8848484848484848,
+   "moto_hombro_flexor_D": 5.85,
+   "moto_codo_flexor_D": 6.0,
+   "moto_hombro_extensor_D": 2.85,
+   "moto_codo_extensor_D": 2.675
+  },
+  "mano": [
+   0.0005815,
+   0.078811
+  ],
+  "control": [
+   -0.0006657500000000001,
+   0.00148475
+  ]
+ }
+}

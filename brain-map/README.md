@@ -41,6 +41,7 @@ Base de conocimiento en español sobre neuroanatomía, neurociencia celular, con
 | [03-sistemas-funcionales.md](04-funcional/03-sistemas-funcionales.md) | Sensorial, motor, lenguaje, memoria, emoción, sueño, conciencia (IIT vs GNWT) |
 | [04-tecnicas-de-neuroimagen-y-registro.md](04-funcional/04-tecnicas-de-neuroimagen-y-registro.md) | fMRI, EEG/MEG, Neuropixels, 11,7 T, interfaces cerebro-computadora |
 | [05-atlas-julich-brain-ebrains.md](04-funcional/05-atlas-julich-brain-ebrains.md) | Julich-Brain v3.1 (EBRAINS): método, jerarquía, 207 regiones con centroides MNI y uso en el modelo 3D |
+| [06-sueno.md](04-funcional/06-sueno.md) | Sueño: dos procesos e interruptores, NREM y REM, reactivación, consolidación, homeostasis sináptica, atonía y el sueño del recién nacido |
 
 ### 05 · Recursos y clínica
 | Archivo | Contenido |

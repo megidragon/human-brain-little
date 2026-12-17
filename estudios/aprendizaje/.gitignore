@@ -1,0 +1,5 @@
+# grabaciones y fotos de pesos: se regeneran con los guiones (ver docs/ESTUDIO_APRENDIZAJE.md)
+datos/*.npz
+datos/*.log
+__pycache__/
+datos/estado_*/

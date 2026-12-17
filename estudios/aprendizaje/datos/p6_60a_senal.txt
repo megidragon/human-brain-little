@@ -1,0 +1,21 @@
+p6_60a_contingente: 122 gotas en 9 min; p6_60a_nada: sin gotas
+  d_putamen_I      ruido (d. t.) 0.268  pico tras la gota +0.149 a 0.40 s  = 0.6 veces el ruido;  separación gota/azar 0.69
+      |d| en reposo por encima de  0.15: 60.7 %  0.2: 48.9 %  0.3: 28.8 %  0.5: 6.4 %
+      gotas cuyo pico pasa de      0.15: 96 %  0.2: 94 %  0.3: 88 %  0.5: 46 %
+      ventanas al azar que pasan   0.15: 87 %  0.2: 80 %  0.3: 62 %  0.5: 24 %
+  d_putamen_D      ruido (d. t.) 0.243  pico tras la gota +0.160 a 0.40 s  = 0.7 veces el ruido;  separación gota/azar 0.71
+      |d| en reposo por encima de  0.15: 57.1 %  0.2: 44.8 %  0.3: 24.1 %  0.5: 4.1 %
+      gotas cuyo pico pasa de      0.15: 98 %  0.2: 95 %  0.3: 84 %  0.5: 48 %
+      ventanas al azar que pasan   0.15: 86 %  0.2: 82 %  0.3: 61 %  0.5: 19 %
+  d_accumbens_I    ruido (d. t.) 0.311  pico tras la gota +0.184 a 0.55 s  = 0.6 veces el ruido;  separación gota/azar 0.68
+      |d| en reposo por encima de  0.15: 64.9 %  0.2: 54.7 %  0.3: 35.9 %  0.5: 11.7 %
+      gotas cuyo pico pasa de      0.15: 97 %  0.2: 95 %  0.3: 90 %  0.5: 62 %
+      ventanas al azar que pasan   0.15: 88 %  0.2: 81 %  0.3: 69 %  0.5: 34 %
+  d_accumbens_D    ruido (d. t.) 0.301  pico tras la gota +0.201 a 0.40 s  = 0.7 veces el ruido;  separación gota/azar 0.70
+      |d| en reposo por encima de  0.15: 64.1 %  0.2: 53.4 %  0.3: 34.9 %  0.5: 10.5 %
+      gotas cuyo pico pasa de      0.15: 98 %  0.2: 97 %  0.3: 92 %  0.5: 64 %
+      ventanas al azar que pasan   0.15: 90 %  0.2: 85 %  0.3: 73 %  0.5: 34 %
+  hz_snc_D: 3.99 Hz, d. t. en ventanas de 0,5 s 1.08 Hz
+  hz_snc_I: 4.00 Hz, d. t. en ventanas de 0,5 s 1.09 Hz
+  hz_vta_D: 3.99 Hz, d. t. en ventanas de 0,5 s 1.35 Hz
+  hz_vta_I: 4.01 Hz, d. t. en ventanas de 0,5 s 1.33 Hz

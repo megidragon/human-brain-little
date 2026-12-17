@@ -1,0 +1,1 @@
+ib=0.3,zonas=1,nr=0.05,pfw=0.1,sal=0.1,pcn=0.5,nuc=5,cfw=0.1,col=0.15,trig=0.08,pre=1,ib_base=0.2,zmin=12,nsim=12,vlm=0.2,vlk=8,cstk=24,pmk=20

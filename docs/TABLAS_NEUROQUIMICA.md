@@ -18,7 +18,7 @@
 | `CRF` | CRH central (estrés) | 3.000 | `amg.cem.*.GABA` | 400 |
 | `CORT` | cortisol (bucle hipotálamo-hipófiso-adrenal) | 15.000 | `sal.endo.*.CRH` | 80 |
 | `MEL` | melatonina | 10.000 | `sal.endo.M.pineal` | 48 |
-| `ADO` | adenosina (presión de sueño) | 20.000 | `ctx.*.L23_IT` | 426.470 |
+| `ADO` | adenosina (presión de sueño) | 20.000 | `ctx.*.L23_IT` | 424.750 |
 
 ## Inervación: qué núcleo libera sobre qué regiones
 
@@ -87,7 +87,7 @@ Grupos de regiones: **CORTEZA** = v1, v2v3, v4, v5mt, visual_assoc, fusiform, it
 | Clase | Tipos celulares | Receptores (densidad relativa) |
 |---|---|---|
 | `pir` | `PIR_IT`, `ESTRELLADA`, `PIR_CT` | D1 0,5, 5HT1A 0,5, 5HT2A 0,4, A1 0,5, B 0,5, M1 1, H1 0,5, AD1 0,6, GR 0,2 |
-| `pir_et` | `PIR_ET` | D1 0,5, 5HT1A 0,3, 5HT2A 0,8, A1 0,6, B 0,4, M1 1, H1 0,5, AD1 0,6 |
+| `pir_et` | `PIR_ET`, `PIR_ET_R` | D1 0,5, 5HT1A 0,3, 5HT2A 0,8, A1 0,6, B 0,4, M1 1, H1 0,5, AD1 0,6 |
 | `pv` | `PV` | D1 0,3, 5HT2A 0,2, A1 0,4, M1 0,3, N 0,2, H1 0,3 |
 | `sst` | `SST` | M1 0,6, N 0,4, A1 0,4, 5HT2A 0,2 |
 | `vip` | `VIP` | N 1, 5HT3 1, M1 0,5, A1 0,5 |
@@ -104,18 +104,18 @@ Grupos de regiones: **CORTEZA** = v1, v2v3, v4, v5mt, visual_assoc, fusiform, it
 | `da` | `DA` | D2 0,8, N 0,8, OX 0,8, A1 0,4, 5HT2A 0,2, OXTR 0,5 |
 | `gaba_vta` | `GABA_VTA` | MOR 1, N 0,4 |
 | `5ht` | `SER` | 5HT1A 1, A1 1, OX 0,8, H1 0,5, CRF1 0,4 |
-| `na` | `NA` | A2 1, OX 1, 5HT1A 0,4, MOR 0,6, H1 0,4, CRF1 1 |
-| `ach_bf` | `ACH_PB` | AD1 1, OX 0,8, H1 0,6, A1 0,6, 5HT1A 0,5, CRF1 0,4 |
-| `ach_ppn` | `ACH_TR` | M2 0,8, A2 0,6, 5HT1A 0,8, OX 0,6, H1 0,4 |
-| `his` | `HIS` | OX 1, H3 0,8, AD1 0,4 |
-| `orx` | `ORX` | A2 0,5, 5HT1A 0,6, AD1 0,6 |
+| `na` | `NA` | A2 1, OX 1, 5HT1A 0,4, MOR 0,6, H1 0,4, CRF1 1, AD1 1,2 |
+| `ach_bf` | `ACH_PB` | AD1 2, OX 0,8, H1 0,6, A1 0,6, 5HT1A 0,5, CRF1 0,4 |
+| `ach_ppn` | `ACH_TR` | M2 0,8, A2 0,6, 5HT1A 0,8, OX 0,6, H1 0,4, AD1 1,6 |
+| `his` | `HIS` | OX 1, H3 0,8, AD1 0,8 |
+| `orx` | `ORX` | A2 0,5, 5HT1A 0,6, AD1 1,2 |
 | `pept` | `PEPT` | — |
-| `vlpo` | `VLPO` | A2 1, 5HT1A 0,6, M2 0,5, AD2A 1 |
+| `vlpo` | `VLPO` | A2 1, 5HT1A 0,6, M2 0,5, AD2A 2 |
 | `agrp` | `AGRP` | MOR 0,3 |
 | `social` | `SOCIAL` | MOR 1, A1 0,3 |
 | `compania` | `GABA_SOC` | OXTR 1, A1 0,2 |
 | `scn` | `SCN` | MT 1, 5HT1A 0,3 |
-| `glu` | `GLU`, `GLU_T`, `GLU_R`, `RITMO` | A1 0,3, 5HT1A 0,3, M1 0,3 |
+| `glu` | `GLU`, `GLU_T`, `GLU_R`, `RITMO`, `GLU_S`, `GLU_Z` | A1 0,3, 5HT1A 0,3, M1 0,3 |
 | `gaba` | `GABA`, `GABA_T`, `GRANULO_OB`, `GOLGI`, `MLI`, `DCN_NO` | A1 0,2 |
 | `amg_pir` | `PIR_AMG` | D1 0,6, B 1, M1 0,8, 5HT2A 0,5, 5HT1A 0,4, GR 0,3 |
 | `amg_gaba` | `GABA_AMG` | D1 0,5, OXTR 1, MOR 0,8 |
@@ -126,7 +126,7 @@ Grupos de regiones: **CORTEZA** = v1, v2v3, v4, v5mt, visual_assoc, fusiform, it
 | `dcn` | `DCN` | 5HT2A 0,3, B 0,3 |
 | `io` | `IO` | 5HT2A 0,3 |
 | `granulo` | `GRANULO_CB` | — |
-| `moto` | `MOTO` | A1 0,8, 5HT2A 1 |
+| `moto` | `MOTO`, `MOTO_S` | A1 0,8, 5HT2A 1 |
 | `pregang` | `PREGANG` | A2 0,5 |
 | `neuroend` | `NEUROEND` | — |
 | `crh` | `CRH` | GR 1, A1 0,8, 5HT2A 0,4, CRF1 0,3 |

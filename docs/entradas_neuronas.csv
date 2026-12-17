@@ -8127,406 +8127,406 @@
 8125,ent.vestibular.D.ganglio,D,Equilibrio,saculo,4,37,0.5000,0.9375,30.0,80.0,cn8
 8126,ent.vestibular.D.ganglio,D,Equilibrio,saculo,4,38,0.5000,0.9625,30.0,80.0,cn8
 8127,ent.vestibular.D.ganglio,D,Equilibrio,saculo,4,39,0.5000,0.9875,30.0,80.0,cn8
-8128,ent.gusto.I.ganglios,I,Gusto,dulce,0,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8129,ent.gusto.I.ganglios,I,Gusto,dulce,0,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8130,ent.gusto.I.ganglios,I,Gusto,dulce,0,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8131,ent.gusto.I.ganglios,I,Gusto,dulce,0,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8132,ent.gusto.I.ganglios,I,Gusto,dulce,0,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8133,ent.gusto.I.ganglios,I,Gusto,dulce,0,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8134,ent.gusto.I.ganglios,I,Gusto,dulce,0,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8135,ent.gusto.I.ganglios,I,Gusto,dulce,0,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8136,ent.gusto.I.ganglios,I,Gusto,dulce,0,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8137,ent.gusto.I.ganglios,I,Gusto,dulce,0,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8138,ent.gusto.I.ganglios,I,Gusto,dulce,0,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8139,ent.gusto.I.ganglios,I,Gusto,dulce,0,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8140,ent.gusto.I.ganglios,I,Gusto,dulce,0,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8141,ent.gusto.I.ganglios,I,Gusto,dulce,0,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8142,ent.gusto.I.ganglios,I,Gusto,dulce,0,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8143,ent.gusto.I.ganglios,I,Gusto,dulce,0,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8144,ent.gusto.I.ganglios,I,Gusto,dulce,0,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8145,ent.gusto.I.ganglios,I,Gusto,dulce,0,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8146,ent.gusto.I.ganglios,I,Gusto,dulce,0,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8147,ent.gusto.I.ganglios,I,Gusto,dulce,0,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8148,ent.gusto.I.ganglios,I,Gusto,dulce,0,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8149,ent.gusto.I.ganglios,I,Gusto,dulce,0,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8150,ent.gusto.I.ganglios,I,Gusto,dulce,0,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8151,ent.gusto.I.ganglios,I,Gusto,dulce,0,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8152,ent.gusto.I.ganglios,I,Gusto,dulce,0,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8153,ent.gusto.I.ganglios,I,Gusto,dulce,0,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8154,ent.gusto.I.ganglios,I,Gusto,dulce,0,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8155,ent.gusto.I.ganglios,I,Gusto,dulce,0,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8156,ent.gusto.I.ganglios,I,Gusto,dulce,0,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8157,ent.gusto.I.ganglios,I,Gusto,dulce,0,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8158,ent.gusto.I.ganglios,I,Gusto,dulce,0,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8159,ent.gusto.I.ganglios,I,Gusto,dulce,0,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8160,ent.gusto.I.ganglios,I,Gusto,dulce,0,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8161,ent.gusto.I.ganglios,I,Gusto,dulce,0,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8162,ent.gusto.I.ganglios,I,Gusto,dulce,0,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8163,ent.gusto.I.ganglios,I,Gusto,dulce,0,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8164,ent.gusto.I.ganglios,I,Gusto,dulce,0,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8165,ent.gusto.I.ganglios,I,Gusto,dulce,0,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8166,ent.gusto.I.ganglios,I,Gusto,dulce,0,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8167,ent.gusto.I.ganglios,I,Gusto,dulce,0,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
-8168,ent.gusto.I.ganglios,I,Gusto,salado,1,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8169,ent.gusto.I.ganglios,I,Gusto,salado,1,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8170,ent.gusto.I.ganglios,I,Gusto,salado,1,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8171,ent.gusto.I.ganglios,I,Gusto,salado,1,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8172,ent.gusto.I.ganglios,I,Gusto,salado,1,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8173,ent.gusto.I.ganglios,I,Gusto,salado,1,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8174,ent.gusto.I.ganglios,I,Gusto,salado,1,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8175,ent.gusto.I.ganglios,I,Gusto,salado,1,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8176,ent.gusto.I.ganglios,I,Gusto,salado,1,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8177,ent.gusto.I.ganglios,I,Gusto,salado,1,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8178,ent.gusto.I.ganglios,I,Gusto,salado,1,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8179,ent.gusto.I.ganglios,I,Gusto,salado,1,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8180,ent.gusto.I.ganglios,I,Gusto,salado,1,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8181,ent.gusto.I.ganglios,I,Gusto,salado,1,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8182,ent.gusto.I.ganglios,I,Gusto,salado,1,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8183,ent.gusto.I.ganglios,I,Gusto,salado,1,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8184,ent.gusto.I.ganglios,I,Gusto,salado,1,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8185,ent.gusto.I.ganglios,I,Gusto,salado,1,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8186,ent.gusto.I.ganglios,I,Gusto,salado,1,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8187,ent.gusto.I.ganglios,I,Gusto,salado,1,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8188,ent.gusto.I.ganglios,I,Gusto,salado,1,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8189,ent.gusto.I.ganglios,I,Gusto,salado,1,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8190,ent.gusto.I.ganglios,I,Gusto,salado,1,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8191,ent.gusto.I.ganglios,I,Gusto,salado,1,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8192,ent.gusto.I.ganglios,I,Gusto,salado,1,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8193,ent.gusto.I.ganglios,I,Gusto,salado,1,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8194,ent.gusto.I.ganglios,I,Gusto,salado,1,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8195,ent.gusto.I.ganglios,I,Gusto,salado,1,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8196,ent.gusto.I.ganglios,I,Gusto,salado,1,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8197,ent.gusto.I.ganglios,I,Gusto,salado,1,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8198,ent.gusto.I.ganglios,I,Gusto,salado,1,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8199,ent.gusto.I.ganglios,I,Gusto,salado,1,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8200,ent.gusto.I.ganglios,I,Gusto,salado,1,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8201,ent.gusto.I.ganglios,I,Gusto,salado,1,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8202,ent.gusto.I.ganglios,I,Gusto,salado,1,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8203,ent.gusto.I.ganglios,I,Gusto,salado,1,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8204,ent.gusto.I.ganglios,I,Gusto,salado,1,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8205,ent.gusto.I.ganglios,I,Gusto,salado,1,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8206,ent.gusto.I.ganglios,I,Gusto,salado,1,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8207,ent.gusto.I.ganglios,I,Gusto,salado,1,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
-8208,ent.gusto.I.ganglios,I,Gusto,acido,2,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8209,ent.gusto.I.ganglios,I,Gusto,acido,2,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8210,ent.gusto.I.ganglios,I,Gusto,acido,2,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8211,ent.gusto.I.ganglios,I,Gusto,acido,2,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8212,ent.gusto.I.ganglios,I,Gusto,acido,2,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8213,ent.gusto.I.ganglios,I,Gusto,acido,2,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8214,ent.gusto.I.ganglios,I,Gusto,acido,2,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8215,ent.gusto.I.ganglios,I,Gusto,acido,2,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8216,ent.gusto.I.ganglios,I,Gusto,acido,2,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8217,ent.gusto.I.ganglios,I,Gusto,acido,2,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8218,ent.gusto.I.ganglios,I,Gusto,acido,2,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8219,ent.gusto.I.ganglios,I,Gusto,acido,2,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8220,ent.gusto.I.ganglios,I,Gusto,acido,2,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8221,ent.gusto.I.ganglios,I,Gusto,acido,2,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8222,ent.gusto.I.ganglios,I,Gusto,acido,2,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8223,ent.gusto.I.ganglios,I,Gusto,acido,2,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8224,ent.gusto.I.ganglios,I,Gusto,acido,2,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8225,ent.gusto.I.ganglios,I,Gusto,acido,2,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8226,ent.gusto.I.ganglios,I,Gusto,acido,2,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8227,ent.gusto.I.ganglios,I,Gusto,acido,2,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8228,ent.gusto.I.ganglios,I,Gusto,acido,2,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8229,ent.gusto.I.ganglios,I,Gusto,acido,2,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8230,ent.gusto.I.ganglios,I,Gusto,acido,2,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8231,ent.gusto.I.ganglios,I,Gusto,acido,2,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8232,ent.gusto.I.ganglios,I,Gusto,acido,2,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8233,ent.gusto.I.ganglios,I,Gusto,acido,2,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8234,ent.gusto.I.ganglios,I,Gusto,acido,2,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8235,ent.gusto.I.ganglios,I,Gusto,acido,2,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8236,ent.gusto.I.ganglios,I,Gusto,acido,2,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8237,ent.gusto.I.ganglios,I,Gusto,acido,2,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8238,ent.gusto.I.ganglios,I,Gusto,acido,2,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8239,ent.gusto.I.ganglios,I,Gusto,acido,2,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8240,ent.gusto.I.ganglios,I,Gusto,acido,2,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8241,ent.gusto.I.ganglios,I,Gusto,acido,2,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8242,ent.gusto.I.ganglios,I,Gusto,acido,2,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8243,ent.gusto.I.ganglios,I,Gusto,acido,2,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8244,ent.gusto.I.ganglios,I,Gusto,acido,2,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8245,ent.gusto.I.ganglios,I,Gusto,acido,2,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8246,ent.gusto.I.ganglios,I,Gusto,acido,2,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8247,ent.gusto.I.ganglios,I,Gusto,acido,2,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
-8248,ent.gusto.I.ganglios,I,Gusto,amargo,3,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8249,ent.gusto.I.ganglios,I,Gusto,amargo,3,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8250,ent.gusto.I.ganglios,I,Gusto,amargo,3,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8251,ent.gusto.I.ganglios,I,Gusto,amargo,3,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8252,ent.gusto.I.ganglios,I,Gusto,amargo,3,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8253,ent.gusto.I.ganglios,I,Gusto,amargo,3,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8254,ent.gusto.I.ganglios,I,Gusto,amargo,3,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8255,ent.gusto.I.ganglios,I,Gusto,amargo,3,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8256,ent.gusto.I.ganglios,I,Gusto,amargo,3,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8257,ent.gusto.I.ganglios,I,Gusto,amargo,3,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8258,ent.gusto.I.ganglios,I,Gusto,amargo,3,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8259,ent.gusto.I.ganglios,I,Gusto,amargo,3,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8260,ent.gusto.I.ganglios,I,Gusto,amargo,3,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8261,ent.gusto.I.ganglios,I,Gusto,amargo,3,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8262,ent.gusto.I.ganglios,I,Gusto,amargo,3,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8263,ent.gusto.I.ganglios,I,Gusto,amargo,3,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8264,ent.gusto.I.ganglios,I,Gusto,amargo,3,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8265,ent.gusto.I.ganglios,I,Gusto,amargo,3,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8266,ent.gusto.I.ganglios,I,Gusto,amargo,3,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8267,ent.gusto.I.ganglios,I,Gusto,amargo,3,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8268,ent.gusto.I.ganglios,I,Gusto,amargo,3,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8269,ent.gusto.I.ganglios,I,Gusto,amargo,3,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8270,ent.gusto.I.ganglios,I,Gusto,amargo,3,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8271,ent.gusto.I.ganglios,I,Gusto,amargo,3,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8272,ent.gusto.I.ganglios,I,Gusto,amargo,3,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8273,ent.gusto.I.ganglios,I,Gusto,amargo,3,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8274,ent.gusto.I.ganglios,I,Gusto,amargo,3,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8275,ent.gusto.I.ganglios,I,Gusto,amargo,3,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8276,ent.gusto.I.ganglios,I,Gusto,amargo,3,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8277,ent.gusto.I.ganglios,I,Gusto,amargo,3,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8278,ent.gusto.I.ganglios,I,Gusto,amargo,3,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8279,ent.gusto.I.ganglios,I,Gusto,amargo,3,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8280,ent.gusto.I.ganglios,I,Gusto,amargo,3,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8281,ent.gusto.I.ganglios,I,Gusto,amargo,3,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8282,ent.gusto.I.ganglios,I,Gusto,amargo,3,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8283,ent.gusto.I.ganglios,I,Gusto,amargo,3,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8284,ent.gusto.I.ganglios,I,Gusto,amargo,3,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8285,ent.gusto.I.ganglios,I,Gusto,amargo,3,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8286,ent.gusto.I.ganglios,I,Gusto,amargo,3,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8287,ent.gusto.I.ganglios,I,Gusto,amargo,3,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
-8288,ent.gusto.I.ganglios,I,Gusto,umami,4,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8289,ent.gusto.I.ganglios,I,Gusto,umami,4,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8290,ent.gusto.I.ganglios,I,Gusto,umami,4,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8291,ent.gusto.I.ganglios,I,Gusto,umami,4,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8292,ent.gusto.I.ganglios,I,Gusto,umami,4,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8293,ent.gusto.I.ganglios,I,Gusto,umami,4,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8294,ent.gusto.I.ganglios,I,Gusto,umami,4,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8295,ent.gusto.I.ganglios,I,Gusto,umami,4,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8296,ent.gusto.I.ganglios,I,Gusto,umami,4,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8297,ent.gusto.I.ganglios,I,Gusto,umami,4,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8298,ent.gusto.I.ganglios,I,Gusto,umami,4,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8299,ent.gusto.I.ganglios,I,Gusto,umami,4,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8300,ent.gusto.I.ganglios,I,Gusto,umami,4,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8301,ent.gusto.I.ganglios,I,Gusto,umami,4,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8302,ent.gusto.I.ganglios,I,Gusto,umami,4,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8303,ent.gusto.I.ganglios,I,Gusto,umami,4,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8304,ent.gusto.I.ganglios,I,Gusto,umami,4,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8305,ent.gusto.I.ganglios,I,Gusto,umami,4,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8306,ent.gusto.I.ganglios,I,Gusto,umami,4,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8307,ent.gusto.I.ganglios,I,Gusto,umami,4,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8308,ent.gusto.I.ganglios,I,Gusto,umami,4,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8309,ent.gusto.I.ganglios,I,Gusto,umami,4,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8310,ent.gusto.I.ganglios,I,Gusto,umami,4,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8311,ent.gusto.I.ganglios,I,Gusto,umami,4,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8312,ent.gusto.I.ganglios,I,Gusto,umami,4,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8313,ent.gusto.I.ganglios,I,Gusto,umami,4,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8314,ent.gusto.I.ganglios,I,Gusto,umami,4,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8315,ent.gusto.I.ganglios,I,Gusto,umami,4,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8316,ent.gusto.I.ganglios,I,Gusto,umami,4,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8317,ent.gusto.I.ganglios,I,Gusto,umami,4,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8318,ent.gusto.I.ganglios,I,Gusto,umami,4,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8319,ent.gusto.I.ganglios,I,Gusto,umami,4,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8320,ent.gusto.I.ganglios,I,Gusto,umami,4,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8321,ent.gusto.I.ganglios,I,Gusto,umami,4,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8322,ent.gusto.I.ganglios,I,Gusto,umami,4,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8323,ent.gusto.I.ganglios,I,Gusto,umami,4,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8324,ent.gusto.I.ganglios,I,Gusto,umami,4,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8325,ent.gusto.I.ganglios,I,Gusto,umami,4,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8326,ent.gusto.I.ganglios,I,Gusto,umami,4,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8327,ent.gusto.I.ganglios,I,Gusto,umami,4,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
-8328,ent.gusto.D.ganglios,D,Gusto,dulce,0,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8329,ent.gusto.D.ganglios,D,Gusto,dulce,0,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8330,ent.gusto.D.ganglios,D,Gusto,dulce,0,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8331,ent.gusto.D.ganglios,D,Gusto,dulce,0,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8332,ent.gusto.D.ganglios,D,Gusto,dulce,0,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8333,ent.gusto.D.ganglios,D,Gusto,dulce,0,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8334,ent.gusto.D.ganglios,D,Gusto,dulce,0,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8335,ent.gusto.D.ganglios,D,Gusto,dulce,0,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8336,ent.gusto.D.ganglios,D,Gusto,dulce,0,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8337,ent.gusto.D.ganglios,D,Gusto,dulce,0,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8338,ent.gusto.D.ganglios,D,Gusto,dulce,0,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8339,ent.gusto.D.ganglios,D,Gusto,dulce,0,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8340,ent.gusto.D.ganglios,D,Gusto,dulce,0,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8341,ent.gusto.D.ganglios,D,Gusto,dulce,0,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8342,ent.gusto.D.ganglios,D,Gusto,dulce,0,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8343,ent.gusto.D.ganglios,D,Gusto,dulce,0,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8344,ent.gusto.D.ganglios,D,Gusto,dulce,0,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8345,ent.gusto.D.ganglios,D,Gusto,dulce,0,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8346,ent.gusto.D.ganglios,D,Gusto,dulce,0,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8347,ent.gusto.D.ganglios,D,Gusto,dulce,0,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8348,ent.gusto.D.ganglios,D,Gusto,dulce,0,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8349,ent.gusto.D.ganglios,D,Gusto,dulce,0,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8350,ent.gusto.D.ganglios,D,Gusto,dulce,0,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8351,ent.gusto.D.ganglios,D,Gusto,dulce,0,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8352,ent.gusto.D.ganglios,D,Gusto,dulce,0,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8353,ent.gusto.D.ganglios,D,Gusto,dulce,0,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8354,ent.gusto.D.ganglios,D,Gusto,dulce,0,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8355,ent.gusto.D.ganglios,D,Gusto,dulce,0,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8356,ent.gusto.D.ganglios,D,Gusto,dulce,0,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8357,ent.gusto.D.ganglios,D,Gusto,dulce,0,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8358,ent.gusto.D.ganglios,D,Gusto,dulce,0,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8359,ent.gusto.D.ganglios,D,Gusto,dulce,0,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8360,ent.gusto.D.ganglios,D,Gusto,dulce,0,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8361,ent.gusto.D.ganglios,D,Gusto,dulce,0,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8362,ent.gusto.D.ganglios,D,Gusto,dulce,0,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8363,ent.gusto.D.ganglios,D,Gusto,dulce,0,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8364,ent.gusto.D.ganglios,D,Gusto,dulce,0,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8365,ent.gusto.D.ganglios,D,Gusto,dulce,0,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8366,ent.gusto.D.ganglios,D,Gusto,dulce,0,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8367,ent.gusto.D.ganglios,D,Gusto,dulce,0,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
-8368,ent.gusto.D.ganglios,D,Gusto,salado,1,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8369,ent.gusto.D.ganglios,D,Gusto,salado,1,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8370,ent.gusto.D.ganglios,D,Gusto,salado,1,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8371,ent.gusto.D.ganglios,D,Gusto,salado,1,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8372,ent.gusto.D.ganglios,D,Gusto,salado,1,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8373,ent.gusto.D.ganglios,D,Gusto,salado,1,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8374,ent.gusto.D.ganglios,D,Gusto,salado,1,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8375,ent.gusto.D.ganglios,D,Gusto,salado,1,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8376,ent.gusto.D.ganglios,D,Gusto,salado,1,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8377,ent.gusto.D.ganglios,D,Gusto,salado,1,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8378,ent.gusto.D.ganglios,D,Gusto,salado,1,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8379,ent.gusto.D.ganglios,D,Gusto,salado,1,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8380,ent.gusto.D.ganglios,D,Gusto,salado,1,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8381,ent.gusto.D.ganglios,D,Gusto,salado,1,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8382,ent.gusto.D.ganglios,D,Gusto,salado,1,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8383,ent.gusto.D.ganglios,D,Gusto,salado,1,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8384,ent.gusto.D.ganglios,D,Gusto,salado,1,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8385,ent.gusto.D.ganglios,D,Gusto,salado,1,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8386,ent.gusto.D.ganglios,D,Gusto,salado,1,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8387,ent.gusto.D.ganglios,D,Gusto,salado,1,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8388,ent.gusto.D.ganglios,D,Gusto,salado,1,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8389,ent.gusto.D.ganglios,D,Gusto,salado,1,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8390,ent.gusto.D.ganglios,D,Gusto,salado,1,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8391,ent.gusto.D.ganglios,D,Gusto,salado,1,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8392,ent.gusto.D.ganglios,D,Gusto,salado,1,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8393,ent.gusto.D.ganglios,D,Gusto,salado,1,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8394,ent.gusto.D.ganglios,D,Gusto,salado,1,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8395,ent.gusto.D.ganglios,D,Gusto,salado,1,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8396,ent.gusto.D.ganglios,D,Gusto,salado,1,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8397,ent.gusto.D.ganglios,D,Gusto,salado,1,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8398,ent.gusto.D.ganglios,D,Gusto,salado,1,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8399,ent.gusto.D.ganglios,D,Gusto,salado,1,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8400,ent.gusto.D.ganglios,D,Gusto,salado,1,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8401,ent.gusto.D.ganglios,D,Gusto,salado,1,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8402,ent.gusto.D.ganglios,D,Gusto,salado,1,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8403,ent.gusto.D.ganglios,D,Gusto,salado,1,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8404,ent.gusto.D.ganglios,D,Gusto,salado,1,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8405,ent.gusto.D.ganglios,D,Gusto,salado,1,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8406,ent.gusto.D.ganglios,D,Gusto,salado,1,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8407,ent.gusto.D.ganglios,D,Gusto,salado,1,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
-8408,ent.gusto.D.ganglios,D,Gusto,acido,2,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8409,ent.gusto.D.ganglios,D,Gusto,acido,2,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8410,ent.gusto.D.ganglios,D,Gusto,acido,2,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8411,ent.gusto.D.ganglios,D,Gusto,acido,2,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8412,ent.gusto.D.ganglios,D,Gusto,acido,2,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8413,ent.gusto.D.ganglios,D,Gusto,acido,2,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8414,ent.gusto.D.ganglios,D,Gusto,acido,2,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8415,ent.gusto.D.ganglios,D,Gusto,acido,2,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8416,ent.gusto.D.ganglios,D,Gusto,acido,2,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8417,ent.gusto.D.ganglios,D,Gusto,acido,2,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8418,ent.gusto.D.ganglios,D,Gusto,acido,2,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8419,ent.gusto.D.ganglios,D,Gusto,acido,2,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8420,ent.gusto.D.ganglios,D,Gusto,acido,2,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8421,ent.gusto.D.ganglios,D,Gusto,acido,2,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8422,ent.gusto.D.ganglios,D,Gusto,acido,2,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8423,ent.gusto.D.ganglios,D,Gusto,acido,2,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8424,ent.gusto.D.ganglios,D,Gusto,acido,2,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8425,ent.gusto.D.ganglios,D,Gusto,acido,2,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8426,ent.gusto.D.ganglios,D,Gusto,acido,2,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8427,ent.gusto.D.ganglios,D,Gusto,acido,2,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8428,ent.gusto.D.ganglios,D,Gusto,acido,2,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8429,ent.gusto.D.ganglios,D,Gusto,acido,2,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8430,ent.gusto.D.ganglios,D,Gusto,acido,2,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8431,ent.gusto.D.ganglios,D,Gusto,acido,2,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8432,ent.gusto.D.ganglios,D,Gusto,acido,2,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8433,ent.gusto.D.ganglios,D,Gusto,acido,2,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8434,ent.gusto.D.ganglios,D,Gusto,acido,2,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8435,ent.gusto.D.ganglios,D,Gusto,acido,2,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8436,ent.gusto.D.ganglios,D,Gusto,acido,2,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8437,ent.gusto.D.ganglios,D,Gusto,acido,2,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8438,ent.gusto.D.ganglios,D,Gusto,acido,2,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8439,ent.gusto.D.ganglios,D,Gusto,acido,2,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8440,ent.gusto.D.ganglios,D,Gusto,acido,2,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8441,ent.gusto.D.ganglios,D,Gusto,acido,2,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8442,ent.gusto.D.ganglios,D,Gusto,acido,2,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8443,ent.gusto.D.ganglios,D,Gusto,acido,2,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8444,ent.gusto.D.ganglios,D,Gusto,acido,2,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8445,ent.gusto.D.ganglios,D,Gusto,acido,2,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8446,ent.gusto.D.ganglios,D,Gusto,acido,2,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8447,ent.gusto.D.ganglios,D,Gusto,acido,2,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
-8448,ent.gusto.D.ganglios,D,Gusto,amargo,3,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8449,ent.gusto.D.ganglios,D,Gusto,amargo,3,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8450,ent.gusto.D.ganglios,D,Gusto,amargo,3,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8451,ent.gusto.D.ganglios,D,Gusto,amargo,3,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8452,ent.gusto.D.ganglios,D,Gusto,amargo,3,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8453,ent.gusto.D.ganglios,D,Gusto,amargo,3,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8454,ent.gusto.D.ganglios,D,Gusto,amargo,3,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8455,ent.gusto.D.ganglios,D,Gusto,amargo,3,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8456,ent.gusto.D.ganglios,D,Gusto,amargo,3,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8457,ent.gusto.D.ganglios,D,Gusto,amargo,3,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8458,ent.gusto.D.ganglios,D,Gusto,amargo,3,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8459,ent.gusto.D.ganglios,D,Gusto,amargo,3,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8460,ent.gusto.D.ganglios,D,Gusto,amargo,3,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8461,ent.gusto.D.ganglios,D,Gusto,amargo,3,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8462,ent.gusto.D.ganglios,D,Gusto,amargo,3,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8463,ent.gusto.D.ganglios,D,Gusto,amargo,3,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8464,ent.gusto.D.ganglios,D,Gusto,amargo,3,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8465,ent.gusto.D.ganglios,D,Gusto,amargo,3,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8466,ent.gusto.D.ganglios,D,Gusto,amargo,3,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8467,ent.gusto.D.ganglios,D,Gusto,amargo,3,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8468,ent.gusto.D.ganglios,D,Gusto,amargo,3,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8469,ent.gusto.D.ganglios,D,Gusto,amargo,3,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8470,ent.gusto.D.ganglios,D,Gusto,amargo,3,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8471,ent.gusto.D.ganglios,D,Gusto,amargo,3,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8472,ent.gusto.D.ganglios,D,Gusto,amargo,3,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8473,ent.gusto.D.ganglios,D,Gusto,amargo,3,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8474,ent.gusto.D.ganglios,D,Gusto,amargo,3,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8475,ent.gusto.D.ganglios,D,Gusto,amargo,3,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8476,ent.gusto.D.ganglios,D,Gusto,amargo,3,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8477,ent.gusto.D.ganglios,D,Gusto,amargo,3,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8478,ent.gusto.D.ganglios,D,Gusto,amargo,3,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8479,ent.gusto.D.ganglios,D,Gusto,amargo,3,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8480,ent.gusto.D.ganglios,D,Gusto,amargo,3,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8481,ent.gusto.D.ganglios,D,Gusto,amargo,3,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8482,ent.gusto.D.ganglios,D,Gusto,amargo,3,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8483,ent.gusto.D.ganglios,D,Gusto,amargo,3,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8484,ent.gusto.D.ganglios,D,Gusto,amargo,3,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8485,ent.gusto.D.ganglios,D,Gusto,amargo,3,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8486,ent.gusto.D.ganglios,D,Gusto,amargo,3,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8487,ent.gusto.D.ganglios,D,Gusto,amargo,3,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
-8488,ent.gusto.D.ganglios,D,Gusto,umami,4,0,0.5000,0.0125,3.0,25.0,cn7/cn9/cn10
-8489,ent.gusto.D.ganglios,D,Gusto,umami,4,1,0.5000,0.0375,3.0,25.0,cn7/cn9/cn10
-8490,ent.gusto.D.ganglios,D,Gusto,umami,4,2,0.5000,0.0625,3.0,25.0,cn7/cn9/cn10
-8491,ent.gusto.D.ganglios,D,Gusto,umami,4,3,0.5000,0.0875,3.0,25.0,cn7/cn9/cn10
-8492,ent.gusto.D.ganglios,D,Gusto,umami,4,4,0.5000,0.1125,3.0,25.0,cn7/cn9/cn10
-8493,ent.gusto.D.ganglios,D,Gusto,umami,4,5,0.5000,0.1375,3.0,25.0,cn7/cn9/cn10
-8494,ent.gusto.D.ganglios,D,Gusto,umami,4,6,0.5000,0.1625,3.0,25.0,cn7/cn9/cn10
-8495,ent.gusto.D.ganglios,D,Gusto,umami,4,7,0.5000,0.1875,3.0,25.0,cn7/cn9/cn10
-8496,ent.gusto.D.ganglios,D,Gusto,umami,4,8,0.5000,0.2125,3.0,25.0,cn7/cn9/cn10
-8497,ent.gusto.D.ganglios,D,Gusto,umami,4,9,0.5000,0.2375,3.0,25.0,cn7/cn9/cn10
-8498,ent.gusto.D.ganglios,D,Gusto,umami,4,10,0.5000,0.2625,3.0,25.0,cn7/cn9/cn10
-8499,ent.gusto.D.ganglios,D,Gusto,umami,4,11,0.5000,0.2875,3.0,25.0,cn7/cn9/cn10
-8500,ent.gusto.D.ganglios,D,Gusto,umami,4,12,0.5000,0.3125,3.0,25.0,cn7/cn9/cn10
-8501,ent.gusto.D.ganglios,D,Gusto,umami,4,13,0.5000,0.3375,3.0,25.0,cn7/cn9/cn10
-8502,ent.gusto.D.ganglios,D,Gusto,umami,4,14,0.5000,0.3625,3.0,25.0,cn7/cn9/cn10
-8503,ent.gusto.D.ganglios,D,Gusto,umami,4,15,0.5000,0.3875,3.0,25.0,cn7/cn9/cn10
-8504,ent.gusto.D.ganglios,D,Gusto,umami,4,16,0.5000,0.4125,3.0,25.0,cn7/cn9/cn10
-8505,ent.gusto.D.ganglios,D,Gusto,umami,4,17,0.5000,0.4375,3.0,25.0,cn7/cn9/cn10
-8506,ent.gusto.D.ganglios,D,Gusto,umami,4,18,0.5000,0.4625,3.0,25.0,cn7/cn9/cn10
-8507,ent.gusto.D.ganglios,D,Gusto,umami,4,19,0.5000,0.4875,3.0,25.0,cn7/cn9/cn10
-8508,ent.gusto.D.ganglios,D,Gusto,umami,4,20,0.5000,0.5125,3.0,25.0,cn7/cn9/cn10
-8509,ent.gusto.D.ganglios,D,Gusto,umami,4,21,0.5000,0.5375,3.0,25.0,cn7/cn9/cn10
-8510,ent.gusto.D.ganglios,D,Gusto,umami,4,22,0.5000,0.5625,3.0,25.0,cn7/cn9/cn10
-8511,ent.gusto.D.ganglios,D,Gusto,umami,4,23,0.5000,0.5875,3.0,25.0,cn7/cn9/cn10
-8512,ent.gusto.D.ganglios,D,Gusto,umami,4,24,0.5000,0.6125,3.0,25.0,cn7/cn9/cn10
-8513,ent.gusto.D.ganglios,D,Gusto,umami,4,25,0.5000,0.6375,3.0,25.0,cn7/cn9/cn10
-8514,ent.gusto.D.ganglios,D,Gusto,umami,4,26,0.5000,0.6625,3.0,25.0,cn7/cn9/cn10
-8515,ent.gusto.D.ganglios,D,Gusto,umami,4,27,0.5000,0.6875,3.0,25.0,cn7/cn9/cn10
-8516,ent.gusto.D.ganglios,D,Gusto,umami,4,28,0.5000,0.7125,3.0,25.0,cn7/cn9/cn10
-8517,ent.gusto.D.ganglios,D,Gusto,umami,4,29,0.5000,0.7375,3.0,25.0,cn7/cn9/cn10
-8518,ent.gusto.D.ganglios,D,Gusto,umami,4,30,0.5000,0.7625,3.0,25.0,cn7/cn9/cn10
-8519,ent.gusto.D.ganglios,D,Gusto,umami,4,31,0.5000,0.7875,3.0,25.0,cn7/cn9/cn10
-8520,ent.gusto.D.ganglios,D,Gusto,umami,4,32,0.5000,0.8125,3.0,25.0,cn7/cn9/cn10
-8521,ent.gusto.D.ganglios,D,Gusto,umami,4,33,0.5000,0.8375,3.0,25.0,cn7/cn9/cn10
-8522,ent.gusto.D.ganglios,D,Gusto,umami,4,34,0.5000,0.8625,3.0,25.0,cn7/cn9/cn10
-8523,ent.gusto.D.ganglios,D,Gusto,umami,4,35,0.5000,0.8875,3.0,25.0,cn7/cn9/cn10
-8524,ent.gusto.D.ganglios,D,Gusto,umami,4,36,0.5000,0.9125,3.0,25.0,cn7/cn9/cn10
-8525,ent.gusto.D.ganglios,D,Gusto,umami,4,37,0.5000,0.9375,3.0,25.0,cn7/cn9/cn10
-8526,ent.gusto.D.ganglios,D,Gusto,umami,4,38,0.5000,0.9625,3.0,25.0,cn7/cn9/cn10
-8527,ent.gusto.D.ganglios,D,Gusto,umami,4,39,0.5000,0.9875,3.0,25.0,cn7/cn9/cn10
+8128,ent.gusto.I.ganglios,I,Gusto,dulce,0,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8129,ent.gusto.I.ganglios,I,Gusto,dulce,0,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8130,ent.gusto.I.ganglios,I,Gusto,dulce,0,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8131,ent.gusto.I.ganglios,I,Gusto,dulce,0,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8132,ent.gusto.I.ganglios,I,Gusto,dulce,0,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8133,ent.gusto.I.ganglios,I,Gusto,dulce,0,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8134,ent.gusto.I.ganglios,I,Gusto,dulce,0,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8135,ent.gusto.I.ganglios,I,Gusto,dulce,0,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8136,ent.gusto.I.ganglios,I,Gusto,dulce,0,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8137,ent.gusto.I.ganglios,I,Gusto,dulce,0,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8138,ent.gusto.I.ganglios,I,Gusto,dulce,0,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8139,ent.gusto.I.ganglios,I,Gusto,dulce,0,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8140,ent.gusto.I.ganglios,I,Gusto,dulce,0,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8141,ent.gusto.I.ganglios,I,Gusto,dulce,0,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8142,ent.gusto.I.ganglios,I,Gusto,dulce,0,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8143,ent.gusto.I.ganglios,I,Gusto,dulce,0,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8144,ent.gusto.I.ganglios,I,Gusto,dulce,0,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8145,ent.gusto.I.ganglios,I,Gusto,dulce,0,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8146,ent.gusto.I.ganglios,I,Gusto,dulce,0,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8147,ent.gusto.I.ganglios,I,Gusto,dulce,0,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8148,ent.gusto.I.ganglios,I,Gusto,dulce,0,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8149,ent.gusto.I.ganglios,I,Gusto,dulce,0,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8150,ent.gusto.I.ganglios,I,Gusto,dulce,0,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8151,ent.gusto.I.ganglios,I,Gusto,dulce,0,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8152,ent.gusto.I.ganglios,I,Gusto,dulce,0,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8153,ent.gusto.I.ganglios,I,Gusto,dulce,0,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8154,ent.gusto.I.ganglios,I,Gusto,dulce,0,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8155,ent.gusto.I.ganglios,I,Gusto,dulce,0,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8156,ent.gusto.I.ganglios,I,Gusto,dulce,0,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8157,ent.gusto.I.ganglios,I,Gusto,dulce,0,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8158,ent.gusto.I.ganglios,I,Gusto,dulce,0,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8159,ent.gusto.I.ganglios,I,Gusto,dulce,0,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8160,ent.gusto.I.ganglios,I,Gusto,dulce,0,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8161,ent.gusto.I.ganglios,I,Gusto,dulce,0,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8162,ent.gusto.I.ganglios,I,Gusto,dulce,0,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8163,ent.gusto.I.ganglios,I,Gusto,dulce,0,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8164,ent.gusto.I.ganglios,I,Gusto,dulce,0,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8165,ent.gusto.I.ganglios,I,Gusto,dulce,0,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8166,ent.gusto.I.ganglios,I,Gusto,dulce,0,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8167,ent.gusto.I.ganglios,I,Gusto,dulce,0,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
+8168,ent.gusto.I.ganglios,I,Gusto,salado,1,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8169,ent.gusto.I.ganglios,I,Gusto,salado,1,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8170,ent.gusto.I.ganglios,I,Gusto,salado,1,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8171,ent.gusto.I.ganglios,I,Gusto,salado,1,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8172,ent.gusto.I.ganglios,I,Gusto,salado,1,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8173,ent.gusto.I.ganglios,I,Gusto,salado,1,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8174,ent.gusto.I.ganglios,I,Gusto,salado,1,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8175,ent.gusto.I.ganglios,I,Gusto,salado,1,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8176,ent.gusto.I.ganglios,I,Gusto,salado,1,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8177,ent.gusto.I.ganglios,I,Gusto,salado,1,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8178,ent.gusto.I.ganglios,I,Gusto,salado,1,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8179,ent.gusto.I.ganglios,I,Gusto,salado,1,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8180,ent.gusto.I.ganglios,I,Gusto,salado,1,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8181,ent.gusto.I.ganglios,I,Gusto,salado,1,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8182,ent.gusto.I.ganglios,I,Gusto,salado,1,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8183,ent.gusto.I.ganglios,I,Gusto,salado,1,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8184,ent.gusto.I.ganglios,I,Gusto,salado,1,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8185,ent.gusto.I.ganglios,I,Gusto,salado,1,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8186,ent.gusto.I.ganglios,I,Gusto,salado,1,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8187,ent.gusto.I.ganglios,I,Gusto,salado,1,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8188,ent.gusto.I.ganglios,I,Gusto,salado,1,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8189,ent.gusto.I.ganglios,I,Gusto,salado,1,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8190,ent.gusto.I.ganglios,I,Gusto,salado,1,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8191,ent.gusto.I.ganglios,I,Gusto,salado,1,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8192,ent.gusto.I.ganglios,I,Gusto,salado,1,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8193,ent.gusto.I.ganglios,I,Gusto,salado,1,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8194,ent.gusto.I.ganglios,I,Gusto,salado,1,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8195,ent.gusto.I.ganglios,I,Gusto,salado,1,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8196,ent.gusto.I.ganglios,I,Gusto,salado,1,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8197,ent.gusto.I.ganglios,I,Gusto,salado,1,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8198,ent.gusto.I.ganglios,I,Gusto,salado,1,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8199,ent.gusto.I.ganglios,I,Gusto,salado,1,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8200,ent.gusto.I.ganglios,I,Gusto,salado,1,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8201,ent.gusto.I.ganglios,I,Gusto,salado,1,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8202,ent.gusto.I.ganglios,I,Gusto,salado,1,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8203,ent.gusto.I.ganglios,I,Gusto,salado,1,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8204,ent.gusto.I.ganglios,I,Gusto,salado,1,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8205,ent.gusto.I.ganglios,I,Gusto,salado,1,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8206,ent.gusto.I.ganglios,I,Gusto,salado,1,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8207,ent.gusto.I.ganglios,I,Gusto,salado,1,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
+8208,ent.gusto.I.ganglios,I,Gusto,acido,2,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8209,ent.gusto.I.ganglios,I,Gusto,acido,2,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8210,ent.gusto.I.ganglios,I,Gusto,acido,2,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8211,ent.gusto.I.ganglios,I,Gusto,acido,2,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8212,ent.gusto.I.ganglios,I,Gusto,acido,2,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8213,ent.gusto.I.ganglios,I,Gusto,acido,2,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8214,ent.gusto.I.ganglios,I,Gusto,acido,2,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8215,ent.gusto.I.ganglios,I,Gusto,acido,2,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8216,ent.gusto.I.ganglios,I,Gusto,acido,2,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8217,ent.gusto.I.ganglios,I,Gusto,acido,2,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8218,ent.gusto.I.ganglios,I,Gusto,acido,2,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8219,ent.gusto.I.ganglios,I,Gusto,acido,2,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8220,ent.gusto.I.ganglios,I,Gusto,acido,2,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8221,ent.gusto.I.ganglios,I,Gusto,acido,2,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8222,ent.gusto.I.ganglios,I,Gusto,acido,2,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8223,ent.gusto.I.ganglios,I,Gusto,acido,2,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8224,ent.gusto.I.ganglios,I,Gusto,acido,2,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8225,ent.gusto.I.ganglios,I,Gusto,acido,2,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8226,ent.gusto.I.ganglios,I,Gusto,acido,2,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8227,ent.gusto.I.ganglios,I,Gusto,acido,2,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8228,ent.gusto.I.ganglios,I,Gusto,acido,2,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8229,ent.gusto.I.ganglios,I,Gusto,acido,2,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8230,ent.gusto.I.ganglios,I,Gusto,acido,2,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8231,ent.gusto.I.ganglios,I,Gusto,acido,2,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8232,ent.gusto.I.ganglios,I,Gusto,acido,2,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8233,ent.gusto.I.ganglios,I,Gusto,acido,2,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8234,ent.gusto.I.ganglios,I,Gusto,acido,2,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8235,ent.gusto.I.ganglios,I,Gusto,acido,2,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8236,ent.gusto.I.ganglios,I,Gusto,acido,2,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8237,ent.gusto.I.ganglios,I,Gusto,acido,2,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8238,ent.gusto.I.ganglios,I,Gusto,acido,2,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8239,ent.gusto.I.ganglios,I,Gusto,acido,2,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8240,ent.gusto.I.ganglios,I,Gusto,acido,2,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8241,ent.gusto.I.ganglios,I,Gusto,acido,2,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8242,ent.gusto.I.ganglios,I,Gusto,acido,2,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8243,ent.gusto.I.ganglios,I,Gusto,acido,2,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8244,ent.gusto.I.ganglios,I,Gusto,acido,2,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8245,ent.gusto.I.ganglios,I,Gusto,acido,2,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8246,ent.gusto.I.ganglios,I,Gusto,acido,2,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8247,ent.gusto.I.ganglios,I,Gusto,acido,2,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
+8248,ent.gusto.I.ganglios,I,Gusto,amargo,3,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8249,ent.gusto.I.ganglios,I,Gusto,amargo,3,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8250,ent.gusto.I.ganglios,I,Gusto,amargo,3,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8251,ent.gusto.I.ganglios,I,Gusto,amargo,3,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8252,ent.gusto.I.ganglios,I,Gusto,amargo,3,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8253,ent.gusto.I.ganglios,I,Gusto,amargo,3,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8254,ent.gusto.I.ganglios,I,Gusto,amargo,3,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8255,ent.gusto.I.ganglios,I,Gusto,amargo,3,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8256,ent.gusto.I.ganglios,I,Gusto,amargo,3,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8257,ent.gusto.I.ganglios,I,Gusto,amargo,3,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8258,ent.gusto.I.ganglios,I,Gusto,amargo,3,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8259,ent.gusto.I.ganglios,I,Gusto,amargo,3,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8260,ent.gusto.I.ganglios,I,Gusto,amargo,3,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8261,ent.gusto.I.ganglios,I,Gusto,amargo,3,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8262,ent.gusto.I.ganglios,I,Gusto,amargo,3,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8263,ent.gusto.I.ganglios,I,Gusto,amargo,3,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8264,ent.gusto.I.ganglios,I,Gusto,amargo,3,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8265,ent.gusto.I.ganglios,I,Gusto,amargo,3,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8266,ent.gusto.I.ganglios,I,Gusto,amargo,3,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8267,ent.gusto.I.ganglios,I,Gusto,amargo,3,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8268,ent.gusto.I.ganglios,I,Gusto,amargo,3,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8269,ent.gusto.I.ganglios,I,Gusto,amargo,3,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8270,ent.gusto.I.ganglios,I,Gusto,amargo,3,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8271,ent.gusto.I.ganglios,I,Gusto,amargo,3,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8272,ent.gusto.I.ganglios,I,Gusto,amargo,3,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8273,ent.gusto.I.ganglios,I,Gusto,amargo,3,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8274,ent.gusto.I.ganglios,I,Gusto,amargo,3,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8275,ent.gusto.I.ganglios,I,Gusto,amargo,3,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8276,ent.gusto.I.ganglios,I,Gusto,amargo,3,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8277,ent.gusto.I.ganglios,I,Gusto,amargo,3,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8278,ent.gusto.I.ganglios,I,Gusto,amargo,3,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8279,ent.gusto.I.ganglios,I,Gusto,amargo,3,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8280,ent.gusto.I.ganglios,I,Gusto,amargo,3,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8281,ent.gusto.I.ganglios,I,Gusto,amargo,3,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8282,ent.gusto.I.ganglios,I,Gusto,amargo,3,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8283,ent.gusto.I.ganglios,I,Gusto,amargo,3,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8284,ent.gusto.I.ganglios,I,Gusto,amargo,3,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8285,ent.gusto.I.ganglios,I,Gusto,amargo,3,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8286,ent.gusto.I.ganglios,I,Gusto,amargo,3,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8287,ent.gusto.I.ganglios,I,Gusto,amargo,3,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
+8288,ent.gusto.I.ganglios,I,Gusto,umami,4,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8289,ent.gusto.I.ganglios,I,Gusto,umami,4,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8290,ent.gusto.I.ganglios,I,Gusto,umami,4,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8291,ent.gusto.I.ganglios,I,Gusto,umami,4,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8292,ent.gusto.I.ganglios,I,Gusto,umami,4,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8293,ent.gusto.I.ganglios,I,Gusto,umami,4,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8294,ent.gusto.I.ganglios,I,Gusto,umami,4,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8295,ent.gusto.I.ganglios,I,Gusto,umami,4,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8296,ent.gusto.I.ganglios,I,Gusto,umami,4,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8297,ent.gusto.I.ganglios,I,Gusto,umami,4,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8298,ent.gusto.I.ganglios,I,Gusto,umami,4,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8299,ent.gusto.I.ganglios,I,Gusto,umami,4,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8300,ent.gusto.I.ganglios,I,Gusto,umami,4,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8301,ent.gusto.I.ganglios,I,Gusto,umami,4,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8302,ent.gusto.I.ganglios,I,Gusto,umami,4,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8303,ent.gusto.I.ganglios,I,Gusto,umami,4,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8304,ent.gusto.I.ganglios,I,Gusto,umami,4,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8305,ent.gusto.I.ganglios,I,Gusto,umami,4,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8306,ent.gusto.I.ganglios,I,Gusto,umami,4,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8307,ent.gusto.I.ganglios,I,Gusto,umami,4,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8308,ent.gusto.I.ganglios,I,Gusto,umami,4,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8309,ent.gusto.I.ganglios,I,Gusto,umami,4,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8310,ent.gusto.I.ganglios,I,Gusto,umami,4,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8311,ent.gusto.I.ganglios,I,Gusto,umami,4,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8312,ent.gusto.I.ganglios,I,Gusto,umami,4,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8313,ent.gusto.I.ganglios,I,Gusto,umami,4,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8314,ent.gusto.I.ganglios,I,Gusto,umami,4,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8315,ent.gusto.I.ganglios,I,Gusto,umami,4,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8316,ent.gusto.I.ganglios,I,Gusto,umami,4,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8317,ent.gusto.I.ganglios,I,Gusto,umami,4,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8318,ent.gusto.I.ganglios,I,Gusto,umami,4,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8319,ent.gusto.I.ganglios,I,Gusto,umami,4,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8320,ent.gusto.I.ganglios,I,Gusto,umami,4,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8321,ent.gusto.I.ganglios,I,Gusto,umami,4,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8322,ent.gusto.I.ganglios,I,Gusto,umami,4,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8323,ent.gusto.I.ganglios,I,Gusto,umami,4,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8324,ent.gusto.I.ganglios,I,Gusto,umami,4,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8325,ent.gusto.I.ganglios,I,Gusto,umami,4,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8326,ent.gusto.I.ganglios,I,Gusto,umami,4,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8327,ent.gusto.I.ganglios,I,Gusto,umami,4,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
+8328,ent.gusto.D.ganglios,D,Gusto,dulce,0,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8329,ent.gusto.D.ganglios,D,Gusto,dulce,0,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8330,ent.gusto.D.ganglios,D,Gusto,dulce,0,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8331,ent.gusto.D.ganglios,D,Gusto,dulce,0,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8332,ent.gusto.D.ganglios,D,Gusto,dulce,0,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8333,ent.gusto.D.ganglios,D,Gusto,dulce,0,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8334,ent.gusto.D.ganglios,D,Gusto,dulce,0,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8335,ent.gusto.D.ganglios,D,Gusto,dulce,0,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8336,ent.gusto.D.ganglios,D,Gusto,dulce,0,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8337,ent.gusto.D.ganglios,D,Gusto,dulce,0,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8338,ent.gusto.D.ganglios,D,Gusto,dulce,0,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8339,ent.gusto.D.ganglios,D,Gusto,dulce,0,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8340,ent.gusto.D.ganglios,D,Gusto,dulce,0,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8341,ent.gusto.D.ganglios,D,Gusto,dulce,0,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8342,ent.gusto.D.ganglios,D,Gusto,dulce,0,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8343,ent.gusto.D.ganglios,D,Gusto,dulce,0,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8344,ent.gusto.D.ganglios,D,Gusto,dulce,0,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8345,ent.gusto.D.ganglios,D,Gusto,dulce,0,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8346,ent.gusto.D.ganglios,D,Gusto,dulce,0,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8347,ent.gusto.D.ganglios,D,Gusto,dulce,0,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8348,ent.gusto.D.ganglios,D,Gusto,dulce,0,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8349,ent.gusto.D.ganglios,D,Gusto,dulce,0,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8350,ent.gusto.D.ganglios,D,Gusto,dulce,0,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8351,ent.gusto.D.ganglios,D,Gusto,dulce,0,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8352,ent.gusto.D.ganglios,D,Gusto,dulce,0,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8353,ent.gusto.D.ganglios,D,Gusto,dulce,0,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8354,ent.gusto.D.ganglios,D,Gusto,dulce,0,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8355,ent.gusto.D.ganglios,D,Gusto,dulce,0,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8356,ent.gusto.D.ganglios,D,Gusto,dulce,0,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8357,ent.gusto.D.ganglios,D,Gusto,dulce,0,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8358,ent.gusto.D.ganglios,D,Gusto,dulce,0,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8359,ent.gusto.D.ganglios,D,Gusto,dulce,0,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8360,ent.gusto.D.ganglios,D,Gusto,dulce,0,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8361,ent.gusto.D.ganglios,D,Gusto,dulce,0,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8362,ent.gusto.D.ganglios,D,Gusto,dulce,0,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8363,ent.gusto.D.ganglios,D,Gusto,dulce,0,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8364,ent.gusto.D.ganglios,D,Gusto,dulce,0,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8365,ent.gusto.D.ganglios,D,Gusto,dulce,0,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8366,ent.gusto.D.ganglios,D,Gusto,dulce,0,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8367,ent.gusto.D.ganglios,D,Gusto,dulce,0,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
+8368,ent.gusto.D.ganglios,D,Gusto,salado,1,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8369,ent.gusto.D.ganglios,D,Gusto,salado,1,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8370,ent.gusto.D.ganglios,D,Gusto,salado,1,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8371,ent.gusto.D.ganglios,D,Gusto,salado,1,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8372,ent.gusto.D.ganglios,D,Gusto,salado,1,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8373,ent.gusto.D.ganglios,D,Gusto,salado,1,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8374,ent.gusto.D.ganglios,D,Gusto,salado,1,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8375,ent.gusto.D.ganglios,D,Gusto,salado,1,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8376,ent.gusto.D.ganglios,D,Gusto,salado,1,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8377,ent.gusto.D.ganglios,D,Gusto,salado,1,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8378,ent.gusto.D.ganglios,D,Gusto,salado,1,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8379,ent.gusto.D.ganglios,D,Gusto,salado,1,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8380,ent.gusto.D.ganglios,D,Gusto,salado,1,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8381,ent.gusto.D.ganglios,D,Gusto,salado,1,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8382,ent.gusto.D.ganglios,D,Gusto,salado,1,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8383,ent.gusto.D.ganglios,D,Gusto,salado,1,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8384,ent.gusto.D.ganglios,D,Gusto,salado,1,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8385,ent.gusto.D.ganglios,D,Gusto,salado,1,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8386,ent.gusto.D.ganglios,D,Gusto,salado,1,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8387,ent.gusto.D.ganglios,D,Gusto,salado,1,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8388,ent.gusto.D.ganglios,D,Gusto,salado,1,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8389,ent.gusto.D.ganglios,D,Gusto,salado,1,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8390,ent.gusto.D.ganglios,D,Gusto,salado,1,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8391,ent.gusto.D.ganglios,D,Gusto,salado,1,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8392,ent.gusto.D.ganglios,D,Gusto,salado,1,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8393,ent.gusto.D.ganglios,D,Gusto,salado,1,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8394,ent.gusto.D.ganglios,D,Gusto,salado,1,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8395,ent.gusto.D.ganglios,D,Gusto,salado,1,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8396,ent.gusto.D.ganglios,D,Gusto,salado,1,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8397,ent.gusto.D.ganglios,D,Gusto,salado,1,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8398,ent.gusto.D.ganglios,D,Gusto,salado,1,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8399,ent.gusto.D.ganglios,D,Gusto,salado,1,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8400,ent.gusto.D.ganglios,D,Gusto,salado,1,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8401,ent.gusto.D.ganglios,D,Gusto,salado,1,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8402,ent.gusto.D.ganglios,D,Gusto,salado,1,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8403,ent.gusto.D.ganglios,D,Gusto,salado,1,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8404,ent.gusto.D.ganglios,D,Gusto,salado,1,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8405,ent.gusto.D.ganglios,D,Gusto,salado,1,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8406,ent.gusto.D.ganglios,D,Gusto,salado,1,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8407,ent.gusto.D.ganglios,D,Gusto,salado,1,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
+8408,ent.gusto.D.ganglios,D,Gusto,acido,2,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8409,ent.gusto.D.ganglios,D,Gusto,acido,2,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8410,ent.gusto.D.ganglios,D,Gusto,acido,2,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8411,ent.gusto.D.ganglios,D,Gusto,acido,2,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8412,ent.gusto.D.ganglios,D,Gusto,acido,2,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8413,ent.gusto.D.ganglios,D,Gusto,acido,2,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8414,ent.gusto.D.ganglios,D,Gusto,acido,2,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8415,ent.gusto.D.ganglios,D,Gusto,acido,2,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8416,ent.gusto.D.ganglios,D,Gusto,acido,2,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8417,ent.gusto.D.ganglios,D,Gusto,acido,2,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8418,ent.gusto.D.ganglios,D,Gusto,acido,2,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8419,ent.gusto.D.ganglios,D,Gusto,acido,2,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8420,ent.gusto.D.ganglios,D,Gusto,acido,2,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8421,ent.gusto.D.ganglios,D,Gusto,acido,2,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8422,ent.gusto.D.ganglios,D,Gusto,acido,2,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8423,ent.gusto.D.ganglios,D,Gusto,acido,2,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8424,ent.gusto.D.ganglios,D,Gusto,acido,2,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8425,ent.gusto.D.ganglios,D,Gusto,acido,2,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8426,ent.gusto.D.ganglios,D,Gusto,acido,2,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8427,ent.gusto.D.ganglios,D,Gusto,acido,2,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8428,ent.gusto.D.ganglios,D,Gusto,acido,2,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8429,ent.gusto.D.ganglios,D,Gusto,acido,2,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8430,ent.gusto.D.ganglios,D,Gusto,acido,2,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8431,ent.gusto.D.ganglios,D,Gusto,acido,2,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8432,ent.gusto.D.ganglios,D,Gusto,acido,2,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8433,ent.gusto.D.ganglios,D,Gusto,acido,2,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8434,ent.gusto.D.ganglios,D,Gusto,acido,2,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8435,ent.gusto.D.ganglios,D,Gusto,acido,2,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8436,ent.gusto.D.ganglios,D,Gusto,acido,2,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8437,ent.gusto.D.ganglios,D,Gusto,acido,2,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8438,ent.gusto.D.ganglios,D,Gusto,acido,2,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8439,ent.gusto.D.ganglios,D,Gusto,acido,2,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8440,ent.gusto.D.ganglios,D,Gusto,acido,2,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8441,ent.gusto.D.ganglios,D,Gusto,acido,2,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8442,ent.gusto.D.ganglios,D,Gusto,acido,2,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8443,ent.gusto.D.ganglios,D,Gusto,acido,2,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8444,ent.gusto.D.ganglios,D,Gusto,acido,2,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8445,ent.gusto.D.ganglios,D,Gusto,acido,2,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8446,ent.gusto.D.ganglios,D,Gusto,acido,2,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8447,ent.gusto.D.ganglios,D,Gusto,acido,2,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
+8448,ent.gusto.D.ganglios,D,Gusto,amargo,3,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8449,ent.gusto.D.ganglios,D,Gusto,amargo,3,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8450,ent.gusto.D.ganglios,D,Gusto,amargo,3,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8451,ent.gusto.D.ganglios,D,Gusto,amargo,3,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8452,ent.gusto.D.ganglios,D,Gusto,amargo,3,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8453,ent.gusto.D.ganglios,D,Gusto,amargo,3,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8454,ent.gusto.D.ganglios,D,Gusto,amargo,3,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8455,ent.gusto.D.ganglios,D,Gusto,amargo,3,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8456,ent.gusto.D.ganglios,D,Gusto,amargo,3,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8457,ent.gusto.D.ganglios,D,Gusto,amargo,3,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8458,ent.gusto.D.ganglios,D,Gusto,amargo,3,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8459,ent.gusto.D.ganglios,D,Gusto,amargo,3,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8460,ent.gusto.D.ganglios,D,Gusto,amargo,3,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8461,ent.gusto.D.ganglios,D,Gusto,amargo,3,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8462,ent.gusto.D.ganglios,D,Gusto,amargo,3,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8463,ent.gusto.D.ganglios,D,Gusto,amargo,3,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8464,ent.gusto.D.ganglios,D,Gusto,amargo,3,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8465,ent.gusto.D.ganglios,D,Gusto,amargo,3,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8466,ent.gusto.D.ganglios,D,Gusto,amargo,3,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8467,ent.gusto.D.ganglios,D,Gusto,amargo,3,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8468,ent.gusto.D.ganglios,D,Gusto,amargo,3,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8469,ent.gusto.D.ganglios,D,Gusto,amargo,3,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8470,ent.gusto.D.ganglios,D,Gusto,amargo,3,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8471,ent.gusto.D.ganglios,D,Gusto,amargo,3,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8472,ent.gusto.D.ganglios,D,Gusto,amargo,3,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8473,ent.gusto.D.ganglios,D,Gusto,amargo,3,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8474,ent.gusto.D.ganglios,D,Gusto,amargo,3,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8475,ent.gusto.D.ganglios,D,Gusto,amargo,3,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8476,ent.gusto.D.ganglios,D,Gusto,amargo,3,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8477,ent.gusto.D.ganglios,D,Gusto,amargo,3,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8478,ent.gusto.D.ganglios,D,Gusto,amargo,3,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8479,ent.gusto.D.ganglios,D,Gusto,amargo,3,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8480,ent.gusto.D.ganglios,D,Gusto,amargo,3,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8481,ent.gusto.D.ganglios,D,Gusto,amargo,3,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8482,ent.gusto.D.ganglios,D,Gusto,amargo,3,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8483,ent.gusto.D.ganglios,D,Gusto,amargo,3,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8484,ent.gusto.D.ganglios,D,Gusto,amargo,3,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8485,ent.gusto.D.ganglios,D,Gusto,amargo,3,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8486,ent.gusto.D.ganglios,D,Gusto,amargo,3,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8487,ent.gusto.D.ganglios,D,Gusto,amargo,3,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
+8488,ent.gusto.D.ganglios,D,Gusto,umami,4,0,0.5000,0.0125,0.3,25.0,cn7/cn9/cn10
+8489,ent.gusto.D.ganglios,D,Gusto,umami,4,1,0.5000,0.0375,0.3,25.0,cn7/cn9/cn10
+8490,ent.gusto.D.ganglios,D,Gusto,umami,4,2,0.5000,0.0625,0.3,25.0,cn7/cn9/cn10
+8491,ent.gusto.D.ganglios,D,Gusto,umami,4,3,0.5000,0.0875,0.3,25.0,cn7/cn9/cn10
+8492,ent.gusto.D.ganglios,D,Gusto,umami,4,4,0.5000,0.1125,0.3,25.0,cn7/cn9/cn10
+8493,ent.gusto.D.ganglios,D,Gusto,umami,4,5,0.5000,0.1375,0.3,25.0,cn7/cn9/cn10
+8494,ent.gusto.D.ganglios,D,Gusto,umami,4,6,0.5000,0.1625,0.3,25.0,cn7/cn9/cn10
+8495,ent.gusto.D.ganglios,D,Gusto,umami,4,7,0.5000,0.1875,0.3,25.0,cn7/cn9/cn10
+8496,ent.gusto.D.ganglios,D,Gusto,umami,4,8,0.5000,0.2125,0.3,25.0,cn7/cn9/cn10
+8497,ent.gusto.D.ganglios,D,Gusto,umami,4,9,0.5000,0.2375,0.3,25.0,cn7/cn9/cn10
+8498,ent.gusto.D.ganglios,D,Gusto,umami,4,10,0.5000,0.2625,0.3,25.0,cn7/cn9/cn10
+8499,ent.gusto.D.ganglios,D,Gusto,umami,4,11,0.5000,0.2875,0.3,25.0,cn7/cn9/cn10
+8500,ent.gusto.D.ganglios,D,Gusto,umami,4,12,0.5000,0.3125,0.3,25.0,cn7/cn9/cn10
+8501,ent.gusto.D.ganglios,D,Gusto,umami,4,13,0.5000,0.3375,0.3,25.0,cn7/cn9/cn10
+8502,ent.gusto.D.ganglios,D,Gusto,umami,4,14,0.5000,0.3625,0.3,25.0,cn7/cn9/cn10
+8503,ent.gusto.D.ganglios,D,Gusto,umami,4,15,0.5000,0.3875,0.3,25.0,cn7/cn9/cn10
+8504,ent.gusto.D.ganglios,D,Gusto,umami,4,16,0.5000,0.4125,0.3,25.0,cn7/cn9/cn10
+8505,ent.gusto.D.ganglios,D,Gusto,umami,4,17,0.5000,0.4375,0.3,25.0,cn7/cn9/cn10
+8506,ent.gusto.D.ganglios,D,Gusto,umami,4,18,0.5000,0.4625,0.3,25.0,cn7/cn9/cn10
+8507,ent.gusto.D.ganglios,D,Gusto,umami,4,19,0.5000,0.4875,0.3,25.0,cn7/cn9/cn10
+8508,ent.gusto.D.ganglios,D,Gusto,umami,4,20,0.5000,0.5125,0.3,25.0,cn7/cn9/cn10
+8509,ent.gusto.D.ganglios,D,Gusto,umami,4,21,0.5000,0.5375,0.3,25.0,cn7/cn9/cn10
+8510,ent.gusto.D.ganglios,D,Gusto,umami,4,22,0.5000,0.5625,0.3,25.0,cn7/cn9/cn10
+8511,ent.gusto.D.ganglios,D,Gusto,umami,4,23,0.5000,0.5875,0.3,25.0,cn7/cn9/cn10
+8512,ent.gusto.D.ganglios,D,Gusto,umami,4,24,0.5000,0.6125,0.3,25.0,cn7/cn9/cn10
+8513,ent.gusto.D.ganglios,D,Gusto,umami,4,25,0.5000,0.6375,0.3,25.0,cn7/cn9/cn10
+8514,ent.gusto.D.ganglios,D,Gusto,umami,4,26,0.5000,0.6625,0.3,25.0,cn7/cn9/cn10
+8515,ent.gusto.D.ganglios,D,Gusto,umami,4,27,0.5000,0.6875,0.3,25.0,cn7/cn9/cn10
+8516,ent.gusto.D.ganglios,D,Gusto,umami,4,28,0.5000,0.7125,0.3,25.0,cn7/cn9/cn10
+8517,ent.gusto.D.ganglios,D,Gusto,umami,4,29,0.5000,0.7375,0.3,25.0,cn7/cn9/cn10
+8518,ent.gusto.D.ganglios,D,Gusto,umami,4,30,0.5000,0.7625,0.3,25.0,cn7/cn9/cn10
+8519,ent.gusto.D.ganglios,D,Gusto,umami,4,31,0.5000,0.7875,0.3,25.0,cn7/cn9/cn10
+8520,ent.gusto.D.ganglios,D,Gusto,umami,4,32,0.5000,0.8125,0.3,25.0,cn7/cn9/cn10
+8521,ent.gusto.D.ganglios,D,Gusto,umami,4,33,0.5000,0.8375,0.3,25.0,cn7/cn9/cn10
+8522,ent.gusto.D.ganglios,D,Gusto,umami,4,34,0.5000,0.8625,0.3,25.0,cn7/cn9/cn10
+8523,ent.gusto.D.ganglios,D,Gusto,umami,4,35,0.5000,0.8875,0.3,25.0,cn7/cn9/cn10
+8524,ent.gusto.D.ganglios,D,Gusto,umami,4,36,0.5000,0.9125,0.3,25.0,cn7/cn9/cn10
+8525,ent.gusto.D.ganglios,D,Gusto,umami,4,37,0.5000,0.9375,0.3,25.0,cn7/cn9/cn10
+8526,ent.gusto.D.ganglios,D,Gusto,umami,4,38,0.5000,0.9625,0.3,25.0,cn7/cn9/cn10
+8527,ent.gusto.D.ganglios,D,Gusto,umami,4,39,0.5000,0.9875,0.3,25.0,cn7/cn9/cn10
 8528,ent.tacto.I.cuerpo,I,Tacto fino,pie,0,0,0.0250,0.0500,2.0,25.0,columna dorsal
 8529,ent.tacto.I.cuerpo,I,Tacto fino,pie,0,1,0.0250,0.1500,2.0,25.0,columna dorsal
 8530,ent.tacto.I.cuerpo,I,Tacto fino,pie,0,2,0.0250,0.2500,2.0,25.0,columna dorsal
@@ -14855,3 +14855,803 @@
 14853,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,45,0.5000,0.9479,5.0,25.0,sangre / LCR
 14854,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,46,0.5000,0.9688,5.0,25.0,sangre / LCR
 14855,ent.humoral.M.sensores,M,Sensores humorales,CO2_pH,7,47,0.5000,0.9896,5.0,25.0,sangre / LCR
+14856,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+14857,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+14858,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+14859,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+14860,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+14861,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+14862,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+14863,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+14864,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+14865,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+14866,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+14867,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+14868,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+14869,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+14870,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+14871,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+14872,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+14873,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+14874,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+14875,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+14876,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+14877,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+14878,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+14879,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+14880,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+14881,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+14882,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+14883,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+14884,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+14885,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+14886,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+14887,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+14888,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+14889,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+14890,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+14891,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+14892,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+14893,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+14894,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+14895,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+14896,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+14897,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+14898,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+14899,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+14900,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+14901,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+14902,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+14903,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+14904,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+14905,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+14906,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+14907,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+14908,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+14909,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+14910,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+14911,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+14912,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+14913,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+14914,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+14915,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+14916,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+14917,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+14918,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+14919,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+14920,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+14921,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+14922,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+14923,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+14924,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+14925,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+14926,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+14927,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+14928,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+14929,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+14930,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+14931,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+14932,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+14933,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+14934,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+14935,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+14936,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+14937,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+14938,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+14939,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+14940,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+14941,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+14942,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+14943,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+14944,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+14945,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+14946,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+14947,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+14948,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+14949,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+14950,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+14951,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+14952,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+14953,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+14954,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+14955,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+14956,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+14957,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+14958,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+14959,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+14960,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+14961,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+14962,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+14963,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+14964,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+14965,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+14966,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+14967,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+14968,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+14969,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+14970,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+14971,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+14972,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+14973,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+14974,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+14975,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+14976,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+14977,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+14978,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+14979,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+14980,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+14981,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+14982,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+14983,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+14984,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+14985,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+14986,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+14987,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+14988,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+14989,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+14990,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+14991,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+14992,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+14993,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+14994,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+14995,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_flexor,6,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+14996,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+14997,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+14998,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+14999,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15000,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15001,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15002,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15003,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15004,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15005,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15006,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15007,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15008,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15009,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15010,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15011,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15012,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15013,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15014,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15015,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cadera_extensor,7,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15016,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15017,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15018,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15019,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15020,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15021,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15022,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15023,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15024,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15025,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15026,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15027,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15028,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15029,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15030,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15031,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15032,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15033,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15034,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15035,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_flexor,8,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15036,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15037,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15038,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15039,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15040,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15041,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15042,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15043,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15044,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15045,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15046,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15047,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15048,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15049,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15050,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15051,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15052,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15053,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15054,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15055,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),tronco_extensor,9,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15056,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15057,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15058,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15059,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15060,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15061,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15062,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15063,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15064,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15065,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15066,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15067,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15068,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15069,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15070,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15071,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15072,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15073,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15074,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15075,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_flexor,10,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15076,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15077,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15078,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15079,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15080,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15081,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15082,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15083,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15084,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15085,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15086,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15087,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15088,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15089,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15090,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15091,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15092,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15093,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15094,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15095,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),cuello_extensor,11,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15096,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15097,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15098,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15099,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15100,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15101,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15102,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15103,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15104,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15105,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15106,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15107,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15108,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15109,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15110,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15111,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15112,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15113,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15114,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15115,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_flexor,12,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15116,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15117,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15118,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15119,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15120,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15121,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15122,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15123,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15124,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15125,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15126,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15127,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15128,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15129,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15130,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15131,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15132,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15133,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15134,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15135,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),hombro_extensor,13,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15136,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15137,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15138,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15139,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15140,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15141,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15142,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15143,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15144,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15145,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15146,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15147,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15148,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15149,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15150,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15151,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15152,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15153,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15154,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15155,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_flexor,14,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15156,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15157,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15158,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15159,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15160,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15161,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15162,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15163,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15164,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15165,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15166,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15167,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15168,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15169,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15170,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15171,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15172,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15173,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15174,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15175,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),codo_extensor,15,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15176,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15177,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15178,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15179,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15180,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15181,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15182,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15183,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15184,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15185,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15186,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15187,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15188,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15189,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15190,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15191,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15192,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15193,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15194,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15195,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_flexor,16,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15196,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15197,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15198,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15199,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15200,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15201,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15202,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15203,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15204,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15205,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15206,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15207,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15208,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15209,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15210,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15211,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15212,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15213,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15214,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15215,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),muneca_extensor,17,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15216,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15217,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15218,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15219,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15220,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15221,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15222,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15223,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15224,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15225,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15226,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15227,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15228,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15229,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15230,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15231,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15232,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15233,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15234,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15235,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15236,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15237,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15238,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15239,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15240,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15241,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15242,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15243,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15244,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15245,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15246,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15247,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15248,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15249,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15250,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15251,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15252,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15253,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15254,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15255,ent.tendon.I.cuerpo,I,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15256,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15257,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15258,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15259,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15260,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15261,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15262,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15263,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15264,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15265,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15266,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15267,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15268,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15269,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15270,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15271,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15272,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15273,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15274,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15275,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_flexor,0,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15276,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15277,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15278,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15279,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15280,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15281,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15282,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15283,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15284,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15285,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15286,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15287,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15288,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15289,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15290,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15291,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15292,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15293,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15294,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15295,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_pie_extensor,1,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15296,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15297,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15298,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15299,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15300,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15301,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15302,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15303,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15304,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15305,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15306,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15307,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15308,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15309,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15310,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15311,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15312,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15313,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15314,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15315,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_flexor,2,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15316,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15317,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15318,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15319,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15320,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15321,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15322,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15323,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15324,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15325,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15326,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15327,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15328,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15329,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15330,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15331,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15332,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15333,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15334,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15335,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tobillo_extensor,3,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15336,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15337,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15338,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15339,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15340,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15341,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15342,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15343,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15344,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15345,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15346,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15347,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15348,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15349,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15350,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15351,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15352,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15353,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15354,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15355,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_flexor,4,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15356,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15357,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15358,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15359,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15360,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15361,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15362,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15363,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15364,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15365,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15366,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15367,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15368,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15369,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15370,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15371,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15372,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15373,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15374,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15375,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),rodilla_extensor,5,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15376,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15377,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15378,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15379,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15380,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15381,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15382,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15383,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15384,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15385,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15386,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15387,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15388,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15389,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15390,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15391,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15392,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15393,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15394,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15395,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_flexor,6,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15396,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15397,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15398,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15399,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15400,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15401,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15402,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15403,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15404,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15405,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15406,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15407,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15408,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15409,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15410,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15411,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15412,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15413,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15414,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15415,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cadera_extensor,7,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15416,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15417,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15418,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15419,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15420,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15421,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15422,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15423,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15424,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15425,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15426,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15427,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15428,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15429,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15430,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15431,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15432,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15433,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15434,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15435,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_flexor,8,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15436,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15437,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15438,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15439,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15440,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15441,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15442,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15443,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15444,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15445,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15446,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15447,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15448,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15449,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15450,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15451,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15452,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15453,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15454,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15455,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),tronco_extensor,9,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15456,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15457,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15458,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15459,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15460,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15461,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15462,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15463,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15464,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15465,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15466,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15467,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15468,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15469,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15470,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15471,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15472,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15473,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15474,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15475,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_flexor,10,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15476,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15477,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15478,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15479,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15480,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15481,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15482,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15483,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15484,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15485,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15486,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15487,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15488,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15489,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15490,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15491,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15492,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15493,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15494,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15495,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),cuello_extensor,11,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15496,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15497,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15498,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15499,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15500,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15501,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15502,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15503,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15504,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15505,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15506,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15507,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15508,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15509,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15510,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15511,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15512,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15513,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15514,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15515,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_flexor,12,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15516,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15517,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15518,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15519,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15520,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15521,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15522,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15523,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15524,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15525,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15526,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15527,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15528,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15529,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15530,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15531,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15532,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15533,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15534,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15535,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),hombro_extensor,13,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15536,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15537,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15538,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15539,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15540,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15541,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15542,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15543,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15544,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15545,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15546,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15547,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15548,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15549,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15550,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15551,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15552,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15553,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15554,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15555,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_flexor,14,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15556,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15557,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15558,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15559,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15560,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15561,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15562,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15563,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15564,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15565,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15566,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15567,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15568,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15569,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15570,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15571,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15572,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15573,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15574,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15575,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),codo_extensor,15,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15576,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15577,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15578,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15579,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15580,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15581,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15582,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15583,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15584,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15585,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15586,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15587,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15588,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15589,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15590,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15591,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15592,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15593,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15594,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15595,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_flexor,16,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15596,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15597,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15598,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15599,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15600,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15601,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15602,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15603,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15604,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15605,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15606,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15607,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15608,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15609,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15610,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15611,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15612,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15613,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15614,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15615,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),muneca_extensor,17,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15616,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15617,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15618,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15619,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15620,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15621,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15622,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15623,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15624,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15625,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15626,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15627,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15628,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15629,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15630,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15631,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15632,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15633,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15634,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15635,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_flexor,18,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso
+15636,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,0,0.5000,0.0250,0.2,25.0,columna dorsal / espinocerebeloso
+15637,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,1,0.5000,0.0750,0.2,25.0,columna dorsal / espinocerebeloso
+15638,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,2,0.5000,0.1250,0.2,25.0,columna dorsal / espinocerebeloso
+15639,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,3,0.5000,0.1750,0.2,25.0,columna dorsal / espinocerebeloso
+15640,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,4,0.5000,0.2250,0.2,25.0,columna dorsal / espinocerebeloso
+15641,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,5,0.5000,0.2750,0.2,25.0,columna dorsal / espinocerebeloso
+15642,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,6,0.5000,0.3250,0.2,25.0,columna dorsal / espinocerebeloso
+15643,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,7,0.5000,0.3750,0.2,25.0,columna dorsal / espinocerebeloso
+15644,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,8,0.5000,0.4250,0.2,25.0,columna dorsal / espinocerebeloso
+15645,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,9,0.5000,0.4750,0.2,25.0,columna dorsal / espinocerebeloso
+15646,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,10,0.5000,0.5250,0.2,25.0,columna dorsal / espinocerebeloso
+15647,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,11,0.5000,0.5750,0.2,25.0,columna dorsal / espinocerebeloso
+15648,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,12,0.5000,0.6250,0.2,25.0,columna dorsal / espinocerebeloso
+15649,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,13,0.5000,0.6750,0.2,25.0,columna dorsal / espinocerebeloso
+15650,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,14,0.5000,0.7250,0.2,25.0,columna dorsal / espinocerebeloso
+15651,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,15,0.5000,0.7750,0.2,25.0,columna dorsal / espinocerebeloso
+15652,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,16,0.5000,0.8250,0.2,25.0,columna dorsal / espinocerebeloso
+15653,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,17,0.5000,0.8750,0.2,25.0,columna dorsal / espinocerebeloso
+15654,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,18,0.5000,0.9250,0.2,25.0,columna dorsal / espinocerebeloso
+15655,ent.tendon.D.cuerpo,D,Fuerza muscular (órganos tendinosos),dedos_mano_extensor,19,19,0.5000,0.9750,0.2,25.0,columna dorsal / espinocerebeloso

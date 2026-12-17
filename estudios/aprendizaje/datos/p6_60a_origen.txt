@@ -1,0 +1,52 @@
+Aferencias (lado izquierdo):
+  gb.stn.I.glu                 -> gb.snc.I.DA  exc       neuronas de origen   60  sinapsis   180 (3.0 por neurona de dopamina; cada origen llega a 3.0 de 60)  peso medio 0.025 × ganancia 1.00
+  mes.ppn.I.glu                -> gb.snc.I.DA  exc       neuronas de origen   60  sinapsis   360 (6.0 por neurona de dopamina; cada origen llega a 6.0 de 60)  peso medio 0.050 × ganancia 1.00
+  mes.ppn.I.glu                -> gb.vta.I.DA  exc       neuronas de origen   60  sinapsis   360 (6.0 por neurona de dopamina; cada origen llega a 6.0 de 60)  peso medio 0.050 × ganancia 1.00
+  hpt.lh.I.glu                 -> gb.vta.I.DA  exc       neuronas de origen   60  sinapsis   300 (5.0 por neurona de dopamina; cada origen llega a 5.0 de 60)  peso medio 0.050 × ganancia 1.00
+  mes.cs.I.profundo            -> gb.snc.I.DA  exc       neuronas de origen   10  sinapsis   240 (4.0 por neurona de dopamina; cada origen llega a 24.0 de 60)  peso medio 0.040 × ganancia 1.00
+  ctx.vmpfc.I.L5_ET            -> gb.vta.I.DA  exc       neuronas de origen   28  sinapsis    90 (1.5 por neurona de dopamina; cada origen llega a 3.2 de 60)  peso medio 0.013 × ganancia 1.00
+  ctx.acc.I.L5_ET              -> gb.vta.I.DA  exc       neuronas de origen   36  sinapsis    90 (1.5 por neurona de dopamina; cada origen llega a 2.5 de 60)  peso medio 0.013 × ganancia 1.00
+  ctx.ofc.I.L5_ET              -> gb.vta.I.DA  exc       neuronas de origen   39  sinapsis    90 (1.5 por neurona de dopamina; cada origen llega a 2.3 de 60)  peso medio 0.014 × ganancia 1.00
+  gb.caudate.I.dMSN            -> gb.snc.I.DA  inh       neuronas de origen   28  sinapsis   360 (6.0 por neurona de dopamina; cada origen llega a 12.9 de 60)  peso medio 0.080 × ganancia 1.00
+  gb.putamen.I.dMSN            -> gb.snc.I.DA  inh       neuronas de origen   37  sinapsis   360 (6.0 por neurona de dopamina; cada origen llega a 9.7 de 60)  peso medio 0.080 × ganancia 1.00
+  gb.accumbens.I.dMSN          -> gb.vta.I.DA  inh       neuronas de origen   15  sinapsis   360 (6.0 por neurona de dopamina; cada origen llega a 24.0 de 60)  peso medio 0.080 × ganancia 1.00
+  gb.vta.I.GABA                -> gb.vta.I.DA  inh       neuronas de origen   60  sinapsis   600 (10.0 por neurona de dopamina; cada origen llega a 10.0 de 60)  peso medio 0.100 × ganancia 1.00
+  gb.snr.I.GABA                -> gb.snc.I.DA  inh       neuronas de origen   60  sinapsis   180 (3.0 por neurona de dopamina; cada origen llega a 3.0 de 60)  peso medio 0.080 × ganancia 1.00
+  gb.vp.I.GABA                 -> gb.vta.I.DA  inh       neuronas de origen   60  sinapsis   360 (6.0 por neurona de dopamina; cada origen llega a 6.0 de 60)  peso medio 0.080 × ganancia 1.00
+  mes.rmtg.I.GABA              -> gb.vta.I.DA  inh       neuronas de origen   60  sinapsis   601 (10.0 por neurona de dopamina; cada origen llega a 10.0 de 60)  peso medio 0.140 × ganancia 1.00
+  mes.rmtg.I.GABA              -> gb.snc.I.DA  inh       neuronas de origen   60  sinapsis   480 (8.0 por neurona de dopamina; cada origen llega a 8.0 de 60)  peso medio 0.140 × ganancia 1.00
+  ent.tacto_afectivo.D.piel    -> gb.vta.I.DA  exc       neuronas de origen    8  sinapsis   240 (4.0 por neurona de dopamina; cada origen llega a 30.0 de 60)  peso medio 0.050 × ganancia 1.00
+
+gb.snc.I.DA: 4.00 Hz, d. t. en 50 ms 5.11 Hz.  Correlación con cada origen (50 ms; desfase 0, 50 y 100 ms antes):
+  gb.stn.I.glu                  20.07 Hz   r = +0.25, -0.07, -0.03
+  mes.ppn.I.glu                  5.09 Hz   r = +0.67, -0.09, -0.05
+  hpt.lh.I.glu                   5.06 Hz   r = +0.62, -0.17, -0.02
+  mes.cs.I.profundo              6.02 Hz   r = +0.16, -0.03, -0.06
+  ctx.vmpfc.I.L5_ET              3.98 Hz   r = -0.00, -0.02, -0.02
+  ctx.acc.I.L5_ET                4.02 Hz   r = +0.02, -0.05, +0.00
+  ctx.ofc.I.L5_ET                3.98 Hz   r = +0.01, -0.03, -0.02
+  gb.caudate.I.dMSN              1.06 Hz   r = +0.09, -0.06, -0.03
+  gb.putamen.I.dMSN              1.06 Hz   r = +0.08, -0.03, -0.05
+  gb.accumbens.I.dMSN            1.04 Hz   r = +0.00, -0.02, -0.00
+  gb.vta.I.GABA                 15.03 Hz   r = -0.02, -0.02, -0.02
+  gb.snr.I.GABA                 59.94 Hz   r = +0.14, -0.02, +0.01
+  gb.vp.I.GABA                  29.87 Hz   r = -0.02, +0.06, +0.00
+  mes.rmtg.I.GABA               15.54 Hz   r = -0.08, -0.01, -0.00
+  ent.tacto_afectivo.D.piel      1.03 Hz   r = +0.01, +0.02, -0.00
+
+gb.vta.I.DA: 3.96 Hz, d. t. en 50 ms 6.09 Hz.  Correlación con cada origen (50 ms; desfase 0, 50 y 100 ms antes):
+  gb.stn.I.glu                  20.07 Hz   r = +0.23, -0.06, -0.03
+  mes.ppn.I.glu                  5.09 Hz   r = +0.60, -0.05, -0.06
+  hpt.lh.I.glu                   5.06 Hz   r = +0.64, -0.15, -0.05
+  mes.cs.I.profundo              6.02 Hz   r = +0.05, -0.02, -0.03
+  ctx.vmpfc.I.L5_ET              3.98 Hz   r = +0.00, -0.02, +0.00
+  ctx.acc.I.L5_ET                4.02 Hz   r = +0.04, -0.05, +0.02
+  ctx.ofc.I.L5_ET                3.98 Hz   r = +0.01, -0.03, +0.01
+  gb.caudate.I.dMSN              1.06 Hz   r = +0.08, -0.07, -0.02
+  gb.putamen.I.dMSN              1.06 Hz   r = +0.08, -0.03, -0.03
+  gb.accumbens.I.dMSN            1.04 Hz   r = -0.01, -0.03, +0.01
+  gb.vta.I.GABA                 15.03 Hz   r = -0.03, -0.03, -0.03
+  gb.snr.I.GABA                 59.94 Hz   r = +0.14, -0.00, +0.02
+  gb.vp.I.GABA                  29.87 Hz   r = -0.03, +0.05, -0.01
+  mes.rmtg.I.GABA               15.54 Hz   r = -0.06, -0.03, -0.02
+  ent.tacto_afectivo.D.piel      1.03 Hz   r = +0.03, +0.04, -0.01

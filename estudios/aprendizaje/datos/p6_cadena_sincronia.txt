@@ -1,0 +1,33 @@
+gb.vta.I.DA: 200 neuronas, 3.83 Hz; espigas por tramo de 10 ms: media 7.65, varianza 223.19 (Poisson: 7.65); tramos con más de 50 espigas: 2.72 %
+Las 30 poblaciones más correlacionadas (tramos de 10 ms; desfases 0, 10, 20 y 30 ms antes):
+  gb.vta.I.DA                        n    200    3.83 Hz   r = +1.00, +0.27, -0.09, -0.11
+  gb.snc.I.DA                        n    250    3.90 Hz   r = +0.74, +0.32, -0.04, -0.08
+  mes.ppn.I.glu                      n    120    4.98 Hz   r = +0.12, +0.64, +0.23, -0.08
+  hpt.lh.I.glu                       n    200    4.96 Hz   r = +0.27, +0.47, +0.04, -0.12
+  mes.frm.I.glu                      n      8    6.03 Hz   r = -0.03, +0.12, +0.38, +0.09
+  prb.ch4.I.ACh                      n      6    3.86 Hz   r = +0.32, +0.19, -0.02, -0.05
+  hpt.mamilar.I.glu                  n      6    4.96 Hz   r = -0.02, -0.05, +0.06, +0.29
+  tal.an.I.TC                        n     10    7.36 Hz   r = -0.04, +0.09, +0.29, +0.10
+  gb.vta.I.GABA                      n    100   14.84 Hz   r = -0.05, -0.28, -0.17, -0.01
+  sal.ocular.I.III                   n     10    5.83 Hz   r = +0.03, +0.27, +0.16, -0.02
+  epi.habenula.I.lateral             n      6   10.07 Hz   r = +0.09, -0.09, -0.26, -0.12
+  mes.rmtg.I.GABA                    n     80   14.68 Hz   r = -0.07, -0.26, -0.13, +0.05
+  tal.il.I.TC                        n     10    7.43 Hz   r = +0.13, +0.24, +0.01, -0.05
+  sal.ocular.I.IV                    n      4    5.74 Hz   r = +0.02, +0.23, +0.14, -0.02
+  ctx.retrosplenial.I.L4             n     13    3.85 Hz   r = +0.09, +0.22, +0.04, -0.01
+  mes.ppn.I.ACh                      n      6    4.30 Hz   r = +0.12, +0.22, +0.03, -0.05
+  prb.septum.I.ACh                   n      6    3.94 Hz   r = -0.04, +0.05, +0.20, +0.10
+  ctx.retrosplenial.I.LAMP5          n      5    2.90 Hz   r = +0.19, +0.03, -0.01, +0.00
+  prb.ch4.I.GABA                     n      6   14.75 Hz   r = +0.09, +0.19, +0.03, -0.04
+  ctx.retrosplenial.I.VIP            n     10    4.75 Hz   r = +0.19, +0.06, -0.00, -0.00
+  mes.cs.I.superficial               n     10    5.04 Hz   r = -0.01, -0.01, +0.07, +0.18
+  gb.accumbens.I.FSI                 n      6    9.79 Hz   r = +0.17, +0.01, -0.04, -0.01
+  mes.cs.I.profundo                  n     10    6.00 Hz   r = -0.01, +0.04, +0.17, +0.12
+  gb.accumbens.I.iMSN                n     15    0.94 Hz   r = +0.01, +0.03, +0.16, +0.14
+  ctx.pcc.I.L4                       n     26    3.88 Hz   r = +0.12, +0.16, +0.01, -0.02
+  gb.accumbens.I.dMSN                n     15    1.00 Hz   r = +0.01, +0.01, +0.16, +0.14
+  hpt.tmn.I.HIS                      n      6    2.27 Hz   r = +0.13, +0.16, +0.02, -0.02
+  prb.septum.I.GABA                  n      6   14.74 Hz   r = -0.06, -0.01, +0.16, +0.08
+  ctx.retrosplenial.I.L23_IT         n     50    2.96 Hz   r = +0.15, +0.16, +0.01, -0.00
+  ctx.pcc.I.L23_IT                   n    100    2.94 Hz   r = +0.16, +0.08, -0.02, -0.03
+Correlación media (valor absoluto) por división: amg 0.03 (12), bul 0.02 (29), cbl 0.02 (92), cla 0.02 (4), ctx 0.03 (648), ent 0.02 (35), epi 0.08 (4), gb 0.11 (40), hip 0.04 (14), hpt 0.04 (34), med 0.02 (4), mes 0.09 (27), olf 0.01 (8), pon 0.04 (25), prb 0.10 (12), sal 0.03 (49), tal 0.06 (28)

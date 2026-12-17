@@ -1,0 +1,39 @@
+1 · Genoma y documentación
+  ✔ el genoma suma 8.000.000 de neuronas  (8.000.000)
+  ✔ todas las entradas son neuronas receptoras (fuentes)
+  ✔ docs/entradas_neuronas.csv lista todas las neuronas de entrada  (15656 en el genoma)
+  ✔ docs/salidas_neuronas.csv lista todas las neuronas de salida  (4152 en el genoma)
+  ✔ docs/proyecciones.csv lista todas las proyecciones  (9565 en el genoma)
+  ✔ todas las poblaciones tienen lado (I, D o línea media)
+2 · La red se cablea sola (red de 80.000 neuronas, 3 s de desarrollo)
+  ✔ nace sin ninguna sinapsis  (0 sinapsis)
+  ✔ crea sinapsis por sí misma  (2.876.342 de un objetivo de 2.952.881)
+  ✔ las crea en la corteza, el cerebelo y el resto
+Cerebro adulto a escala 0.05
+3 · Tasas de reposo del adulto
+  ✔ piramidales de la corteza entre 1 y 6 Hz  (2.12 Hz)
+  ✔ tálamo de relevo entre 3 y 14 Hz  (4.17 Hz)
+  ✔ estriado (neuronas espinosas) entre 0.2 y 3 Hz  (0.54 Hz)
+  ✔ pálido externo entre 30 y 50 Hz  (40.30 Hz)
+  ✔ neuronas de dopamina entre 2 y 7 Hz  (3.66 Hz)
+  ✔ células de Purkinje entre 30 y 50 Hz  (39.97 Hz)
+  ✔ motoneuronas medulares entre 1 y 8 Hz  (3.02 Hz)
+  ✘ neuromoduladores cerca de su nivel tónico (0,6-1,5)  (el más alejado: NA = 0.56)
+4 · Equilibrio entre hemisferios (todo congelado, 6 s)
+  ✔ asimetría del tálamo |I − D| / (I + D) < 0,25 en todas las ventanas de 1 s  (máx. 0.07)
+  ✔ la actividad global no se apaga ni se dispara  (tálamo 5.3 → 7.3 Hz)
+5 · Reproducibilidad
+  ✔ dos simulaciones desde el mismo estado dan exactamente las mismas espigas  (121.780 espigas en 300 ms)
+6 · Vía cruzada: hemicampo visual izquierdo
+  ✔ geniculado lateral derecho responde  (5.73 → 16.96 Hz, t = +17.8)
+  ✔ V1 derecha responde  (2.83 → 6.12 Hz, t = +12.1)
+  ✔ la corteza visual del mismo lado responde mucho menos  (+0.11 frente a +3.28 Hz)
+7 · Química
+  ✔ la cocaína sube la dopamina del estriado  (×2.06)
+  ✔ y con ella la vía directa (D1) frente a la indirecta (D2)  (D1 ×3.00, D2 ×0.75)
+  ✔ lesionar la sustancia negra vacía de dopamina el putamen  (×0.12)
+  ✔ un sabor dulce sube la dopamina del accumbens  (0.98 → 1.64, t = +14.6)
+8 · Aprendizaje del cerebelo
+  ✔ las fibras paralelas emparejadas con el error se deprimen  (emparejado -26 %, lado no emparejado -11 %)
+
+1 FALLO(S): neuromoduladores cerca de su nivel tónico (0,6-1,5)   [37 s]

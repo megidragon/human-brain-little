@@ -33,7 +33,7 @@ DOCS = os.path.join(RAIZ, 'docs')
 
 MODALIDAD = OrderedDict([
     ('olfato', 'Olfato'), ('retina', 'Visión'), ('coclea', 'Audición'), ('vestibular', 'Equilibrio'),
-    ('gusto', 'Gusto'), ('tacto', 'Tacto fino'), ('propio', 'Propiocepción'), ('dolor', 'Dolor'),
+    ('gusto', 'Gusto'), ('tacto', 'Tacto fino'), ('propio', 'Propiocepción'), ('tendon', 'Fuerza muscular (órganos tendinosos)'), ('dolor', 'Dolor'),
     ('calor', 'Temperatura (calor)'), ('frio', 'Temperatura (frío)'), ('tacto_afectivo', 'Tacto afectivo (fibras C)'),
     ('visceral', 'Sensibilidad visceral'), ('humoral', 'Sensores humorales'),
 ])

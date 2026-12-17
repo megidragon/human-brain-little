@@ -32,6 +32,7 @@ import numpy as np
 from . import nucleo as nk
 from .neuroquimica import Neuroquimica
 from .red import GR_THETA, PREC_AZAR, Red, tasa_activa
+from .sueno import Sueno
 
 CICLO = 10          # ms por ciclo de control
 
@@ -41,6 +42,7 @@ CICLO = 10          # ms por ciclo de control
 # 2008), y el tamaño sigue a la fuerza de la sinapsis (Matsuzaki y otros 2004).  Se miden en el reloj lento,
 # el del cuerpo si lo hay (Cerebro.compresion_lenta).
 VIDA_DEBIL_S = 86400.0          # vida media de la sinapsis que no se ha reforzado: un día
+T_LENTO = 1000                  # ms entre dos pasos del peso lento (activar_memoria)
 K_ESTABLE = math.log(365.0)     # la reforzada al máximo vive 365 veces más: un año
 
 # Agrupación de poblaciones en «sistemas» para los informes
@@ -165,6 +167,17 @@ class Cerebro:
         self.estructural = True       # crecimiento y poda activos
         self.aprendizaje = True       # plasticidad sináptica activa
         self.compresion_lenta = 1.0   # segundos del reloj lento por segundo simulado (lo fija el cuerpo)
+        self.memoria = None           # ensayo de las reglas que callan y el peso lento (activar_memoria)
+        self._syn_l = np.zeros(1, np.float32)
+        self._syn_e2 = np.zeros(1, np.float32)   # traza de premio de la segunda etapa (activar_memoria, marca_s)
+        self._dec1 = 0.0
+        self._s_ld = -1.0                        # signo de la coincidencia inversa en la traza de premio
+        self._lista_cov = None
+        self._cons = np.ones(self.red.n_din, np.float32)   # consigna de cada neurona, en proporción a la de su población
+        self._k_cons = 0.0
+        self._cons_viva = False
+        self._expl = None                          # exploración lenta de la corteza motora (activar_memoria, explora)
+        self._mapa = None                          # la del mapa muscular (activar_memoria, explora_mapa)
         self.cfg = dict(
             T_CONS=50, T_HOMEO=250, T_CRECER=200, T_PODAR=1000,
             alfa=0.3, eta_e=0.05, eta_i=0.3, eta_gr=0.15,
@@ -181,6 +194,7 @@ class Cerebro:
         self.historia = []            # instantáneas del desarrollo
         self.t_pared = 0.0            # segundos reales gastados en simular
         self._rng = np.random.default_rng(semilla + 12345)
+        self.sueno = Sueno(self)      # vigilia, presión de sueño y homeostasis según el estado
 
     # ================================================================== utilidades
     def ids(self, patron):
@@ -315,7 +329,8 @@ class Cerebro:
             if g is None:
                 self.desbordes += nk.correr(self.t, CICLO, r.semilla, float(self.ruido_f), r.n_fuente,
                                             r.n_din, r.n_pop_din, float(GR_THETA), r.BIN, r.POB, r.PP,
-                                            r.PRO, r.SIN, r.EST, r.GRA, r.ANI, r.LUT)
+                                            r.PRO, r.SIN, r.EST, r.GRA, r.ANI, r.LUT,
+                                            self.memoria['n_rafaga'] if self.memoria else 1, self._s_ld)
             else:
                 self.desbordes += g.ciclo(self.t, CICLO, float(self.ruido_f), float(GR_THETA),
                                           self.fase == 'adulto')
@@ -327,29 +342,48 @@ class Cerebro:
                     g.barrer(self.t)
                 self._t_barrido = self.t
             q.tick(float(CICLO))
+            self.sueno.paso(CICLO)
             if not self.aprendizaje:
                 r.pr_eta[:] = 0.0
                 r.pr_fda[:] = 0.0
             t = self.t
             if t % cfg['T_CONS'] == 0 and r.lista_da.size:
                 if g is None:
-                    nk.consolidar(r.lista_da, r.pr_fda, r.pr_dece, r.pop_n, r.PRO, r.SIN)
+                    nk.consolidar(r.lista_da, r.pr_fda, r.pr_dece, r.pop_n, r.PRO, r.SIN, self._syn_e2,
+                                  self._dec1, r.pr_puerta)
                 else:
                     g.consolidar()
+            if self._k_cons > 0.0 and t % cfg['T_CONS'] == 0:
+                self._consigna_paso(cfg['T_CONS'])
+                if t % 10000 == 0:
+                    self._consigna_reparto()
+            if self._expl is not None:
+                if t % cfg['T_CONS'] == 0:
+                    self._explora_marca(cfg['T_CONS'])
+                if t % cfg['T_HOMEO'] == 0:
+                    self._explora_paso(cfg['T_HOMEO'])
+            if self._mapa is not None:
+                if t % cfg['T_CONS'] == 0:
+                    self._mapa_marca(cfg['T_CONS'])
+                if t % cfg['T_HOMEO'] == 0:
+                    self._mapa_paso(cfg['T_HOMEO'])
             if t % cfg['T_HOMEO'] == 0:
                 self._homeostasis(cfg['T_HOMEO'])
+            if self.memoria and t % T_LENTO == 0:
+                self._asentar()
             if self.estructural:
                 if t % cfg['T_CRECER'] == 0:
                     if g is None:
                         nk.crecer(t, r.semilla, r.n_din, cfg['t_act'], float(cfg['p_base']), r.BIN, r.POB,
-                                  r.PRO, r.CRE, r.SIN, r.hist, r.grado_e, r.grado_i, r.marca)
+                                  r.PRO, r.CRE, r.SIN, r.hist, r.grado_e, r.grado_i, r.marca,
+                                  self._syn_l, self.memoria is not None)
                     else:
                         g.crecer(t, r.semilla, cfg['t_act'], float(cfg['p_base']))
                 if t % cfg['T_PODAR'] == 0:
                     f_azar, k_estable = self._recambio()
                     if g is None:
                         nk.podar(t, r.semilla, r.BIN, r.POB, r.PRO, r.CRE, r.SIN, r.grado_e, r.grado_i,
-                                 r.marca, f_azar, k_estable)
+                                 r.marca, f_azar, k_estable, self._syn_l, self.memoria is not None)
                     else:
                         g.podar(t, r.semilla, f_azar, k_estable)
             for reg in self.registros:
@@ -368,15 +402,362 @@ class Cerebro:
         p = min(0.5, self.compresion_lenta * self.cfg['T_PODAR'] * 1e-3 / VIDA_DEBIL_S)
         return p / PREC_AZAR, K_ESTABLE
 
+    # ------------------------------------------------------------------ ensayo: reglas que callan y peso lento
+    def activar_memoria(self, n_rafaga=3, banda_da=0.5, banda_na=0.5, tau_vuelta_s=600.0, tau_cons_s=60.0,
+                        sueno=0.2, tau_permiso_s=0.0, k_permiso=1.0, banda_global=0.0, media_da_s=0.0, marca_s=0.0, coincidencia=False,
+                        consigna=0.0, consigna_pobs='', consigna_marca_s=0.15, consigna_traza_s=0.6,
+                        tau_cons_cb_s=0.0, tau_vuelta_cb_s=0.0, sube_da=0.0, consigna_zona_ancho=0.0, consigna_zona_n=0,
+                        explora=0.0, explora_s=5.0, explora_media_s=4.0, explora_paso=0.025, explora_espejo=0.9,
+                        explora_mapa=0.0, explora_mapa_paso=0.025, explora_mapa_espejo=0.9):
+        """ENSAYO (docs/ESTUDIO_APRENDIZAJE.md, propuestas P1 y P2).  Apagado, que es lo normal, no cambia nada.
+
+        P1, que las reglas callen cuando no hay nada que aprender:
+          n_rafaga   la regla hebbiana solo escribe si la neurona de destino ha disparado al menos esas
+                     espigas en su ventana de 64 ms (1 = como siempre).
+          banda_da   la regla de premio solo escribe con la parte de la señal de dopamina que se sale de esa
+                     banda alrededor de lo esperado (0 = como siempre).
+        P2, un peso lento que consolide: cada sinapsis plástica (hebbiana, de premio o del cerebelo) guarda
+        un segundo valor.  El rápido, que es el que transmite, vuelve hacia él en tau_vuelta_s; él solo sigue
+        al rápido, en tau_cons_s, mientras lo autoriza la dopamina fásica (fuera de banda_da), la
+        noradrenalina fásica (por encima de 1 + banda_na veces su tono) o el sueño (con la fracción `sueno`).
+        La protección frente al recambio lee el peso lento.  Los tiempos son de la red, no del cuerpo.
+          banda_global   0: el permiso es de cada sitio (su dopamina y su noradrenalina).  Mayor que 0: el
+                         permiso es uno para todo el cerebro y lo da solo la dopamina, cuando la media de su
+                         señal en todos los sitios, suavizada 300 ms, se sale de esa banda.
+          marca_s        > 0: la traza de la regla de premio tiene dos etapas.  La coincidencia deja una marca
+                         que dura ese tiempo y que, al decaer, pasa a la traza que lee la dopamina; mientras la
+                         dopamina está en fase la marca no pasa.  Así el premio solo consolida lo que ocurrió
+                         antes de llegar él, y no lo que la corteza hace al notar el sabor.
+          coincidencia   True: la traza de la regla de premio suma la coincidencia de las dos neuronas en
+                         cualquiera de los dos órdenes, en vez de restar la inversa.  Con la traza de siempre, lo
+                         que entra antes de una ráfaga y lo que entra después se cancelan, y el premio no sube el
+                         peso medio de las entradas de la neurona que disparó antes de él.
+          consigna       > 0: la dopamina escribe la consigna de las neuronas de `consigna_pobs` (patrones de
+                         nombres de población separados por espacios), la tasa a la que su homeostasis las
+                         lleva.  Sube la de las que dispararon de más en el medio segundo anterior al premio
+                         (ver nucleo.consigna); el número es la velocidad de aprendizaje.  La marca dura
+                         consigna_marca_s y la traza que lee la dopamina, consigna_traza_s.
+          tau_cons_cb_s, tau_vuelta_cb_s   > 0: las sinapsis de la regla del cerebelo llevan sus dos velocidades propias
+                         (Smith, Ghazizadeh y Shadmehr 2006): el peso lento sigue al rápido en tau_cons_cb_s, siempre
+                         (la consolidación de la corteza del cerebelo a los núcleos no espera a un premio:
+                         Kassardjian y cols. 2005; Shutoh y cols. 2006), y el rápido vuelve al lento en
+                         tau_vuelta_cb_s.  Con 0, como las demás sinapsis.
+          media_da_s     > 0: a la señal de dopamina que escribe se le resta su media de ese tiempo (el
+                         premio esperado): un premio frecuente deja de empujar todos los pesos a la vez.
+          tau_permiso_s  0: el permiso dura lo que la señal que lo da.  Mayor que 0: cada señal lo abre y
+                         después se cierra con esa constante de tiempo (una ventana de consolidación, como en
+                         el marcado y la captura sinápticos); k_permiso es cuánto lo abre una señal de 1 s.
+
+        En la CPU y en la GPU.
+        sube_da    > 0: la compuerta de la marca se cierra también mientras la dopamina sube (más que eso sobre su
+                   valor de hace unos 300 ms).  El premio no acredita la reacción al propio premio.
+        consigna_zona_ancho, consigna_zona_n   > 0: la consigna se reparte dentro de cada zona del mapa del cuerpo y no
+                   entre toda la población.  La población lleva 2·n franjas de ese ancho (los n segmentos del mapa de
+                   los flexores y después los n del de los extensores) y el resto (la cara): cada segmento, con su
+                   flexor y su extensor, es una zona, y el resto otra.  Lo que aprende una parte del cuerpo no se lo
+                   quita a las demás.
+        explora    > 0: la corteza motora explora despacio (docs/ESTUDIO_APRENDIZAJE.md, apartado 24).  Cada zona del mapa del
+                   cuerpo en `consigna_pobs` (las franjas de consigna_zona_ancho; un músculo cada una) recibe un empujón,
+                   una corriente de ese tamaño que cambia poco a poco, en explora_s segundos: un cambio dura varias
+                   zancadas y el premio puede juzgarlo.  La dopamina mueve el tono de la zona (una corriente propia, que se
+                   queda) hacia lo que estaba explorando en los últimos explora_media_s segundos, a explora_paso por
+                   unidad.  Aprenderlo como consigna de disparo no enseñaba nada frente a su control.  Como el empujón tiene
+                   media cero, un premio sin relación con él no enseña nada.  La variabilidad motora lenta, que el cerebro
+                   regula y que predice cuánto se aprende: Wu y cols. 2014; Dhawale, Smith y Ölveczky 2017.
+                   explora_espejo es la parte del empujón común a los dos hemisferios (los movimientos en espejo del
+                   recién nacido).  Sin aprendizaje o dormido, no explora.
+        explora_mapa > 0: lo mismo con el mapa muscular de la corteza motora (las proyecciones que el genoma marca con
+                   MAPA_M: del sentido de cada músculo a la salida de cada músculo del mismo miembro).  Cada una lleva una
+                   fuerza, exp(aprendido + explora_mapa·x), con x un vaivén lento como el de arriba; la dopamina mueve lo
+                   aprendido hacia lo que se exploraba.  Es lo que enseña a mandar según el momento del movimiento, que
+                   con el tono de cada músculo no se puede (p101_sentido.py, p102_mapa.py).
+        """
+        r = self.red
+        if self.gpu is not None:
+            self.gpu.bajar(['syn_w'])
+        self.memoria = dict(n_rafaga=int(n_rafaga), banda_da=float(banda_da), banda_na=float(banda_na),
+                            tau_vuelta_s=float(tau_vuelta_s), tau_cons_s=float(tau_cons_s), sueno=float(sueno),
+                            tau_permiso_s=float(tau_permiso_s), k_permiso=float(k_permiso), banda_global=float(banda_global), media_da_s=float(media_da_s),
+                            marca_s=float(marca_s), coincidencia=bool(coincidencia), consigna=float(consigna),
+                            consigna_pobs=str(consigna_pobs), consigna_marca_s=float(consigna_marca_s),
+                            consigna_traza_s=float(consigna_traza_s), tau_cons_cb_s=float(tau_cons_cb_s),
+                            tau_vuelta_cb_s=float(tau_vuelta_cb_s), sube_da=float(sube_da),
+                            consigna_zona_ancho=float(consigna_zona_ancho), consigna_zona_n=int(consigna_zona_n),
+                            explora=float(explora), explora_s=float(explora_s), explora_media_s=float(explora_media_s),
+                            explora_paso=float(explora_paso), explora_espejo=float(explora_espejo),
+                            explora_mapa=float(explora_mapa), explora_mapa_paso=float(explora_mapa_paso),
+                            explora_mapa_espejo=float(explora_mapa_espejo))
+        self._ventana = np.zeros(self.q.NC)
+        if self._syn_l.shape != r.syn_w.shape:
+            self._syn_l = r.syn_w.copy()
+        regla = r.pr_regla
+        self._lista_pl = np.nonzero((regla == nk.R_STDP) | (regla == nk.R_DA_D1) | (regla == nk.R_DA_D2)
+                                    | (regla == nk.R_CEREBELO))[0].astype(np.int32)
+        self._pr_kc = np.zeros(r.n_proy, np.float32)
+        self._pr_kv = np.zeros(r.n_proy, np.float32)
+        self._lista_cb = np.nonzero(regla == nk.R_CEREBELO)[0]
+        self.q.banda_da = float(banda_da)
+        self.q.banda_na = float(banda_na)
+        self.q.banda_global = float(banda_global)
+        self.q.tau_media_da = 1000.0 * float(media_da_s)
+        self.q.sube_da = float(sube_da)
+        self._k_cons = float(consigna)
+        self._activar_explora()
+        self._activar_mapa()
+        if self._cons_viva:
+            self._cons_pobs = np.zeros(r.n_pop, bool)
+            for patron in consigna_pobs.split():
+                for nom in r.buscar(patron):
+                    self._cons_pobs[r.idx[nom]] = True
+            self._cons_grupos = []                       # los grupos de neuronas entre los que se reparte la consigna
+            za, zn = float(consigna_zona_ancho), int(consigna_zona_n)
+            for p in np.nonzero(self._cons_pobs)[0]:
+                a, b = int(r.pop_ini[p]), int(r.pop_ini[p + 1])
+                if b <= a:
+                    continue
+                if za > 0.0 and zn > 0:
+                    u = (np.arange(b - a) + 0.5) / (b - a)
+                    zona = np.where(u < 2 * zn * za, np.floor(u / za).astype(np.int64) % zn, zn)
+                    self._cons_grupos.extend(a + np.nonzero(zona == z)[0] for z in range(zn + 1) if (zona == z).any())
+                else:
+                    self._cons_grupos.append(np.arange(a, b))
+            self._cons_dec = (math.exp(-self.cfg['T_CONS'] / (1000.0 * float(consigna_marca_s))),
+                              math.exp(-self.cfg['T_CONS'] / (1000.0 * float(consigna_traza_s))))
+            self._cons_z = np.zeros((2, r.n_din), np.float32)
+            self.al_dia('cuenta')
+            self._cons_prev = r.cuenta[:r.n_din].copy()
+            if self.gpu is not None:
+                self.gpu.activar_consigna(self._cons)
+        self._s_ld = 1.0 if coincidencia else -1.0
+        if self.gpu is not None:
+            self.gpu.s_ld = self._s_ld
+        self._lista_cov = np.nonzero((regla == nk.R_DA_D1) | (regla == nk.R_DA_D2))[0] if coincidencia else None
+        self._umbral()
+        if marca_s > 0.0:
+            self._dec1 = math.exp(-self.cfg['T_CONS'] / (1000.0 * float(marca_s)))
+            if self._syn_e2.shape != r.syn_e.shape:
+                self._syn_e2 = np.zeros_like(r.syn_e)
+            if self.gpu is not None:
+                self.gpu.activar_marca(self._dec1)
+        self.q.permiso = np.zeros(self.q.NC)
+        self.q.permiso_n = 0
+        if self.gpu is not None:
+            self.gpu.activar_memoria(int(n_rafaga), self._lista_pl, self._syn_l)
+
+    @property
+    def peso_lento(self):
+        """El peso lento de cada sinapsis (misma disposición que red.syn_w); None sin activar_memoria."""
+        if self.memoria and self.gpu is not None:
+            self.gpu.bajar_lento(self._syn_l)
+        return self._syn_l if self.memoria else None
+
+    @property
+    def consigna(self):
+        """La consigna de cada neurona (1 = la tasa de su población), al día."""
+        if self._cons_viva and self.gpu is not None:
+            self.gpu.bajar_consigna(self._cons)
+        return self._cons
+
+    def _consigna_reparto(self):
+        """La consigna media de cada población (o de cada zona del mapa del cuerpo, con consigna_zona_n) se queda en 1:
+        el premio cambia cómo se reparte la actividad entre sus neuronas, no cuánta hay.  Sin esto, cada premio sube un poco la de todas (todas disparan algo
+        más antes de un movimiento) y al cabo de horas la población entera estaría en el tope."""
+        r = self.red
+        cons = self.consigna
+        for g in self._cons_grupos:
+            cons[g] *= np.float32(math.exp(-float(np.log(cons[g].astype(np.float64)).mean())))
+        np.clip(cons, nk.CONS_MIN, nk.CONS_MAX, out=cons)
+        if self.gpu is not None:
+            self.gpu.subir_consigna(cons)
+
+    # ------------------------------------------------------------------ exploración lenta de la corteza motora
+    def _mensaje(self, comp):
+        """La dopamina fásica que enseña a lo que se explora: solo las subidas, y con saturación.  Tras cada gota la dopamina
+        cae por debajo de su referencia y esa bajada borraba parte de lo recién escrito (estudio, apartado 24; p104_mensaje.py)."""
+        d = np.maximum(self.q.d_fasica[comp], 0.0)
+        return d / (d + 0.5)
+
+    TONO_MAX = 3.0                                   # tope del tono de una zona, en unidades de `explora`
+
+    def _activar_explora(self):
+        """Zonas, empujones y marcas de la exploración (ver activar_memoria, explora)."""
+        m, r = self.memoria, self.red
+        self._explora_quitar()
+        antes, self._expl = self._expl, None
+        self._cons_viva = m['consigna'] > 0.0
+        if m['explora'] <= 0.0:
+            return
+        ancho = m['consigna_zona_ancho'] or 0.035
+        grupos, zona, comp = [], [], []
+        for patron in m['consigna_pobs'].split():
+            for nom in r.buscar(patron):
+                p = r.idx[nom]
+                a, b = int(r.pop_ini[p]), int(r.pop_ini[p + 1])
+                z = np.floor((np.arange(b - a) + 0.5) / (b - a) / ancho + 1e-9).astype(np.int64)
+                for k in np.unique(z):
+                    grupos.append(a + np.nonzero(z == k)[0])
+                    zona.append(int(k))
+                    comp.append(int(self.q.comp_de_pob[p]))
+        n = len(grupos)
+        self._expl = dict(grupos=grupos, zona=np.array(zona), comp=np.array(comp), n_z=max(zona) + 1,
+                          x=np.zeros(n), media=np.zeros(n), tono=np.zeros(n), puesto=np.zeros(n, np.float32),
+                          tramos=[(int(g[0]), int(g[-1]) + 1) for g in grupos])
+        if antes is not None and antes['tono'].size == n:
+            self._expl['tono'] = antes['tono']
+
+    def _explora_poner(self, I):
+        """Lleva la corriente de cada zona a I (quitando la que había)."""
+        e, r = self._expl, self.red
+        I = np.asarray(I, np.float32)
+        for g, d in zip(e['grupos'], I - e['puesto']):
+            r.ibias[g] += d
+        e['puesto'] = I
+        if self.gpu is not None:
+            self.gpu.subir_tramos('ibias', e['tramos'])
+
+    def _explora_quitar(self):
+        if self._expl is not None and self._expl['puesto'].any():
+            self._explora_poner(np.zeros(len(self._expl['grupos'])))
+
+    def _explora_marca(self, T):
+        e, m, q = self._expl, self.memoria, self.q
+        e['media'] += T / (1000.0 * m['explora_media_s']) * (e['x'] - e['media'])
+        if self.aprendizaje and q.d_fasica is not None:
+            # escribe la dopamina fásica tal cual.  La media que se resta para las sinapsis (media_da_s) es aquí solo
+            # ruido: entre premio y premio escribía tanto como los premios (estudio, apartado 24)
+            e['tono'] += m['explora_paso'] * self._mensaje(e['comp']) * e['media']
+            np.clip(e['tono'], -self.TONO_MAX, self.TONO_MAX, out=e['tono'])
+
+    def _explora_paso(self, T):
+        e, m, r = self._expl, self.memoria, self.red
+        if not self.aprendizaje:
+            e['x'][:] = 0.0
+            self._explora_poner(m['explora'] * e['tono'])
+            return
+        rng = np.random.default_rng((int(r.semilla) & 0xFFFFFFFF, int(self.t // T)))     # sin estado: se repite igual al recargar
+        comun, propio = rng.standard_normal(e['n_z'])[e['zona']], rng.standard_normal(e['x'].size)
+        k, c = math.exp(-T / (1000.0 * m['explora_s'])), m['explora_espejo']
+        e['x'] = k * e['x'] + math.sqrt(1.0 - k * k) * (math.sqrt(c) * comun + math.sqrt(1.0 - c) * propio)
+        self._explora_poner(m['explora'] * np.clip(e['tono'] + max(0.0, min(1.0, float(self.sueno.vigilia))) * e['x'], -self.TONO_MAX, self.TONO_MAX))
+
+    # ------------------------------------------------------------------ exploración lenta del mapa muscular
+    MAPA_MIN, MAPA_MAX = -3.0, 2.0                   # tope de lo aprendido más lo explorado (logaritmo de la fuerza)
+
+    def _activar_mapa(self):
+        m, r = self.memoria, self.red
+        antes, self._mapa = self._mapa, None
+        if antes is not None:
+            r.pr_gan[antes['proy']] = 1.0
+        if m['explora_mapa'] <= 0.0:
+            return
+        from .genoma.aprendizaje import MAPA_M
+        proy = [q for q, pr in enumerate(r.proys) if (pr.via or '').startswith(MAPA_M)]
+        if not proy:
+            return
+        via = [r.proys[q].via for q in proy]
+        claves = {v: i for i, v in enumerate(dict.fromkeys(via))}       # la misma conexión en los dos hemisferios
+        n = len(proy)
+        self._mapa = dict(proy=np.array(proy), via=via, clave=np.array([claves[v] for v in via]), n_c=len(claves),
+                          comp=np.array([int(self.q.comp_de_pob[r.pr_dst[q]]) for q in proy]),
+                          x=np.zeros(n), media=np.zeros(n), w=np.zeros(n))
+        if antes is not None and antes['w'].size == n:
+            self._mapa['w'] = antes['w']
+        self._mapa_poner(0.0)
+
+    def _mapa_poner(self, s):
+        e = self._mapa
+        self.red.pr_gan[e['proy']] = np.exp(np.clip(e['w'] + s * e['x'], self.MAPA_MIN, self.MAPA_MAX))
+
+    def _mapa_marca(self, T):
+        e, m, q = self._mapa, self.memoria, self.q
+        s = m['explora_mapa'] * max(0.0, min(1.0, float(self.sueno.vigilia)))
+        e['media'] += T / (1000.0 * m['explora_media_s']) * (s * e['x'] - e['media'])
+        if self.aprendizaje and q.d_fasica is not None:
+            e['w'] += m['explora_mapa_paso'] * self._mensaje(e['comp']) * e['media']
+            np.clip(e['w'], self.MAPA_MIN, self.MAPA_MAX, out=e['w'])
+
+    def _mapa_paso(self, T):
+        e, m = self._mapa, self.memoria
+        if not self.aprendizaje:
+            e['x'][:] = 0.0
+            self._mapa_poner(0.0)
+            return
+        rng = np.random.default_rng((int(self.red.semilla) & 0xFFFFFFFF, int(self.t // T), 1))
+        comun, propio = rng.standard_normal(e['n_c'])[e['clave']], rng.standard_normal(e['x'].size)
+        k, c = math.exp(-T / (1000.0 * m['explora_s'])), m['explora_mapa_espejo']
+        e['x'] = k * e['x'] + math.sqrt(1.0 - k * k) * (math.sqrt(c) * comun + math.sqrt(1.0 - c) * propio)
+        self._mapa_poner(m['explora_mapa'] * max(0.0, min(1.0, float(self.sueno.vigilia))))
+
+    def _consigna_paso(self, T):
+        r, q = self.red, self.q
+        if q.d_escribe is None or q.fase_da is None:
+            return
+        d = q.d_escribe[q.comp_de_pob]
+        f = np.where(self._cons_pobs, self._k_cons * d, 0.0).astype(np.float32)
+        if not self.aprendizaje:
+            f[:] = 0.0
+        puerta = np.where(self._cons_pobs, q.fase_da[q.comp_de_pob].astype(np.float32), -1.0).astype(np.float32)
+        if self.gpu is not None:
+            self.gpu.consigna(T, self._cons_dec[0], self._cons_dec[1], f, puerta)
+        else:
+            nk.consigna(r.n_fuente, r.n_din, float(T), self._cons_dec[0], self._cons_dec[1], r.pop_de, f, puerta,
+                        r.cuenta, self._cons_prev, r.tasa, self._cons_z[0], self._cons_z[1], self._cons)
+
+    def _umbral(self):
+        """Umbral de la coincidencia sin signo: lo que una llegada suma de media a la traza de premio cuando la
+        neurona de destino dispara a la tasa media de su población.  Se pone al día cada 10 s."""
+        r = self.red
+        if self._lista_cov is None or not self._lista_cov.size:
+            return
+        self.al_dia('tasa')
+        lp, ld = r.LUT[0], r.LUT[1]
+        S = float(sum(lp[b, 1 << k] + ld[b, 1 << k] for b in range(8) for k in range(8)))
+        for p in self._lista_cov:
+            d = r.pr_dst[p]
+            i0 = r.pop_ini[d]
+            r.PRO[13][p] = S * float(r.tasa[i0:i0 + r.pop_n[d]].mean()) * 1e-3
+        if self.gpu is not None:
+            self.gpu.subir_umbral()
+
+    def _asentar(self):
+        r, q, m = self.red, self.q, self.memoria
+        if self.t % (10 * T_LENTO) == 0:
+            self._umbral()
+        per = q.permiso / max(1, q.permiso_n)
+        q.permiso[:] = 0.0
+        q.permiso_n = 0
+        if m['tau_permiso_s'] > 0.0:
+            self._ventana *= math.exp(-T_LENTO * 1e-3 / m['tau_permiso_s'])
+            self._ventana += m['k_permiso'] * per
+            np.minimum(self._ventana, 1.0, out=self._ventana)
+            per = self._ventana.copy()
+        if self.sueno.vigilia < 0.5:
+            np.maximum(per, m['sueno'], out=per)
+        self.permiso = per
+        kc = 1.0 - math.exp(-T_LENTO * 1e-3 / m['tau_cons_s'])
+        self._pr_kc[:] = kc * per[q.comp_dst]
+        self._pr_kv[:] = 1.0 - math.exp(-T_LENTO * 1e-3 / m['tau_vuelta_s'])
+        # el cerebelo, con dos velocidades propias (ver activar_memoria): su peso lento sigue al rápido siempre,
+        # sin esperar al permiso, y el rápido vuelve al lento antes de que lo borre la recuperación espontánea
+        if m.get('tau_cons_cb_s', 0.0) > 0.0:
+            self._pr_kc[self._lista_cb] = 1.0 - math.exp(-T_LENTO * 1e-3 / m['tau_cons_cb_s'])
+        if m.get('tau_vuelta_cb_s', 0.0) > 0.0:
+            self._pr_kv[self._lista_cb] = 1.0 - math.exp(-T_LENTO * 1e-3 / m['tau_vuelta_cb_s'])
+        if self.gpu is not None:
+            self.gpu.asentar(self._pr_kv, self._pr_kc)
+        else:
+            nk.asentar(self._lista_pl, self._pr_kv, self._pr_kc, r.pop_n, r.PRO, r.SIN, self._syn_l)
+
     def _homeostasis(self, T):
         r, cfg = self.red, self.cfg
+        f_sube, f_baja = self.sueno.compuertas()
         if self.gpu is not None:
-            self.gpu.homeostasis(T, cfg['alfa'], cfg['eta_e'], cfg['eta_i'])
+            self.gpu.homeostasis(T, cfg['alfa'], cfg['eta_e'], cfg['eta_i'], f_sube, f_baja)
         else:
             nk.homeostasis(r.n_fuente, r.n_din, float(T), float(cfg['alfa']), float(cfg['eta_e']),
-                           float(cfg['eta_i']), r.pop_de, r.pp_obj, r.pp_hmodo,
+                           float(cfg['eta_i']), float(f_sube), float(f_baja), r.pop_de, r.pp_obj, r.pp_hmodo,
                            r.pp_hf if self.fase == 'adulto' else r.pp_hf1, r.cuenta, r.cuenta_prev,
-                           r.tasa, r.esc, r.ibias, r.muerta)
+                           r.tasa, r.esc, r.ibias, r.muerta, self._cons)
         if r.n_pop_gr:
             cu = r.pop_cuenta[r.n_pop_din:]
             tasa = (cu - self._gr_prev) / (self._gr_n * T * 1e-3)
@@ -629,19 +1010,36 @@ class Cerebro:
 
     # ================================================================== persistencia
     def guardar(self, carpeta):
+        puesto = None if self._expl is None else self._expl['puesto'].copy()
+        self._explora_quitar()                       # el empujón de la exploración no es parte del cerebro; el tono va aparte
         self.al_dia()
         self.red.guardar(carpeta)
+        if puesto is not None:
+            np.save(os.path.join(carpeta, 'tono_motor.npy'), self._expl['tono'])
+            self._explora_poner(puesto)
+        if self.memoria:
+            np.save(os.path.join(carpeta, 'syn_l.npy'), self.peso_lento)
+            if self._cons_viva:
+                np.save(os.path.join(carpeta, 'consigna.npy'), self.consigna)
+        if self._mapa is not None:
+            np.save(os.path.join(carpeta, 'mapa_muscular.npy'), self._mapa['w'])
         e = self.q.estado()
         np.savez(os.path.join(carpeta, 'quimica.npz'), **e)
         np.savez(os.path.join(carpeta, 'aux.npz'), gr_prev=self._gr_prev, gr_tasa=self._gr_tasa)
         meta = dict(t=self.t, fase=self.fase, ruido_f=self.ruido_f, cfg=self.cfg, plast=self.q.plast,
                     desbordes=int(self.desbordes), escala=self.red.escala, semilla=self.red.semilla,
-                    historia=self.historia)
+                    historia=self.historia, sueno=self.sueno.estado())
+        if self.memoria:
+            meta['memoria'] = self.memoria
         with open(os.path.join(carpeta, 'cerebro.json'), 'w', encoding='utf-8') as f:
             json.dump(meta, f, ensure_ascii=False, indent=1)
 
-    def cargar(self, carpeta):
-        self.red.cargar(carpeta)
+    def cargar(self, carpeta, firma=True):
+        """firma=False: también el estado de otro genoma con la misma estructura (cerebro/adaptar.py)."""
+        if self._mapa is not None:
+            self.red.pr_gan[self._mapa['proy']] = 1.0
+        self._expl = self._mapa = None               # lo explorado y aprendido hasta aquí era del cerebro anterior
+        self.red.cargar(carpeta, firma)
         with open(os.path.join(carpeta, 'cerebro.json'), encoding='utf-8') as f:
             meta = json.load(f)
         self.t, self.fase, self.ruido_f = meta['t'], meta['fase'], meta['ruido_f']
@@ -651,6 +1049,31 @@ class Cerebro:
         self.q.plast = meta['plast']
         self.desbordes = meta['desbordes']
         self.historia = meta.get('historia', [])
+        self.sueno.restaurar(meta.get('sueno', {}))
+        if meta.get('memoria'):
+            self.activar_memoria(**meta['memoria'])
+            self._syn_l[...] = np.load(os.path.join(carpeta, 'syn_l.npy'))
+            if os.path.exists(os.path.join(carpeta, 'consigna.npy')):
+                self._cons[...] = np.load(os.path.join(carpeta, 'consigna.npy'))
+                if self.gpu is not None and self._cons_viva:
+                    self.gpu.activar_consigna(self._cons)
+        elif self.memoria:                       # estado sin peso lento en un cerebro con el ensayo activo
+            self._syn_l[...] = self.red.syn_w
+        elif getattr(self.red.genoma, 'aprende', False) and self.fase == 'adulto':
+            # el genoma que aprende vive con las reglas que callan, el peso lento y la consigna aprendida
+            from .genoma.aprendizaje import MEMORIA
+            self.activar_memoria(**MEMORIA)
+        if self._expl is not None:
+            f = os.path.join(carpeta, 'tono_motor.npy')
+            self._expl['tono'][:] = np.load(f) if os.path.exists(f) else 0.0
+            self._expl['puesto'][:] = 0.0            # la red recién leída no lleva ningún empujón
+            self._explora_poner(self.memoria['explora'] * self._expl['tono'])
+        if self._mapa is not None:
+            f = os.path.join(carpeta, 'mapa_muscular.npy')
+            self._mapa['w'][:] = np.load(f) if os.path.exists(f) else 0.0
+            self._mapa_poner(0.0)
+        if self.memoria and self.gpu is not None:
+            self.gpu.subir_lento(self._syn_l)
         aux = np.load(os.path.join(carpeta, 'aux.npz'))
         self._gr_prev, self._gr_tasa = aux['gr_prev'], aux['gr_tasa']
         self.q.restaurar(dict(np.load(os.path.join(carpeta, 'quimica.npz'))))

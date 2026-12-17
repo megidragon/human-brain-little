@@ -1,0 +1,14 @@
+p19_precede via_base0.3_wd3_m_asta0.2_ba0.002_bc-50_bd0.5_cst3_m1da1_m1h0.05_motoh0 0.1
+102 movimientos en 5 min; subida media de la mano +0.0008, d.t. 0.0130
+estación                                                 n     Hz  0,5-0,2 s antes  últimos 0,2 s  0,3 s después  corr.
+motoneuronas del flexor del hombro derecho               4   3.83             +1.9           +7.5           +1.0  +0.11
+motoneuronas del flexor del codo derecho                 4   3.96             +1.0           +7.7           -0.4  +0.09
+motoneuronas del extensor del codo derecho               4   3.79             -0.4           +0.3           -0.4  -0.10
+M1 izquierda, las que proyectan a esos flexores         32   4.95             +0.2           +8.9           -1.6  +0.00
+M1 izquierda, toda la salida                           180   4.91             +0.8           +6.2           -0.4  +0.01
+M1 izquierda, capas 2-3                                662   3.07             -1.3           +0.0           -0.9  +0.02
+tálamo motor izquierdo                                 100   8.38             -1.7           -0.5           -1.4  +0.02
+pálido interno izquierdo                                25  59.91             +0.9           +0.1           -1.0  -0.02
+putamen izquierdo, vía directa                         185   1.02             -0.1           +0.4           +1.0  +0.02
+putamen izquierdo, vía indirecta                       185   1.01             -0.9           -1.5           -0.1  +0.01
+M1 derecha, toda la salida (control)                   180   5.47             +1.6           -1.3           -0.3  -0.02

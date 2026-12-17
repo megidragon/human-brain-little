@@ -49,6 +49,11 @@ DEC_B = math.exp(-1.0 / TAU_B)
 E_INH = -70.0
 E_INH_B = -90.0
 E_MAX = 4.0               # tope de la traza de elegibilidad
+# topes de la consigna aprendida (nucleo.consigna): de un cuarto a doce veces la tasa de la población.  El de arriba
+# era 4: la salida de M1 no pasaba de 15 Hz y las motoneuronas de 7 Hz, por debajo de lo que hace falta para mover un
+# brazo (estudio, apartado 22).  Con 12 la salida de M1 llega a 30 Hz, lo que dispara una neurona corticoespinal al
+# mover (Evarts 1968).  Con el tope de abajo más ancho (1/8) la consigna de algunas neuronas se disparaba
+CONS_MIN, CONS_MAX = 0.25, 12.0
 TAU_ENS = 50.0            # traza de enseñanza de la fibra trepadora (ms)
 TAU_GR = 8.0              # constante de membrana de la célula granulosa (ms)
 # Hora de las trazas (ens: enseñanza de la fibra trepadora; gr: potencial de las granulosas).  Se guarda
@@ -62,6 +67,10 @@ RELOJ_M = RELOJ - 1
 BARRIDO = 1 << 22         # ≈ 70 min; ha de ser menor que RELOJ - 256
 EDAD_ENS = 256            # edad desde la que la traza de enseñanza cuenta como cero (ms)
 EDAD_GR = 64              # ídem, el potencial de la granulosa
+
+
+# espigas (bits a 1) de cada byte de la historia postsináptica: el filtro de ráfaga de la regla hebbiana
+BITS = np.array([bin(i).count('1') for i in range(256)], np.int64)
 
 
 def construir_luts(tau_mas=17.0, tau_menos=34.0, a_menos=0.55, tau_sim=20.0):
@@ -123,7 +132,13 @@ def u01(i, t, s):
 # Reparto de espigas (visita A) y plasticidad (visita B)
 # --------------------------------------------------------------------------
 @njit(parallel=True, fastmath=True, cache=True)
-def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_off, LUT):
+def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_off, LUT, n_raf, s_ld=-1.0):
+    # s_ld: el signo con el que la coincidencia post-antes-que-pre entra en la traza de la regla de premio.
+    # -1 (como siempre): resta, como en la regla hebbiana.  +1: suma; con dopamina la coincidencia potencia en
+    # los dos órdenes (Zhang y otros 2009; Brzosko, Schultz y Paulsen 2015), y la traza mide cuánto han
+    # coincidido las dos neuronas, no cuál fue antes.
+    # n_raf: espigas postsinápticas que ha de haber en la ventana de 64 ms para que la regla hebbiana
+    # escriba (1 = como siempre; ver Cerebro.activar_memoria)
     bin_off, bin_pr, ch_ini = BIN
     pop_ini, pop_n, pop_modo, pop_gidx, pop_alto, pop_cap_e, pop_cap_i = POB
     (pr_src, pr_dst, pr_K, pr_off, pr_coff, pr_eoff, pr_canal, pr_ret,
@@ -259,11 +274,15 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                             continue
                         lp = 0.0
                         ld = 0.0
+                        ne = 0
                         for bb in range(8):
                             by = np.int64((h >> np.uint64(8 * bb)) & np.uint64(255))
                             if by != 0:
                                 lp += lut_p[bb, by]
                                 ld += lut_d[bb, by]
+                                ne += BITS[by]
+                        if ne < n_raf:
+                            continue
                         w = syn_w[base + k]
                         w += eta * (lp * (wmax - w) - ld * w)
                         if w < 0.0:
@@ -273,6 +292,10 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                         syn_w[base + k] = w
             elif regla == R_DA_D1 or regla == R_DA_D2:
                 eoff = pr_eoff[p]
+                # con la coincidencia sin signo, cada llegada resta lo que se espera de una neurona de destino
+                # que dispara a su tasa de siempre (pr_alfa, que esta regla no usa para otra cosa): la traza
+                # mide lo que la coincidencia se aparta de lo habitual, y en reposo vale cero de media
+                theta = pr_alfa[p] if s_ld > 0.0 else 0.0
                 for kk in range(j0, j1):
                     s = anillo[slot2, kk] - iniS
                     base = off + s * K
@@ -281,13 +304,17 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                     for k in range(n):
                         j = syn_tgt[base + k]
                         bits = hist[j, 0]
-                        if bits == 0:
-                            continue
-                        sh = np.int64(t - 1) - np.int64(hist[j, 1])
-                        if sh >= 64:
-                            continue
-                        h = bits << np.uint64(sh)
+                        h = np.uint64(0)
+                        if bits != 0:
+                            sh = np.int64(t - 1) - np.int64(hist[j, 1])
+                            if sh < 64:
+                                h = bits << np.uint64(sh)
                         if h == 0:
+                            if theta > 0.0:
+                                e = syn_e[eb + k] - theta
+                                if e < -E_MAX:
+                                    e = -E_MAX
+                                syn_e[eb + k] = e
                             continue
                         lp = 0.0
                         ld = 0.0
@@ -296,7 +323,7 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                             if by != 0:
                                 lp += lut_p[bb, by]
                                 ld += lut_d[bb, by]
-                        e = syn_e[eb + k] + (lp - ld)
+                        e = syn_e[eb + k] + (lp + s_ld * ld) - theta
                         if e > E_MAX:
                             e = E_MAX
                         elif e < -E_MAX:
@@ -459,7 +486,7 @@ def volcar(slot, n_pop_din, pop_ini, anillo, anillo_off, spk_tmp, spk_n,
 
 @njit(cache=True)
 def correr(t0, npasos, semilla, ruido_f, n_fuente, n_din, n_pop_din, gr_theta,
-           BIN, POB, PP, PRO, SIN, EST, GRA, ANI, LUT):
+           BIN, POB, PP, PRO, SIN, EST, GRA, ANI, LUT, n_raf=1, s_ld=-1.0):
     """Avanza npasos milisegundos.  Devuelve cuántos pasos saturaron el anillo."""
     anillo, anillo_off, spk_tmp, spk_n, pop_cuenta = ANI
     gr, gbuf, gbuf_n, gr_esc = GRA
@@ -467,7 +494,7 @@ def correr(t0, npasos, semilla, ruido_f, n_fuente, n_din, n_pop_din, gr_theta,
     pop_ini = POB[0]
     desbordes = 0
     for t in range(t0, t0 + npasos):
-        entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_off, LUT)
+        entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_off, LUT, n_raf, s_ld)
         actualizar(t, semilla, ruido_f, n_fuente, ch_ini, EST, PP, spk_tmp, spk_n)
         pos = volcar(t & MASCARA, n_pop_din, pop_ini, anillo, anillo_off,
                      spk_tmp, spk_n, pop_cuenta, gbuf, gbuf_n)
@@ -491,7 +518,11 @@ def barrer_trazas(t, ens, gr):
 # Tercer factor: consolidación de la elegibilidad por dopamina
 # --------------------------------------------------------------------------
 @njit(parallel=True, fastmath=True, cache=True)
-def consolidar(lista, pr_fda, pr_dece, pop_n, PRO, SIN):
+def consolidar(lista, pr_fda, pr_dece, pop_n, PRO, SIN, syn_e2, dec1, pr_puerta):
+    """Con dec1 > 0 (Cerebro.activar_memoria, marca_s) la traza tiene dos etapas.  La coincidencia deja una
+    marca (syn_e) que decae con dec1 y, al decaer, pasa a la traza que lee la dopamina (syn_e2); mientras la
+    dopamina de esa proyección está en fase (pr_puerta) la marca no pasa: la dopamina solo consolida lo que
+    estaba marcado antes de que llegara (Yagishita y otros 2014)."""
     (pr_src, pr_dst, pr_K, pr_off, pr_coff, pr_eoff, pr_canal, pr_ret,
      pr_regla, pr_L, pr_gan, pr_eta, pr_wmax, pr_alfa) = PRO
     syn_tgt, syn_w, syn_e, syn_cnt = SIN
@@ -505,6 +536,47 @@ def consolidar(lista, pr_fda, pr_dece, pop_n, PRO, SIN):
         f = pr_fda[p]
         dec = pr_dece[p]
         wmax = pr_wmax[p]
+        if dec1 > 0.0:
+            abierta = pr_puerta[p] == 0.0
+            for s in range(nS):
+                n = syn_cnt[coff + s]
+                if n == 0:
+                    continue
+                base = off + s * K
+                eb = eoff + s * K
+                for k in range(n):
+                    e1 = syn_e[eb + k]
+                    e2 = syn_e2[eb + k]
+                    if e1 != 0.0:
+                        tr = e1 * (1.0 - dec1)
+                        e1 -= tr
+                        if abs(e1) < 1e-3:
+                            e1 = 0.0
+                        syn_e[eb + k] = e1
+                        if abierta:
+                            e2 += tr
+                            if e2 > E_MAX:
+                                e2 = E_MAX
+                            elif e2 < -E_MAX:
+                                e2 = -E_MAX
+                    if e2 != 0.0:
+                        if f != 0.0:
+                            w = syn_w[base + k]
+                            dw = f * e2
+                            if dw > 0.0:
+                                w += dw * (wmax - w)
+                            else:
+                                w += dw * w
+                            if w < 0.0:
+                                w = 0.0
+                            elif w > wmax:
+                                w = wmax
+                            syn_w[base + k] = w
+                        e2 *= dec
+                        if abs(e2) < 1e-3:
+                            e2 = 0.0
+                        syn_e2[eb + k] = e2
+            continue
         for s in range(nS):
             n = syn_cnt[coff + s]
             if n == 0:
@@ -532,12 +604,41 @@ def consolidar(lista, pr_fda, pr_dece, pop_n, PRO, SIN):
                     syn_e[eb + k] = e
 
 
+@njit(parallel=True, fastmath=True, cache=True)
+def asentar(lista, pr_kv, pr_kc, pop_n, PRO, SIN, syn_l):
+    """Peso lento de las sinapsis plásticas (Cerebro.activar_memoria).
+
+    El peso de siempre (el rápido, el que transmite) vuelve hacia el lento con la fracción pr_kv de su proyección, y el
+    lento sigue al rápido con la fracción pr_kc de su proyección, que solo es mayor que cero cuando algo
+    autoriza a consolidar (dopamina o noradrenalina fásicas, o el sueño)."""
+    (pr_src, pr_dst, pr_K, pr_off, pr_coff, pr_eoff, pr_canal, pr_ret,
+     pr_regla, pr_L, pr_gan, pr_eta, pr_wmax, pr_alfa) = PRO
+    syn_tgt, syn_w, syn_e, syn_cnt = SIN
+    for q in prange(lista.shape[0]):
+        p = lista[q]
+        nS = pop_n[pr_src[p]]
+        K = np.int64(pr_K[p])
+        off = pr_off[p]
+        coff = pr_coff[p]
+        kc = pr_kc[p]
+        kv = pr_kv[p]
+        for s in range(nS):
+            n = syn_cnt[coff + s]
+            base = off + s * K
+            for k in range(n):
+                w = syn_w[base + k]
+                wl = syn_l[base + k]
+                wl += kc * (w - wl)
+                syn_l[base + k] = wl
+                syn_w[base + k] = w + kv * (wl - w)
+
+
 # --------------------------------------------------------------------------
 # Crecimiento y poda de sinapsis (cableado autoorganizado)
 # --------------------------------------------------------------------------
 @njit(parallel=True, cache=True)
 def crecer(t, semilla, n_din, t_act, p_base, BIN, POB, PRO, CRE, SIN, hist,
-           grado_e, grado_i, marca):
+           grado_e, grado_i, marca, syn_l, lento):
     """Cada neurona de origen con huecos libres lanza intentos de contacto
     hacia destinos permitidos por el genoma (topografía gaussiana).  Un
     contacto se acepta si el destino tiene sitio y, en las proyecciones
@@ -672,6 +773,8 @@ def crecer(t, semilla, n_din, t_act, p_base, BIN, POB, PRO, CRE, SIN, hist,
                             continue
                     syn_tgt[base + n] = jg
                     syn_w[base + n] = w0
+                    if lento:
+                        syn_l[base + n] = w0
                     if eoff >= 0:
                         syn_e[eoff + s * K + n] = 0.0
                     n += 1
@@ -689,14 +792,15 @@ def crecer(t, semilla, n_din, t_act, p_base, BIN, POB, PRO, CRE, SIN, hist,
 
 
 @njit(parallel=True, cache=True)
-def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca, f_azar, k_estable):
+def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca, f_azar, k_estable, syn_l, lento):
     """Elimina sinapsis débiles, aplica recambio aleatorio y retira el exceso
     respecto al objetivo (las débiles con más probabilidad).
 
     f_azar      multiplica la probabilidad de recambio al azar de cada vía (1 en el desarrollo).
     k_estable   protección de las sinapsis reforzadas frente al recambio al azar: su probabilidad
                 se multiplica por exp(-k_estable * u), con u = (w - w0) / (wmax - w0), que va de 0
-                (el peso con que nace la sinapsis, o menos) a 1 (el máximo).  0 = sin protección."""
+                (el peso con que nace la sinapsis, o menos) a 1 (el máximo).  0 = sin protección.
+    lento       con el peso lento (syn_l, Cerebro.activar_memoria), la protección lee ese y no el rápido."""
     bin_off, bin_pr, ch_ini = BIN
     pop_ini, pop_n, pop_modo, pop_gidx, pop_alto, pop_cap_e, pop_cap_i = POB
     (pr_src, pr_dst, pr_K, pr_off, pr_coff, pr_eoff, pr_canal, pr_ret,
@@ -744,8 +848,11 @@ def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca, f_azar, 
                 while k < n:
                     w = syn_w[base + k]
                     pa = prec
-                    if k_estable > 0.0 and pa > 0.0 and dw > 0.0 and w > w0:
-                        u = (w - w0) / dw
+                    wp = w
+                    if lento:
+                        wp = syn_l[base + k]
+                    if k_estable > 0.0 and pa > 0.0 and dw > 0.0 and wp > w0:
+                        u = (wp - w0) / dw
                         if u > 1.0:
                             u = 1.0
                         pa = pa * np.exp(-k_estable * u)
@@ -764,6 +871,8 @@ def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca, f_azar, 
                         n -= 1
                         syn_tgt[base + k] = syn_tgt[base + n]
                         syn_w[base + k] = syn_w[base + n]
+                        if lento:
+                            syn_l[base + k] = syn_l[base + n]
                         if eoff >= 0:
                             syn_e[eoff + s * K + k] = syn_e[eoff + s * K + n]
                         quitados += 1
@@ -777,8 +886,45 @@ def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca, f_azar, 
 # Homeostasis (escalado sináptico y excitabilidad intrínseca)
 # --------------------------------------------------------------------------
 @njit(parallel=True, fastmath=True, cache=True)
-def homeostasis(n_fuente, n_din, T_ms, alfa, eta_e, eta_i, pop_de, pp_obj,
-                pp_hmodo, pp_hf, cuenta, cuenta_prev, tasa, esc, ibias, muerta):
+def consigna(n_fuente, n_din, T_ms, dec1, dec2, pop_de, pp_f, pp_puerta, cuenta, c_prev, tasa, z1, z2, cons):
+    """La consigna aprendida (Cerebro.activar_memoria, consigna): la tasa a la que la homeostasis lleva a cada
+    neurona, en proporción a la de su población.
+
+    Cada T_ms, lo que la neurona ha disparado de más o de menos respecto a su tasa de siempre deja una marca
+    (z1) que decae con dec1 y pasa a una traza (z2, que decae con dec2) mientras la dopamina de su sitio no
+    está en fase (pp_puerta).  La dopamina (pp_f: su señal por la velocidad de aprendizaje de la población)
+    multiplica la consigna según esa traza: sube la de las neuronas que dispararon de más antes del premio.
+    Es el aprendizaje operante por excitabilidad propia (Brembs y otros 2002; Mozzachiodi y otros 2008)."""
+    k = T_ms * 1e-3
+    for i in prange(n_fuente, n_din):
+        p = pop_de[i]
+        c = cuenta[i]
+        x = np.float32(c - c_prev[i])
+        c_prev[i] = c
+        if pp_f[p] == 0.0 and pp_puerta[p] < 0.0:
+            continue
+        a = z1[i] + x - tasa[i] * k
+        tr = a * (1.0 - dec1)
+        z1[i] = a - tr
+        b = z2[i]
+        if pp_puerta[p] == 0.0:
+            b += tr
+        f = pp_f[p]
+        if f != 0.0:
+            m = cons[i] * math.exp(f * b)
+            if m < CONS_MIN:
+                m = CONS_MIN
+            elif m > CONS_MAX:
+                m = CONS_MAX
+            cons[i] = m
+        z2[i] = b * dec2
+
+
+@njit(parallel=True, fastmath=True, cache=True)
+def homeostasis(n_fuente, n_din, T_ms, alfa, eta_e, eta_i, f_sube, f_baja, pop_de, pp_obj,
+                pp_hmodo, pp_hf, cuenta, cuenta_prev, tasa, esc, ibias, muerta, cons):
+    """f_sube y f_baja: cuánto actúa la corrección hacia arriba (la neurona dispara por debajo de su
+    objetivo) y hacia abajo, según el estado de sueño o vigilia (cerebro/sueno.py)."""
     f = 1000.0 / T_ms
     for i in prange(n_din):
         c = cuenta[i]
@@ -788,13 +934,13 @@ def homeostasis(n_fuente, n_din, T_ms, alfa, eta_e, eta_i, pop_de, pp_obj,
         if i < n_fuente or muerta[i] != 0:
             continue
         p = pop_de[i]
-        obj = pp_obj[p]
+        obj = pp_obj[p] * cons[i]
         if obj <= 0.0:
             continue
         err = (obj - tasa[i]) / obj
         if err < -1.5:
             err = -1.5
-        err *= pp_hf[p]
+        err *= pp_hf[p] * (f_sube if err > 0.0 else f_baja)
         if pp_hmodo[p] == 0:
             if eta_e > 0.0:
                 e = esc[i] * math.exp(eta_e * err)

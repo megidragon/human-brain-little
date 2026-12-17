@@ -1,0 +1,194 @@
+{
+ "hoy: |d| sobre 0.35 + NA sobre 0,5, por sitio": {
+  "reposo": 0.041134808335188365,
+  "s_por_gota": 0.7968309383621313,
+  "reposo_equivalente_s": 19.371208244587592,
+  "gotas_sin_permiso": 0.0
+ },
+ "solo dopamina: |d| sobre 0.35, por sitio": {
+  "reposo": 0.026393921056472577,
+  "s_por_gota": 0.7219239712141453,
+  "reposo_equivalente_s": 27.351903101835944,
+  "gotas_sin_permiso": 0.0
+ },
+ "hoy: |d| sobre 0.5 + NA sobre 0,5, por sitio": {
+  "reposo": 0.02199815982994106,
+  "s_por_gota": 0.6479875493504934,
+  "reposo_equivalente_s": 29.45644337343782,
+  "gotas_sin_permiso": 0.0
+ },
+ "solo dopamina: |d| sobre 0.5, por sitio": {
+  "reposo": 0.007255411891308096,
+  "s_por_gota": 0.558253764156335,
+  "reposo_equivalente_s": 76.94308366215802,
+  "gotas_sin_permiso": 0.0
+ },
+ "solo noradrenalina sobre 0,5, por sitio": {
+  "reposo": 0.014742747938632965,
+  "s_por_gota": 0.11711357951694065,
+  "reposo_equivalente_s": 7.943809390517201,
+  "gotas_sin_permiso": 0.0
+ },
+ "por lado, filtro 0.0 s, sobre 2 d.t. (0.53)": {
+  "reposo": 0.0042369360010555985,
+  "s_por_gota": 0.5229544637874519,
+  "reposo_equivalente_s": 123.42751074294301,
+  "gotas_sin_permiso": 0.0
+ },
+ "los dos lados juntos, filtro 0.0 s, sobre 2 d.t. (0.38)": {
+  "reposo": 0.0032687049687689248,
+  "s_por_gota": 0.6921250227606028,
+  "reposo_equivalente_s": 211.74288575248022,
+  "gotas_sin_permiso": 0.0
+ },
+ "el menor de los dos lados, filtro 0.0 s, sobre 2 d.t. (0.53)": {
+  "reposo": 7.189099710015177e-05,
+  "s_por_gota": 0.3293547500294842,
+  "reposo_equivalente_s": 4581.3073029249845,
+  "gotas_sin_permiso": 0.0
+ },
+ "por lado, filtro 0.0 s, sobre 3 d.t. (0.80)": {
+  "reposo": 0.00021165555996789366,
+  "s_por_gota": 0.28542797336532466,
+  "reposo_equivalente_s": 1348.5493762064254,
+  "gotas_sin_permiso": 0.0
+ },
+ "los dos lados juntos, filtro 0.0 s, sobre 3 d.t. (0.56)": {
+  "reposo": 0.00012196560119577982,
+  "s_por_gota": 0.4620865431981592,
+  "reposo_equivalente_s": 3788.662857951362,
+  "gotas_sin_permiso": 0.0
+ },
+ "el menor de los dos lados, filtro 0.0 s, sobre 3 d.t. (0.80)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.15288542474420078,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.06666666666666667
+ },
+ "por lado, filtro 0.0 s, sobre 4 d.t. (1.07)": {
+  "reposo": 1.3952218567320467e-05,
+  "s_por_gota": 0.1303419184012202,
+  "reposo_equivalente_s": 9342.0209676555,
+  "gotas_sin_permiso": 0.13333333333333333
+ },
+ "los dos lados juntos, filtro 0.0 s, sobre 4 d.t. (0.75)": {
+  "reposo": 1.4917693742354152e-06,
+  "s_por_gota": 0.29567372530550046,
+  "reposo_equivalente_s": 198203.37540918062,
+  "gotas_sin_permiso": 0.0
+ },
+ "el menor de los dos lados, filtro 0.0 s, sobre 4 d.t. (1.07)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.04619986204733326,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.6333333333333333
+ },
+ "por lado, filtro 0.3 s, sobre 2 d.t. (0.32)": {
+  "reposo": 0.0029072905808935562,
+  "s_por_gota": 0.6286856163823581,
+  "reposo_equivalente_s": 216.24450631595673,
+  "gotas_sin_permiso": 0.0
+ },
+ "los dos lados juntos, filtro 0.3 s, sobre 2 d.t. (0.23)": {
+  "reposo": 0.0024644708580468517,
+  "s_por_gota": 0.7757159548419875,
+  "reposo_equivalente_s": 314.75963787892374,
+  "gotas_sin_permiso": 0.0
+ },
+ "el menor de los dos lados, filtro 0.3 s, sobre 2 d.t. (0.32)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.44806394885047013,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.0
+ },
+ "por lado, filtro 0.3 s, sobre 3 d.t. (0.48)": {
+  "reposo": 0.00011023782550783938,
+  "s_por_gota": 0.4105158723743441,
+  "reposo_equivalente_s": 3723.9111936687373,
+  "gotas_sin_permiso": 0.0
+ },
+ "los dos lados juntos, filtro 0.3 s, sobre 3 d.t. (0.34)": {
+  "reposo": 7.824391956470275e-05,
+  "s_por_gota": 0.5727206246989852,
+  "reposo_equivalente_s": 7319.682192369998,
+  "gotas_sin_permiso": 0.0
+ },
+ "el menor de los dos lados, filtro 0.3 s, sobre 3 d.t. (0.48)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.28394373113269084,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.0
+ },
+ "por lado, filtro 0.3 s, sobre 4 d.t. (0.64)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.24973723676580495,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.0
+ },
+ "los dos lados juntos, filtro 0.3 s, sobre 4 d.t. (0.46)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.4166594086370946,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.0
+ },
+ "el menor de los dos lados, filtro 0.3 s, sobre 4 d.t. (0.64)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.1572777406997631,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.16666666666666666
+ },
+ "por lado, filtro 1.0 s, sobre 2 d.t. (0.21)": {
+  "reposo": 0.0023026985647321974,
+  "s_por_gota": 0.40870524805857367,
+  "reposo_equivalente_s": 177.4896872383754,
+  "gotas_sin_permiso": 0.0
+ },
+ "los dos lados juntos, filtro 1.0 s, sobre 2 d.t. (0.15)": {
+  "reposo": 0.0018654130093758144,
+  "s_por_gota": 0.4978864299009466,
+  "reposo_equivalente_s": 266.90412653846795,
+  "gotas_sin_permiso": 0.0
+ },
+ "el menor de los dos lados, filtro 1.0 s, sobre 2 d.t. (0.21)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.3021652503636567,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.03333333333333333
+ },
+ "por lado, filtro 1.0 s, sobre 3 d.t. (0.31)": {
+  "reposo": 8.820122771220995e-05,
+  "s_por_gota": 0.26102949300649997,
+  "reposo_equivalente_s": 2959.4768664468934,
+  "gotas_sin_permiso": 0.03333333333333333
+ },
+ "los dos lados juntos, filtro 1.0 s, sobre 3 d.t. (0.22)": {
+  "reposo": 9.703029439964561e-05,
+  "s_por_gota": 0.3713491740317881,
+  "reposo_equivalente_s": 3827.1467311259066,
+  "gotas_sin_permiso": 0.0
+ },
+ "el menor de los dos lados, filtro 1.0 s, sobre 3 d.t. (0.31)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.17480067588003517,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.1
+ },
+ "por lado, filtro 1.0 s, sobre 4 d.t. (0.41)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.14392669606955655,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.1
+ },
+ "los dos lados juntos, filtro 1.0 s, sobre 4 d.t. (0.30)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.26210804501017665,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.03333333333333333
+ },
+ "el menor de los dos lados, filtro 1.0 s, sobre 4 d.t. (0.41)": {
+  "reposo": 0.0,
+  "s_por_gota": 0.08126668286869475,
+  "reposo_equivalente_s": Infinity,
+  "gotas_sin_permiso": 0.36666666666666664
+ }
+}

@@ -45,12 +45,12 @@ cd minecraft-server
   ```
 - **Para elegir el cerebro de cada bot**, nuevo o ya desarrollado y guardado en una versión, ver [Elegir y montar un cerebro](#elegir-y-montar-un-cerebro). **Para que la Madre los críe**, ver [Levantar a la Madre](#levantar-a-la-madre).
 - **Los cerebros** tardan unos segundos en conectarse. La primera vez tardan más, porque numba compila el código y, si el cerebro adulto de esa escala y semilla no existe, lo desarrolla (unos 40 s al 2 %).
-- **Para entrar a jugar:** el servidor escucha solo en `127.0.0.1:25565`, en modo `online-mode` y con lista blanca. Hay que escribir en la consola `whitelist add TU_NOMBRE` y, para usar `/cerebro`, `op TU_NOMBRE`. Después se conecta un cliente de Minecraft Java 26.4 a `localhost`.
+- **Para entrar a jugar:** el servidor escucha solo en `127.0.0.1:25565`, en modo `online-mode` y con lista blanca. Hay que escribir en la consola `whitelist add TU_NOMBRE` y, para usar `/cerebro`, `op TU_NOMBRE` (ver [La consola del servidor](#la-consola-del-servidor)). Después se conecta un cliente de Minecraft Java 26.4 a `localhost`.
 - **Sin monstruos.** En este mundo están desactivadas las reglas `spawn_monsters`, `spawn_phantoms`, `spawn_patrols` y `spawn_wardens` (`gamerule NOMBRE false` en la consola), para que no interrumpan el aprendizaje. Los animales siguen apareciendo.
 
 ### Montarlo desde cero
 
-Los binarios, el mundo, los cerebros y las versiones guardadas no van a git: solo `start.ps1`, `versiones.py`, `analizar_registros.py`, el código del mod (`minecraft-server/mod/`) y el del panel (`minecraft-server/panel/`). En otro equipo:
+Los binarios, el mundo, los cerebros y las versiones guardadas no van a git: solo `start.ps1`, `versiones.py`, `analizar_registros.py`, `seguimiento.py`, el código del mod (`minecraft-server/mod/`) y el del panel (`minecraft-server/panel/`). En otro equipo:
 
 1. Un Java 25 en `minecraft-server/runtime/<carpeta>/`. `start.ps1` busca `runtime\*\bin\java.exe`.
 2. En `minecraft-server/` hacen falta dos archivos:
@@ -78,7 +78,7 @@ cargo build --release            # unos minutos la primera vez
 .\target\release\panel.exe
 ```
 
-Busca solo la carpeta del servidor: la actual o una de las que contienen el ejecutable. `--servidor CARPETA` le da otra.
+Busca solo la carpeta del servidor: la actual o una de las que contienen el ejecutable. `--servidor CARPETA` le da otra. `--arrancar` arranca el servidor nada más abrirse, como «▶ Arrancar»; si ya está en marcha, lo dice y no hace nada.
 
 ### Manejar el servidor
 
@@ -87,7 +87,7 @@ Busca solo la carpeta del servidor: la actual o una de las que contienen el ejec
   - se escriben órdenes sin la barra (`cerebro lista`, `whitelist add NOMBRE`).
 
   «Parar» es `stop`: guarda cada cerebro y lo cierra. «Guardar cerebros» es `/cerebro guardar`. Si se cierra la ventana con el servidor en marcha, el panel pregunta y lo para antes. «Forzar el cierre» mata el proceso sin guardar los cerebros, y pide confirmación.
-- **Un servidor arrancado de otra manera**, con `start.ps1` por ejemplo, sale como «En marcha fuera del panel». Se leen sus mensajes (de `logs/latest.log`) y las lecturas de sus cerebros. Pero el panel no tiene su consola, así que lo que necesita mandarle órdenes queda apagado.
+- **Un servidor arrancado de otra manera**, con `start.ps1` por ejemplo, sale como «En marcha fuera del panel». Se leen sus mensajes (de `logs/latest.log`) y las lecturas de sus cerebros. El panel no tiene su consola, pero le manda las órdenes por el buzón del mod (`ordenes.txt`, ver [La consola del servidor](#la-consola-del-servidor)): la consola de abajo, los bots nuevos, «Traer», «Quitar…» y las casillas de la Madre y el cuidador funcionan igual. Los botones «Parar» y «Guardar cerebros» no salen, pero se puede escribir `stop` o `cerebro guardar` en la consola. Con un mod anterior al buzón, lo que necesita mandar órdenes queda apagado.
 - **Un bot nuevo.** «+ Bot nuevo…» pide su nombre de jugador y su cerebro:
   - **uno recién desarrollado**, a partir de una plantilla: uno de los cerebros adultos ya desarrollados de `resultados/estado_adulto_*`, o una escala y una semilla nuevas, que se desarrollan la primera vez;
   - **la copia del cerebro guardado de otro bot**: desde ese momento cada uno aprende por su cuenta;
@@ -95,7 +95,7 @@ Busca solo la carpeta del servidor: la actual o una de las que contienen el ejec
 
   Con el servidor en marcha, el recién desarrollado nace al momento (`/cerebro nacer`). Con el servidor parado, el panel lo apunta en la configuración y el bot aparece al arrancar: `versiones.py nuevo`, `clonar` o `montar --como`. Entonces también se fijan su plasticidad, su deglución, sus hilos y si su cerebro corre en la CPU o en la GPU. Las copias, de un bot o de una versión, solo se hacen con el servidor parado.
 - **Cada bot de la lista**, con el botón derecho:
-  - «Ajustes…»: plasticidad, deglución, hilos y CPU o GPU, con el servidor parado;
+  - «Ajustes…»: plasticidad, deglución, hilos y CPU o GPU, con el servidor parado (un bot sin red no los tiene);
   - «Traer» (`/cerebro traer`);
   - «Guardar lo que ve» (`/cerebro ver`);
   - «Quitar…».
@@ -107,7 +107,7 @@ Busca solo la carpeta del servidor: la actual o una de las que contienen el ejec
 
 ### Ver los cerebros
 
-La vista general tiene una tarjeta por bot. Dice si está vivo y a qué velocidad vive (segundos de cerebro por segundo real), y da su edad, su temperatura, su hambre, su cansancio, su salud, su dopamina, su habénula, su compañía, su necesidad social y la línea de su dopamina de los últimos minutos. Debajo va lo último que han hecho la Madre, el cuidador y los juguetes.
+La vista general tiene una tarjeta por bot. Dice si está vivo y a qué velocidad vive (segundos de cerebro por segundo real), y da su edad, su temperatura, su hambre, su cansancio, su salud, su dopamina, su habénula, su compañía, su necesidad social y la línea de su dopamina de los últimos minutos. Debajo va lo último que han hecho la Madre, el cuidador y los juguetes. Un [bot sin red](#un-bot-sin-red-el-maestro), como el Maestro, sale «sin red», con el programa que lo mueve: no tiene lecturas, y su detalle dice dónde está su registro.
 
 Al hacer clic en un bot se abre su detalle, en siete pestañas:
 
@@ -176,7 +176,7 @@ python versiones.py volver Carla       # vuelve con su cerebro y los ajustes que
 Un bot no tiene por qué llevar una red. Dos ajustes de su entrada en `config/cerebro.json` lo permiten:
 
 - **`programa`** es el módulo de Python que el mod arranca con `python -m` para hacer de cerebro, con las mismas opciones que `cerebro.interfaz` (por omisión, `cerebro.interfaz`). Tiene que hablar el protocolo de [INTERFAZ.md](INTERFAZ.md).
-- **`criar`** en `false` lo hace un bot de visita: ni el cuidador ni la Madre se ocupan de él. No lo llevan, no lo cuentan entre los bebés, no le quitan el sonajero y no lo apuntan en `registros/`. Por omisión es `true`.
+- **`criar`** en `false` lo hace un bot de visita: ni el cuidador ni la Madre se ocupan de él. No lo llevan, no lo cuentan entre los bebés y no le quitan el sonajero. Si tiene red, lo que hace se apunta igual en `registros/`, con «solo» en la columna del cuidador (ver [El seguimiento](#el-seguimiento)). Por omisión es `true`.
 
 El bot **Maestro** usa los dos. Es el maestro del [entrenamiento por imitación](ENTRENAMIENTO.md#el-maestro-en-minecraft), un piloto automático sin red, moviendo un cuerpo del mod con los patrones de las lecciones. Sirve para ver cómo salen esos patrones en el cuerpo de verdad:
 
@@ -187,10 +187,35 @@ El bot **Maestro** usa los dos. Es el maestro del [entrenamiento por imitación]
 ```
 
 - **Se reconoce** por la camiseta roja (color 7).
-- **No tiene red:** la escala no cuenta, no guarda nada en `cerebros/Maestro/` y el panel no recibe lecturas suyas.
+- **No aprende ni enseña a nadie aquí.** Su rutina es fija y va a ciegas: se levanta, mira alrededor, se come lo que tenga en la mano, anda unos pasos, da media vuelta, vuelve, da otra media vuelta y se sienta, en bucle. Es la parte de las lecciones que se puede hacer sin saber dónde están las cosas ([El maestro en Minecraft](ENTRENAMIENTO.md#el-maestro-en-minecraft)). El que aprende en el entrenamiento es un cerebro alumno, aparte del servidor.
+- **No tiene red:** la escala y la semilla no cuentan, y no guarda nada en `cerebros/Maestro/`. El panel lo marca «sin red», no le pide lecturas y no le ofrece «Ajustes…». Su semilla no ocupa ninguna al proponer un bot nuevo, y `versiones.py guardar` lo deja fuera.
 - **Su registro** está en `logs/cerebro-Maestro.log`: cada paso de su rutina, la postura que siente, los bocados, y cuánto avanza y gira según su vestíbulo.
 - **Para quitarlo,** con el servidor parado se borra su entrada; en marcha, `/cerebro quitar Maestro`.
 - **Para darle de comer:** `/cerebro dar Maestro manzana`. Se lo lleva a la boca en su siguiente vuelta de la rutina.
+
+### Claudio: un alumno que vivió solo un rato
+
+**Claudio** fue un bot con un cerebro de 0,02 que venía del [entrenamiento](ENTRENAMIENTO.md#claudio), no de una plantilla. Era un bot independiente (`"criar": false`): ni la Madre ni el cuidador se ocupaban de él. Llevaba camiseta de color 2, usaba el puerto 8773 y corría en la GPU.
+
+```json
+{"nombre": "Claudio", "escala": 0.02, "semilla": 1, "host": "127.0.0.1", "puerto": 8773, "hilos": 2, "lanzar": true,
+ "deglucion": "refleja", "color": 2, "plasticidad": 2.0, "dispositivo": "gpu", "criar": false}
+```
+
+Su cerebro era el del alumno `Claudio_op`, con 741 minutos de imitación y 280 de condicionamiento operante, sin nada aprendido. El 13 de diciembre de 2026 estuvo en el mundo de las 12:54 a las 13:17:
+
+- Se copió a `cerebros/Claudio/ultimo/` con el servidor parado.
+- Con `cerebro traer` se le llevó dentro de la casa, junto al cofre.
+- Se quitó con `/cerebro quitar Claudio` al abortarse el entrenamiento. Ese comando también lo borra de `config/cerebro.json`.
+
+Su cerebro sigue guardado en `cerebros/Claudio/ultimo/`, así que el panel lo muestra entre los cerebros guardados fuera del mundo. Para volver a ponerlo, se añade de nuevo esa entrada a `config/cerebro.json` con el servidor parado.
+
+Lo que hizo en esos minutos se puede consultar con el seguimiento (ver [El seguimiento](#el-seguimiento)):
+
+```powershell
+cd minecraft-server
+python seguimiento.py --bot Claudio --dia 2026-12-13 --cronologia
+```
 
 ### Un cerebro ya desarrollado: las versiones
 
@@ -207,7 +232,7 @@ Se manejan con `versiones.py`, desde `minecraft-server/`:
 
 ```powershell
 python versiones.py lista                            # las versiones, y si se pueden montar con el código de ahora
-python versiones.py guardar NOMBRE --nota "..."      # guarda el código y los cerebros de todos los bots
+python versiones.py guardar NOMBRE --nota "..."      # guarda el código y los cerebros de todos los bots con red
 python versiones.py montar VERSION                   # pone sus cerebros en el servidor, con sus nombres
 python versiones.py montar VERSION Ana --como Carla  # una copia del cerebro de Ana, como otro bot
 ```
@@ -232,6 +257,15 @@ python versiones.py codigo             # vuelven a arrancar con el del repositor
 
 `codigo` cambia `raiz` en `config/cerebro.json`, que vale para todos los bots, así que antes comprueba que todos podrán cargar su cerebro con ese código. Puede pasar que la firma sea la misma y el código haya cambiado en otra cosa, como una regla de la plasticidad. Entonces el cerebro se carga, pero vive con las reglas de ahora: `lista` lo avisa, y `codigo VERSION` lo hace vivir como entonces.
 
+**Adaptar un cerebro a un genoma nuevo.** Algunos cambios del genoma cambian la firma sin tocar la estructura de la red: las poblaciones, con sus neuronas, y las proyecciones siguen siendo las mismas, y cambia solo cómo responden algunos núcleos (sus receptores, su tasa objetivo o su homeostasis). Así fue el cambio del sueño de diciembre de 2026. Con esos cambios, el cerebro de cada bot puede seguir con lo que ha aprendido:
+
+```powershell
+python versiones.py adaptar            # todos los bots con red
+python versiones.py adaptar Ana        # solo Ana
+```
+
+Pide el servidor parado. Para cada bot, `cerebro/adaptar.py` carga su cerebro con el genoma del código con que arrancan los cerebros. Después recalibra los núcleos del interruptor sueño-vigilia como al madurar: en reposo, con la química en su nivel tónico y la homeostasis rápida solo en ellos durante 12 s. El resto de la red, el aprendizaje y el cableado se quedan quietos, y las sinapsis no cambian. Si la estructura no es la misma, lo dice y no toca nada: hace falta un cerebro nuevo. El cerebro que tenía queda en `cerebros/NOMBRE/anterior_FECHA/`. Tarda unos 4 minutos por bot del 2 %, en la CPU. Un cerebro que ya tiene la firma del código no se toca.
+
 Las versiones, como los cerebros, no van a git: cada bot del 2 % ocupa unos 48 MB.
 
 | Versión | Qué tiene |
@@ -242,6 +276,7 @@ Las versiones, como los cerebros, no van a git: cada bot del 2 % ocupa unos 48 M
 
 - **Volver a Ana y Beto como estaban el 10 de diciembre**, después de que hayan seguido viviendo: parar el servidor, `python versiones.py montar 2026-12-10` y arrancarlo. Los cerebros que tenían quedan en `cerebros/Ana/anterior_FECHA/` y `cerebros/Beto/anterior_FECHA/`.
 - **Guardar a los bebés antes de cambiar el genoma:** con el servidor en marcha, `/cerebro guardar` y después `python versiones.py guardar antes-del-cambio --nota "lo que sea"`.
+- **Seguir con los mismos bebés después de un cambio del genoma que no toca la estructura:** guardarlos como en el ejemplo anterior, parar el servidor, `python versiones.py adaptar` y arrancarlo.
 - **Un bot nuevo de otra semilla:** `/cerebro nacer Carla 0.02 4`.
 - **Un tercer bot con lo que ha aprendido Ana:** con el servidor parado, `python versiones.py clonar Ana Carla`, o «+ Bot nuevo…» en el panel.
 - **Quitar un bot sin perder su cerebro:** `/cerebro quitar NOMBRE`. Vuelve con `/cerebro nacer NOMBRE`.
@@ -263,6 +298,20 @@ La Madre aparece sola cuando se cumplen tres cosas: hay casa, el cuidador está 
 **Para apagarla**, `/cerebro madre off`: se va, suelta a quien lleve en brazos y el cuidador vuelve a llevar los cuerpos de un sitio a otro. `/cerebro cuidar off` apaga a los dos. Con `/cerebro pausa` se queda quieta, como los bebés. Al parar el servidor se va, y al arrancarlo vuelve.
 
 Lo que hace a cada hora está en [La Madre](#la-madre).
+
+## La consola del servidor
+
+Una orden de consola se escribe sin la barra; por ejemplo, `op NOMBRE` da a un jugador el nivel de operador, que piden `/cerebro` y `/gamemode`. Hay tres sitios donde escribirla:
+
+- **El terminal donde corre el servidor**, si se arrancó con `start.ps1`.
+- **La consola del panel**, abajo. Con el servidor que arrancó el panel («▶ Arrancar» o `panel.exe --arrancar`) va por su entrada; con uno arrancado de otra manera, por el buzón.
+- **El buzón `ordenes.txt`**, en `minecraft-server/`. El mod lo crea vacío al arrancar el servidor, lo mira dos veces por segundo y lo borra al pararlo. Cada línea que se le añade se ejecuta como si se escribiera en la consola. La orden y su respuesta quedan en `logs/latest.log` («Orden del buzón (ordenes.txt): …»). Desde PowerShell:
+
+  ```powershell
+  Add-Content minecraft-server\ordenes.txt "cerebro lista"
+  ```
+
+  Lo que se escriba con el servidor parado no se ejecuta. Quien pueda escribir en la carpeta del servidor puede mandarle órdenes de consola, como ya podía cambiar `ops.json` o los mods.
 
 ## Comandos
 
@@ -304,7 +353,9 @@ Cada tic de Minecraft (50 ms) es un paso del cerebro de 50 ms. El mod lo configu
 
 **El mundo espera al cerebro más lento.** Si un paso tarda 80 ms, el mundo va a 50/80 de su velocidad, pero la física y el reloj del cerebro siguen siendo los mismos. Por eso el servidor avisa a veces con «Can't keep up!»: en este modo es normal.
 
-**Lo lento va comprimido 72 veces:** el hambre, la digestión, la temperatura, la curación y el sueño. Así un día de Minecraft (20 minutos) es un día del cuerpo. La interfaz usa 60 por omisión.
+**Lo lento va comprimido 18 veces:** el hambre, la digestión, la temperatura, la curación y el sueño. Así un día de Minecraft es un día del cuerpo. Para eso el mod pone el reloj del mundo a un cuarto de su velocidad (`compresion` / 72), y el día dura 80 minutos en vez de 20: con el día normal, una noche eran 7 minutos de red, poco tiempo para dormir. La interfaz usa 60 por omisión.
+
+**Dormir.** Cada cerebro se duerme solo, cuando su presión de sueño, que sube mientras está despierto, puede con el interruptor sueño-vigilia del hipotálamo y del tronco. Entonces cierra los ojos y se queda casi quieto (ver [Sueño y vigilia](ARQUITECTURA.md#sueño-y-vigilia)). En un día simulado con esta compresión, los cerebros que tenían Ana y Beto hasta el 13 de diciembre, adaptados al genoma del sueño, durmieron casi toda la noche en la cama (el 95 y el 99 % del tiempo) y buena parte del día, en siestas, como un recién nacido. Ese día los dos estrenaron cerebro: el recién desarrollado de su semilla con el genoma del sueño (el anterior de cada uno queda en `cerebros/NOMBRE/anterior_20261213-033253/`). Tumbados y a oscuras, con mucha presión de sueño, se duermen con los ojos cerrados y casi quietos. Su día entero no está medido, y de los cuatro cerebros nuevos del 2 % que se midieron, dos durmieron mal de noche ([Sueño y vigilia](ARQUITECTURA.md#sueño-y-vigilia)). La Madre no lo nota: los acuesta de noche y, de día, a la siesta cuando el cuerpo está cansado. Si el cerebro tiene sueño antes, se duerme donde esté.
 
 ## El cuerpo
 
@@ -341,6 +392,7 @@ Las dos funcionan igual y por separado. Lo que hace cada mano depende de dónde 
 | Golpe a más de 2,5 m/s contra una entidad | Un ataque de Minecraft con lo que lleve esa mano, respetando la recarga del ataque. |
 | Empujar despacio (< 0,8 m/s) con la mano abierta durante 0,5 s | Usa el bloque (puerta, palanca, botón…) o pone el bloque que lleva en esa mano. |
 | Cerrar la mano (los dedos pasan de 0,6) junto a un objeto suelto | Lo coge, si está a menos de 35 cm de la palma. Queda en la mano, no en el inventario. |
+| Cerrar la mano con los dedos o la palma dentro de un cofre o un barril | Saca una pieza de la primera comida que haya, con el ruido de abrir un cofre, y la deja en la mano. Es lo que haría una mano metida en un cofre abierto: el mod no abre su ventana, porque un bot no tiene pantalla. Lo que no es comida no sale. El registro del servidor apunta «NOMBRE saca del cofre …». |
 | Cerrar la mano sobre otro bot | Lo agarra, pero no lo levanta: un bebé no puede con otro. Los dos lo notan como un tacto (ver [Tocarse](#tocarse)). |
 | Abrir la mano (cierre < 0,25) | Suelta lo que lleva, con la velocidad de la mano: puede lanzarlo. |
 
@@ -366,18 +418,21 @@ Minecraft solo ataca y pica con la mano principal. Mientras actúa la izquierda,
 
 Un recién nacido no se sienta solo: lo sientan o lo acuestan el cuidador o los comandos `sentar`, `acostar` y `levantar`. Lo que hace cada sitio:
 
-| Sitio | Postura | Respaldo | Presión sobre los muslos y las nalgas |
+| Sitio | Postura | Respaldo | Presión en las nalgas y los muslos |
 |---|---|---|---|
-| Un escalón con la parte baja hacia él (una silla, un banco) | Sentado en el peldaño | Sí, la parte alta | 0,6 en madera, 0,65 en piedra |
+| Un escalón con la parte baja hacia él (una silla, un banco) | Sentado en el peldaño | Sí, la parte alta | 0,72 y 0,45 en madera, 0,8 y 0,5 en piedra |
 | Una losa baja (un taburete) | Sentado | No | Igual que el escalón |
-| El borde de una cama | Sentado, con las piernas sobre el colchón | No | 0,33 (lana) |
-| El suelo, si no hay asiento | Sentado, con las piernas estiradas | No | La del bloque, más 0,1 |
-| Una cama | Tumbado boca arriba, con almohada y manta | — | 0,25 repartida por todo el cuerpo |
+| El borde de una cama | Sentado, con las piernas sobre el colchón | No | 0,33 y 0,21 (lana) |
+| El suelo, si no hay asiento | Sentado, con las piernas estiradas | No | La del bloque: 0,59 y 0,37 en hierba, 0,8 y 0,5 en piedra |
+| Una cama | Tumbado boca arriba, con almohada y manta | — | 0,25 en la espalda, las nalgas y las piernas; 0,21 en la nuca y 0,12 en los brazos |
+
+Las presiones las pone el cuerpo con su peso (`apoyo` en [INTERFAZ.md](INTERFAZ.md)): el mod solo dice qué parte apoya y la blandura del material (lana 0,9, musgo 0,6, hierba 0,4, arena 0,35, tierra 0,3, madera 0,15, piedra 0).
 
 - **El asiento sostiene el cuerpo.** Pone las caderas a 90° (en el suelo, también las rodillas estiradas) y el cerebro nota la carga en esas articulaciones. Los brazos y la cabeza siguen libres. Si el asiento desaparece, se levanta.
 - **La postura le llega al medio interno** (`postura` en [INTERFAZ.md](INTERFAZ.md)). De pie se cansan las piernas y la espalda. Sentado se recuperan las piernas, y la espalda solo si hay respaldo; sin respaldo la espalda se sigue cansando un poco. Tumbado se recupera todo, y más deprisa. Por encima de 0,35 (en una escala de 0 a 1), ese cansancio duele de forma sorda en los pies, las piernas o el tronco.
 - **El tacto del asiento.** El asiento, el respaldo y los pies, si llegan al suelo. Tumbado: el colchón, la almohada y la manta, que se calientan hacia 33 °C en un minuto. Cada apoyo lleva la temperatura y la efusividad de su material, a un tercio por debajo de la ropa (ver [Tocar el mundo](#tocar-el-mundo)).
-- **Un asiento duro acaba molestando.** Una presión sostenida por encima de 0,4 acumula, en unas horas del cuerpo, una molestia que duele de forma sorda. La lana no llega a ese umbral.
+- **Un asiento duro acaba molestando.** Una presión sostenida por encima de 0,4 acumula, en unas horas del cuerpo, una molestia que duele de forma sorda. La lana no llega a ese umbral. Tumbado, el mod lleva al cuerpo el material de lo que tiene debajo: hoy los bots solo se tumban en la cama, pero en el suelo cargarían 0,6 en la espalda y las piernas.
+- **Quieto si está relajado.** Los músculos solo mueven el cuerpo con la fuerza de las unidades motoras que reclutan, y cada segmento tiene peso: dormido en la cama el cuerpo se queda quieto, y despierto se mueve a ratos ([INTERFAZ.md](INTERFAZ.md), «Reclutamiento» y «Esqueleto con peso»). De pie, con los brazos relajados, cuelgan.
 
 Así, para el cuerpo, tumbarse en la cama descansa más que sentarse; un banco con respaldo, más que un taburete; y cualquier asiento, más que el suelo.
 
@@ -392,7 +447,7 @@ Cada tic el mod arma una observación del protocolo de [INTERFAZ.md](INTERFAZ.md
 | **Olfato** (cada 4 tics) | La nariz está 4 cm por encima de la boca. Huele:<br>- los animales (vaca, cerdo, oveja, gallina…);<br>- las personas: jugadores, aldeanos y los demás bots;<br>- los zombis («podrido») y otras criaturas;<br>- la comida y las flores, sueltas o en las manos;<br>- los bloques a menos de 3 bloques: flores, humo, azufre, hongos, heno, hojas, tierra, madera…;<br>- la lluvia.<br>Concentración de cada fuente: intensidad · e^(−d/3 m), hasta 1. Cada bloque aporta poco (0,03 a su lado), para que un bosque entero huela a hojas sin saturar. Las dos fosas reciben lo mismo. |
 | **Gusto** | El alimento que llega a los labios, con su perfil de la tabla `Tablas.java`. Ejemplos en la tabla siguiente. |
 | **Tacto** | Los pies en el suelo, con la temperatura del bloque que pisan. Las yemas contra un bloque o una entidad. La palma con lo que lleva o con el bot que sostiene. El tronco, si otro lo sostiene. El asiento, el respaldo o la cama (ver [Sentarse y tumbarse](#sentarse-y-tumbarse)). Lo que toca lleva la temperatura y la efusividad de su material ([Tocar el mundo](#tocar-el-mundo)). El otro bot: sus dedos, su cuerpo y sus caricias ([Tocarse](#tocarse)). Las caricias de un jugador: clic derecho con la mano vacía, que se siente donde hizo clic, según la altura y el lado. En el agua, todo el cuerpo. |
-| **Dolor** | El daño de Minecraft, en la parte del cuerpo que corresponde a su causa (tabla siguiente). La intensidad es daño/4, entre 0,3 y 1,5, y se apaga en 300 ms. Además, una herida en el medio interno (`herir`) que duele de forma sorda mientras cura. La curación tiene una constante de 48 h del cuerpo, unos 40 minutos simulados con 72× de compresión. Los golpes sangran. El golpe de un zombi infecta. |
+| **Dolor** | El daño de Minecraft, en la parte del cuerpo que corresponde a su causa (tabla siguiente). La intensidad es daño/4, entre 0,3 y 1,5, y se apaga en 300 ms. Además, una herida en el medio interno (`herir`) que duele de forma sorda mientras cura. La curación tiene una constante de 48 h del cuerpo, unos 160 minutos simulados con la compresión de 18. Los golpes sangran. El golpe de un zombi infecta. |
 | **Temperatura** | El aire, según el bioma: su temperatura base *t* da 2 + 22,5·*t* °C hasta *t* = 0,8 y 20 + 15·(*t* − 0,8) por encima. Resta 5 °C de noche y 3 °C con lluvia, y es −10 °C helándose en nieve polvo. Encima, el sitio: bajo techo y entre paredes el aire se templa, a cielo abierto el sol calienta y la noche enfría, y el fuego calienta lo que tiene cerca ([El aire: dentro y fuera](#el-aire-dentro-y-fuera)). La piel: 60 °C en lava, 50 °C ardiendo, 0 °C congelándose y la del agua (el aire menos 6, al menos 4 °C) nadando. Al tacto: fuego y lava a 60 °C, magma y hogueras a 50 °C, hielo y nieve a −2 °C; el agua, el aire menos 6 °C (al menos 4 °C). |
 | **Equilibrio** | La velocidad angular de la cabeza, del giro de sus ejes de un tic al siguiente, y la fuerza específica, de su aceleración. La gravedad de Minecraft es de 32 m/s²: sus aceleraciones se escalan por 9,81/32 para que una caída libre se sienta como tal. |
 | **Propiocepción** | La lleva el esqueleto del cuerpo. El mod solo añade las articulaciones que el mundo frena, con su carga. |
@@ -545,11 +600,13 @@ z0+6 L P V P D P V P L
 
 El suelo es de tablones y el techo está a 4 bloques del suelo. El patio queda a cielo abierto: el comando corta las copas de los árboles que lo tapan. No construye si en la parcela hay algo hecho por alguien (tablones, camas, cofres, vidrio, antorchas…) o si el suelo es agua, salvo para rehacer la casa en su sitio. Los muebles y los sitios del cuidador se guardan en `config/cerebro.json` (`casa`).
 
+**El cofre de la comida.** En el rincón noreste, contra la pared norte (x0+6 y x0+7, z0+1), hay un cofre doble con 54 montones de comida: pan, manzanas, patatas asadas, zanahorias, carnes y pescados asados, galletas, tarta de calabaza, sandía, bayas, remolacha, zanahorias doradas y algas secas. No lo construye `/cerebro casa`: se puso el 13 de diciembre de 2026 con órdenes de consola (`setblock` e `item replace`), y rehacer la casa lo borraría. Un bot saca la comida cerrando la mano dentro de él (ver [Las manos](#las-manos)).
+
 La casa está hecha para que el interior sea agradable y el exterior de noche no: dentro el aire está unos 7 °C más templado que fuera de noche, no corre el aire, hay un banco con respaldo junto al fuego y una cama de lana.
 
 ### El cuidador
 
-`/cerebro cuidar on` lo enciende y lo deja así en la configuración (`cuidar`), también al volver a arrancar. Sigue el reloj de Minecraft: un día del juego son 20 minutos reales y, con la compresión de 72, un día del cuerpo.
+`/cerebro cuidar on` lo enciende y lo deja así en la configuración (`cuidar`), también al volver a arrancar. Sigue el reloj de Minecraft: un día del juego son 80 minutos reales y, con la compresión de 18, un día del cuerpo.
 
 | Fase | Hora de Minecraft | Qué hace |
 |---|---|---|
@@ -672,7 +729,7 @@ El registro guarda lo que se mueve cada pierna y cada mano, si la cinta está at
 
 ### Los registros
 
-Con el cuidador encendido, cada segundo (20 tics) se añade una fila por bot a `registros/AAAA-MM-DD_NOMBRE.csv`, en `minecraft-server/`:
+Con el cuidador encendido, cada segundo (20 tics) se añade una fila por bot criado a `registros/AAAA-MM-DD_NOMBRE.csv`, en `minecraft-server/`. Los bots de visita con red (como lo fue Claudio) se apuntan siempre, con el cuidador encendido o apagado, con «solo» en la columna del cuidador. Las columnas:
 
 - el tic, la hora del día y lo que hace el cuidador con él;
 - la postura, si tiene respaldo, si está en la cama y la posición;
@@ -685,7 +742,8 @@ Con el cuidador encendido, cada segundo (20 tics) se añade una fila por bot a `
   - lo que se mueve cada pierna (`patada_I`, `patada_D`) y cada mano (`mano_I`, `mano_D`): la velocidad media del tobillo respecto de la cadera y de la mano respecto del hombro, en m/s y en ventanas de 200 ms;
   - si tiene atada la cinta del móvil;
   - las veces que sonó su sonajero en ese segundo y en qué mano lo tiene (`mano_sonajero`: `I`, `D` o vacío);
-- la lectura de ánimo de la acción (`animo` en [INTERFAZ.md](INTERFAZ.md)). Son tasas en Hz de la dopamina del área tegmental ventral, la habénula lateral, la necesidad social, la compañía, las fibras C táctiles, la amígdala central, el parabraquial, las neuronas de CRH y las de oxitocina del paraventricular. Y son niveles (1 = tónico) de dopamina en el accumbens, opioides, oxitocina, CRF, cortisol, noradrenalina y serotonina: 54 columnas en total.
+- la lectura de ánimo de la acción (`animo` en [INTERFAZ.md](INTERFAZ.md)). Son tasas en Hz de la dopamina del área tegmental ventral, la habénula lateral, la necesidad social, la compañía, las fibras C táctiles, la amígdala central, el parabraquial, las neuronas de CRH y las de oxitocina del paraventricular. Y son niveles (1 = tónico) de dopamina en el accumbens, opioides, oxitocina, CRF, cortisol, noradrenalina y serotonina;
+- y el sueño: la vigilia (1 despierto, 0 dormido), la presión de sueño (0-1), la abertura media de los párpados y el movimiento (la velocidad media de las articulaciones del cuerpo, en 1/s): 58 columnas en total.
 
 Con la Madre, la columna de lo que hace el cuidador dice también lo que hace ella con ese bot («Madre: le da el biberón a Ana»).
 
@@ -711,11 +769,47 @@ El informe da, por bot:
 
 La lectura de ánimo son tasas de unas poblaciones o niveles de neuromoduladores: sirve para analizar, no es una medida de bienestar.
 
+### El seguimiento
+
+Para saber qué hizo un bot sin estar mirándolo. Cada medio segundo el mod apunta en el registro del servidor (`logs/latest.log`) estos sucesos:
+
+| Suceso | Cuándo |
+|---|---|
+| «sale de casa» y «vuelve a casa: N s fuera; llegó a M m de la casa» | Al cruzar el borde del interior de la cabaña (x0+1 a x0+8, z0+1 a z0+6, del suelo al techo). Para contar como fuera tiene que alejarse más de 1 m: rozar la puerta no cuenta. |
+| «se aleja: M m de la casa» | Fuera, cada vez que se aleja 5 m más que antes. |
+| «se duerme (dónde)» y «se despierta (dónde; durmió N min)» | Cuando la vigilia que cuenta el cerebro baja de 0,3 y cuando vuelve a pasar de 0,7. |
+| «tiene hambre» y «está saciado» | Cuando la comida de Minecraft baja a 14 de 20 y cuando vuelve a 18. |
+
+Con lo que ya se apuntaba basta para el resto: «se sienta», «se tumba en la cama», «se levanta», «saca del cofre», «se mete en la boca», «traga», «recibe daño» y «reaparece».
+
+`seguimiento.py` lo junta con el registro por segundos y lo resume:
+
+```powershell
+cd minecraft-server
+python seguimiento.py --bot Ana                                  # hoy
+python seguimiento.py --bot Claudio --dia 2026-12-13 --desde 12:50 --cronologia
+```
+
+Da:
+
+- **pasear y volver:**
+  - las salidas y las vueltas, cuánto tiempo estuvo fuera cada vez y hasta dónde llegó;
+  - si al final sigue fuera;
+  - cuándo no volvió solo: una vuelta en los 3 s siguientes a un `cerebro traer` del bot es que lo llevaron;
+- **comer:** lo que saca del cofre, los bocados y lo que traga, y cuánto tarda en comer después de tener hambre;
+- **sentarse, acostarse y dormir:**
+  - dónde se sienta y las veces que se tumba en la cama;
+  - cada sueño, con su comienzo, su final y el sitio. La vigilia puede cruzar los umbrales cada 10 o 20 s: Ana, dormida en la cama, lo hace. Por eso un despertar de menos de 1 minuto no parte el sueño en dos, y estos despertares cortos se cuentan aparte;
+- **los tiempos,** del registro por segundos: dentro y fuera de casa, lo más lejos que estuvo, sentado, tumbado, en la cama y dormido (y cuánto de eso en la cama);
+- con `--cronologia`, cada suceso con su hora.
+
+No hay cámara: el servidor no dibuja el mundo. Lo que ve el bot está en `/cerebro foto` y en el panel; lo que hace, en estos registros.
+
 ### Un aprendizaje más intensivo
 
 `"plasticidad": 2.0` en la entrada de un bot en `config/cerebro.json` arranca su cerebro con `--plasticidad 2`: la plasticidad sináptica al doble de la del adulto. Es un «período crítico» elegido para que aprenda más deprisa; el desarrollo usa 3. El factor se guarda con el estado.
 
-**Lo que conservan de un día para otro.** El recambio de sinapsis del adulto va con el reloj del cuerpo ([ARQUITECTURA.md](ARQUITECTURA.md#4-la-red-se-cablea-sola)). Un día del mundo son 20 minutos de red, y en ese tiempo:
+**Lo que conservan de un día para otro.** El recambio de sinapsis del adulto va con el reloj del cuerpo ([ARQUITECTURA.md](ARQUITECTURA.md#4-la-red-se-cablea-sola)). Un día del mundo son 80 minutos de red, y en ese tiempo:
 
 - una sinapsis que no se ha reforzado dura de media un día del mundo;
 - una reforzada al máximo, un año.
@@ -732,13 +826,14 @@ Con la regla nueva, al cabo del primer día del mundo seguía en los dos el 78�
 
 | Dónde | Qué |
 |---|---|
-| `config/cerebro.json` | Los parámetros (`dtMs` 50, `compresion` 72, `gradosPorPixel` 3, `ticsPorImagen` 2, `alcanceVista` 48, cada cuánto se guarda), si el cuidador está encendido (`cuidar`), la casa con sus muebles y sus sitios (`casa`) y la lista de bots: nombre, escala, semilla, puerto, hilos, deglución, dispositivo (`cpu` o `gpu`), color, `programa`, `criar` y, si se da, `plasticidad`. |
+| `config/cerebro.json` | Los parámetros (`dtMs` 50, `compresion` 18, que fija también el ritmo del reloj del mundo, `gradosPorPixel` 3, `ticsPorImagen` 2, `alcanceVista` 48, cada cuánto se guarda), si el cuidador está encendido (`cuidar`), la casa con sus muebles y sus sitios (`casa`) y la lista de bots: nombre, escala, semilla, puerto, hilos, deglución, dispositivo (`cpu` o `gpu`), color, `programa`, `criar` y, si se da, `plasticidad`. |
 | `cerebros/NOMBRE/ultimo/` | El cerebro entero, con sus sinapsis, lo aprendido y su química, más el estado del cuerpo. Se guarda en cuatro ocasiones:<br>- cada 12.000 tics (10 minutos);<br>- con `/cerebro guardar`;<br>- al quitar el bot;<br>- al parar el servidor. |
 | `cerebros/NOMBRE/anterior_FECHA/` | El cerebro que tenía un bot antes de montarle otro con `versiones.py montar`. |
 | `versiones/NOMBRE/` | Una versión guardada con `versiones.py guardar`: el código del cerebro, el mod y los cerebros de los bots (ver [Elegir y montar un cerebro](#elegir-y-montar-un-cerebro)). |
 | `world/` | El inventario y la posición del jugador de Minecraft, como los de cualquier jugador. |
 | `logs/cerebro-NOMBRE.log` | Lo que escribe el proceso del cerebro. |
-| `registros/AAAA-MM-DD_NOMBRE.csv` | Con el cuidador encendido, lo que siente y hace cada bot, segundo a segundo (ver [Los registros](#los-registros)). |
+| `ordenes.txt` | El buzón de órdenes, solo mientras el servidor está en marcha (ver [La consola del servidor](#la-consola-del-servidor)). |
+| `registros/AAAA-MM-DD_NOMBRE.csv` | Lo que siente y hace cada bot, segundo a segundo: los criados con el cuidador encendido y los de visita con red siempre (ver [Los registros](#los-registros)). |
 
 Un bot nuevo arranca del cerebro adulto `resultados/estado_adulto_<escala>_s<semilla>`. Si no existe, se desarrolla y se guarda ahí. Para eso `python -m cerebro.interfaz` acepta `--semilla`.
 
@@ -780,6 +875,14 @@ Un bot puede pasar de la CPU a la GPU, o al revés, entre dos arranques: su cere
 
 Ninguna escala ha mostrado todavía una conducta aprendida: en «Lluvia», con la red del 5 %, no se aprecia aprendizaje ([INTERFAZ.md](INTERFAZ.md)). El tamaño fija cuánto puede ver y lo deprisa que vive el bot, no que vaya a aprender.
 
+### Ana y Beto al 10 % desde el 17 de diciembre de 2026
+
+Ana (semilla 2) y Beto (semilla 3) se regeneraron con el genoma que aprende, a escala 0,1 y en la GPU, porque es la escala en la que se ha medido el aprendizaje por premio ([ESTUDIO_APRENDIZAJE.md](ESTUDIO_APRENDIZAJE.md)). Nacen de cero: no conservan lo vivido. Cada cerebro tiene 801.409 neuronas, 1.568 receptoras y 557 efectoras.
+
+Los dos a la vez tardan 36 ms de media por paso de 50 ms (p95, 49 ms), con una escena de prueba y sin Minecraft. En el servidor vivieron 5 minutos al ritmo del juego, sin errores. El tic del servidor fue de 3,7 ms, así que el límite de velocidad son los cerebros, no Java.
+
+Los de antes (2 %, genoma anterior) están en la versión `antes-de-aprender-20261217`; para volver a ellos, con el servidor parado, `python versiones.py montar antes-de-aprender-20261217`.
+
 ## Qué se ha comprobado
 
 Con dos bots del 2 %, Ana (semilla 2) y Beto (semilla 3), en el servidor:
@@ -795,11 +898,13 @@ Con dos bots del 2 %, Ana (semilla 2) y Beto (semilla 3), en el servidor:
 
 - **La Madre.** Llega andando a la casa al arrancar el servidor y, según la hora, lleva en brazos a uno o a los dos a la mesa, al patio, al banco o a la cama. Al andar rodea al bebé que no lleva: en los registros nunca pasó a menos de 0,49 m de su cabeza (antes del rodeo, a 0,15 m). Los ha sacado de paseo, ha jugado con ellos a los seis juegos, los ha mecido cuando lloraban, les ha dado el biberón hasta que se han saciado (Ana, 7 tragos en 34 s, con el hambre de 0,46 a 0,15), los ha acostado con una nana y les ha dado los buenos días. A Beto, que se enfría más que Ana, le pone el jersey cuando baja de 36,3 °C y se lo quita cuando pasa de 37,3 °C. La primera vez que llovió de día (el 10 de diciembre, durante el paseo), los llevó en brazos al banco junto al fuego, uno tras otro, en 18 y 21 s. Para entonces estaban mojados un 0,34. Dentro se fueron secando, y la toalla les quitó lo que quedaba (0,21) en unos 2 s a cada uno. Después, a Beto, a 36,1 °C, le puso el jersey.
 - **Los juguetes.** Las cifras de la primera vez con la medida de 200 ms están en [Los juguetes](#los-juguetes).
+- **El buzón de órdenes.** Con el servidor arrancado por el panel (`panel.exe --arrancar`), `list` añadido a `ordenes.txt` se ejecutó en menos de un segundo, y su respuesta quedó en `logs/latest.log`: «There are 3 of a max of 20 players online: Ana, Beto, Maestro».
 - **Los patrones del maestro en el cuerpo del mod.** El bot sin red [Maestro](#un-bot-sin-red-el-maestro) mira a los cuatro lados, anda a unos 0,5 m/s (1,89 m en 3,8 s), da medias vueltas en el sitio de 178-179° en 10 s, se sienta en la hierba y se levanta (ver [El maestro en Minecraft](ENTRENAMIENTO.md#el-maestro-en-minecraft)).
 
 Lo que **no** se ha comprobado:
 
 - **Calentarlos en brazos junto al fuego.** Está programado, pero ninguno ha bajado de 35,8 °C fuera de la cama.
+- **El sueño en el servidor.** Con el reloj a un cuarto y el genoma actual, el sueño se ha medido en un día simulado sin el servidor (ver [Sueño y vigilia](ARQUITECTURA.md#sueño-y-vigilia)), todavía no en Minecraft.
 - **Con un cliente de Minecraft de verdad**, porque aquí no había ninguno:
   - cómo se ve la marioneta;
   - el clic derecho de un jugador;
@@ -815,7 +920,7 @@ Lo que **no** se ha comprobado:
 - **El cuerpo:** las medidas, los rangos articulares y la regla de la marcha (el pie que apoya no resbala) son parámetros elegidos. También lo son los umbrales de las manos (2,5 m/s para golpear, 0,6 de cierre para agarrar, 0,5 s para usar) y el equivalente de un golpe en tics de picar.
 - **El dolor** de cada tipo de daño y las temperaturas del aire, de la piel y de los bloques son una correspondencia elegida.
 - **Minecraft manda** en la vida y en la barra de comida: es una decisión para que sus reglas sigan valiendo. El medio interno del cuerpo las toma como su salud y sus reservas.
-- **La compresión de 72** se eligió para que el día de Minecraft sea un día del cuerpo. Marca también el reloj del recambio de sinapsis del adulto.
+- **La compresión de 18** se eligió para que el día de Minecraft sea un día del cuerpo con el reloj del mundo a un cuarto de su velocidad (antes era 72, con el día normal de 20 minutos). Marca también el reloj del recambio de sinapsis del adulto.
 - **La voz** como nota de flauta es un convenio.
 - **El aire dentro y fuera:** el encierro, el templado de un sitio cerrado (+5 °C), el sol y la noche a cielo abierto (+3 y −2 °C), el calor de cada fuente, el viento, lo que moja la lluvia, la manta y el abrigo de otro cuerpo son una aproximación con valores elegidos, no datos del juego.
 - **Los materiales:** las efusividades salen de tablas de propiedades térmicas, redondeadas. La blandura, la presión de cada asiento y la clasificación de los bloques por su sonido son elegidas.
@@ -855,6 +960,7 @@ En `minecraft-server/mod/src/main/java/cerebro/minecraft/`:
 | `Tablas.java` | Sabores, olores y luminancias. |
 | `Marioneta.java` | El cuerpo visible. |
 | `Comandos.java` | `/cerebro`. |
+| `Buzon.java` | El buzón de órdenes, `ordenes.txt`. |
 | `Config.java` | `config/cerebro.json`. |
 | `ProcesoCerebro.java`, `Conexion.java` | El proceso de Python (`programa`) y el protocolo TCP. |
 | `ConexionSimulada.java` | La conexión de red sin cliente. |
@@ -868,3 +974,4 @@ Y en `minecraft-server/`:
 | `panel/` | El panel de control, en Rust (ver [El panel](#el-panel)). |
 | `versiones.py` | Guarda y monta versiones de los cerebros, y crea, copia, quita y devuelve bots (ver [Elegir y montar un cerebro](#elegir-y-montar-un-cerebro)). |
 | `analizar_registros.py` | Resume los registros del cuidador (ver [Los registros](#los-registros)). |
+| `seguimiento.py` | Resume lo que hizo un bot: paseos, vueltas a casa, comidas, asientos, la cama y el sueño (ver [El seguimiento](#el-seguimiento)). |

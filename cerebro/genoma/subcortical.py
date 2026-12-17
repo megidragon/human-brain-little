@@ -24,6 +24,12 @@ LENTA = 0.05
 # la aclimatación al calor tarda días y va en sentido contrario: se empieza a sudar antes, con menos
 # temperatura central (Périard 2015).
 TERMOSTATO = 0.0
+# Los núcleos del interruptor sueño-vigilia (Saper y otros 2010) cambian de tasa con el estado: los de la
+# vigilia callan al dormir y el VLPO, al revés.  En el adulto no tienen homeostasis: la de la red (≈ 1 min)
+# deshacía el cambio en cuanto se producía, y la real tarda días (Hengen y otros 2016).  Una lenta que solo
+# actuara despierto tampoco servía: con la presión de sueño alta, el VLPO dispara despierto por encima de su
+# objetivo y los núcleos de la vigilia por debajo, y los iba acostumbrando a la presión.
+INTERRUPTOR = dict(homeostasis=0.0)
 W_LENTA = 0.20   # componente lento (NMDA) de las vías de avance del hipocampo; peso fijo
 
 # núcleo talámico: (región del atlas, neuronas por lado, descripción)
@@ -159,7 +165,7 @@ def poblaciones(G):
     G.pob('cla.claustro.{h}.pir', 'GLU', 320, 'claustrum', doc='claustro: proyección cortical difusa')
     G.pob('cla.claustro.{h}.int', 'GABA', 80, 'claustrum', doc='claustro: interneuronas')
     # ---------------- prosencéfalo basal, septum, BNST ----------------
-    G.pob('prb.ch4.{h}.ACh', 'ACH_PB', 200, 'basal_forebrain', doc='núcleo basal de Meynert (Ch4): acetilcolina a neocorteza y amígdala')
+    G.pob('prb.ch4.{h}.ACh', 'ACH_PB', 200, 'basal_forebrain', **INTERRUPTOR, doc='núcleo basal de Meynert (Ch4): acetilcolina a neocorteza y amígdala')
     G.pob('prb.ch4.{h}.GABA', 'GABA_T', 150, 'basal_forebrain', doc='neuronas GABA del prosencéfalo basal')
     G.pob('prb.septum.{h}.ACh', 'ACH_PB', 120, 'septum', doc='septum medial / banda diagonal (Ch1-Ch3): acetilcolina al hipocampo')
     G.pob('prb.septum.{h}.GABA', 'GABA_T', 120, 'septum', doc='septum medial GABA: marcapasos del ritmo theta')
@@ -172,7 +178,7 @@ def poblaciones(G):
     G.pob('mes.ipn.M.GABA', 'GABA', 80, 'midbrain', mni=(0, -22, -20), doc='núcleo interpeduncular')
     # ---------------- hipotálamo ----------------
     G.pob('hpt.scn.{h}.GABA', 'SCN', 80, 'hypothalamus', doc='núcleo supraquiasmático (reloj circadiano)')
-    G.pob('hpt.vlpo.{h}.GABA', 'VLPO', 80, 'hypothalamus', doc='preóptico ventrolateral (interruptor del sueño)')
+    G.pob('hpt.vlpo.{h}.GABA', 'VLPO', 80, 'hypothalamus', **INTERRUPTOR, doc='preóptico ventrolateral (interruptor del sueño)')
     G.pob('hpt.mnpo.{h}.glu', 'GLU', 80, 'hypothalamus', doc='preóptico mediano: integrador osmótico y térmico')
     G.pob('hpt.mpo.{h}.GABA', 'GABA', 60, 'hypothalamus', tasa=15.0, homeostasis=TERMOSTATO,
           doc='preóptico medial: neuronas sensibles al calor (tónicas a 37 °C: frenan la termogénesis)')
@@ -190,10 +196,10 @@ def poblaciones(G):
     G.pob('hpt.arc.{h}.POMC', 'GLU', 80, 'hypothalamus', doc='arcuato: POMC (saciedad; beta-endorfina)')
     G.pob('hpt.vmh.{h}.glu', 'GLU', 150, 'hypothalamus', doc='ventromedial (saciedad, conducta defensiva)')
     G.pob('hpt.dmh.{h}.glu', 'GLU', 120, 'hypothalamus', homeostasis=TERMOSTATO, doc='dorsomedial (estrés, termogénesis, ritmo)')
-    G.pob('hpt.lh.{h}.ORX', 'ORX', 100, 'hypothalamus', doc='hipotálamo lateral: orexina')
+    G.pob('hpt.lh.{h}.ORX', 'ORX', 100, 'hypothalamus', **INTERRUPTOR, doc='hipotálamo lateral: orexina')
     G.pob('hpt.lh.{h}.MCH', 'GABA', 80, 'hypothalamus', doc='hipotálamo lateral: MCH (promueve el sueño)')
     G.pob('hpt.lh.{h}.glu', 'GLU', 200, 'hypothalamus', doc='hipotálamo lateral: neuronas glutamatérgicas (recompensa, alimentación)')
-    G.pob('hpt.tmn.{h}.HIS', 'HIS', 100, 'hypothalamus', doc='tuberomamilar: histamina')
+    G.pob('hpt.tmn.{h}.HIS', 'HIS', 100, 'hypothalamus', **INTERRUPTOR, doc='tuberomamilar: histamina')
     G.pob('hpt.mamilar.{h}.glu', 'GLU', 300, 'mammillary', doc='cuerpos mamilares (circuito de Papez)')
 
 

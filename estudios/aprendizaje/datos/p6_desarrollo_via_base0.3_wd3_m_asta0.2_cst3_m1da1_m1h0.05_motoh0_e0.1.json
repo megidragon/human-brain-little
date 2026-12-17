@@ -1,0 +1,25 @@
+{
+ "tasas": {
+  "piramidales": 2.795418722587719,
+  "tálamo": 7.501842105263158,
+  "vía directa": 1.292550505050505,
+  "vía indirecta": 0.6672979797979798,
+  "pálido interno": 59.318,
+  "sustancia negra DA": 3.684,
+  "tegmental ventral DA": 3.54,
+  "Purkinje": 40.03609375,
+  "motoneuronas": 3.0175
+ },
+ "plantilla": {
+  "piramidales": 3.255527001096491,
+  "tálamo": 7.0542105263157895,
+  "vía directa": 0.7383838383838384,
+  "vía indirecta": 1.1262626262626263,
+  "pálido interno": 60.062,
+  "sustancia negra DA": 3.404,
+  "tegmental ventral DA": 3.3775,
+  "Purkinje": 39.72203125,
+  "motoneuronas": 2.89625
+ },
+ "sinapsis": 17386130
+}
