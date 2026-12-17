@@ -37,12 +37,37 @@ class Relevantes:
         self.boca = bool(boca)
 
 
+def partes(relevantes):
+    """Los canales de una lección repartidos en partes del cuerpo, para premiar una cada vez: de cada lado, la
+    pierna (cadera y rodilla), el pie (tobillo y dedos), el brazo (hombro y codo) y la mano (muñeca y dedos); el
+    tronco con el cuello; la cabeza; la boca.  Devuelve [(nombre, Relevantes)], solo las que cuentan en la lección."""
+    from cerebro.genoma.salidas import SEGMENTOS
+    from .cinematica import LADOS
+    grupos = dict(pierna=('cadera', 'rodilla'), pie=('tobillo', 'dedos_pie'), brazo=('hombro', 'codo'),
+                  mano=('muneca', 'dedos_mano'))
+    out = []
+    for nombre, segs in grupos.items():
+        for l in LADOS_I:
+            art = [(l, SEGMENTOS.index(s)) for s in segs if relevantes.q[l, SEGMENTOS.index(s)]]
+            if art:
+                out.append((f'{nombre}_{LADOS[l]}', Relevantes(articulaciones=art)))
+    art = [(l, SEGMENTOS.index(s)) for l in LADOS_I for s in ('tronco', 'cuello') if relevantes.q[l, SEGMENTOS.index(s)]]
+    if art:
+        out.append(('tronco', Relevantes(articulaciones=art)))
+    if relevantes.cabeza.any():
+        out.append(('cabeza', Relevantes(cabeza=np.nonzero(relevantes.cabeza)[0])))
+    if relevantes.boca:
+        out.append(('boca', Relevantes(boca=True)))
+    return out
+
+
 class Leccion:
     nombre = ''
     descripcion = ''
     duracion_s = 60.0
     relevantes = Relevantes()
     hora = (1000, 11000)                    # de día
+    presion = None                          # presión de sueño durante la lección (None: descansado; cerebro/sueno.py)
 
     def __init__(self, mundo, rng):
         self.m = mundo
@@ -368,6 +393,7 @@ class Dormir(Leccion):
     relevantes = Relevantes(articulaciones=TODO)
     duracion_s = 90.0
     hora = (13200, 14000)
+    presion = 0.9                           # de noche, tras un día despierto: el cuerpo tumbado se puede dormir
 
     def _preparar(self):
         m = self.m
@@ -394,7 +420,7 @@ class Dormir(Leccion):
             if self.medidas['tumbado_desde_s'] is None:
                 self.medidas['tumbado_desde_s'] = round(self.medidas['segundos'], 2)
         ojos = accion.get('ojos') or {}
-        if ojos and np.mean([o.get('parpado', 0.0) for o in ojos.values()]) > 0.7:
+        if ojos and max(o.get('parpado', 1.0) for o in ojos.values()) < 0.35:      # cerrados, como los pinta el mod
             self.medidas['ojos_cerrados_s'] += TIC_S
 
 

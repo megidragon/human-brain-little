@@ -8,7 +8,7 @@ Entrenamiento por imitación: un proceso aparte, sin Minecraft ni los bots del s
 
 Cada alumno es un cerebro propio, en entrenamiento/alumnos/NOMBRE/:
 - cerebro/          el estado del cerebro y del cuerpo, que se puede cargar en cualquier mundo;
-- progreso.json     α de cada lección y lo hecho;
+- progreso.json     lo hecho, el acierto de partida de cada lección y lo ganado desde entonces;
 - episodios.csv     una fila por episodio.
 La primera vez parte de la plantilla de cerebro nuevo de su escala y su semilla
 (resultados/estado_adulto_E[_sS]), que no se toca.
@@ -20,6 +20,10 @@ Opciones de entrenar:
     --lecciones L        lecciones por orden, separadas por comas (todas: ver `lecciones`)
     --minutos M          minutos simulados de entrenamiento por lección (10)
     --premio P           dulce | caricia | azar | ninguno (dulce)
+    --metodo M           partes | guia (partes).  «partes»: el cuerpo suelto y el premio por una parte del cuerpo cada
+                         episodio, por turno.  «guia»: el maestro lleva el cuerpo y el premio mira todos los canales
+    --demostracion N     en «partes», el maestro lleva el cuerpo sin premio un episodio de cada N (0: nunca)
+    --bloque K           en «partes», episodios seguidos con la misma parte antes de pasar a la siguiente (1)
     --evaluar-cada N     evaluar (α = 0, sin aprender) cada N episodios de entrenamiento (5); 0: solo al principio y
                          al final
     --dispositivo D      cpu | gpu (por omisión, CEREBRO_DISPOSITIVO o cpu)
@@ -39,7 +43,7 @@ import numpy as np
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALUMNOS = os.path.join(RAIZ, 'entrenamiento', 'alumnos')
-ALFA_MIN = 0.2                   # en el entrenamiento el maestro nunca suelta del todo (en la evaluación, α = 0)
+ALFA_MIN = 0.2                   # con el método «guia» el maestro nunca suelta del todo (en la evaluación, α = 0)
 
 
 def _cuerpo(c):
@@ -107,12 +111,18 @@ def _linea(r):
             f"premios {r['premios']:>3}  DA {r['da_accumbens']}  | {medidas}  ({r['reloj_s']} s)")
 
 
-def evaluar(sesion, leccion_cls, episodios, base=1000):
-    """Episodios con α = 0, sin premio y sin aprender, siempre en las mismas situaciones."""
+def evaluar(sesion, leccion_cls, episodios, base=1000, alfa=0.0):
+    """Episodios sin premio y sin aprender, siempre en las mismas situaciones.
+
+    alfa = 0: el cuerpo va suelto y se mide lo que hace.  Lo que el maestro pide depende entonces de lo que haga el
+    alumno (si suelta la comida, el maestro va a por ella), y la nota cambia de una vez a otra sin que el cerebro
+    haya cambiado.  alfa = 1: el maestro lleva el cuerpo, la lección es siempre la misma y se mide lo que el cerebro
+    manda a sus músculos (su intención) frente a lo que hace el maestro."""
+    from .lecciones import partes
     out = []
     for k in range(episodios):
         lec = leccion_cls(sesion.m, np.random.default_rng(base + k))
-        out.append(sesion.episodio(lec, 0.0, entrenar=False))
+        out.append(sesion.episodio(lec, alfa, entrenar=False, medir=partes(leccion_cls.relevantes)))
     return out
 
 
@@ -141,6 +151,11 @@ def main(argv=None):
     e.add_argument('--lecciones', default='mirar,comer')
     e.add_argument('--minutos', type=float, default=10.0)
     e.add_argument('--premio', default='dulce', choices=('dulce', 'caricia', 'azar', 'ninguno'))
+    e.add_argument('--metodo', default='partes', choices=('partes', 'guia'))
+    e.add_argument('--demostracion', type=int, default=0)
+    e.add_argument('--bloque', type=int, default=1)
+    e.add_argument('--alfa-partes', type=float, default=0.0)
+    e.add_argument('--alfa-evaluacion', type=float, default=0.0)
     e.add_argument('--evaluar-cada', type=int, default=5)
     e.add_argument('--episodios-evaluacion', type=int, default=2)
     e.add_argument('--dispositivo', type=str.lower, choices=('cpu', 'gpu'))
@@ -161,7 +176,7 @@ def main(argv=None):
     sub.add_parser('lecciones')
     a = p.parse_args(argv)
 
-    from .lecciones import LECCIONES, ORDEN
+    from .lecciones import LECCIONES, ORDEN, partes
     if a.orden == 'lecciones':
         for nombre in ORDEN:
             L = LECCIONES[nombre]
@@ -192,43 +207,61 @@ def main(argv=None):
     s = Sesion(cu, Mundo(a.mundo), rng, premio=a.premio)
     prog.setdefault('alfa', {})
     prog.setdefault('premio', a.premio)
-    print(f'premio: {a.premio}; plasticidad ×{a.plasticidad:g}; {a.minutos:g} min por lección: {", ".join(nombres)}',
-          flush=True)
+    print(f'método: {a.metodo}; premio: {a.premio}; plasticidad ×{a.plasticidad:g}; {a.minutos:g} min por lección: '
+          f'{", ".join(nombres)}', flush=True)
     try:
         for n in nombres:
             L = LECCIONES[n]
-            antes = evaluar(s, L, a.episodios_evaluacion)
+            antes = evaluar(s, L, a.episodios_evaluacion, alfa=a.alfa_evaluacion)
             for r in antes:
                 print(_linea(r), flush=True)
                 _fila(carpeta, r, a.alumno)
             print(f'== {n}, antes: {_media(antes)}', flush=True)
-            alfa = float(prog['alfa'].get(n, 1.0))
+            ac0 = _media(antes).get('acierto')
+            if ac0 is not None:                         # el acierto de partida de la lección: con él se mide lo aprendido
+                prog.setdefault('acierto0', {}).setdefault(n, ac0)
+            alfa = float(prog['alfa'].get(n, 1.0)) if a.metodo == 'guia' else 0.0
             ema = prog.setdefault('parte', {}).get(n)
+            trozos = partes(L.relevantes)
+            turno = prog.setdefault('turno', {})
             hecho, k = 0.0, 0
             while hecho < a.minutos * 60.0:
-                r = s.episodio(L(s.m, rng), alfa, entrenar=True)
+                if a.metodo == 'guia':
+                    r = s.episodio(L(s.m, rng), alfa, entrenar=True)
+                elif a.demostracion and k % a.demostracion == 0:
+                    r = s.episodio(L(s.m, rng), 1.0, entrenar=True, premiar=False)      # el maestro enseña el movimiento
+                else:
+                    t = turno.get(n, 0)
+                    r = s.episodio(L(s.m, rng), a.alfa_partes, entrenar=True, foco=trozos[(t // max(1, a.bloque)) % len(trozos)])
+                    turno[n] = t + 1
                 print(_linea(r), flush=True)
                 _fila(carpeta, r, a.alumno)
                 hecho += r['segundos']
                 k += 1
                 prog['episodios'] = prog.get('episodios', 0) + 1
                 prog['minutos'] = round(prog.get('minutos', 0.0) + r['segundos'] / 60.0, 3)
-                if r['parte'] is not None:              # el maestro pone lo que el cerebro aún no hace solo
-                    ema = r['parte'] if ema is None else 0.7 * ema + 0.3 * r['parte']
-                    alfa = min(1.0, max(ALFA_MIN, 1.0 - ema))
-                    prog['parte'][n] = round(ema, 4)
-                prog['alfa'][n] = round(alfa, 3)
+                if a.metodo == 'guia':
+                    if r['parte'] is not None:          # el maestro pone lo que el cerebro aún no hace solo
+                        ema = r['parte'] if ema is None else 0.7 * ema + 0.3 * r['parte']
+                        alfa = min(1.0, max(ALFA_MIN, 1.0 - ema))
+                        prog['parte'][n] = round(ema, 4)
+                    prog['alfa'][n] = round(alfa, 3)
                 if a.evaluar_cada and k % a.evaluar_cada == 0 and hecho < a.minutos * 60.0:
-                    rs = evaluar(s, L, 1)
+                    rs = evaluar(s, L, a.episodios_evaluacion if a.alfa_evaluacion else 1, alfa=a.alfa_evaluacion)
                     for r in rs:
                         print(_linea(r), flush=True)
                         _fila(carpeta, r, a.alumno)
                     guardar(cu, carpeta, prog)
-            despues = evaluar(s, L, a.episodios_evaluacion)
+            despues = evaluar(s, L, a.episodios_evaluacion, alfa=a.alfa_evaluacion)
             for r in despues:
                 print(_linea(r), flush=True)
                 _fila(carpeta, r, a.alumno)
             print(f'== {n}, después: {_media(despues)}', flush=True)
+            ac1 = _media(despues).get('acierto')
+            if ac1 is not None and n in prog.get('acierto0', {}):
+                prog.setdefault('ganado', {})[n] = round(ac1 - prog['acierto0'][n], 4)
+                print(f'== {n}: acierto {prog["acierto0"][n]:.4f} al empezar el entrenamiento, {ac1:.4f} ahora '
+                      f'({prog["ganado"][n]:+.4f})', flush=True)
             guardar(cu, carpeta, prog)
     except KeyboardInterrupt:
         print('interrumpido: se guarda el alumno', flush=True)

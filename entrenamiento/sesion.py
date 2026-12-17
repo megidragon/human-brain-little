@@ -14,9 +14,9 @@ En cada tic (50 ms, el de Minecraft):
    la boca se mezclan igual.  Lo que el maestro no guía lo mueve el cerebro solo, y los ojos y los
    párpados nunca se guían.
 
-3. «Lo que quiere el cerebro» es su intención propia: un esqueleto virtual que sigue a sus músculos
-   (2,5·par con 150 ms, como el Esqueleto de la interfaz) y al que nunca se le impone nada; y lo
-   mismo para la mandíbula.
+3. «Lo que quiere el cerebro» es su intención propia: un esqueleto virtual, el mismo Esqueleto con
+   peso de la interfaz, que sigue a la fuerza que reclutan sus músculos y al que nunca se le impone
+   nada; y lo mismo para la mandíbula.
 
 4. En los canales que cuentan en la lección se compara esa intención con el maestro:
    - acierto = 1 - el error medio (0-1): cuánto se parece;
@@ -28,9 +28,16 @@ En cada tic (50 ms, el de Minecraft):
    - parte = ganancia total / lo que el maestro se aparta de la costumbre del cerebro: la parte del
      movimiento que el cerebro ya hace solo (1 todo, 0 nada).
 
-5. α empieza en 1 (el maestro lleva el cuerpo).  Después de cada episodio, α = 1 - parte (media
-   móvil, entre 0,2 y 1): el maestro pone lo que el cerebro aún no hace, y suelta el cuerpo a medida
-   que el cerebro lo hace solo, como en DAgger.
+5. Dos métodos (python -m entrenamiento entrenar --metodo ...):
+   - «partes» (el de ahora): el maestro suelta el cuerpo (α = 0) y el premio de cada episodio mira una
+     sola parte del cuerpo (lecciones.partes: una pierna, un brazo, la cabeza...), por turno.  Con el
+     cuerpo suelto, lo que se premia lo ha hecho el cerebro; y con el premio en dos articulaciones,
+     sigue a las neuronas que las mueven.  Repartido entre veinte no se distingue del azar (estudio,
+     apartados 21 y 22).  Cada cierto número de episodios el maestro puede llevar el cuerpo sin premio
+     (una demostración).
+   - «guia» (el primero): α empieza en 1 (el maestro lleva el cuerpo) y, después de cada episodio,
+     α = 1 - parte (media móvil, entre 0,2 y 1).  No enseñó: mientras el maestro lleva el cuerpo, el
+     premio no depende de lo que hace el cerebro.
 
 La evaluación es la misma lección con α = 0, sin premio y con el aprendizaje parado: el cuerpo lo
 mueve solo el cerebro, y se mide lo que hace.
@@ -41,13 +48,14 @@ import time
 import numpy as np
 
 from cerebro.genoma.salidas import SEGMENTOS
+from cerebro.interfaz.cuerpo import Esqueleto
+from cerebro.sueno import PRESION_TONICA
 
 from .cinematica import LADOS
 from .mundo import TIC_S
 from .premio import Premio
 
 DT_MS = 50
-K_ESQ = 1.0 - math.exp(-DT_MS / 150.0)          # el Esqueleto de la interfaz
 K_MAND = 1.0 - math.exp(-DT_MS / 100.0)         # la mandíbula (Boca)
 K_GUIA = 1.0 - math.exp(-DT_MS / 100.0)         # suavizado de los objetivos del maestro
 K_COSTUMBRE = 1.0 - math.exp(-DT_MS / 10000.0)  # la postura de costumbre del cerebro: su intención de los últimos 10 s
@@ -61,6 +69,7 @@ class Sesion:
         self.rng = rng
         self.premio = Premio(premio, rng)
         self.qc = np.zeros((2, 10))             # intención propia del cerebro (esqueleto virtual)
+        self.virtual = Esqueleto()
         self.mand = 0.15
         self.cab_c = np.zeros(3)
         self.q_ejec = np.zeros((2, 10))
@@ -73,7 +82,11 @@ class Sesion:
     def _intencion(self, accion):
         art = accion['articulaciones']
         par = np.array([[art[n]['par'] for n in fila] for fila in NOMBRES])
-        self.qc += K_ESQ * (np.clip(2.5 * par, -1.0, 1.0) - self.qc)
+        rig = np.array([[art[n]['rigidez'] for n in fila] for fila in NOMBRES])
+        v = self.virtual
+        v.paso({lado: par[k] for k, lado in enumerate(LADOS)}, DT_MS,
+               rigidez={lado: rig[k] for k, lado in enumerate(LADOS)}, postura=self.cu.postura)
+        self.qc = np.stack([v.q[lado] for lado in LADOS])
         mu = self.cu.musculos
         obj = min(1.0, max(0.0, 0.15 + 2.5 * (mu.par('apertura_mandibula') - mu.par('cierre_mandibula'))))
         self.mand += K_MAND * (obj - self.mand)
@@ -98,16 +111,46 @@ class Sesion:
             self._g_boca = b0 + K_GUIA * (g.boca - b0)
 
     # ---------------------------------------------------------------- un episodio
-    def episodio(self, leccion, alfa, entrenar=True, registro_tics=None):
-        """Vive una lección durante su duración.  Devuelve el resumen del episodio."""
+    def _errores(self, rel, guiadas, guiada_c, cq, cc, cm):
+        """Error (0-1) de la intención del cerebro y de su costumbre frente al maestro, en los canales de `rel`."""
+        e_cerebro, e_costumbre = [], []
+        sel = rel.q & guiadas
+        if sel.any():
+            e_cerebro.extend(np.abs(self.qc[sel] - self._g_q[sel]) / 2.0)
+            e_costumbre.extend(np.abs(cq[sel] - self._g_q[sel]) / 2.0)
+        sel_c = rel.cabeza & guiada_c
+        if sel_c.any():
+            e_cerebro.extend(np.abs(self.cab_c[sel_c] - self._g_cab[sel_c]) / 2.0)
+            e_costumbre.extend(np.abs(cc[sel_c] - self._g_cab[sel_c]) / 2.0)
+        if rel.boca and not math.isnan(self._g_boca):
+            e_cerebro.append(abs(self.mand - self._g_boca))
+            e_costumbre.append(abs(cm - self._g_boca))
+        return np.array(e_cerebro, float), np.array(e_costumbre, float)
+
+    def episodio(self, leccion, alfa, entrenar=True, registro_tics=None, foco=None, premiar=True, medir=None):
+        """Vive una lección durante su duración.  Devuelve el resumen del episodio.
+
+        foco      (nombre, Relevantes): la parte del cuerpo que mira el premio en este episodio (None: todos los
+                  canales de la lección).  El acierto se mide siempre con todos.
+        premiar   False: sin premio en este episodio (una demostración del maestro).
+        medir     [(nombre, Relevantes)]: da además el acierto de cada una de esas partes del cuerpo."""
         cu, m, c = self.cu, self.m, self.cu.c
         flags = (c.aprendizaje, c.estructural)
         if not entrenar:
             c.aprendizaje = c.estructural = False
         leccion.preparar()
+        # la presión de sueño, fija la de la hora de la lección: el entrenamiento no tiene días ni noches, y con la
+        # que sube despierta el alumno se dormiría en las lecciones de día
+        c.sueno.fija = PRESION_TONICA if leccion.presion is None else leccion.presion
         guion = leccion.inicio()
         self.premio.reiniciar()
         rel = leccion.relevantes
+        nombre_foco = foco[0] if foco else None
+        if nombre_foco != getattr(self, '_foco', None):     # otra parte del cuerpo: su listón empieza de nuevo
+            self.premio.historia.clear()
+            self._foco = nombre_foco
+        suma_foco, n_foco = 0.0, 0
+        por_parte = {nombre: [0.0, 0] for nombre, _ in (medir or ())}
         n = int(round(leccion.duracion_s / TIC_S))
         suma_acierto, n_acierto, premios = 0.0, 0, 0
         suma_ganancia, suma_lejos, suma_ganado = 0.0, 0.0, 0.0
@@ -133,7 +176,7 @@ class Sesion:
                     obs['articulaciones'] = art
                 if not math.isnan(self._g_boca):
                     cu.boca.apertura = alfa * self._g_boca + (1.0 - alfa) * self.mand
-                if entrenar:
+                if entrenar and premiar:
                     self.premio.observacion(obs)
                 accion = cu.paso(obs)
                 m.tras_accion(accion)
@@ -147,21 +190,9 @@ class Sesion:
                 cab = np.where(guiada_c, alfa * np.nan_to_num(self._g_cab) + (1.0 - alfa) * self.cab_c, self.cab_c)
                 andado = m.paso(self.q_ejec, cab)
                 # la intención del cerebro frente al maestro, en lo que cuenta en la lección (errores 0-1)
-                e_cerebro, e_costumbre = [], []
-                sel = rel.q & guiadas
-                if sel.any():
-                    e_cerebro.extend(np.abs(self.qc[sel] - self._g_q[sel]) / 2.0)
-                    e_costumbre.extend(np.abs(cq[sel] - self._g_q[sel]) / 2.0)
-                sel_c = rel.cabeza & guiada_c
-                if sel_c.any():
-                    e_cerebro.extend(np.abs(self.cab_c[sel_c] - self._g_cab[sel_c]) / 2.0)
-                    e_costumbre.extend(np.abs(cc[sel_c] - self._g_cab[sel_c]) / 2.0)
-                if rel.boca and not math.isnan(self._g_boca):
-                    e_cerebro.append(abs(self.mand - self._g_boca))
-                    e_costumbre.append(abs(cm - self._g_boca))
+                ec, eh = self._errores(rel, guiadas, guiada_c, cq, cc, cm)
                 ganancia = None
-                if e_cerebro:
-                    ec, eh = np.array(e_cerebro, float), np.array(e_costumbre, float)
+                if ec.size:
                     acierto = 1.0 - float(ec.mean())
                     ganancia = float((eh - ec).mean())
                     suma_acierto += acierto
@@ -169,7 +200,19 @@ class Sesion:
                     n_acierto += 1
                     suma_lejos += float(eh.sum())
                     suma_ganado += float((eh - ec).sum())
-                if entrenar and self.premio.paso(ganancia):
+                ganancia_premio = ganancia
+                if foco:                                    # el premio mira solo una parte del cuerpo
+                    fc, fh = self._errores(foco[1], guiadas, guiada_c, cq, cc, cm)
+                    ganancia_premio = float((fh - fc).mean()) if fc.size else None
+                    if fc.size:
+                        suma_foco += 1.0 - float(fc.mean())
+                        n_foco += 1
+                for nombre, rp in (medir or ()):
+                    pc, _ = self._errores(rp, guiadas, guiada_c, cq, cc, cm)
+                    if pc.size:
+                        por_parte[nombre][0] += 1.0 - float(pc.mean())
+                        por_parte[nombre][1] += 1
+                if entrenar and premiar and self.premio.paso(ganancia_premio):
                     premios += 1
                 self.costumbre = [cq + K_COSTUMBRE * (self.qc - cq), cc + K_COSTUMBRE * (self.cab_c - cc),
                                   cm + K_COSTUMBRE * (self.mand - cm)]
@@ -192,5 +235,11 @@ class Sesion:
                  premios=premios, segundos=round(n * TIC_S, 1), reloj_s=round(time.time() - t0, 1),
                  da_accumbens=round(float(np.mean(da)), 4) if da else None,
                  vta_hz=round(float(np.mean(vta)), 3) if vta else None)
+        for nombre, (suma, cuenta) in por_parte.items():
+            if cuenta:
+                r[f'ac_{nombre}'] = round(suma / cuenta, 4)
+        if foco:
+            r['foco'] = nombre_foco
+            r['acierto_foco'] = round(suma_foco / n_foco, 4) if n_foco else None
         r.update({k: (round(v, 4) if isinstance(v, float) else v) for k, v in leccion.resultado().items()})
         return r
