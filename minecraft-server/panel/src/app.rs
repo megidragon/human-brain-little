@@ -210,6 +210,16 @@ impl App {
             mensaje: None,
         };
         app.escanear();
+        if app.op.arrancar {
+            // como «▶ Arrancar»; si ya está en marcha fuera del panel, lo dice y no hace nada
+            match app.servidor.arrancar() {
+                Ok(()) => {
+                    app.consola.clear();
+                    app.estado_bots.clear();
+                }
+                Err(e) => app.avisar(e, true),
+            }
+        }
         match app.op.abrir.as_deref() {
             Some("nuevo") => app.abrir_nuevo(),
             Some("versiones") => app.ver_versiones = true,
@@ -275,6 +285,7 @@ impl App {
         } else {
             self.bots()
                 .into_iter()
+                .filter(|b| !b.sin_red()) // los que mueve otro programa no tienen lecturas que dar
                 .map(|b| Objetivo {
                     detalle: self.seleccion.as_deref() == Some(b.nombre.as_str()),
                     nombre: b.nombre,
@@ -437,10 +448,15 @@ impl App {
             ui.label(RichText::new(icono).color(color).size(16.0));
             let r = ui.label(RichText::new(texto).strong());
             if self.servidor.estado == Estado::Fuera {
-                r.on_hover_text(
+                r.on_hover_text(if self.servidor.por_buzon() {
                     "El servidor ya estaba en marcha cuando se abrió el panel (start.ps1 u otra consola): el panel lee \
-                     logs/latest.log y las lecturas de los cerebros, pero no puede mandarle órdenes.",
-                );
+                     logs/latest.log y las lecturas de los cerebros, y le manda las órdenes por el buzón del mod \
+                     (ordenes.txt)."
+                } else {
+                    "El servidor ya estaba en marcha cuando se abrió el panel (start.ps1 u otra consola): el panel lee \
+                     logs/latest.log y las lecturas de los cerebros, pero no puede mandarle órdenes: su mod no tiene \
+                     el buzón de órdenes (ordenes.txt). Desde su consola sí se puede."
+                });
             }
             ui.add_space(6.0);
             match self.servidor.estado {
@@ -618,13 +634,28 @@ impl App {
             ui.selectable_value(&mut self.filtro, Filtro::Avisos, "Avisos y errores");
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let puede = self.servidor.atiende();
-                let enviar = ui.add_enabled(puede, egui::Button::new("Enviar")).clicked();
-                let campo = ui.add_enabled(
-                    puede,
-                    egui::TextEdit::singleline(&mut self.orden)
-                        .hint_text("orden de consola, p. ej. cerebro lista")
-                        .desired_width(300.0),
-                );
+                let por_que = match self.servidor.estado {
+                    Estado::Fuera => {
+                        "El servidor no lo arrancó este panel y su mod no tiene el buzón de órdenes \
+                         (ordenes.txt): escribe la orden en su consola"
+                    }
+                    _ => "Con el servidor en marcha",
+                };
+                let pista = if self.servidor.por_buzon() {
+                    "orden de consola (por ordenes.txt), p. ej. cerebro lista"
+                } else {
+                    "orden de consola, p. ej. cerebro lista"
+                };
+                let enviar =
+                    ui.add_enabled(puede, egui::Button::new("Enviar")).on_disabled_hover_text(por_que).clicked();
+                let campo = ui
+                    .add_enabled(
+                        puede,
+                        egui::TextEdit::singleline(&mut self.orden)
+                            .hint_text(pista)
+                            .desired_width(if self.servidor.por_buzon() { 360.0 } else { 300.0 }),
+                    )
+                    .on_disabled_hover_text(por_que);
                 let intro = campo.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 if (enviar || intro) && !self.orden.trim().is_empty() {
                     let o = std::mem::take(&mut self.orden);
@@ -759,16 +790,17 @@ impl App {
                 });
                 let pl = b.plasticidad.map(|p| format!(" · plasticidad ×{}", num(p, 1))).unwrap_or_default();
                 let gpu = if b.dispositivo == "gpu" { " · GPU" } else { "" };
-                ui.label(
-                    RichText::new(format!(
+                let linea = if b.sin_red() {
+                    format!("sin red · lo mueve {} · puerto {}", b.programa, b.puerto)
+                } else {
+                    format!(
                         "escala {} · semilla {} · puerto {}{pl}{gpu}",
                         estilo::compacto(b.escala),
                         b.semilla,
                         b.puerto
-                    ))
-                    .color(estilo::TEXTO_2)
-                    .size(11.5),
-                );
+                    )
+                };
+                ui.label(RichText::new(linea).color(estilo::TEXTO_2).size(11.5));
             })
             .response;
         let click = ui.interact(resp.rect, ui.scope_id().with(("bot", &b.nombre)), egui::Sense::click());
@@ -782,7 +814,16 @@ impl App {
         }
         click.context_menu(|ui| {
             let en_marcha = self.servidor.atiende();
-            if ui.add_enabled(self.parado(), egui::Button::new("Ajustes…")).on_disabled_hover_text("Con el servidor parado").clicked() {
+            let por_que = if b.sin_red() {
+                "No tiene red: sus ajustes de cerebro no le cambian nada (está en config/cerebro.json)"
+            } else {
+                "Con el servidor parado"
+            };
+            if ui
+                .add_enabled(self.parado() && !b.sin_red(), egui::Button::new("Ajustes…"))
+                .on_disabled_hover_text(por_que)
+                .clicked()
+            {
                 self.ajustes = Some(crate::vistas::ajustes_de(b));
                 ui.close();
             }
@@ -802,11 +843,19 @@ impl App {
             {
                 self.confirmar = Some(Confirmacion {
                     titulo: format!("Quitar a {}", b.nombre),
-                    texto: format!(
-                        "{} deja el mundo y la configuración. Su cerebro se queda guardado en cerebros/{} y puede volver \
-                         cuando quieras, con todo lo aprendido.",
-                        b.nombre, b.nombre
-                    ),
+                    texto: if b.sin_red() {
+                        format!(
+                            "{} deja el mundo y la configuración. No tiene red ni cerebro guardado: para que vuelva, \
+                             hay que añadir otra vez su entrada a config/cerebro.json (ver docs/MINECRAFT.md).",
+                            b.nombre
+                        )
+                    } else {
+                        format!(
+                            "{} deja el mundo y la configuración. Su cerebro se queda guardado en cerebros/{} y puede \
+                             volver cuando quieras, con todo lo aprendido.",
+                            b.nombre, b.nombre
+                        )
+                    },
                     si: "Quitar".into(),
                     accion: Accion::Quitar(b.nombre.clone()),
                 });
@@ -831,6 +880,12 @@ impl App {
             _ => {}
         }
         match self.estado_bots.get(&b.nombre) {
+            Some((EstadoBot::Arrancando, _)) if b.sin_red() => {
+                ("◔", format!("arrancando {}…", b.programa), estilo::AVISO)
+            }
+            Some((EstadoBot::Conectado(_), _)) if b.sin_red() => {
+                ("●", format!("conectado · sin red: lo mueve {}", b.programa), estilo::BUENO)
+            }
             Some((EstadoBot::Arrancando, t)) => {
                 ("◔", format!("cargando su cerebro… {}", estilo::duracion(t.elapsed().as_secs_f64())), estilo::AVISO)
             }
@@ -848,16 +903,12 @@ impl App {
 
     pub fn abrir_nuevo(&mut self) {
         self.escanear();
+        // las semillas de los cerebros que ya viven (un bot sin red no tiene cerebro: la suya no cuenta)
+        let usadas: Vec<i64> = self.bots().iter().filter(|b| !b.sin_red()).map(|b| b.semilla).collect();
         let semilla = (1..)
-            .find(|s| {
-                !self.bots().iter().any(|b| b.semilla == *s)
-                    && !self.plantillas.iter().any(|p| p.semilla == *s && p.escala == 0.02)
-            })
+            .find(|s| !usadas.contains(s) && !self.plantillas.iter().any(|p| p.semilla == *s && p.escala == 0.02))
             .unwrap_or(1);
-        let (escala, semilla) = match self
-            .plantillas
-            .iter()
-            .find(|p| p.escala == 0.02 && !self.bots().iter().any(|b| b.semilla == p.semilla))
+        let (escala, semilla) = match self.plantillas.iter().find(|p| p.escala == 0.02 && !usadas.contains(&p.semilla))
         {
             Some(p) => (p.escala, p.semilla),
             None => (0.02, semilla),

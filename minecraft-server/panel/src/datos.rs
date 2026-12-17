@@ -18,6 +18,19 @@ pub struct BotCfg {
     pub plasticidad: Option<f64>,
     /// "cpu" o "gpu": dónde corre la red del cerebro.
     pub dispositivo: String,
+    /// El programa que hace de cerebro (python -m PROGRAMA): "cerebro.interfaz", la red, u otro, como
+    /// "entrenamiento.minecraft", el maestro del entrenamiento, que mueve el cuerpo sin red.
+    pub programa: String,
+    /// false: un bot de visita, del que no se ocupan ni el cuidador ni la Madre (si tiene red, se apunta
+    /// igual en registros/, con «solo» en la columna del cuidador).
+    pub criar: bool,
+}
+
+impl BotCfg {
+    /// Lo mueve otro programa, sin red: no tiene lecturas, ni cerebro guardado, ni ajustes de cerebro.
+    pub fn sin_red(&self) -> bool {
+        self.programa != "cerebro.interfaz"
+    }
 }
 
 /// config/cerebro.json, tal cual (se conservan las claves que el panel no conoce).
@@ -87,6 +100,14 @@ impl Config {
                     color: b.get("color").and_then(|v| v.as_i64()).unwrap_or(0),
                     plasticidad: b.get("plasticidad").and_then(|v| v.as_f64()),
                     dispositivo: b.get("dispositivo").and_then(|v| v.as_str()).unwrap_or("cpu").to_lowercase(),
+                    programa: b
+                        .get("programa")
+                        .and_then(|v| v.as_str())
+                        .map(str::trim)
+                        .filter(|s| !s.is_empty())
+                        .unwrap_or("cerebro.interfaz")
+                        .to_string(),
+                    criar: b.get("criar").and_then(|v| v.as_bool()).unwrap_or(true),
                 })
             })
             .collect()

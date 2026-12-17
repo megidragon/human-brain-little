@@ -1,6 +1,7 @@
 //! El proceso del servidor de Minecraft: arrancarlo (como start.ps1, con el Java de runtime/), su
 //! consola y pararlo con «stop», que guarda y cierra cada cerebro.  Si el servidor ya estaba en
-//! marcha cuando se abrió el panel, no hay consola que gobernar: se sigue logs/latest.log.
+//! marcha cuando se abrió el panel, no hay consola que gobernar: se sigue logs/latest.log, y las
+//! órdenes van por el buzón del mod (ordenes.txt), si lo tiene.
 use std::fs;
 use std::io::{BufRead, BufReader, Read, Seek, SeekFrom, Write};
 use std::path::PathBuf;
@@ -21,6 +22,10 @@ pub enum Estado {
     /// En marcha, pero no lo arrancó este panel (no hay consola: se lee logs/latest.log).
     Fuera,
 }
+
+/// El buzón de órdenes del mod, en la carpeta del servidor: cada línea que se le añade se ejecuta en la
+/// consola.  Existe solo mientras el servidor está en marcha con un mod que lo tiene (Buzon.java).
+pub const BUZON: &str = "ordenes.txt";
 
 /// Una línea de la consola: «[11:19:07] [Server thread/INFO]: Madre: Ana llora (voz 0.31); le habla».
 #[derive(Clone, Debug)]
@@ -55,6 +60,8 @@ pub struct Servidor {
     rx: Option<Receiver<String>>,
     cola: Option<Cola>,
     sondeo: Instant,
+    /// Fuera: si el mod tiene el buzón de órdenes abierto.
+    buzon: bool,
 }
 
 impl Servidor {
@@ -70,6 +77,7 @@ impl Servidor {
             rx: None,
             cola: None,
             sondeo: Instant::now() - Duration::from_secs(60),
+            buzon: false,
         }
     }
 
@@ -78,9 +86,14 @@ impl Servidor {
         self.hijo.is_some()
     }
 
-    /// Se le pueden mandar órdenes ahora mismo.
+    /// Se le pueden mandar órdenes ahora mismo: por su consola, o por el buzón si no lo arrancó este panel.
     pub fn atiende(&self) -> bool {
-        self.propio() && self.estado == Estado::EnMarcha
+        (self.propio() && self.estado == Estado::EnMarcha) || self.por_buzon()
+    }
+
+    /// En marcha fuera del panel, con el buzón de órdenes del mod abierto.
+    pub fn por_buzon(&self) -> bool {
+        self.estado == Estado::Fuera && self.buzon
     }
 
     pub fn java(&self) -> Option<PathBuf> {
@@ -137,10 +150,23 @@ impl Servidor {
 
     /// Una orden de consola (sin la barra: «cerebro guardar»).
     pub fn orden(&mut self, linea: &str) -> Result<(), String> {
-        let e = self.entrada.as_mut().ok_or("el panel no tiene la consola de este servidor")?;
-        e.write_all(format!("{}\n", linea.trim().trim_start_matches('/')).as_bytes())
-            .and_then(|_| e.flush())
-            .map_err(|e| format!("no se pudo escribir en la consola: {e}"))
+        let l = format!("{}\n", linea.trim().trim_start_matches('/'));
+        if let Some(e) = self.entrada.as_mut() {
+            return e
+                .write_all(l.as_bytes())
+                .and_then(|_| e.flush())
+                .map_err(|e| format!("no se pudo escribir en la consola: {e}"));
+        }
+        if self.por_buzon() {
+            // sin crearlo: si no existe, el mod no lo está leyendo
+            let ruta = self.carpeta.join(BUZON);
+            let mut f = fs::OpenOptions::new()
+                .append(true)
+                .open(&ruta)
+                .map_err(|e| format!("no se pudo abrir el buzón de órdenes ({BUZON}): {e}"))?;
+            return f.write_all(l.as_bytes()).map_err(|e| format!("no se pudo escribir en {BUZON}: {e}"));
+        }
+        Err("el panel no tiene la consola de este servidor".into())
     }
 
     /// «stop»: el mod guarda y cierra cada cerebro antes de que el servidor se apague.
@@ -203,6 +229,7 @@ impl Servidor {
                 self.estado = Estado::Parado;
                 self.cola = None;
             }
+            self.buzon = self.estado == Estado::Fuera && self.carpeta.join(BUZON).is_file();
         }
         if let Some(c) = self.cola.as_mut() {
             nuevas.extend(c.leer());
@@ -273,5 +300,33 @@ impl Cola {
             out.push(String::from_utf8_lossy(&linea).trim_end_matches(['\r', '\n']).to_string());
         }
         out
+    }
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    /// Fuera del panel, las órdenes van al buzón del mod, sin la barra y una por línea; sin buzón, no van,
+    /// y el panel nunca lo crea (si no existe, es que el mod no lo está leyendo).
+    #[test]
+    fn ordenes_por_el_buzon() {
+        let dir = std::env::temp_dir().join(format!("panel-buzon-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let mut s = Servidor::nuevo(dir.clone());
+        s.estado = Estado::Fuera;
+        assert!(!s.atiende());
+        assert!(s.orden("cerebro lista").is_err());
+        fs::write(dir.join(BUZON), b"").unwrap();
+        s.buzon = true;
+        assert!(s.atiende());
+        s.orden("/cerebro lista").unwrap();
+        s.orden("  list ").unwrap();
+        assert_eq!(fs::read_to_string(dir.join(BUZON)).unwrap(), "cerebro lista\nlist\n");
+        fs::remove_file(dir.join(BUZON)).unwrap(); // el servidor se paró: el mod lo borra
+        assert!(s.orden("list").is_err());
+        assert!(!dir.join(BUZON).exists());
+        let _ = fs::remove_dir_all(&dir);
     }
 }

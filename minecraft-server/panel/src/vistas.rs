@@ -439,6 +439,9 @@ impl App {
                     });
                 }
             }
+            None if b.sin_red() => {
+                nota(ui, &format!("sin red · lo mueve {} · puerto {}", b.programa, b.puerto));
+            }
             None => {
                 nota(
                     ui,
@@ -478,6 +481,7 @@ impl App {
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| match pestana {
             Pestana::Historia => self.historia(ui, b),
             Pestana::Sucesos => self.sucesos_ui(ui, b),
+            _ if b.sin_red() => self.sin_red_ui(ui, b),
             _ => match l.filter(|l| l.resumen.is_some()) {
                 None => self.sin_lecturas(ui, b),
                 Some(l) => match pestana {
@@ -490,6 +494,33 @@ impl App {
                 },
             },
         });
+    }
+
+    fn sin_red_ui(&self, ui: &mut Ui, b: &BotCfg) {
+        ui.add_space(20.0);
+        let quien = if b.programa == "entrenamiento.minecraft" {
+            ", el maestro del entrenamiento por imitación: un piloto automático que mueve el cuerpo con los patrones \
+             de las lecciones"
+        } else {
+            ""
+        };
+        ui.label(
+            RichText::new(format!(
+                "{} no tiene red. Lo mueve el programa {}{quien}. No hay lecturas de cerebro que enseñar: ni lo que \
+                 ve, ni su red, ni su química, ni su cuerpo por dentro.",
+                b.nombre, b.programa
+            ))
+            .size(14.0),
+        );
+        ui.add_space(6.0);
+        nota(
+            ui,
+            &format!(
+                "Lo que hace queda en logs/cerebro-{}.log, en la carpeta del servidor; en «Sucesos» están las líneas de la \
+                 consola que lo nombran. Ver docs/MINECRAFT.md, «Un bot sin red: el maestro».",
+                b.nombre
+            ),
+        );
     }
 
     fn sin_lecturas(&self, ui: &mut Ui, b: &BotCfg) {
@@ -917,6 +948,14 @@ impl App {
         let reg = self.registro.as_ref().filter(|r| r.ruta.to_string_lossy().ends_with(&cola));
         let Some(reg) = reg else {
             ui.add_space(12.0);
+            if !b.criar {
+                ui.label(format!(
+                    "No hay registro de {}: es un bot de visita (\"criar\": false en config/cerebro.json), y el \
+                     cuidador solo registra a los bots que cría.",
+                    b.nombre
+                ));
+                return;
+            }
             ui.label(format!(
                 "No hay registro de {} (registros/FECHA_{}.csv). Lo escribe el mod mientras el cuidador está activo: \
                  una fila cada 20 tics con su cuerpo, su ánimo y su química.",
@@ -1249,7 +1288,10 @@ impl App {
             ),
         }
         nota(ui, "La escala es la fracción de la red completa de 8 millones de neuronas; la semilla, el individuo.");
-        if let Some(o) = bots.iter().find(|b| (b.escala - f.escala).abs() < 1e-9 && b.semilla == f.semilla) {
+        // (un bot sin red no tiene cerebro: su escala y su semilla no son las de ningún individuo)
+        if let Some(o) =
+            bots.iter().find(|b| !b.sin_red() && (b.escala - f.escala).abs() < 1e-9 && b.semilla == f.semilla)
+        {
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new("ⓘ").color(estilo::FRIO));
                 ui.label(format!(

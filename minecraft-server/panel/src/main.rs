@@ -6,11 +6,12 @@
 //! lecturas las prepara cada cerebro entre dos tics y solo mientras el panel las pide
 //! (cerebro/interfaz/panel.py); el detalle, solo del bot que se está mirando.
 //!
-//!     panel [--servidor CARPETA] [--bot NOMBRE] [--pestana NOMBRE] [--abrir nuevo|versiones|tareas]
-//!           [--captura ARCHIVO.png [--tras S]]
+//!     panel [--servidor CARPETA] [--arrancar] [--bot NOMBRE] [--pestana NOMBRE]
+//!           [--abrir nuevo|versiones|tareas] [--captura ARCHIVO.png [--tras S]]
 //!
 //! Sin --servidor busca la carpeta del servidor en la carpeta actual y por encima del ejecutable
-//! (minecraft-server/panel/target/release/panel.exe -> minecraft-server).  --bot y --pestana abren
+//! (minecraft-server/panel/target/release/panel.exe -> minecraft-server).  --arrancar arranca el
+//! servidor al abrirse, como «▶ Arrancar», si no está ya en marcha.  --bot y --pestana abren
 //! un bot y una de sus pestañas; --abrir, uno de los diálogos.  --captura guarda una imagen de la
 //! ventana a los S segundos (4 por omisión) y cierra el panel: sirve para probarlo.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -36,6 +37,8 @@ pub struct Opciones {
     pub bot: Option<String>,
     pub pestana: Option<String>,
     pub abrir: Option<String>,
+    /// Arrancar el servidor nada más abrirse, como el botón «▶ Arrancar».
+    pub arrancar: bool,
 }
 
 fn es_servidor(p: &Path) -> bool {
@@ -71,6 +74,7 @@ fn leer_opciones() -> Result<Opciones, String> {
             "--bot" => op.bot = Some(valor()?),
             "--pestana" => op.pestana = Some(valor()?),
             "--abrir" => op.abrir = Some(valor()?),
+            "--arrancar" => op.arrancar = true,
             otro => return Err(format!("opción desconocida: {otro}")),
         }
     }

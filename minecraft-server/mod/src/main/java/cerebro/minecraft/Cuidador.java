@@ -29,7 +29,7 @@ import java.util.Map;
 /**
  * El cuidador: lo que haría quien cría a dos bebés, hecho por el servidor con reglas fijas.
  *
- * <p>Un día de Minecraft (20 minutos; un día del cuerpo con compresión 72), en la casa de
+ * <p>Un día de Minecraft (un día del cuerpo: 80 minutos con la compresión 18), en la casa de
  * /cerebro casa:
  * <pre>
  *   mañana     (0-5500)      en el patio, de pie junto a la mesa: una lección cada 10 s.  Le da
@@ -578,21 +578,44 @@ final class Cuidador {
 		for (Bot b : l) {
 			Object[] otro = this.bots.masCercano(b);
 			double d = otro == null ? -1.0 : (Double) otro[1];
-			List<String> fila = b.fila(t, hora, this.bots.madre.queCon(b, this.estado(b).que), d);
-			Writer w = this.registro(b);
-			if (w == null) {
+			this.escribir(b, b.fila(t, hora, this.bots.madre.queCon(b, this.estado(b).que), d), t);
+		}
+	}
+
+	/**
+	 * Los bots de visita con red (criar = false, como Claudio) no los cuida nadie, pero lo que hacen
+	 * se apunta igual en registros/, cada segundo, con «solo» en la columna del cuidador.  Corre
+	 * aunque el cuidador esté apagado.  El maestro (sin red) no se apunta.
+	 */
+	void seguir(long t) {
+		if (t % 20 != 0 || this.bots.pausa) {
+			return;
+		}
+		long hora = Math.floorMod(this.bots.server.overworld().getOverworldClockTime(), 24000L);
+		for (Bot b : new ArrayList<>(this.bots.lista())) {
+			if (b.cfg.criar || !"cerebro.interfaz".equals(b.cfg.programa) || b.jugador == null || b.jugador.isDeadOrDying()) {
 				continue;
 			}
-			try {
-				w.write(String.join(",", fila));
-				w.write('\n');
-				if (t % 200 == 0) {
-					w.flush();
-				}
-			} catch (IOException ex) {
-				CerebroMod.LOG.warn("No se pudo escribir el registro de {}: {}", b.nombre, ex.toString());
-				this.registros.remove(b.nombre);
+			Object[] otro = this.bots.masCercano(b);
+			double d = otro == null ? -1.0 : (Double) otro[1];
+			this.escribir(b, b.fila(t, hora, "solo", d), t);
+		}
+	}
+
+	private void escribir(Bot b, List<String> fila, long t) {
+		Writer w = this.registro(b);
+		if (w == null) {
+			return;
+		}
+		try {
+			w.write(String.join(",", fila));
+			w.write('\n');
+			if (t % 200 == 0) {
+				w.flush();
 			}
+		} catch (IOException ex) {
+			CerebroMod.LOG.warn("No se pudo escribir el registro de {}: {}", b.nombre, ex.toString());
+			this.registros.remove(b.nombre);
 		}
 	}
 

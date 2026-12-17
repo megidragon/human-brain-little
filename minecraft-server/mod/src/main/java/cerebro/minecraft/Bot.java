@@ -232,6 +232,11 @@ final class Bot {
 
 	// ---- lo último que contó el cerebro de sí mismo (para registrar)
 	private JsonObject animo = new JsonObject();
+
+	// ---- el diario (Bot.diario): dentro o fuera de casa, dormido o despierto, con hambre (-1 sin saber)
+	private int enCasa = -1, dormido = -1, conHambre = -1;
+	private long salioEn, durmioEn;
+	private double lejosMax;
 	double piernas, espalda, pielMedia = 33.0, caricia;
 
 	/**
@@ -902,6 +907,75 @@ final class Bot {
 		return Cinematica.POSTURAS[this.cin.postura];
 	}
 
+	/**
+	 * El diario: apunta en el registro del servidor (logs/latest.log) cuándo sale de casa, cuándo
+	 * vuelve (cuánto tiempo estuvo fuera y hasta dónde llegó), cuándo se duerme y se despierta, y
+	 * cuándo empieza a tener hambre.  Con lo que ya apuntan otros sitios (se sienta, se tumba, se
+	 * levanta, saca del cofre, se mete en la boca, traga) basta para seguir lo que hace sin mirarlo;
+	 * minecraft-server/seguimiento.py lo resume.  Cada medio segundo; con histéresis, para no
+	 * apuntar cada vez que roza la puerta o parpadea.
+	 */
+	void diario(long t) {
+		ServerPlayer p = this.jugador;
+		if (p == null || p.isDeadOrDying() || t % 10 != 0) {
+			return;
+		}
+		Config.Casa casa = this.bots.cfg.casa;
+		if (casa != null && p.level() == this.bots.server.overworld()) {
+			// el interior: x0+1..x0+7 y z0+1..z0+5 (bloques), del suelo al techo
+			double dx = Math.max(Math.max(casa.x + 1 - p.getX(), p.getX() - (casa.x + 8)), 0.0);
+			double dz = Math.max(Math.max(casa.z + 1 - p.getZ(), p.getZ() - (casa.z + 6)), 0.0);
+			double dy = Math.max(Math.max(casa.y - p.getY(), p.getY() - (casa.y + 4)), 0.0);
+			double fuera = Math.sqrt(dx * dx + dy * dy + dz * dz);
+			if (this.enCasa != 1 && fuera == 0.0) {
+				if (this.enCasa == 0) {
+					CerebroMod.LOG.info("{} vuelve a casa: {} s fuera; llegó a {} m de la casa", this.nombre,
+						(t - this.salioEn) / 20, String.format(Locale.ROOT, "%.1f", this.lejosMax));
+				} else {
+					CerebroMod.LOG.info("{} está en casa", this.nombre);
+				}
+				this.enCasa = 1;
+			} else if (this.enCasa != 0 && fuera > 1.0) {
+				CerebroMod.LOG.info(this.enCasa == 1 ? "{} sale de casa" : "{} está fuera de casa, a {} m", this.nombre,
+					String.format(Locale.ROOT, "%.1f", fuera));
+				this.enCasa = 0;
+				this.salioEn = t;
+				this.lejosMax = fuera;
+			}
+			if (this.enCasa == 0) {
+				if (fuera > this.lejosMax + 5.0) {
+					CerebroMod.LOG.info("{} se aleja: {} m de la casa", this.nombre, String.format(Locale.ROOT, "%.1f", fuera));
+				}
+				this.lejosMax = Math.max(this.lejosMax, fuera);
+			}
+		}
+		if (this.animo != null && this.animo.has("vigilia")) {
+			double v = this.animo.get("vigilia").getAsDouble();
+			String donde = this.asiento == null ? "de pie" : this.asiento.cama() ? "en la cama"
+				: this.postura() + " en " + this.asiento.material().nombre();
+			if (this.dormido != 1 && v < 0.3) {
+				CerebroMod.LOG.info("{} se duerme ({})", this.nombre, donde);
+				this.dormido = 1;
+				this.durmioEn = t;
+			} else if (this.dormido != 0 && v > 0.7) {
+				if (this.dormido == 1) {
+					CerebroMod.LOG.info("{} se despierta ({}; durmió {} min)", this.nombre, donde, (t - this.durmioEn) / 1200);
+				}
+				this.dormido = 0;
+			}
+		}
+		int comida = p.getFoodData().getFoodLevel();
+		if (this.conHambre != 1 && comida <= 14) {
+			CerebroMod.LOG.info("{} tiene hambre (comida de Minecraft {} de 20)", this.nombre, comida);
+			this.conHambre = 1;
+		} else if (this.conHambre != 0 && comida >= 18) {
+			if (this.conHambre == 1) {
+				CerebroMod.LOG.info("{} está saciado (comida de Minecraft {} de 20)", this.nombre, comida);
+			}
+			this.conHambre = 0;
+		}
+	}
+
 	boolean quieto() {
 		return this.asiento != null;
 	}
@@ -1435,6 +1509,15 @@ final class Bot {
 						p.setItemInHand(mano, it.getItem().copy());
 						it.discard();
 						nivel.playSound(null, palma.x, palma.y, palma.z, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F, 1.4F);
+					} else {
+						// la mano que se cierra con los dedos dentro de un cofre saca una pieza de comida
+						ItemStack sacado = sacarDeCofre(nivel, dedos, palma);
+						if (!sacado.isEmpty()) {
+							p.setItemInHand(mano, sacado);
+							nivel.playSound(null, palma.x, palma.y, palma.z, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 0.3F, 1.2F);
+							CerebroMod.LOG.info("{} saca del cofre {}", this.nombre,
+								BuiltInRegistries.ITEM.getKey(sacado.getItem()).getPath());
+						}
 					}
 				}
 			} else if (!enMano.isEmpty() && cierre < 0.25) {
@@ -1445,6 +1528,29 @@ final class Bot {
 			}
 		}
 		this.hayAntes = true;
+	}
+
+	/**
+	 * Rebuscar en un cofre: si la punta de los dedos o la palma están dentro de un bloque que guarda
+	 * cosas (un cofre, un barril), al cerrar la mano saca una pieza de la primera comida que haya.  Es
+	 * lo que haría una mano metida en un cofre abierto; el mod no abre su ventana (un bot no tiene
+	 * pantalla).  Lo demás que guarde el cofre no sale.
+	 */
+	private static ItemStack sacarDeCofre(ServerLevel nivel, Vector3d dedos, Vector3d palma) {
+		for (Vector3d punto : new Vector3d[]{dedos, palma}) {
+			BlockPos bp = BlockPos.containing(punto.x, punto.y, punto.z);
+			if (nivel.getBlockEntity(bp) instanceof net.minecraft.world.Container caja) {
+				for (int i = 0; i < caja.getContainerSize(); i++) {
+					ItemStack s = caja.getItem(i);
+					if (!s.isEmpty() && Tablas.esComida(s)) {
+						ItemStack uno = caja.removeItem(i, 1);
+						caja.setChanged();
+						return uno;
+					}
+				}
+			}
+		}
+		return ItemStack.EMPTY;
 	}
 
 	private void golpear(int l, BlockPos bp, BlockState bs, double rapidez) {
@@ -2359,13 +2465,27 @@ final class Bot {
 	}
 
 	/**
+	 * Un apoyo que lleva el peso del cuerpo: la presión la calcula el cuerpo con su postura, la parte
+	 * que apoya y la blandura de lo que lo sostiene (cerebro/interfaz/cuerpo.py, PRESION_APOYO).
+	 */
+	static void apoyo(JsonArray t, String parte, String lado, double u, double v, double radio, double blandura, Double temp,
+		Double efusividad) {
+		JsonObject c = contacto(null, parte, lado, u, v, radio, 0.0, temp, efusividad, null);
+		c.remove("presion");
+		c.addProperty("apoyo", true);
+		c.addProperty("blandura", Datos.r4(blandura));
+		t.add(c);
+	}
+
+	/**
 	 * Tacto: los apoyos del cuerpo (los pies en el suelo; sentado, el asiento, el respaldo y los pies
 	 * si llegan; tumbado, la cama, la almohada y la manta), las manos contra algo, lo que sostiene, lo
 	 * que lo sostiene, las caricias y los demás bots.  Lo que se toca lleva la temperatura y la
 	 * efusividad de su material: a la misma temperatura la piedra se nota fría y la lana no.  Por
 	 * debajo de la ropa, un tercio de la efusividad; los pies van calzados (solo notan lo que quema o
-	 * hiela).  Un asiento duro carga más (presión 0,65 en piedra, 0,6 en madera, 0,33 en lana) y en el
-	 * suelo, sin asiento, algo más (+0,1): valores elegidos.
+	 * hiela).  Sentado y tumbado, el asiento, el respaldo y el colchón llevan el peso del cuerpo: van
+	 * como apoyos con la blandura de su material, y el cuerpo pone la presión (en la lana de la cama,
+	 * un 40 % de la que haría el suelo).
 	 */
 	private JsonArray tocar(ServerLevel nivel) {
 		JsonArray t = new JsonArray();
@@ -2388,13 +2508,12 @@ final class Bot {
 			Tablas.Material m = a.material();
 			double tm = this.temperaturaDe(m), ef = 0.3 * m.efusividad();
 			boolean enSuelo = a.suelo() > -0.05;
-			double pres = 0.65 - 0.35 * m.blandura() + (enSuelo && !a.cama() ? 0.1 : 0.0);
 			for (int l = 0; l < 2; l++) {
 				String lado = Cinematica.LADOS[l];
-				contacto(t, "pierna", lado, enSuelo ? 0.5 : 0.8, 0.5, enSuelo ? 0.6 : 0.35, pres, tm, ef, null);
-				contacto(t, "tronco", lado, 0.05, 0.5, 0.3, pres, tm, ef, null);
+				apoyo(t, "pierna", lado, enSuelo ? 0.5 : 0.8, 0.5, enSuelo ? 0.6 : 0.35, m.blandura(), tm, ef);
+				apoyo(t, "tronco", lado, 0.05, 0.5, 0.3, m.blandura(), tm, ef);       // las nalgas
 				if (a.respaldo()) {
-					contacto(t, "tronco", lado, 0.4, 0.5, 0.4, 0.3, tm, ef, null);
+					apoyo(t, "tronco", lado, 0.4, 0.5, 0.4, m.blandura(), tm, ef);
 				}
 				double suela = Math.min(this.cin.tobillo[l].y - Cinematica.TALON, this.cin.punta[l].y - 0.02);
 				if (enSuelo) {
@@ -2404,14 +2523,19 @@ final class Bot {
 				}
 			}
 		} else {
-			double ef = 0.3 * Tablas.LANA.efusividad();
+			// tumbado: en la cama, el colchón, la almohada y la manta; en otro sitio, lo que haya debajo
+			Tablas.Material m = a.material();
+			double ef = 0.3 * m.efusividad();
+			Double tm = a.cama() ? this.calorCama : this.temperaturaDe(m);
 			for (String lado : Cinematica.LADOS) {
 				for (String parte : new String[]{"tronco", "pierna", "brazo"}) {
-					contacto(t, parte, lado, 0.5, 0.5, 1.0, 0.25, this.calorCama, ef, null);     // el colchón
+					apoyo(t, parte, lado, 0.5, 0.5, 1.0, m.blandura(), tm, ef);                 // el colchón
 				}
-				contacto(t, "tronco", lado, 1.0, 0.5, 0.3, 0.2, this.calorCama, ef, null);      // la nuca en la almohada
-				for (String parte : new String[]{"tronco", "pierna"}) {
-					contacto(t, parte, lado, 0.5, 0.0, 1.0, 0.08, this.calorCama, ef, null);    // la manta
+				apoyo(t, "tronco", lado, 1.0, 0.5, 0.3, m.blandura(), tm, ef);                  // la nuca en la almohada
+				if (a.cama()) {
+					for (String parte : new String[]{"tronco", "pierna"}) {
+						contacto(t, parte, lado, 0.5, 0.0, 1.0, 0.08, this.calorCama, ef, null);  // la manta
+					}
 				}
 			}
 		}
@@ -2654,7 +2778,10 @@ final class Bot {
 		"mojado", "ropa", "piel", "temperatura", "hambre", "cansancio", "piernas", "espalda", "salud", "dolor", "distancia", "contactos_bot",
 		"cuerpos_juntos", "caricia", "bloques", "tics_sin_guia", "voz", "madre", "en_brazos", "patada_I", "patada_D", "mano_I", "mano_D", "movil", "sonajero", "mano_sonajero",
 		"dopamina", "habenula", "necesidad_social", "compania", "tacto_afectivo",
-		"amigdala_central", "parabraquial", "crh", "oxitocina_pvn", "DA_accumbens", "OPI", "OXT", "CRF", "CORT", "NA", "5HT"};
+		"amigdala_central", "parabraquial", "crh", "oxitocina_pvn", "DA_accumbens", "OPI", "OXT", "CRF", "CORT", "NA", "5HT",
+		"vigilia", "presion_sueno", "parpados", "movimiento"};
+	/** Las últimas columnas, las de la lectura del ánimo y del sueño que devuelve el cuerpo. */
+	private static final int COLUMNAS_ANIMO = 20;
 
 	/** Una fila del registro: lo que siente y hace ahora (valores en el orden de COLUMNAS). */
 	List<String> fila(long tic, long hora, String cuidador, double distancia) {
@@ -2695,7 +2822,7 @@ final class Bot {
 		f.add(Integer.toString(this.bots.juguetes.sonidosDe(this)));
 		f.add(Juguetes.esSonajero(this.enMano(IZQ)) ? "I" : Juguetes.esSonajero(this.enMano(DER)) ? "D" : "");
 		JsonObject an = this.animo;
-		for (int i = COLUMNAS.length - 16; i < COLUMNAS.length; i++) {
+		for (int i = COLUMNAS.length - COLUMNAS_ANIMO; i < COLUMNAS.length; i++) {
 			f.add(an != null && an.has(COLUMNAS[i]) ? an.get(COLUMNAS[i]).getAsString() : "");
 		}
 		return f;

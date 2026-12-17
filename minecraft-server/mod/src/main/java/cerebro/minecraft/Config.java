@@ -29,10 +29,11 @@ public final class Config {
 	/** Segundos que se espera la respuesta de un cerebro antes de darlo por perdido. */
 	public int esperaSegundos = 50;
 	/**
-	 * Segundos del cuerpo por segundo simulado para lo lento (hambre, digestión, sueño...).
-	 * 72 hace que un día de Minecraft (20 minutos) sea un día del cuerpo.
+	 * Segundos del cuerpo por segundo simulado para lo lento (hambre, digestión, sueño...).  El reloj del
+	 * mundo va a compresion / 72 de su velocidad, así que un día de Minecraft es siempre un día del cuerpo:
+	 * con 72 dura sus 20 minutos de siempre; con 18, 80 minutos, y le da tiempo al cerebro a dormir.
 	 */
-	public double compresion = 72.0;
+	public double compresion = 18.0;
 	/** Resolución de la imagen que se proyecta en la retina, en grados por píxel. */
 	public double gradosPorPixel = 3.0;
 	/** Cada cuántos tics se redibuja la imagen (2: 10 imágenes por segundo). */

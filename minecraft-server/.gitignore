@@ -3,6 +3,7 @@
 !.gitignore
 !start.ps1
 !analizar_registros.py
+!seguimiento.py
 !versiones.py
 # server.properties no se versiona: contiene management-server-secret.
 

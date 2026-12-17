@@ -12,6 +12,7 @@ y volver a montarlos en el servidor de Minecraft más tarde.
     python versiones.py clonar ORIGEN NOMBRE
     python versiones.py quitar NOMBRE
     python versiones.py volver NOMBRE
+    python versiones.py adaptar [BOT ...]
 
 Una versión es la carpeta versiones/NOMBRE/:
 
@@ -23,7 +24,7 @@ Una versión es la carpeta versiones/NOMBRE/:
 
 lista     las versiones guardadas y si el código con que arrancan ahora los cerebros puede cargarlas.
 guardar   copia el código, el mod y el último estado guardado de cada bot (por omisión, todos los de
-          config/cerebro.json).  Vale con el servidor en marcha: entonces copia el último guardado
+          config/cerebro.json que llevan red: no los que mueve otro programa, como el Maestro).  Vale con el servidor en marcha: entonces copia el último guardado
           (cada 10 minutos, o al momento con /cerebro guardar) y, si un cerebro se guarda mientras
           lo copia, lo vuelve a copiar.
 montar    con el servidor parado: pone el cerebro de la versión en cerebros/NOMBRE/ultimo (el que
@@ -41,6 +42,10 @@ clonar    un bot nuevo con una copia del cerebro guardado de otro (cerebros/ORIG
           lo que había aprendido; desde ahí, cada uno sigue por su cuenta.
 quitar    lo saca de config/cerebro.json: no vuelve al arrancar.  Su cerebro se queda en cerebros/NOMBRE.
 volver    lo vuelve a poner, con el cerebro que tenía guardado.
+adaptar   pasa el cerebro guardado de los bots (por omisión, todos los que llevan red) al genoma del código con que
+          arrancan, si el cambio no tocó la estructura de la red: recalibra los núcleos del interruptor
+          sueño-vigilia y conserva lo aprendido (cerebro/adaptar.py).  El que tenía queda en
+          cerebros/NOMBRE/anterior_FECHA.
 
 Si el nombre ya tenía un cerebro guardado (de un bot quitado), «nuevo» y «clonar» lo apartan a
 cerebros/NOMBRE/anterior_FECHA.  Lo usa también el panel de control (panel/).
@@ -167,6 +172,11 @@ def leer_meta(carpeta):
         return dict(linea.strip().split('=', 1) for linea in f if '=' in linea)
 
 
+def con_red(b):
+    """Si el bot lleva una red (cerebro.interfaz) y no otro programa, como el maestro del entrenamiento."""
+    return (b.get('programa') or 'cerebro.interfaz') == 'cerebro.interfaz'
+
+
 def buscar_bot(cfg, nombre):
     for b in cfg['bots']:
         if b.get('nombre', '').lower() == nombre.lower():
@@ -209,19 +219,35 @@ def huella_codigo(carpeta):
 
 _FIRMA = ('import sys\n'
           'from cerebro.red import Red\n'
-          'print(Red(escala=float(sys.argv[1]), semilla=int(sys.argv[2]), hilos=1, verbose=False).firma())\n')
+          'from cerebro.genoma import construir_genoma\n'
+          'try:\n'
+          '    G = construir_genoma(aprende=sys.argv[3] == "1")\n'
+          'except TypeError:\n'                       # un código anterior a genoma/aprendizaje.py: un solo genoma
+          '    G = construir_genoma()\n'
+          'print(Red(escala=float(sys.argv[1]), semilla=int(sys.argv[2]), hilos=1, verbose=False, genoma=G).firma())\n')
 _firmas = {}
 
 
-def firma_del_codigo(raiz, escala, semilla):
+def firma_del_codigo(raiz, escala, semilla, de=None):
     """La firma que daría el código de `raiz` a un cerebro de esa escala y esa semilla.  Un estado
-    guardado solo se carga si su firma es la misma (Red.cargar)."""
-    clave = (os.path.normcase(raiz), float(escala), int(semilla))
+    guardado solo se carga si su firma es la misma (Red.cargar).  El código lleva dos genomas: el que aprende
+    (cerebro/genoma/aprendizaje.py) y el anterior, con el que siguen los cerebros guardados antes.  Con `de`
+    (la firma de un cerebro guardado) devuelve la del genoma anterior si es la suya."""
+    f = _firma_variante(raiz, escala, semilla, True)
+    if de is not None and f != de:
+        g = _firma_variante(raiz, escala, semilla, False)
+        if g == de:
+            return g
+    return f
+
+
+def _firma_variante(raiz, escala, semilla, aprende):
+    clave = (os.path.normcase(raiz), float(escala), int(semilla), bool(aprende))
     if clave not in _firmas:
         if not os.path.isdir(os.path.join(raiz, 'cerebro')):
             raise Error(f'no hay código del cerebro en {raiz}')
         env = dict(os.environ, PYTHONIOENCODING='utf-8', NUMBA_NUM_THREADS='1')
-        r = subprocess.run([sys.executable, '-c', _FIRMA, repr(float(escala)), str(int(semilla))], cwd=raiz,
+        r = subprocess.run([sys.executable, '-c', _FIRMA, repr(float(escala)), str(int(semilla)), '1' if aprende else '0'], cwd=raiz,
                            capture_output=True, text=True, encoding='utf-8', errors='replace', env=env, timeout=1800)
         if r.returncode != 0 or not r.stdout.strip():
             raise Error(f'no se pudo calcular la firma con el código de {raiz}:\n{r.stderr.strip()[-2000:]}')
@@ -371,9 +397,9 @@ def guardar(srv, nombre, bots, nota):
     raiz = raiz_codigo(srv, cfg)
     if not os.path.isdir(os.path.join(raiz, 'cerebro')):
         raise Error(f'no hay código del cerebro en {raiz}')
-    nombres = bots or [b['nombre'] for b in cfg['bots']]
+    nombres = bots or [b['nombre'] for b in cfg['bots'] if con_red(b)]
     if not nombres:
-        raise Error('no hay bots en config/cerebro.json; di cuáles con --bots')
+        raise Error('no hay bots con red en config/cerebro.json; di cuáles con --bots')
     fuentes = {}
     for n in nombres:
         b = buscar_bot(cfg, n)
@@ -449,7 +475,7 @@ def lista(srv):
         if huella == ficha['codigo']['huella']:
             print('  el mismo código que el de ahora: se monta tal cual')
             continue
-        ok = all(firma_del_codigo(raiz, c['escala'], c['semilla']) == c['firma'] for c in ficha['cerebros'].values())
+        ok = all(firma_del_codigo(raiz, c['escala'], c['semilla'], c['firma']) == c['firma'] for c in ficha['cerebros'].values())
         if ok:
             print('  otro código, mismo genoma: se carga, pero vive con las reglas del código de ahora '
                   f'(para que viva como entonces: python versiones.py codigo {v})')
@@ -479,7 +505,7 @@ def montar(srv, version, bots, como):
     for n in elegidos:
         c = ficha['cerebros'][n]
         print(f'comprobando que el código {de(srv, raiz)} puede cargar a {n}...', flush=True)
-        f = firma_del_codigo(raiz, c['escala'], c['semilla'])
+        f = firma_del_codigo(raiz, c['escala'], c['semilla'], c['firma'])
         if f != c['firma']:
             raise Error(f'el código {de(srv, raiz)} es de otro genoma que el cerebro de {n} (firma {f[:10]} '
                         f'frente a {c["firma"][:10]}): no lo podría cargar.\nPara que los cerebros arranquen con el '
@@ -539,7 +565,7 @@ def codigo(srv, version, forzar):
         meta = leer_meta(carpeta_estado(srv, b['nombre']))
         if meta:
             print(f'comprobando que ese código puede cargar a {b["nombre"]}...', flush=True)
-            if firma_del_codigo(ruta, meta['escala'], meta['semilla']) != meta['firma']:
+            if firma_del_codigo(ruta, meta['escala'], meta['semilla'], meta['firma']) != meta['firma']:
                 malos.append(b['nombre'])
     if malos and not forzar:
         raise Error(f'con ese código no se podrían cargar los cerebros de {y_lista(malos)}: son de otro genoma. '
@@ -643,6 +669,43 @@ def clonar(srv, origen, nombre):
     print('Al arrancar el servidor aparece en el punto de aparición del mundo (/cerebro traer NOMBRE para traerlo).')
 
 
+def adaptar(srv, bots):
+    """Pasa el cerebro guardado de cada bot al genoma del código con que arrancan los cerebros, si la estructura
+    de la red es la misma (cerebro/adaptar.py).  El que tenía queda en cerebros/NOMBRE/anterior_FECHA."""
+    cfg = leer_config(srv)
+    exigir_parado(srv)
+    raiz = raiz_codigo(srv, cfg)
+    if not bots:
+        bots = [b['nombre'] for b in cfg['bots'] if con_red(b)]
+    marca = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+    for nombre in bots:
+        b = buscar_bot(cfg, nombre)
+        real = b['nombre'] if b else nombre
+        ultimo = carpeta_estado(srv, real)
+        meta = leer_meta(ultimo)
+        if not meta:
+            raise Error(f'{real} no tiene un cerebro guardado en {rel(srv, ultimo)}')
+        f = firma_del_codigo(raiz, meta['escala'], meta['semilla'], meta['firma'])
+        if f == meta.get('firma'):
+            print(f'{real}: su cerebro ya es del genoma del código {de(srv, raiz)}; no hace falta adaptarlo')
+            continue
+        nuevo = os.path.join(os.path.dirname(ultimo), f'adaptado_{marca}')
+        print(f'{real}: adaptando su cerebro (firma {meta.get("firma", "?")[:10]}) al genoma del código {de(srv, raiz)} '
+              f'(firma {f[:10]})...', flush=True)
+        env = dict(os.environ, PYTHONIOENCODING='utf-8')
+        r = subprocess.run([sys.executable, '-m', 'cerebro.adaptar', ultimo, nuevo], cwd=raiz, capture_output=True,
+                           text=True, encoding='utf-8', errors='replace', env=env, timeout=3600)
+        if r.returncode != 0:
+            shutil.rmtree(nuevo, ignore_errors=True)
+            raise Error(f'no se pudo adaptar el cerebro de {real}:\n{(r.stderr or r.stdout).strip()[-2000:]}')
+        print('\n'.join('  ' + linea for linea in r.stdout.strip().splitlines() if not linea.startswith('adaptado:')))
+        anterior = os.path.join(os.path.dirname(ultimo), f'anterior_{marca}')
+        os.rename(ultimo, anterior)
+        os.rename(nuevo, ultimo)
+        print(f'  el cerebro que tenía {real} queda en {rel(srv, anterior)}')
+    print('Listo: al arrancar el servidor cada bot sigue con su cerebro, ya con el genoma nuevo.')
+
+
 def quitar(srv, nombre):
     cfg = leer_config(srv)
     exigir_parado(srv)
@@ -721,6 +784,9 @@ def main(argv=None):
     q.add_argument('nombre')
     v = sub.add_parser('volver', help='vuelve a poner un bot quitado, con su cerebro (servidor parado)')
     v.add_argument('nombre')
+    d = sub.add_parser('adaptar', help='pasa el cerebro de los bots a un genoma nuevo con la misma estructura '
+                                       '(servidor parado)')
+    d.add_argument('bots', nargs='*')
     a = p.parse_args(argv)
     srv = os.path.abspath(a.servidor)
     try:
@@ -738,6 +804,8 @@ def main(argv=None):
             clonar(srv, a.origen, a.nombre)
         elif a.orden == 'quitar':
             quitar(srv, a.nombre)
+        elif a.orden == 'adaptar':
+            adaptar(srv, a.bots)
         else:
             volver(srv, a.nombre)
     except Error as e:

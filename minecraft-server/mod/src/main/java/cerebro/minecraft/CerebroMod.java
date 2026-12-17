@@ -26,15 +26,24 @@ public class CerebroMod implements ModInitializer {
 	/** Etiqueta de las entidades de las marionetas (las que quedan de una sesión anterior se borran). */
 	static final String ETIQUETA = "cerebro_cuerpo";
 	static volatile Bots bots;
+	static volatile Buzon buzon;
 
 	@Override
 	public void onInitialize() {
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			Buzon z = new Buzon(server);
+			buzon = z;
+			z.abrir();
 			Bots b = new Bots(server);
 			bots = b;
 			b.arrancar();
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			Buzon z = buzon;
+			buzon = null;
+			if (z != null) {
+				z.cerrar();
+			}
 			Bots b = bots;
 			bots = null;
 			if (b != null) {
@@ -42,6 +51,10 @@ public class CerebroMod implements ModInitializer {
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			Buzon z = buzon;
+			if (z != null) {
+				z.tic();
+			}
 			Bots b = bots;
 			if (b != null) {
 				b.tic();

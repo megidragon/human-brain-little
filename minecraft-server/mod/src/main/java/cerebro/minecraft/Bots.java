@@ -1,7 +1,9 @@
 package cerebro.minecraft;
 
+import net.minecraft.core.Holder;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.clock.WorldClock;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
@@ -13,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -71,6 +74,7 @@ final class Bots {
 
 	/** Al arrancar el servidor vuelven los bots que había. */
 	void arrancar() {
+		this.ritmoDelDia();
 		for (Config.BotConfig b : this.cfg.bots) {
 			Bot bot = new Bot(this, b);
 			this.porNombre.put(b.nombre.toLowerCase(Locale.ROOT), bot);
@@ -83,6 +87,24 @@ final class Bots {
 		if (!this.cfg.bots.isEmpty()) {
 			CerebroMod.LOG.info("{} bots en el mundo; sus cerebros arrancan en segundo plano", this.cfg.bots.size());
 		}
+	}
+
+	/**
+	 * El reloj del mundo (el del día y la noche) va a compresion / 72 de su velocidad, para que un día de
+	 * Minecraft sea un día del cuerpo de los bots: con la compresión 18, el día dura 80 minutos.  El
+	 * ritmo se guarda con el mundo; se vuelve a poner en cada arranque por si cambió la configuración.
+	 */
+	private void ritmoDelDia() {
+		ServerLevel ow = this.server.overworld();
+		Optional<Holder<WorldClock>> reloj = ow.dimensionType().defaultClock();
+		if (reloj.isEmpty()) {
+			CerebroMod.LOG.warn("El mundo no tiene reloj del día: el día dura lo de siempre");
+			return;
+		}
+		float ritmo = (float) (this.cfg.compresion / 72.0);
+		this.server.clockManager().setRate(reloj.get(), ritmo);
+		CerebroMod.LOG.info("El día dura {} minutos: el reloj del mundo va a {} de su velocidad (compresión {})",
+				Math.round(20.0 / ritmo), ritmo, this.cfg.compresion);
 	}
 
 	static String nombreValido(String nombre) {
@@ -152,6 +174,7 @@ final class Bots {
 		for (Bot b : l) {
 			try {
 				b.vivir(t);
+				b.diario(t);
 			} catch (RuntimeException e) {
 				CerebroMod.LOG.error("Error en el tic de {}", b.nombre, e);
 			}
@@ -190,6 +213,7 @@ final class Bots {
 		}
 		try {
 			this.cuidador.tic(t);
+			this.cuidador.seguir(t);
 		} catch (RuntimeException e) {
 			CerebroMod.LOG.error("Error en el cuidador", e);
 		}
