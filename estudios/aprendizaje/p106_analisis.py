@@ -106,10 +106,12 @@ def tabla(titulo, columnas, filas):
         print('| ' + ' | '.join(str(x) for x in fila) + ' |')
 
 
-def comparar_recarga(carpeta, nombre, d):
-    r = leer(carpeta / f'recarga_{nombre}.npz')
+def comparar_recarga(carpeta, nombre, d, retirar=False):
+    prefijo = 'sin_mapa_tono' if retirar else 'recarga'
+    r = leer(carpeta / f'{prefijo}_{nombre}.npz')
     m = r['meta']
     exigir(m['origen'] == nombre + '.npz' and m['fase'] == 'recarga', 'Origen de recarga incorrecto')
+    exigir(m['rama'] == ('sin_mapa_tono' if retirar else 'intacta'), 'Rama de recarga incorrecta')
     exigir(all(m[k] == d['meta'][k] for k in ('estado', 'firma', 'semilla', 'desarrollo', 'mensaje',
                 'modo', 'mundo', 'presion', 'compresion_cuerpo', 'plast')), 'Recarga ajena')
     exigir(len(r['av']) == POST and m['pasos_iniciales'] == FIN + LAVADO, 'Duración de recarga incorrecta')
@@ -117,9 +119,10 @@ def comparar_recarga(carpeta, nombre, d):
     return medidas(r, 0, POST)
 
 
-def analizar(carpeta, tipos, recarga=False):
+def analizar(carpeta, tipos, recarga=False, ablacion=False):
     bases, conducta, contraste, gotas, pesos, minutos = [], [], [], [], [], []
     recargas = []
+    retiradas = []
     for i in (1, 2):
         base = leer(carpeta / f'base{i}.npz')
         exigir(base['meta']['semilla'] == i and len(base['av']) == 3600, 'Base incorrecta')
@@ -144,6 +147,12 @@ def analizar(carpeta, tipos, recarga=False):
                                      f"{re['avance_rumbo_m']-pre:+.3f}", f"{re['desplazamiento_m']:.3f}",
                                      f"{re['rectitud']:.3f}", f"{re['mediana']:.3f}",
                                      f"{re['dirigidas']}/{re['ventanas']}", f"{re['vmin']:.3f}–{re['vmax']:.3f}"])
+                    if ablacion:
+                        sin = comparar_recarga(carpeta, nombre, d, retirar=True)
+                        efecto = re['avance_rumbo_m'] - sin['avance_rumbo_m']
+                        retiradas.append([nombre, f"{re['avance_rumbo_m']:.3f}", f"{sin['avance_rumbo_m']:.3f}",
+                                          f'{efecto:+.3f}', f"{sin['desplazamiento_m']:.3f}",
+                                          f"{sin['mediana']:.3f}", f"{sin['dirigidas']}/{sin['ventanas']}"])
                 conducta.append([nombre, f'{pre:.3f}', f'{post:.3f}', f'{post-pre:+.3f}',
                                  *[f'{despues[k]:.3f}' for k in ('desplazamiento_m', 'avance_eje_m',
                                    'atras_m', 'vueltas', 'rectitud', 'mediana')],
@@ -180,6 +189,10 @@ def analizar(carpeta, tipos, recarga=False):
         tabla('P107 · Un minuto desde el estado guardado y un mundo reiniciado',
               ['Ensayo', 'Continuo', 'Recarga', 'Δ desde antes', 'Despl.', 'Rectitud', 'R10', 'Dirigidas',
                'Vigilia'], recargas)
+    if ablacion:
+        tabla('P107 · Efecto conjunto de mapa y tono en un minuto desde las mismas copias',
+              ['Ensayo', 'Intacta', 'Sin ambos', 'Intacta − sin ambos', 'Despl. sin ambos', 'R10 sin ambos',
+               'Dirigidas sin ambos'], retiradas)
     print('\nLas coincidencias se calculan sobre la trayectoria del acoplado observado, '
           'sin refractario y con su criterio local. Se comparan las mismas fechas de origen a 7,3 y 30 s '
           'con los percentiles para todos los desplazamientos circulares. No son pruebas de significación.')
@@ -196,5 +209,6 @@ if __name__ == '__main__':
     p.add_argument('carpeta', type=Path)
     p.add_argument('--tipos', choices=['original', 'centrado'], nargs='+', default=['original', 'centrado'])
     p.add_argument('--recarga', action='store_true')
+    p.add_argument('--ablacion', action='store_true')
     a = p.parse_args()
-    analizar(a.carpeta, a.tipos, a.recarga)
+    analizar(a.carpeta, a.tipos, a.recarga or a.ablacion, a.ablacion)

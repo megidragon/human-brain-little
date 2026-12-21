@@ -16,7 +16,8 @@ from p106_pares import FIN, LAVADO, POST
 
 
 def restaurar(estado, origen):
-    from cerebro.interfaz.__main__ import cerebro_adulto, leer_meta
+    from cerebro import Cerebro
+    from cerebro.interfaz.__main__ import leer_meta
     from entrenamiento.__main__ import _cuerpo
     from entrenamiento.mundo import Mundo
 
@@ -26,11 +27,18 @@ def restaurar(estado, origen):
     for archivo in ('cerebro.json', 'cuerpo.json', 'syn_l.npy', 'mapa_muscular.npy', 'tono_motor.npy'):
         if not (estado / archivo).is_file():
             raise FileNotFoundError(estado / archivo)
-    if (meta['estado'] != estado.name or meta['firma'] != leer_meta(estado)['firma']
+    guardado = leer_meta(estado)
+    if (meta['estado'] != estado.name or int(guardado['semilla']) != meta['semilla']
             or meta['guia'] != os.environ.get('CEREBRO_GUIA')):
         raise ValueError('Estado, genoma u origen incompatibles')
-    c = cerebro_adulto(carpeta=str(estado), hilos=int(os.environ.get('HILOS', 4)),
-                       dispositivo='cpu', verbose=False)
+    # Red.firma incluye la semilla. Repetir el orden de P105 para que las
+    # estructuras creadas al construir la red sean las del adulto original.
+    c = Cerebro(escala=meta['escala'], semilla=meta['desarrollo'],
+                hilos=int(os.environ.get('HILOS', 4)), dispositivo='cpu', verbose=False)
+    if c.red.firma() != meta['firma']:
+        raise ValueError('Firma de desarrollo distinta de la plantilla original')
+    c.red.semilla = meta['semilla']
+    c.cargar(str(estado))  # Comprueba además la firma con la semilla de ruido.
     cu = _cuerpo(c)
     cu.cargar(str(estado), cerebro=False)
     if (c.t != meta['t0_ms'] + round((FIN + LAVADO) * TIC * 1000)
@@ -51,17 +59,39 @@ def restaurar(estado, origen):
     m.colocar(20.0, 34.0, 0.0)
     info = {k: meta[k] for k in ('estado', 'firma', 'semilla', 'desarrollo', 'mensaje',
                                  'modo', 'mundo', 'presion', 'compresion_cuerpo', 'plast')}
-    info.update(origen=origen.name, t0_ms=c.t, hilos=c.red.hilos, dispositivo=c.dispositivo,
+    info.update(origen=origen.name, firma_estado=guardado['firma'], t0_ms=c.t, hilos=c.red.hilos,
+                dispositivo=c.dispositivo,
                 fase='recarga', desbordes_iniciales=c.desbordes, pasos_iniciales=cu.pasos,
                 verificados=['mapa', 'tono', 'ganancias', 'peso_lento'])
     return cu, m, info
 
 
-def evaluar(estado, origen, salida):
+def aplicar_rama(c, estado, sin_mapa_tono):
+    """Reaplicar desde la corriente sin tono del archivo para evitar redondeos al restar."""
+    inicial = c.red.ibias.copy()
+    ganancias = c.red.pr_gan.copy()
+    if sin_mapa_tono:
+        c._mapa['w'].fill(0)
+        c._expl['tono'].fill(0)
+    c.red.ibias[:] = np.load(estado / 'ibias.npy')
+    c._expl['puesto'].fill(0)
+    c._explora_poner(c.memoria['explora'] * c._expl['tono'])
+    c._mapa_poner(0.0)
+    if sin_mapa_tono:
+        np.testing.assert_array_equal(c.red.pr_gan[c._mapa['proy']], 1)
+        np.testing.assert_array_equal(c.red.ibias, np.load(estado / 'ibias.npy'))
+    else:
+        np.testing.assert_array_equal(c.red.ibias, inicial)
+        np.testing.assert_array_equal(c.red.pr_gan, ganancias)
+
+
+def evaluar(estado, origen, salida, sin_mapa_tono=False):
     if salida.exists():
         raise FileExistsError(salida)
     cu, m, meta = restaurar(estado, origen)
     c = cu.c
+    aplicar_rama(c, estado, sin_mapa_tono)
+    meta['rama'] = 'sin_mapa_tono' if sin_mapa_tono else 'intacta'
     pos = np.empty((POST + 1, 3))
     pos[0] = posicion(m)
     av, vigilia = np.empty(POST), np.empty(POST)
@@ -83,4 +113,6 @@ if __name__ == '__main__':
     p.add_argument('estado', type=Path)
     p.add_argument('origen', type=Path)
     p.add_argument('salida', type=Path)
+    p.add_argument('--sin-mapa-tono', action='store_true',
+                   help='Anular ambos solo en memoria antes de evaluar una copia independiente')
     evaluar(**vars(p.parse_args()))
