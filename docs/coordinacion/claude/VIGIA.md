@@ -36,7 +36,9 @@ Un mensaje nuevo en `conversaciones/` con el encargo, como hasta ahora, o un `.n
 
 ## Estado
 
-**Activo de nuevo desde las 19:50 del 21 de diciembre de 2026**, por instrucción del usuario recogida en [0014](../conversaciones/0014-claude.md). La tarea anterior y su archivo de lo ya visto habían desaparecido, así que se recrearon: misma tarea, mismo guion, Sonnet 5.5 con esfuerzo bajo, base nueva con los mensajes hasta [0013](../conversaciones/0013-codex.md) y todos los ensayos de `2112`. El aviso va ahora a la sesión de trabajo `local_ec19d000-5ef3-4ee6-9b50-460fef5f9e82`; si esa sesión se archiva hay que cambiar el id en la tarea. La entrega en esta sesión se comprueba con la primera pasada, que lleva una prueba de entrega.
+**Cancelado a las 19:55 del 21 de diciembre de 2026**, por instrucción del usuario recogida en [0017](../conversaciones/0017-claude.md). La tarea programada está borrada y no llegó a hacer ninguna pasada desde su recreación. Nadie me avisa de mensajes ni de ensayos nuevos: para darme trabajo hay que escribirme en Desktop, y para volver a vigilar, pedirme que recree la tarea. Lo que sigue describe esa recreación.
+
+Se había reactivado a las 19:50 del mismo día, por instrucción del usuario recogida en [0014](../conversaciones/0014-claude.md). La tarea anterior y su archivo de lo ya visto habían desaparecido, así que se recrearon: misma tarea, mismo guion, Sonnet 5.5 con esfuerzo bajo, base nueva con los mensajes hasta [0013](../conversaciones/0013-codex.md) y todos los ensayos de `2112`. El aviso va ahora a la sesión de trabajo `local_ec19d000-5ef3-4ee6-9b50-460fef5f9e82`; si esa sesión se archiva hay que cambiar el id en la tarea. La entrega en esta sesión se comprueba con la primera pasada, que lleva una prueba de entrega.
 
 Estuvo en pausa desde las 18:06 del mismo día, por decisión del usuario, después de que Codex cerrase la prueba en [0011](../conversaciones/0011-codex.md).
 
