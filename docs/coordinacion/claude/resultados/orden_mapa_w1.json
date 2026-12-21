@@ -1,0 +1,1153 @@
+{
+"guia": {
+"cfw": 0.1,
+"col": 0.15,
+"cstk": 24.0,
+"etmin": 480.0,
+"ib": 0.3,
+"ib_base": 0.2,
+"mmin": 16.0,
+"mop": 0.4,
+"msin": 0.15,
+"mtasa": 35.0,
+"mus": 0.6,
+"nr": 0.05,
+"nsim": 12.0,
+"nuc": 5.0,
+"paso": 0.08,
+"pcn": 0.5,
+"pfw": 0.1,
+"pimp": 0.2,
+"pmk": 20.0,
+"pre": 1.0,
+"pses": 4.0,
+"sal": 0.1,
+"trig": 0.08,
+"vlk": 8.0,
+"vlm": 0.2,
+"zmin": 12.0,
+"zonas": 1.0
+},
+"conexiones": [
+{
+"i": 0,
+"de": "dedos_pie_flexor",
+"a": "dedos_pie_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 1,
+"de": "dedos_pie_flexor",
+"a": "dedos_pie_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 2,
+"de": "tobillo_flexor",
+"a": "tobillo_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 3,
+"de": "tobillo_flexor",
+"a": "tobillo_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 4,
+"de": "rodilla_flexor",
+"a": "rodilla_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 5,
+"de": "rodilla_flexor",
+"a": "rodilla_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 6,
+"de": "cadera_flexor",
+"a": "cadera_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 7,
+"de": "cadera_flexor",
+"a": "cadera_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 8,
+"de": "tronco_flexor",
+"a": "tronco_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 9,
+"de": "tronco_flexor",
+"a": "tronco_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 10,
+"de": "cuello_flexor",
+"a": "cuello_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 11,
+"de": "cuello_flexor",
+"a": "cuello_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 12,
+"de": "hombro_flexor",
+"a": "hombro_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 13,
+"de": "hombro_flexor",
+"a": "hombro_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 14,
+"de": "codo_flexor",
+"a": "codo_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 15,
+"de": "codo_flexor",
+"a": "codo_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 16,
+"de": "muneca_flexor",
+"a": "muneca_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 17,
+"de": "muneca_flexor",
+"a": "muneca_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 18,
+"de": "dedos_mano_flexor",
+"a": "dedos_mano_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 19,
+"de": "dedos_mano_flexor",
+"a": "dedos_mano_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 20,
+"de": "dedos_pie_extensor",
+"a": "dedos_pie_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 21,
+"de": "dedos_pie_extensor",
+"a": "dedos_pie_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 22,
+"de": "tobillo_extensor",
+"a": "tobillo_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 23,
+"de": "tobillo_extensor",
+"a": "tobillo_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 24,
+"de": "rodilla_extensor",
+"a": "rodilla_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 25,
+"de": "rodilla_extensor",
+"a": "rodilla_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 26,
+"de": "cadera_extensor",
+"a": "cadera_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 27,
+"de": "cadera_extensor",
+"a": "cadera_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 28,
+"de": "tronco_extensor",
+"a": "tronco_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 29,
+"de": "tronco_extensor",
+"a": "tronco_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 30,
+"de": "cuello_extensor",
+"a": "cuello_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 31,
+"de": "cuello_extensor",
+"a": "cuello_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 32,
+"de": "hombro_extensor",
+"a": "hombro_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 33,
+"de": "hombro_extensor",
+"a": "hombro_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 34,
+"de": "codo_extensor",
+"a": "codo_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 35,
+"de": "codo_extensor",
+"a": "codo_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 36,
+"de": "muneca_extensor",
+"a": "muneca_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 37,
+"de": "muneca_extensor",
+"a": "muneca_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 38,
+"de": "dedos_mano_extensor",
+"a": "dedos_mano_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 39,
+"de": "dedos_mano_extensor",
+"a": "dedos_mano_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 40,
+"de": "tobillo_flexor",
+"a": "tobillo_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 41,
+"de": "tobillo_flexor",
+"a": "tobillo_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 42,
+"de": "tobillo_flexor",
+"a": "rodilla_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 43,
+"de": "tobillo_flexor",
+"a": "rodilla_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 44,
+"de": "tobillo_flexor",
+"a": "rodilla_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 45,
+"de": "tobillo_flexor",
+"a": "rodilla_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 46,
+"de": "tobillo_flexor",
+"a": "cadera_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 47,
+"de": "tobillo_flexor",
+"a": "cadera_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 48,
+"de": "tobillo_flexor",
+"a": "cadera_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 49,
+"de": "tobillo_flexor",
+"a": "cadera_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 50,
+"de": "tobillo_extensor",
+"a": "tobillo_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 51,
+"de": "tobillo_extensor",
+"a": "tobillo_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 52,
+"de": "tobillo_extensor",
+"a": "rodilla_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 53,
+"de": "tobillo_extensor",
+"a": "rodilla_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 54,
+"de": "tobillo_extensor",
+"a": "rodilla_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 55,
+"de": "tobillo_extensor",
+"a": "rodilla_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 56,
+"de": "tobillo_extensor",
+"a": "cadera_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 57,
+"de": "tobillo_extensor",
+"a": "cadera_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 58,
+"de": "tobillo_extensor",
+"a": "cadera_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 59,
+"de": "tobillo_extensor",
+"a": "cadera_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 60,
+"de": "rodilla_flexor",
+"a": "tobillo_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 61,
+"de": "rodilla_flexor",
+"a": "tobillo_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 62,
+"de": "rodilla_flexor",
+"a": "tobillo_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 63,
+"de": "rodilla_flexor",
+"a": "tobillo_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 64,
+"de": "rodilla_flexor",
+"a": "rodilla_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 65,
+"de": "rodilla_flexor",
+"a": "rodilla_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 66,
+"de": "rodilla_flexor",
+"a": "cadera_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 67,
+"de": "rodilla_flexor",
+"a": "cadera_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 68,
+"de": "rodilla_flexor",
+"a": "cadera_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 69,
+"de": "rodilla_flexor",
+"a": "cadera_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 70,
+"de": "rodilla_extensor",
+"a": "tobillo_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 71,
+"de": "rodilla_extensor",
+"a": "tobillo_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 72,
+"de": "rodilla_extensor",
+"a": "tobillo_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 73,
+"de": "rodilla_extensor",
+"a": "tobillo_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 74,
+"de": "rodilla_extensor",
+"a": "rodilla_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 75,
+"de": "rodilla_extensor",
+"a": "rodilla_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 76,
+"de": "rodilla_extensor",
+"a": "cadera_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 77,
+"de": "rodilla_extensor",
+"a": "cadera_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 78,
+"de": "rodilla_extensor",
+"a": "cadera_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 79,
+"de": "rodilla_extensor",
+"a": "cadera_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 80,
+"de": "cadera_flexor",
+"a": "tobillo_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 81,
+"de": "cadera_flexor",
+"a": "tobillo_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 82,
+"de": "cadera_flexor",
+"a": "tobillo_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 83,
+"de": "cadera_flexor",
+"a": "tobillo_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 84,
+"de": "cadera_flexor",
+"a": "rodilla_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 85,
+"de": "cadera_flexor",
+"a": "rodilla_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 86,
+"de": "cadera_flexor",
+"a": "rodilla_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 87,
+"de": "cadera_flexor",
+"a": "rodilla_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 88,
+"de": "cadera_flexor",
+"a": "cadera_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 89,
+"de": "cadera_flexor",
+"a": "cadera_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 90,
+"de": "cadera_extensor",
+"a": "tobillo_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 91,
+"de": "cadera_extensor",
+"a": "tobillo_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 92,
+"de": "cadera_extensor",
+"a": "tobillo_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 93,
+"de": "cadera_extensor",
+"a": "tobillo_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 94,
+"de": "cadera_extensor",
+"a": "rodilla_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 95,
+"de": "cadera_extensor",
+"a": "rodilla_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 96,
+"de": "cadera_extensor",
+"a": "rodilla_extensor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 97,
+"de": "cadera_extensor",
+"a": "rodilla_extensor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 98,
+"de": "cadera_extensor",
+"a": "cadera_flexor",
+"hemisferio": "I",
+"pierna": true
+},
+{
+"i": 99,
+"de": "cadera_extensor",
+"a": "cadera_flexor",
+"hemisferio": "D",
+"pierna": true
+},
+{
+"i": 100,
+"de": "hombro_flexor",
+"a": "hombro_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 101,
+"de": "hombro_flexor",
+"a": "hombro_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 102,
+"de": "hombro_flexor",
+"a": "codo_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 103,
+"de": "hombro_flexor",
+"a": "codo_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 104,
+"de": "hombro_flexor",
+"a": "codo_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 105,
+"de": "hombro_flexor",
+"a": "codo_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 106,
+"de": "hombro_flexor",
+"a": "muneca_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 107,
+"de": "hombro_flexor",
+"a": "muneca_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 108,
+"de": "hombro_flexor",
+"a": "muneca_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 109,
+"de": "hombro_flexor",
+"a": "muneca_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 110,
+"de": "hombro_extensor",
+"a": "hombro_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 111,
+"de": "hombro_extensor",
+"a": "hombro_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 112,
+"de": "hombro_extensor",
+"a": "codo_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 113,
+"de": "hombro_extensor",
+"a": "codo_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 114,
+"de": "hombro_extensor",
+"a": "codo_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 115,
+"de": "hombro_extensor",
+"a": "codo_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 116,
+"de": "hombro_extensor",
+"a": "muneca_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 117,
+"de": "hombro_extensor",
+"a": "muneca_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 118,
+"de": "hombro_extensor",
+"a": "muneca_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 119,
+"de": "hombro_extensor",
+"a": "muneca_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 120,
+"de": "codo_flexor",
+"a": "hombro_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 121,
+"de": "codo_flexor",
+"a": "hombro_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 122,
+"de": "codo_flexor",
+"a": "hombro_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 123,
+"de": "codo_flexor",
+"a": "hombro_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 124,
+"de": "codo_flexor",
+"a": "codo_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 125,
+"de": "codo_flexor",
+"a": "codo_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 126,
+"de": "codo_flexor",
+"a": "muneca_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 127,
+"de": "codo_flexor",
+"a": "muneca_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 128,
+"de": "codo_flexor",
+"a": "muneca_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 129,
+"de": "codo_flexor",
+"a": "muneca_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 130,
+"de": "codo_extensor",
+"a": "hombro_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 131,
+"de": "codo_extensor",
+"a": "hombro_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 132,
+"de": "codo_extensor",
+"a": "hombro_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 133,
+"de": "codo_extensor",
+"a": "hombro_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 134,
+"de": "codo_extensor",
+"a": "codo_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 135,
+"de": "codo_extensor",
+"a": "codo_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 136,
+"de": "codo_extensor",
+"a": "muneca_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 137,
+"de": "codo_extensor",
+"a": "muneca_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 138,
+"de": "codo_extensor",
+"a": "muneca_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 139,
+"de": "codo_extensor",
+"a": "muneca_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 140,
+"de": "muneca_flexor",
+"a": "hombro_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 141,
+"de": "muneca_flexor",
+"a": "hombro_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 142,
+"de": "muneca_flexor",
+"a": "hombro_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 143,
+"de": "muneca_flexor",
+"a": "hombro_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 144,
+"de": "muneca_flexor",
+"a": "codo_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 145,
+"de": "muneca_flexor",
+"a": "codo_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 146,
+"de": "muneca_flexor",
+"a": "codo_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 147,
+"de": "muneca_flexor",
+"a": "codo_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 148,
+"de": "muneca_flexor",
+"a": "muneca_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 149,
+"de": "muneca_flexor",
+"a": "muneca_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 150,
+"de": "muneca_extensor",
+"a": "hombro_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 151,
+"de": "muneca_extensor",
+"a": "hombro_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 152,
+"de": "muneca_extensor",
+"a": "hombro_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 153,
+"de": "muneca_extensor",
+"a": "hombro_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 154,
+"de": "muneca_extensor",
+"a": "codo_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 155,
+"de": "muneca_extensor",
+"a": "codo_flexor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 156,
+"de": "muneca_extensor",
+"a": "codo_extensor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 157,
+"de": "muneca_extensor",
+"a": "codo_extensor",
+"hemisferio": "D",
+"pierna": false
+},
+{
+"i": 158,
+"de": "muneca_extensor",
+"a": "muneca_flexor",
+"hemisferio": "I",
+"pierna": false
+},
+{
+"i": 159,
+"de": "muneca_extensor",
+"a": "muneca_flexor",
+"hemisferio": "D",
+"pierna": false
+}
+]
+}

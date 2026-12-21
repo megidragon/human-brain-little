@@ -1,0 +1,106 @@
+1. La traza
+   7200 marcas de 50 ms = 6 min; reloj del cerebro de 102.05 a 462.00 s
+   parecido entre la exploración de los dos hemisferios (misma conexión): +0.90 (el motor pone 0,9 en común)
+   tamaño de la exploración filtrada (raíz de la media de cuadrados): primeros 5 s 0.20, de 5 a 15 s 0.47, resto 0.52
+   hemisferio I: mensaje medio 0.0360; por minuto 0.032 0.044 0.037 0.030 0.049 0.024; > 0 el 10 % del tiempo; subidas por encima de 0,5: 94 (15.7 por minuto)
+   hemisferio D: mensaje medio 0.0357; por minuto 0.036 0.044 0.028 0.032 0.051 0.023; > 0 el 10 % del tiempo; subidas por encima de 0,5: 73 (12.2 por minuto)
+   parecido entre los mensajes de los dos hemisferios: +0.64
+
+2. Arranque en frío de la media causal (tau = 60 s, empieza en cero)
+   hemisferio I: mensaje medio de toda la traza 0.0360
+      media causal a los 10 s 0.0008  30 s 0.0088  60 s 0.0217  120 s 0.0344  180 s 0.0397  360 s 0.0327   corregida: 10 s 0.0052  30 s 0.0224  60 s 0.0344  120 s 0.0398  180 s 0.0418  360 s 0.0328
+      mensaje centrado medio, como parte del mensaje medio (0 = bien centrado, 1 = sin centrar): 0-60 s +0.60  60-180 s +0.25  180-360 s -0.06   corregida: 0-60 s +0.27  60-180 s +0.08  180-360 s -0.08
+   hemisferio D: mensaje medio de toda la traza 0.0357
+      media causal a los 10 s 0.0018  30 s 0.0050  60 s 0.0269  120 s 0.0370  180 s 0.0352  360 s 0.0306   corregida: 10 s 0.0117  30 s 0.0128  60 s 0.0425  120 s 0.0429  180 s 0.0370  360 s 0.0307
+      mensaje centrado medio, como parte del mensaje medio (0 = bien centrado, 1 = sin centrar): 0-60 s +0.77  60-180 s +0.11  180-360 s -0.04   corregida: 0-60 s +0.39  60-180 s -0.07  180-360 s -0.06
+
+3. Lo escrito en el mapa (suma de actualizaciones), por hemisferio
+   «paseo» = parecido con la suma de la exploración sin dopamina en el mismo tramo; tamaño = raíz de la media de cuadrados del peso
+   hemisferio I
+      mensaje tal cual                                                   desde   0 s: tamaño 0.889, paseo +0.85 | desde  60 s: tamaño 0.848, paseo +0.85 | desde 180 s: tamaño 0.598, paseo +0.82
+      centrado, tau 60 s desde cero                                      desde   0 s: tamaño 0.478, paseo +0.16 | desde  60 s: tamaño 0.447, paseo +0.05 | desde 180 s: tamaño 0.340, paseo -0.22
+      centrado, tau 60 s corregida                                       desde   0 s: tamaño 0.458, paseo -0.01 | desde  60 s: tamaño 0.441, paseo -0.05 | desde 180 s: tamaño 0.342, paseo -0.24
+      menos la media de toda la traza (usa el futuro: solo referencia)   desde   0 s: tamaño 0.463, paseo -0.04 | desde  60 s: tamaño 0.445, paseo +0.01 | desde 180 s: tamaño 0.347, paseo -0.16
+   hemisferio D
+      mensaje tal cual                                                   desde   0 s: tamaño 0.879, paseo +0.87 | desde  60 s: tamaño 0.839, paseo +0.87 | desde 180 s: tamaño 0.636, paseo +0.86
+      centrado, tau 60 s desde cero                                      desde   0 s: tamaño 0.457, paseo +0.20 | desde  60 s: tamaño 0.426, paseo +0.08 | desde 180 s: tamaño 0.313, paseo -0.15
+      centrado, tau 60 s corregida                                       desde   0 s: tamaño 0.424, paseo +0.04 | desde  60 s: tamaño 0.414, paseo -0.02 | desde 180 s: tamaño 0.314, paseo -0.17
+      menos la media de toda la traza (usa el futuro: solo referencia)   desde   0 s: tamaño 0.435, paseo +0.06 | desde  60 s: tamaño 0.419, paseo +0.07 | desde 180 s: tamaño 0.324, paseo -0.03
+
+4. Desfases circulares del mensaje sobre la misma exploración (lo que haría un control acoplado con la misma semilla)
+   parecido (coseno) entre lo escrito sin desfase y con él.  En el centrado, el control centra su propio mensaje ya corrido.
+   «lejos» = los 321 desfases de 20 a 340 s: lo que sale cuando el mensaje ya no tiene relación con la exploración
+   sumando desde 0 s
+      I tal cual             1s +0.99 2s +0.96 4s +0.91 7.3s +0.81 10s +0.77 15s +0.75 20s +0.75 30s +0.68 45s +0.71 60s +0.69 90s +0.77 120s +0.70 180s +0.71   lejos: media +0.74, de +0.67 a +0.84
+      I centrado desde cero  1s +0.97 2s +0.85 4s +0.66 7.3s +0.33 10s +0.18 15s +0.03 20s +0.08 30s -0.19 45s -0.07 60s -0.13 90s +0.09 120s -0.01 180s -0.01   lejos: media +0.09, de -0.19 a +0.43
+      I centrado corregida   1s +0.97 2s +0.76 4s +0.60 7.3s +0.25 10s +0.07 15s -0.15 20s -0.10 30s -0.32 45s -0.21 60s -0.29 90s -0.03 120s -0.12 180s -0.19   lejos: media -0.03, de -0.38 a +0.35
+      D tal cual             1s +0.99 2s +0.97 4s +0.92 7.3s +0.79 10s +0.75 15s +0.75 20s +0.77 30s +0.74 45s +0.71 60s +0.64 90s +0.74 120s +0.73 180s +0.72   lejos: media +0.73, de +0.65 a +0.82
+      D centrado desde cero  1s +0.98 2s +0.90 4s +0.69 7.3s +0.28 10s +0.16 15s +0.13 20s +0.19 30s +0.06 45s -0.05 60s -0.23 90s -0.02 120s +0.15 180s +0.07   lejos: media +0.09, de -0.22 a +0.38
+      D centrado corregida   1s +0.97 2s +0.88 4s +0.63 7.3s +0.15 10s +0.01 15s -0.04 20s +0.05 30s -0.05 45s -0.18 60s -0.33 90s -0.13 120s +0.05 180s -0.12   lejos: media -0.03, de -0.28 a +0.27
+   sumando desde 60 s
+      I tal cual             1s +0.99 2s +0.96 4s +0.92 7.3s +0.84 10s +0.78 15s +0.75 20s +0.73 30s +0.67 45s +0.70 60s +0.67 90s +0.76 120s +0.70 180s +0.67   lejos: media +0.74, de +0.65 a +0.85
+      I centrado desde cero  1s +0.97 2s +0.87 4s +0.70 7.3s +0.40 10s +0.15 15s -0.03 20s -0.05 30s -0.29 45s -0.18 60s -0.20 90s -0.07 120s -0.10 180s -0.22   lejos: media -0.00, de -0.30 a +0.42
+      I centrado corregida   1s +0.97 2s +0.86 4s +0.69 7.3s +0.39 10s +0.13 15s -0.08 20s -0.12 30s -0.33 45s -0.28 60s -0.24 90s -0.13 120s -0.07 180s -0.29   lejos: media -0.04, de -0.36 a +0.40
+      D tal cual             1s +0.99 2s +0.97 4s +0.92 7.3s +0.81 10s +0.77 15s +0.75 20s +0.76 30s +0.74 45s +0.70 60s +0.65 90s +0.75 120s +0.75 180s +0.68   lejos: media +0.74, de +0.65 a +0.82
+      D centrado desde cero  1s +0.97 2s +0.90 4s +0.69 7.3s +0.26 10s +0.11 15s +0.04 20s +0.09 30s -0.03 45s -0.17 60s -0.31 90s -0.15 120s +0.10 180s -0.12   lejos: media +0.01, de -0.27 a +0.31
+      D centrado corregida   1s +0.97 2s +0.90 4s +0.67 7.3s +0.23 10s +0.07 15s -0.02 20s +0.02 30s -0.10 45s -0.25 60s -0.35 90s -0.19 120s +0.11 180s -0.18   lejos: media -0.03, de -0.31 a +0.27
+
+5. Sensibilidad a tau (suma desde 0 s; media corregida, salvo la columna «desde cero»)
+   queda = parte de lo que escriben las subidas que sobrevive al centrado: proyección sobre lo escrito restando la media de toda la traza
+   teoría de «queda» con la autocorrelación del motor: 1 - 25/(5 + tau) + 16/(4 + tau)
+   hemisferio I   (tal cual: paseo +0.85)
+      tau     5 s: tamaño frente a tal cual 0.33  paseo +0.06 (desde cero +0.06)  queda 0.38 (teoría 0.28)  desfase 7,3 s -0.06  30 s -0.10  lejos: media -0.01, de -0.30 a +0.29
+      tau    10 s: tamaño frente a tal cual 0.42  paseo +0.01 (desde cero +0.03)  queda 0.61 (teoría 0.48)  desfase 7,3 s +0.09  30 s -0.22  lejos: media -0.02, de -0.34 a +0.36
+      tau    20 s: tamaño frente a tal cual 0.48  paseo -0.01 (desde cero +0.03)  queda 0.80 (teoría 0.67)  desfase 7,3 s +0.18  30 s -0.29  lejos: media -0.03, de -0.37 a +0.36
+      tau    30 s: tamaño frente a tal cual 0.50  paseo -0.01 (desde cero +0.05)  queda 0.87 (teoría 0.76)  desfase 7,3 s +0.22  30 s -0.31  lejos: media -0.03, de -0.36 a +0.36
+      tau    60 s: tamaño frente a tal cual 0.51  paseo -0.01 (desde cero +0.16)  queda 0.93 (teoría 0.87)  desfase 7,3 s +0.25  30 s -0.32  lejos: media -0.04, de -0.35 a +0.36
+      tau   120 s: tamaño frente a tal cual 0.52  paseo +0.00 (desde cero +0.37)  queda 0.95 (teoría 0.93)  desfase 7,3 s +0.26  30 s -0.33  lejos: media -0.04, de -0.35 a +0.35
+      tau   300 s: tamaño frente a tal cual 0.52  paseo +0.02 (desde cero +0.66)  queda 0.95 (teoría 0.97)  desfase 7,3 s +0.26  30 s -0.33  lejos: media -0.04, de -0.34 a +0.35
+      tau   inf s: tamaño frente a tal cual 0.52  paseo +0.04 (desde cero +0.85)  queda 0.96 (teoría 1.00)  desfase 7,3 s +0.26  30 s -0.33  lejos: media -0.04, de -0.33 a +0.35
+   hemisferio D   (tal cual: paseo +0.87)
+      tau     5 s: tamaño frente a tal cual 0.32  paseo +0.05 (desde cero +0.05)  queda 0.37 (teoría 0.28)  desfase 7,3 s -0.21  30 s -0.10  lejos: media -0.00, de -0.26 a +0.36
+      tau    10 s: tamaño frente a tal cual 0.40  paseo +0.04 (desde cero +0.06)  queda 0.58 (teoría 0.48)  desfase 7,3 s -0.11  30 s -0.08  lejos: media -0.01, de -0.24 a +0.31
+      tau    20 s: tamaño frente a tal cual 0.44  paseo +0.03 (desde cero +0.07)  queda 0.75 (teoría 0.67)  desfase 7,3 s +0.02  30 s -0.06  lejos: media -0.02, de -0.25 a +0.24
+      tau    30 s: tamaño frente a tal cual 0.46  paseo +0.03 (desde cero +0.09)  queda 0.83 (teoría 0.76)  desfase 7,3 s +0.09  30 s -0.06  lejos: media -0.03, de -0.26 a +0.26
+      tau    60 s: tamaño frente a tal cual 0.48  paseo +0.04 (desde cero +0.20)  queda 0.90 (teoría 0.87)  desfase 7,3 s +0.15  30 s -0.05  lejos: media -0.03, de -0.27 a +0.27
+      tau   120 s: tamaño frente a tal cual 0.49  paseo +0.07 (desde cero +0.40)  queda 0.93 (teoría 0.93)  desfase 7,3 s +0.17  30 s -0.05  lejos: media -0.03, de -0.28 a +0.25
+      tau   300 s: tamaño frente a tal cual 0.49  paseo +0.09 (desde cero +0.67)  queda 0.94 (teoría 0.97)  desfase 7,3 s +0.19  30 s -0.04  lejos: media -0.04, de -0.28 a +0.26
+      tau   inf s: tamaño frente a tal cual 0.49  paseo +0.11 (desde cero +0.87)  queda 0.95 (teoría 1.00)  desfase 7,3 s +0.19  30 s -0.03  lejos: media -0.04, de -0.28 a +0.27
+
+6. Suma frente a pesos con recorte
+   En los 6 min de la traza (mapa, exploración real):
+      I tal cual                    : suma, |w| medio 0.74 y máximo 1.95; con recorte, |w| medio 0.74; tocaron el tope 0 de 80; parecido entre las dos +1.00
+      I centrado tau 60 s desde cero: suma, |w| medio 0.40 y máximo 1.08; con recorte, |w| medio 0.40; tocaron el tope 0 de 80; parecido entre las dos +1.00
+      I centrado tau 60 s corregida : suma, |w| medio 0.37 y máximo 0.98; con recorte, |w| medio 0.37; tocaron el tope 0 de 80; parecido entre las dos +1.00
+      D tal cual                    : suma, |w| medio 0.69 y máximo 2.31; con recorte, |w| medio 0.68; tocaron el tope 2 de 80; parecido entre las dos +1.00
+      D centrado tau 60 s desde cero: suma, |w| medio 0.37 y máximo 1.12; con recorte, |w| medio 0.37; tocaron el tope 0 de 80; parecido entre las dos +1.00
+      D centrado tau 60 s corregida : suma, |w| medio 0.34 y máximo 1.01; con recorte, |w| medio 0.34; tocaron el tope 0 de 80; parecido entre las dos +1.00
+   Sesiones de 24 min como las de mapa6.sh (aprendizaje de los 222 a los 1662 s), con la exploración del motor regenerada para
+   40 semillas y el mensaje de la traza repetido 4 veces.  El mensaje es de otra sesión y de otro tramo del reloj, así que no
+   guarda relación con la exploración: dice qué tamaño y cuántos topes se esperan si el premio no informa de nada.
+   mapa (160 valores, tope de -3 a 2);  observado en mapa6.sh: |w| medio de 1,10 a 1,13; en el tope de 4 a 12 de 160
+      tal cual                    : con recorte |w| medio 1.16 (de 1.03 a 1.34; semillas 1 y 2: 1.06 y 1.19), en el tope 5.2 (de 1 a 12);  suma sin tope |w| medio 1.40;  parecido suma-recorte +0.96
+      centrado tau 60 s desde cero: con recorte |w| medio 0.72 (de 0.59 a 0.79; semillas 1 y 2: 0.71 y 0.71), en el tope 0.0 (de 0 a 0);  suma sin tope |w| medio 0.72;  parecido suma-recorte +1.00
+      centrado tau 60 s corregida : con recorte |w| medio 0.70 (de 0.58 a 0.78; semillas 1 y 2: 0.69 y 0.69), en el tope 0.0 (de 0 a 0);  suma sin tope |w| medio 0.71;  parecido suma-recorte +1.00
+   tono (58 valores, tope de -3 a 3);  observado en mapa6.sh: |w| medio de 1,44 a 1,66; en el tope de 4 a 6 de 58
+      tal cual                    : con recorte |w| medio 1.51 (de 1.19 a 1.83; semillas 1 y 2: 1.43 y 1.48), en el tope 2.2 (de 0 a 7);  suma sin tope |w| medio 1.93;  parecido suma-recorte +0.95
+      centrado tau 60 s desde cero: con recorte |w| medio 1.01 (de 0.80 a 1.31; semillas 1 y 2: 1.07 y 0.92), en el tope 0.1 (de 0 a 2);  suma sin tope |w| medio 1.03;  parecido suma-recorte +1.00
+      centrado tau 60 s corregida : con recorte |w| medio 0.99 (de 0.78 a 1.25; semillas 1 y 2: 1.06 y 0.91), en el tope 0.0 (de 0 a 1);  suma sin tope |w| medio 1.01;  parecido suma-recorte +1.00
+
+7. Lo aprendido en mapa6.sh, separando la pierna del resto (p95_k_*_mapa.npy)
+   pierna, 72: parecido premio-control semilla 1 +0.77, semilla 2 +0.82; entre las dos sesiones con premio +0.36; tamaño de (premio - control): semilla 1 0.90, semilla 2 0.89; parecido de esas diferencias entre semillas +0.09
+   resto, 88: parecido premio-control semilla 1 +0.79, semilla 2 +0.80; entre las dos sesiones con premio -0.15; tamaño de (premio - control): semilla 1 0.86, semilla 2 0.81; parecido de esas diferencias entre semillas -0.02
+   parte de lo aprendido que es distinta en los dos hemisferios (la que puede hacer girar): con1 0.29  aco1 0.31  con2 0.30  aco2 0.28   (tamaño de la parte desigual entre el de la parte común; solo pierna: con1 0.32  aco1 0.28  con2 0.32  aco2 0.30)
+
+8. Qué se espera en P106 si el premio no informa de nada (5 min de entrenamiento desde los 102 s, control corrido 30 s en círculo)
+   Exploración del motor regenerada para las semillas 1 y 2 (la del mapa de la semilla 1 es la de la propia traza).  Mensaje: un
+   tramo de 5 min de la traza; el control recibe ese mismo mensaje corrido 30 s y centra el suyo.  Pesos con recorte.
+   El «tal cual» de la semilla 1 con el tramo 0-300 s es la única fila con exploración y dopamina de la misma sesión.
+   mapa, semilla 1, mensaje de   0 a 300 s: tal cual: parecido premio-control +0.70, |w| medio 0.65 y 0.56, parecido con el paseo +0.87;  centrado desde cero: parecido premio-control -0.08, |w| medio 0.34 y 0.28, parecido con el paseo +0.40
+   mapa, semilla 1, mensaje de  60 a 360 s: tal cual: parecido premio-control +0.72, |w| medio 0.65 y 0.63, parecido con el paseo +0.88;  centrado desde cero: parecido premio-control +0.19, |w| medio 0.35 y 0.34, parecido con el paseo +0.28
+   mapa, semilla 2, mensaje de   0 a 300 s: tal cual: parecido premio-control +0.79, |w| medio 0.63 y 0.64, parecido con el paseo +0.89;  centrado desde cero: parecido premio-control +0.24, |w| medio 0.34 y 0.34, parecido con el paseo +0.37
+   mapa, semilla 2, mensaje de  60 a 360 s: tal cual: parecido premio-control +0.64, |w| medio 0.65 y 0.60, parecido con el paseo +0.82;  centrado desde cero: parecido premio-control +0.03, |w| medio 0.41 y 0.32, parecido con el paseo +0.21
+   tono, semilla 1, mensaje de   0 a 300 s: tal cual: parecido premio-control +0.83, |w| medio 0.89 y 1.02, parecido con el paseo +0.87;  centrado desde cero: parecido premio-control +0.36, |w| medio 0.45 y 0.52, parecido con el paseo +0.33
+   tono, semilla 1, mensaje de  60 a 360 s: tal cual: parecido premio-control +0.68, |w| medio 1.04 y 0.88, parecido con el paseo +0.84;  centrado desde cero: parecido premio-control +0.05, |w| medio 0.57 y 0.47, parecido con el paseo +0.33
+   tono, semilla 2, mensaje de   0 a 300 s: tal cual: parecido premio-control +0.81, |w| medio 0.97 y 1.05, parecido con el paseo +0.91;  centrado desde cero: parecido premio-control +0.43, |w| medio 0.50 y 0.56, parecido con el paseo +0.44
+   tono, semilla 2, mensaje de  60 a 360 s: tal cual: parecido premio-control +0.72, |w| medio 1.01 y 1.03, parecido con el paseo +0.88;  centrado desde cero: parecido premio-control +0.19, |w| medio 0.54 y 0.49, parecido con el paseo +0.30

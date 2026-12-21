@@ -1,0 +1,44 @@
+Lo que paga «inicio» frente a P95 en un giro uniforme durante los 4 s de la ventana: 5°/s +0.98  10°/s +0.92  20°/s +0.71  45°/s +0.00  60°/s -0.21  90°/s -0.00
+Marcha con un solo pie que empuja (el otro en el aire): círculo de 0.72 m de radio; a los 0,74 m/s del maestro, 59°/s: P95 la paga entera y «inicio» -0.20
+
+base1.npz: 3600 tics (180 s)
+  1. Tic a tic
+     avance en el rumbo +5.61 m (adelante 39.15, atrás 33.55); tics adelante 53 %, atrás 47 %
+     giro neto -1563° (-8.7°/s), acumulado 10072° (56.0°/s); tics en el tope de 8° 5.8 %
+     giro que acompaña a cada metro de avance (ajuste por el origen): +53.0°/m; parecido entre avance y giro del mismo tic +0.40, entre sus tamaños +0.37
+     (un cuerpo que empuja con un solo pie gira 79.6° por metro de barrido de ese pie)
+     ritmo del avance: periodo dominante 0.72 s; el 90 % de su variación va a más de 0,5 Hz; parecido del avance consigo mismo a 0,25 s -0.22, a 0,5 s -0.17, a 1 s -0.15
+  2. Ventanas de 4 s (todas)
+     P95 medio +0.122 m (desviación 0.291); «inicio» medio +0.124 m; cuerda media 0.277 m; camino medio 1.62 m; giro neto medio en valor absoluto 38°
+     parecido de P95 con «inicio» +0.98, con «eje» -0.01, con el tamaño del giro de la ventana -0.19, con el giro con signo +0.22
+     el juez se mueve despacio o deprisa: parecido de P95 consigo mismo 1 s después +0.61, 4 s después -0.12, 8 s después +0.06, 16 s después +0.01
+  3. Lo que pagaría cada juez del tic 1200 al final (120 s), con el listón de P106
+     p95   : supera el listón el 14 % de los tics; 15 gotas (7.5 por minuto). En las ventanas premiadas: P95 +0.471 m, «inicio» +0.430 m, «eje» +0.039 m, cuerda 0.461 m, giro 21° (todas: 34°; percentil frente a otros momentos 23); P95 de los 4 s siguientes +0.133 m (media de todas +0.147)
+     inicio: supera el listón el 14 % de los tics; 15 gotas (7.5 por minuto). En las ventanas premiadas: P95 +0.485 m, «inicio» +0.439 m, «eje» +0.032 m, cuerda 0.471 m, giro 19° (todas: 34°; percentil frente a otros momentos 15); P95 de los 4 s siguientes +0.156 m (media de todas +0.147)
+     eje   : supera el listón el 11 % de los tics; 14 gotas (7.0 por minuto). En las ventanas premiadas: P95 +0.143 m, «inicio» +0.119 m, «eje» +0.192 m, cuerda 0.275 m, giro 35° (todas: 34°; percentil frente a otros momentos 29); P95 de los 4 s siguientes +0.152 m (media de todas +0.147)
+     tics que superan el listón con p95 y también con inicio: 93 % (por azar, 14 %)
+     tics que superan el listón con p95 y también con eje: 20 % (por azar, 11 %)
+  4. Ruido del juez según lo larga que sea la ventana (suma del avance en el rumbo)
+     1 s: media +0.03 m, desviación 0.18 m, cociente 0.17;  2 s: media +0.06 m, desviación 0.22 m, cociente 0.27;  4 s: media +0.12 m, desviación 0.29 m, cociente 0.42;  8 s: media +0.25 m, desviación 0.39 m, cociente 0.65;  16 s: media +0.50 m, desviación 0.57 m, cociente 0.89;  32 s: media +1.02 m, desviación 0.86 m, cociente 1.18
+     (con el mismo avance medio, lo que hace falta que cambie la velocidad para mover el juez una desviación: 4 s 4.4 m/min, 8 s 2.9 m/min, 16 s 2.1 m/min)
+
+base2.npz: 3600 tics (180 s)
+  1. Tic a tic
+     avance en el rumbo +5.07 m (adelante 39.75, atrás 34.68); tics adelante 51 %, atrás 49 %
+     giro neto -1684° (-9.4°/s), acumulado 10530° (58.5°/s); tics en el tope de 8° 7.2 %
+     giro que acompaña a cada metro de avance (ajuste por el origen): +55.8°/m; parecido entre avance y giro del mismo tic +0.41, entre sus tamaños +0.37
+     (un cuerpo que empuja con un solo pie gira 79.6° por metro de barrido de ese pie)
+     ritmo del avance: periodo dominante 0.71 s; el 90 % de su variación va a más de 0,5 Hz; parecido del avance consigo mismo a 0,25 s -0.24, a 0,5 s -0.18, a 1 s -0.18
+  2. Ventanas de 4 s (todas)
+     P95 medio +0.108 m (desviación 0.323); «inicio» medio +0.095 m; cuerda media 0.308 m; camino medio 1.65 m; giro neto medio en valor absoluto 42°
+     parecido de P95 con «inicio» +0.96, con «eje» -0.30, con el tamaño del giro de la ventana -0.13, con el giro con signo +0.12
+     el juez se mueve despacio o deprisa: parecido de P95 consigo mismo 1 s después +0.67, 4 s después -0.04, 8 s después -0.14, 16 s después +0.04
+  3. Lo que pagaría cada juez del tic 1200 al final (120 s), con el listón de P106
+     p95   : supera el listón el 11 % de los tics; 14 gotas (7.0 por minuto). En las ventanas premiadas: P95 +0.468 m, «inicio» +0.385 m, «eje» -0.025 m, cuerda 0.456 m, giro 41° (todas: 44°; percentil frente a otros momentos 18); P95 de los 4 s siguientes -0.018 m (media de todas +0.062)
+     inicio: supera el listón el 11 % de los tics; 14 gotas (7.0 por minuto). En las ventanas premiadas: P95 +0.454 m, «inicio» +0.395 m, «eje» -0.048 m, cuerda 0.443 m, giro 33° (todas: 44°; percentil frente a otros momentos 3); P95 de los 4 s siguientes -0.030 m (media de todas +0.062)
+     eje   : supera el listón el 15 % de los tics; 12 gotas (6.0 por minuto). En las ventanas premiadas: P95 -0.068 m, «inicio» -0.053 m, «eje» +0.290 m, cuerda 0.335 m, giro 56° (todas: 44°; percentil frente a otros momentos 99); P95 de los 4 s siguientes +0.088 m (media de todas +0.062)
+     tics que superan el listón con p95 y también con inicio: 82 % (por azar, 11 %)
+     tics que superan el listón con p95 y también con eje: 38 % (por azar, 15 %)
+  4. Ruido del juez según lo larga que sea la ventana (suma del avance en el rumbo)
+     1 s: media +0.03 m, desviación 0.18 m, cociente 0.15;  2 s: media +0.05 m, desviación 0.24 m, cociente 0.23;  4 s: media +0.11 m, desviación 0.32 m, cociente 0.33;  8 s: media +0.21 m, desviación 0.45 m, cociente 0.46;  16 s: media +0.40 m, desviación 0.56 m, cociente 0.71;  32 s: media +0.79 m, desviación 0.83 m, cociente 0.95
+     (con el mismo avance medio, lo que hace falta que cambie la velocidad para mover el juez una desviación: 4 s 4.8 m/min, 8 s 3.4 m/min, 16 s 2.1 m/min)

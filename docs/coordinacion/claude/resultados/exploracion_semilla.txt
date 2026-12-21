@@ -1,0 +1,57 @@
+1. Comprobación contra la traza versionada (p95_tr_traza.npy: 7200 marcas desde t = 102,05 s)
+   semilla 0: diferencia máxima con la traza 3.1e+00; parecido -0.0031
+   semilla 1: diferencia máxima con la traza 1.2e-07; parecido +1.0000
+   semilla 2: diferencia máxima con la traza 2.9e+00; parecido -0.0061
+   semilla 3: diferencia máxima con la traza 3.2e+00; parecido -0.0020
+   La traza es de la semilla 1, con explora_mapa = 0,7 y vigilia 1, y el aprendizaje encendido a los 102 s (42 s del adulto
+   más 1 min de línea).  La diferencia es el redondeo de guardarla con 32 bits.
+
+2. Sesiones de mapa6.sh (24 min con premio, semillas 1 y 2): lo aprendido frente al «paseo» de su semilla
+   paseo = suma de la exploración regenerada en los 24 min, sin dopamina ni conducta.  «a» = proporción que mejor ajusta;
+   a / 0,025 sería el mensaje medio si la dopamina no tuviera relación con la exploración (en la traza: 0,036).
+   k_con1    : parecido con el paseo de la semilla 1 +0.80, de la 2 -0.10; a = 0.00067 (mensaje medio 0.027); el paseo explica el 65 % del tamaño al cuadrado; solo pierna +0.81, resto +0.80; lejos de los topes (132) +0.73
+   k_aco1    : parecido con el paseo de la semilla 1 +0.83, de la 2 -0.16; a = 0.00069 (mensaje medio 0.028); el paseo explica el 69 % del tamaño al cuadrado; solo pierna +0.83, resto +0.84; lejos de los topes (130) +0.80
+   k_con2    : parecido con el paseo de la semilla 1 +0.02, de la 2 +0.76; a = 0.00063 (mensaje medio 0.025); el paseo explica el 57 % del tamaño al cuadrado; solo pierna +0.70, resto +0.82; lejos de los topes (127) +0.61
+   k_aco2    : parecido con el paseo de la semilla 1 -0.02, de la 2 +0.77; a = 0.00065 (mensaje medio 0.026); el paseo explica el 60 % del tamaño al cuadrado; solo pierna +0.79, resto +0.77; lejos de los topes (128) +0.62
+   i_sinplast: parecido con el paseo de la semilla 1 +0.75, de la 2 -0.13; a = 0.00053 (mensaje medio 0.021); el paseo explica el 56 % del tamaño al cuadrado; solo pierna +0.70, resto +0.79; lejos de los topes (139) +0.65
+   ¿Cuándo se escribió?  Parecido de lo aprendido con el paseo acumulado hasta cada momento:
+   k_con1    : 3 min +0.24  6 min +0.29  12 min +0.53  18 min +0.64  24 min +0.80
+   k_aco1    : 3 min +0.38  6 min +0.33  12 min +0.58  18 min +0.70  24 min +0.83
+   k_con2    : 3 min +0.19  6 min +0.39  12 min +0.39  18 min +0.55  24 min +0.76
+   k_aco2    : 3 min +0.30  6 min +0.41  12 min +0.45  18 min +0.57  24 min +0.77
+
+3. Lo que queda al quitar el paseo (lo único que puede venir del premio o de la conducta)
+   tamaño = raíz de la media de cuadrados.  Si el premio enseñara algo propio de la tarea, lo que queda en las dos sesiones
+   con premio se parecería entre semillas más que en los dos controles, y sobre todo en las conexiones de la pierna.
+   k_con1    : tamaño de lo aprendido 1.33, de lo que queda 0.79 (pierna 0.76, resto 0.82)
+   k_aco1    : tamaño de lo aprendido 1.33, de lo que queda 0.74 (pierna 0.76, resto 0.72)
+   k_con2    : tamaño de lo aprendido 1.38, de lo que queda 0.90 (pierna 1.08, resto 0.73)
+   k_aco2    : tamaño de lo aprendido 1.39, de lo que queda 0.88 (pierna 0.93, resto 0.84)
+   premio 1 - control 1 (misma semilla)  : parecido de lo aprendido +0.78 (pierna +0.77, resto +0.79);  de lo que queda +0.34 (pierna +0.30, resto +0.38)
+   premio 2 - control 2 (misma semilla)  : parecido de lo aprendido +0.81 (pierna +0.82, resto +0.80);  de lo que queda +0.55 (pierna +0.62, resto +0.47)
+   premio 1 - premio 2 (otra semilla)    : parecido de lo aprendido +0.09 (pierna +0.36, resto -0.15);  de lo que queda +0.17 (pierna +0.29, resto +0.04)
+   control 1 - control 2 (otra semilla)  : parecido de lo aprendido +0.01 (pierna +0.15, resto -0.13);  de lo que queda +0.16 (pierna +0.10, resto +0.21)
+   premio 1 - control 2 (otra semilla)   : parecido de lo aprendido +0.07 (pierna +0.18, resto -0.02);  de lo que queda +0.20 (pierna +0.17, resto +0.22)
+   control 1 - premio 2 (otra semilla)   : parecido de lo aprendido +0.01 (pierna +0.29, resto -0.26);  de lo que queda +0.08 (pierna +0.13, resto +0.02)
+   por azar (barajando conexiones), pierna: de lo que queda, de -0.18 a +0.35; de lo aprendido, de -0.09 a +0.39
+   por azar (barajando conexiones), resto: de lo que queda, de -0.11 a +0.33; de lo aprendido, de -0.23 a +0.30
+
+4. El tono (58 zonas): mismo cálculo.  El reparto de zonas no está grabado; se prueban los dos posibles.
+   por bloques (29 zonas de un hemisferio y luego las del otro): k_con1 +0.82 (otra semilla -0.07)  k_aco1 +0.83 (otra semilla +0.13)  k_con2 +0.76 (otra semilla +0.04)  k_aco2 +0.78 (otra semilla +0.12)
+      lo que queda: premio 1 - control 1: +0.36  premio 2 - control 2: +0.58  premio 1 - premio 2: +0.16  control 1 - control 2: +0.29
+   alternadas (I, D): k_con1 +0.14 (otra semilla +0.05)  k_aco1 +0.14 (otra semilla +0.03)  k_con2 +0.01 (otra semilla -0.07)  k_aco2 -0.09 (otra semilla -0.07)
+
+5. Lo que saldría con un premio que no informa de nada: 20 semillas, 24 min, el mensaje de la traza repetido 4 veces
+   (de otro tramo del reloj, sin relación con la exploración) y el control con ese mensaje corrido 7,3 s, como en mapa6.sh.
+   Pesos con recorte.  Es con lo que hay que comparar los apartados 2 a 4.
+   mapa: parecido con el paseo +0.81 (de +0.75 a +0.86); premio-control +0.82 (de +0.75 a +0.87); de lo que queda, premio-control +0.46 (de +0.25 a +0.59); el paseo explica el 66 % (del 57 al 73)
+      observado: con el paseo de +0,76 a +0,83; premio-control +0,78 y +0,81; de lo que queda +0,34 y +0,55; explica del 57 al 69 %
+   tono: parecido con el paseo +0.78 (de +0.60 a +0.91); premio-control +0.78 (de +0.68 a +0.91); de lo que queda, premio-control +0.42 (de +0.14 a +0.74); el paseo explica el 61 % (del 35 al 82)
+      observado: con el paseo de +0,76 a +0,83; de lo que queda, premio-control +0,36 y +0,58
+
+6. ¿Dependía la dopamina de la traza de lo que se exploraba?  Lo escrito por el mensaje (menos su media) con la exploración
+   de su semilla, frente a lo que escribiría con la de 200 semillas ajenas.  Percentil sin desfase; percentil del máximo con el
+   mensaje hasta 4 s antes o después; cociente con la mediana ajena.  Sin relación, los percentiles caen en cualquier sitio.
+   mapa, pierna (72) : percentil  38; del máximo entre -4 y +4 s,  45; cociente 0.93
+   mapa, resto (88)  : percentil  56; del máximo entre -4 y +4 s,  32; cociente 1.03
+   tono (58)         : percentil  23; del máximo entre -4 y +4 s,  13; cociente 0.83

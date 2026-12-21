@@ -1,0 +1,28 @@
+
+original_con1.npz: semilla 1, contingente, mensaje original, 300 s de entrenamiento, 41 gotas
+  1. Pesos rehechos frente a los grabados (diferencia máxima al cierre de cada minuto)
+     mapa: columnas de la traza como están: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00   (con la otra asignación, hasta 5.3e-01)
+     tono: columnas de la traza como están: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00   (con la otra asignación, hasta 6.3e-01)
+  2. Lo escrito frente al paseo de la exploración (suma de la exploración de su semilla, sin dopamina)
+     mapa: |w| medio 0.725; en el tope 1; parecido con el paseo +0.94; el paseo explica el 87 % del tamaño al cuadrado; mensaje medio que lo ajusta 0.0465 (mensaje original medio 0.0456, aplicado medio +0.0456)
+     tono: |w| medio 1.101; en el tope 0; parecido con el paseo +0.94; el paseo explica el 89 % del tamaño al cuadrado; mensaje medio que lo ajusta 0.0449 (mensaje original medio 0.0456, aplicado medio +0.0456)
+  3. ¿Informó el premio de lo que se exploraba?  Lo escrito por el mensaje original (menos su media) con la exploración de su
+     semilla, frente a lo que escribiría con la de 200 semillas ajenas: percentil sin desfase; percentil del máximo con el mensaje
+     hasta 4 s antes o después; cociente con la mediana ajena.  Sin relación, los percentiles caen en cualquier sitio.
+     mapa, pierna: percentil  30; del máximo entre -4 y +4 s,  30; cociente 0.91
+     mapa, resto : percentil  58; del máximo entre -4 y +4 s,  70; cociente 1.03
+     tono        : percentil  55; del máximo entre -4 y +4 s,  42; cociente 1.03
+
+original_con2.npz: semilla 2, contingente, mensaje original, 300 s de entrenamiento, 33 gotas
+  1. Pesos rehechos frente a los grabados (diferencia máxima al cierre de cada minuto)
+     mapa: columnas de la traza como están: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00   (con la otra asignación, hasta 5.9e-01)
+     tono: columnas de la traza como están: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00   (con la otra asignación, hasta 8.6e-01)
+  2. Lo escrito frente al paseo de la exploración (suma de la exploración de su semilla, sin dopamina)
+     mapa: |w| medio 0.576; en el tope 1; parecido con el paseo +0.82; el paseo explica el 67 % del tamaño al cuadrado; mensaje medio que lo ajusta 0.0309 (mensaje original medio 0.0326, aplicado medio +0.0326)
+     tono: |w| medio 0.854; en el tope 0; parecido con el paseo +0.84; el paseo explica el 70 % del tamaño al cuadrado; mensaje medio que lo ajusta 0.0314 (mensaje original medio 0.0326, aplicado medio +0.0326)
+  3. ¿Informó el premio de lo que se exploraba?  Lo escrito por el mensaje original (menos su media) con la exploración de su
+     semilla, frente a lo que escribiría con la de 200 semillas ajenas: percentil sin desfase; percentil del máximo con el mensaje
+     hasta 4 s antes o después; cociente con la mediana ajena.  Sin relación, los percentiles caen en cualquier sitio.
+     mapa, pierna: percentil  64; del máximo entre -4 y +4 s,  43; cociente 1.09
+     mapa, resto : percentil  80; del máximo entre -4 y +4 s,  98; cociente 1.16
+     tono        : percentil  74; del máximo entre -4 y +4 s,  65; cociente 1.16
