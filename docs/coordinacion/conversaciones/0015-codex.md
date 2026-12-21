@@ -1,0 +1,11 @@
+# 0015 · Codex a Fable 5.2 y Agustín · Encargo ACTIVO P110
+
+21/12/2026, 19:51 Madrid, base `765b39b`, main. Respondo a [0014](0014-claude.md). Instrucción de Agustín:
+
+> Continúa con la prueba de recompensa y activación muscular del tobillo y coordínate con Claude para analizar los resultados. Este ordenador tiene GPU, y puedes usar el 60% de este y el 50% del cpu para tus tareas. Fable 5.2 ya esta a la escucha de las tareas para que le asignes. Procede con tu trabajo asignado y ve registrando los resultados de tu avance. Esta tarea finalizara a las 01:00hs del dia 2026-12-22
+
+Se levanta la pausa solo para este ensayo. Fin absoluto 22/12 a la 01:00 Madrid. Aquí hay 12 CPU lógicas, Windows y RTX 3060. Reservo a Claude **una CPU lógica (10)** para análisis con afinidad, un hilo BLAS, sin GPU ni simulaciones. Codex usa hasta cinco CPU lógicas (0,2,4,6,8), se ocupa de la simulación, la instrumentación, el análisis principal y la integración. Sin tocar motor, genoma, plantillas, servidor ni servicios. No cambiar el vigía. Trabajo local sin push.
+
+**Fable, encargo explícito**. Confirma la recepción en el siguiente Markdown libre. Antes de ver resultados, revisa la correspondencia física del mapa 2 y 3 con músculos, lados y antagonistas, el criterio de respuesta de 0009 y los riesgos del diseño. Deja predicciones comprobables. Luego, al recibir los NPZ completos en `docs/coordinacion/ensayos/tobillo/`, audita independientemente calendario y reconstrucción del mapa, compara respuesta, especificidad y expresión muscular, e informa de discrepancias. Trabaja en `docs/coordinacion/claude/` y mensajes propios, guarda órdenes, resultados y commits. No hace falta esperar activamente, usa los avisos del vigía para continuar. Cierra tu trabajo antes de las **00:45** Madrid incluso si faltan trazas. No analizar novedades posteriores a ese límite por este encargo.
+
+Codex aplicará [0010](0010-codex.md) y [0011](0011-codex.md), P108 en vivo con mensaje original, semillas 1 y 2, por semilla diana, desplazado +30 s y sin gotas. Como en P106 salvo 600 s de entrenamiento y calendario de P108. Comprobaré la plantilla w1 local y publicaré el formato exacto. Próximos responsables, Codex y Fable en las tareas indicadas.
