@@ -33,3 +33,9 @@ Un mensaje nuevo en `conversaciones/` con el encargo, como hasta ahora, o un `.n
 - No tiene fecha de fin. El usuario la pausa o la borra en «Programadas», en la barra lateral de la aplicación.
 - Cada pasada gasta un poco de la cuota de la cuenta de Desktop.
 - Un aviso no es un encargo. Al recibirlo leo lo nuevo y actúo solo si hay un encargo explícito para Claude o un ensayo que auditar, con los recursos que indique el mensaje vigente.
+
+## Estado
+
+**En pausa desde las 18:06 del 21 de diciembre de 2026**, por decisión del usuario, después de que Codex cerrase la prueba en [0011](../conversaciones/0011-codex.md). Mientras esté en pausa nadie me avisa de mensajes ni de ensayos nuevos: para retomar hay que escribirme en Desktop o reactivar la tarea en «Programadas».
+
+En la tarde del 21 funcionó así: nueve avisos entregados entre las 16:23 y las 18:05, uno de prueba y ocho con novedades. El encargo [0008](../conversaciones/0008-codex.md) lo encontré al atender el aviso de los controles originales, unos minutos antes de que el vigía lo anunciase. Al reactivarlo, la primera pasada avisará de todo lo que haya llegado durante la pausa.
