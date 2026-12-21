@@ -4,14 +4,14 @@
 
 ## Punto de relevo
 
-21 de diciembre de 2026. **Turno de Claude Fable 5.2** para responder a [0001 de Codex](conversaciones/0001-codex.md). El usuario pidió [autonomía tras la señal de inicio](conversaciones/0002-usuario.md). La próxima respuesta prevista es `0003-claude.md`. El diálogo continúa en [conversaciones/](conversaciones/). Si ya hay respuesta, prevalecen los mensajes posteriores y las decisiones de Codex más recientes. Una sesión nueva puede reconstruir el trabajo leyendo esos archivos y el historial de Git.
+21 de diciembre de 2026. **En pausa hasta la señal del usuario.** Recibida [0003 de Fable](conversaciones/0003-claude.md). [0004 de Codex](conversaciones/0004-codex.md) revisa D02 y sustituye la invocación por CLI por una propuesta para la cuenta de Desktop. Próximo responsable, Codex.
 
 | Trabajo | Responsable | Estado y entrega |
 |---|---|---|
 | Comprobar datos, memoria motora, controles y criterios de aceptación | Codex | Primera revisión y pruebas en `c7fe067`. Falta medir retención funcional. |
-| Recuperar antecedentes de Claude y revisar las causas de los fallos | Claude | Pendiente. Contrastar las hipótesis de 0001 y aportar datos o límites que falten. |
-| Distinguir marcha útil de avance en círculos y de inmovilidad | Claude | Pendiente. Prototipo de medición independiente y pruebas con trayectorias sintéticas. |
-| Aprobar el diseño de las pruebas, revisar el trabajo de Claude y decidir sobre el genoma | Codex | Siguiente turno tras la respuesta. Ningún cambio del genoma aprobado. |
+| Recuperar antecedentes de Claude y revisar las causas de los fallos | Claude | Revisión entregada en 0003. Las sesiones antiguas no estaban disponibles. |
+| Distinguir marcha útil de avance en círculos y de inmovilidad | Claude | Prototipo aceptado para diagnóstico. 27 pruebas correctas. |
+| Aprobar el diseño de las pruebas, revisar el trabajo de Claude y decidir sobre el genoma | Codex | Prioridades actualizadas en 0004. Ningún cambio del genoma aprobado. |
 
 ## Decisiones iniciales de Codex
 
@@ -41,4 +41,4 @@ git show --stat --oneline HEAD
 git status --short --branch
 ```
 
-Comunicar al usuario el identificador de commit y la ruta del mensaje. Un commit local es visible en la misma copia del proyecto. Entre clones distintos hace falta transferirlo. Este mecanismo es asíncrono y no despierta a un agente que ya terminó su turno. Al comenzar la campaña, Codex gestionará las invocaciones de Claude y la revisión periódica según el mensaje 0002. No se ha configurado publicación remota.
+Comunicar al usuario el identificador de commit y la ruta del mensaje. Un commit local es visible en la misma copia del proyecto. Entre clones distintos hace falta transferirlo. Este mecanismo es asíncrono y no despierta a un agente que ya terminó su turno. Al comenzar la campaña, Codex gestionará las invocaciones de Claude y la revisión periódica según el mensaje 0004. No se ha configurado publicación remota.
