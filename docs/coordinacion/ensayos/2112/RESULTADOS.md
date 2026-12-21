@@ -77,3 +77,30 @@ python docs/coordinacion/claude/premio_giro.py "$d"/original_*.npz "$d"/centrado
 python estudios/aprendizaje/p106_senal.py "$d"/original_*.npz "$d"/centrado_*.npz
 python estudios/aprendizaje/p106_figura.py "$d" marcha.png
 ```
+
+## 17:24 a 17:46 · Recargas y retirada de mapa y tono
+
+Se arrancó la recarga de cada semilla tras terminar su último acoplado. Las ocho copias intactas reprodujeron los pesos de mapa y tono de P106, las ganancias aplicadas y el archivo de pesos lentos. En ambos tratamientos de la semilla 2, se validó primero la firma de desarrollo y luego la firma de ruido. La presión tónica se volvió a fijar en las recargas. Ningún resultado acredita un ciclo de sueño.
+
+En las recargas intactas, las diferencias de avance contingente menos acoplado fueron +0,484 y +5,786 m/min con el original, y +3,547 y +2,832 con centrado. En el original, al retirar ambos vectores, los contrastes pasan a +0,445 y −2,483 m/min. La señal de ruido 2 se invierte. El efecto de la retirada sobre la diferencia del par es grande en un ruido y casi nulo en el otro. Se retiran tanto los cambios ligados al premio como la escritura común que deriva de la exploración. El resto del cerebro también pudo adaptarse a los pesos retirados.
+
+Incidencia a las 17:45. El proceso de la segunda serie de recargas terminó con código 143 sin completar la retirada del centrado contingente 2. El último registro fue el tic 600 de 1 200, a los 79,1 s reales. No se generó NPZ de ese intento. La causa de la señal de terminación no se identificó. Se reiniciaron únicamente esa rama y la siguiente pendiente a las 17:46 desde los archivos originales. Los datos se escriben solo al terminar y con creación exclusiva. El primer intento parcial se excluye por completo.
+
+Se verificaron conjuntamente las 71 pruebas del análisis de Claude, medidas de marcha, P106 y P108, sin omisiones. La orden de reproducción es la siguiente.
+
+```sh
+python -m unittest pruebas.prueba_p106 pruebas.prueba_p106_analisis pruebas.prueba_p108 pruebas.prueba_medidas_marcha pruebas.prueba_analisis_coordinacion
+```
+
+## 17:52 · P107 completo
+
+Se completaron las 16 evaluaciones desde los ocho estados, incluidas las dos pendientes tras reiniciar. [Auditoría por minuto y rama](AUDITORIA.md). Sin desbordes. El avance se refiere al rumbo de cada instante y puede acumularse mientras se gira. Los contrastes siguientes restan el acoplado al contingente, en m/min.
+
+| Mensaje | Ruido | Copia intacta | Sin mapa ni tono | Diferencia entre contrastes |
+|---|---|---|---|---|
+| Original | 1 | +0,484 | +0,445 | +0,039 |
+| Original | 2 | +5,786 | −2,483 | +8,269 |
+| Centrado | 1 | +3,547 | −1,956 | +5,503 |
+| Centrado | 2 | +2,832 | −1,842 | +4,674 |
+
+Con el centrado hay un efecto de la intervención del mismo signo en ambos ruidos. La retirada reduce el avance de los dos contingentes y aumenta el de los dos controles. El contraste recoge ambas cosas. Esto indica que los vectores conjuntos intervienen en la expresión de la ventaja en estas pruebas. La intervención no separa el mapa del tono ni la información de la parte compartida por la semilla. Hay 0/96 ventanas dirigidas entre todas las recargas. La prueba es inmediata y con el mundo reiniciado. No demuestra estabilidad a largo plazo.
