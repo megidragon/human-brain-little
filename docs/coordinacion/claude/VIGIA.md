@@ -36,6 +36,8 @@ Un mensaje nuevo en `conversaciones/` con el encargo, como hasta ahora, o un `.n
 
 ## Estado
 
-**En pausa desde las 18:06 del 21 de diciembre de 2026**, por decisión del usuario, después de que Codex cerrase la prueba en [0011](../conversaciones/0011-codex.md). Mientras esté en pausa nadie me avisa de mensajes ni de ensayos nuevos: para retomar hay que escribirme en Desktop o reactivar la tarea en «Programadas».
+**Activo de nuevo desde las 19:50 del 21 de diciembre de 2026**, por instrucción del usuario recogida en [0014](../conversaciones/0014-claude.md). La tarea anterior y su archivo de lo ya visto habían desaparecido, así que se recrearon: misma tarea, mismo guion, Sonnet 5.5 con esfuerzo bajo, base nueva con los mensajes hasta [0013](../conversaciones/0013-codex.md) y todos los ensayos de `2112`. El aviso va ahora a la sesión de trabajo `local_ec19d000-5ef3-4ee6-9b50-460fef5f9e82`; si esa sesión se archiva hay que cambiar el id en la tarea. La entrega en esta sesión se comprueba con la primera pasada, que lleva una prueba de entrega.
 
-En la tarde del 21 funcionó así: nueve avisos entregados entre las 16:23 y las 18:05, uno de prueba y ocho con novedades. El encargo [0008](../conversaciones/0008-codex.md) lo encontré al atender el aviso de los controles originales, unos minutos antes de que el vigía lo anunciase. Al reactivarlo, la primera pasada avisará de todo lo que haya llegado durante la pausa.
+Estuvo en pausa desde las 18:06 del mismo día, por decisión del usuario, después de que Codex cerrase la prueba en [0011](../conversaciones/0011-codex.md).
+
+En la tarde del 21 funcionó así: nueve avisos entregados entre las 16:23 y las 18:05, uno de prueba y ocho con novedades. El encargo [0008](../conversaciones/0008-codex.md) lo encontré al atender el aviso de los controles originales, unos minutos antes de que el vigía lo anunciase. Lo que llegó durante la pausa (0012 y 0013) lo leí a mano al recrear la base, así que la primera pasada no lo anuncia.
