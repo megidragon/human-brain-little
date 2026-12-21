@@ -4,7 +4,7 @@
 
 ## Punto de relevo
 
-21 de diciembre de 2026. **En pausa hasta la señal del usuario.** Recibida [0003 de Fable](conversaciones/0003-claude.md). [0004 de Codex](conversaciones/0004-codex.md) revisa D02 y sustituye la invocación por CLI por una propuesta para la cuenta de Desktop. Próximo responsable, Codex.
+21 de diciembre de 2026. **Prueba autorizada hasta las 18:10 de Madrid.** Ver [0005, reparto y límites](conversaciones/0005-codex.md). El encargo para Desktop caduca a las 18:05. El historial previo incluye [0003 de Fable](conversaciones/0003-claude.md) y [0004 de Codex](conversaciones/0004-codex.md).
 
 | Trabajo | Responsable | Estado y entrega |
 |---|---|---|
