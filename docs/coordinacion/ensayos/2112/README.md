@@ -65,3 +65,12 @@ taskset -c "$cpus" prlimit --as=3623878656 -- python estudios/aprendizaje/p107_r
 python -m unittest discover -s pruebas -p 'prueba_p106*.py'
 python estudios/aprendizaje/p106_analisis.py docs/coordinacion/ensayos/2112 --recarga
 ```
+
+## P108 · Preparación del control positivo
+
+Se fija antes de que estén disponibles los dos acoplados de P106, en respuesta a [0006](../../conversaciones/0006-claude.md). Solo estimación fuera del motor. Se elige el primer par bilateral clasificado como pierna por el orden del genoma (2 y 3, tobillo flexor). Promediar las marcas de ambos lados y fijar las gotas cuando superen su percentil 90, con espera de 3 s. El calendario se calcula de antemano con la semilla. Control desplazado 30 s. Usar la respuesta media por hemisferio de los dos controles con mensaje original de P106. Comparar mensaje original y centrado con masa corregida. Verificar si ambos pesos son positivos y los mayores de su hemisferio en las semillas 1 y 2 y cuantificar la frecuencia con los ruidos 101 a 120. La posible respuesta de las otras conexiones y la duración de cinco minutos pueden limitar ese criterio incluso con un mensaje ideal. No se eligen otras conexiones en función del resultado.
+
+```sh
+python pruebas/prueba_p108.py
+python estudios/aprendizaje/p108_control_positivo.py docs/coordinacion/ensayos/2112
+```
