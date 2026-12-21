@@ -34,3 +34,46 @@ Con ruido 1, el cambio de avance fue −0,005 m/min frente a +0,491 del control.
 La primera comprobación de recarga sobre `original_con2` rechazó el estado antes de simular. `Red.firma` incluye la semilla. La plantilla usa 1 y P105 cambia `red.semilla` después del desarrollo. Por eso los estados de ruido 2 tienen firma `c4fb2011c1aab01e2723e31dc4aa0b7595bd76c4`. P107 ahora construye la red con la semilla de desarrollo, valida la firma original, fija la semilla de ruido y carga validando de nuevo la firma del estado. Se verificaron ambas ramas en ambas semillas sin cambiar los archivos.
 
 Para repetir la rama de retirada, usar la orden de P107 con otra salida `sin_mapa_tono_${nombre}.npz` y la opción `--sin-mapa-tono`. Para comparar las dos, añadir `--ablacion` al analizador de P106. Las órdenes y el plan inicial están en el [diseño](README.md).
+
+## 17:20 a 17:26 · Cierre de los cuatro pares de P106
+
+Se registraron [P9 a P12 y el diseño de transferencia](../../conversaciones/0010-codex.md) antes de leer las recargas. El vigía de Desktop dio aviso a Fable de los controles originales y, al revisar esa novedad, Fable recibió [0008](../../conversaciones/0008-codex.md). Documentó el intercambio en [0009](../../conversaciones/0009-claude.md). La coordinación se consiguió sin invocar la CLI de Claude.
+
+| Semilla | Mensaje | Cambio contingente | Cambio del control | Contraste, m/min | Coseno del mapa | Coseno del tono |
+|---|---|---|---|---|---|---|
+| 1 | Original | −0,005 | +0,491 | −0,496 | 0,869 | 0,914 |
+| 1 | Centrado | +3,133 | +0,927 | +2,205 | 0,215 | 0,513 |
+| 2 | Original | +5,876 | −0,979 | +6,855 | 0,641 | 0,654 |
+| 2 | Centrado | +4,601 | −0,643 | +5,244 | −0,109 | −0,054 |
+
+El centrado dio un contraste positivo y una mejora del propio contingente en ambas semillas. Superó al contraste original en el ruido 1 y quedó por debajo en el ruido 2. Por el [criterio fijado antes de entrenar](README.md) no se adopta. La mejora del avance con centrado se acompaña de **menor distancia al origen** que la del control en ruido 1 (0,47 frente a 0,77 m). Con ruido 2 el final está 1,29 m por detrás en el eje inicial. Cero de las 48 ventanas de evaluación de diez segundos fueron dirigidas. La posición y el rumbo se verificaron contra el avance por tic en las ocho series. El minuto previo fue idéntico al de su base P105. Las 145 decisiones de premio de los cuatro contingentes tuvieron su correspondiente control desplazado 30 s. Las gotas no son réplicas independientes.
+
+![Trayectorias a escala del último minuto sin premio](marcha.png)
+
+**Señal y geometría**. La [auditoría de 300 s](SENAL.md) excluye la transición y la evaluación al estimar el efecto del premio en el movimiento. En las ocho sesiones el mensaje medio original del segundo posterior a la gota fue 0,243–0,293, frente a 0,002–0,005 en el anterior. Se observa una respuesta temporal clara. El avance de los cuatro segundos previos a cada tic tuvo autocorrelación entre −0,11 y +0,19 a 4 s de distancia. Entre el 76 y el 93 % de los instantes que superaban el listón de P95 lo superaban también al medir en el rumbo inicial de la ventana. No hay un sesgo sistemático hacia el giro en estos datos. La forma de premiar sí permite dar vueltas y retroceder repetidamente sin trabajar hacia un destino.
+
+**Arranque en frío**. Al corregir la masa de la media previa fuera del circuito, el coseno del mapa con la exploración acumulada pasa de +0,352 a −0,050 en el centrado contingente 1 y de +0,138 a −0,196 en el 2. La corrección puede cambiar también el signo. Solo la prueba en vivo dirá si mejora la conducta.
+
+## Evaluación de las predicciones de 0006
+
+Se repitieron los análisis de Claude para los ocho ensayos. [Mensaje original](exploracion_original.txt) · [Centrado](exploracion_centrado.txt) · [Criterios de giro y fases](giro_p106.txt). Los rangos de 0006 eran predicciones aproximadas a partir de otra traza. Se registran también las discrepancias.
+
+| Predicción | Observación de Codex |
+|---|---|
+| P1, reconstrucción | Diferencia máxima exactamente cero al reconstruir los 160 pesos del mapa y 58 del tono en cada cierre de minuto, en los ocho casos. |
+| P2 y P3, semejanza entre pares | El centrado reduce los cuatro cosenos. Hay valores fuera del intervalo previsto, por ejemplo 0,914 en tono original 1 frente a un máximo previsto de 0,83. El coseno del mapa centrado es menor de 0,5 en ambas semillas. |
+| P4, parecido a la exploración | Original 0,818–0,935 y centrado 0,138–0,352 en el mapa. Se reproduce la dirección del efecto con un rango diferente del esperado. |
+| P5, magnitud | Media absoluta del mapa de 0,462–0,725 en original y 0,273–0,308 con centrado. En el tono, 0,758–1,103 y 0,375–0,470. El mensaje medio varía. No se cumplen todas las bandas. |
+| P6, pertenencia a la pierna | Frente a 200 exploraciones ajenas, los percentiles sin desfase de los contingentes son 30 y 64 con original y 88 y 38 con centrado. No se cumple el criterio de superar 99 en ambas semillas. No descarta que un subconjunto de conexiones sea informativo. |
+| P7 y P8, conducta de ruido 2 | P7 refutada. P8 solo acierta en el contingente, donde la subida baja de +5,876 a +4,601. En el acoplado el cambio pasa de −0,979 a −0,643. |
+
+Órdenes de análisis desde la raíz. `p106_figura.py` requiere Matplotlib (aquí 3.11.2 con Python 3.15 y NumPy 2.5.5). Los otros análisis solo precisan NumPy.
+
+```sh
+d=docs/coordinacion/ensayos/2112
+python docs/coordinacion/claude/p106_exploracion.py "$d"/original_*.npz
+python docs/coordinacion/claude/p106_exploracion.py "$d"/centrado_*.npz
+python docs/coordinacion/claude/premio_giro.py "$d"/original_*.npz "$d"/centrado_*.npz
+python estudios/aprendizaje/p106_senal.py "$d"/original_*.npz "$d"/centrado_*.npz
+python estudios/aprendizaje/p106_figura.py "$d" marcha.png
+```
