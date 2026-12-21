@@ -53,3 +53,15 @@ taskset -c "$cpus" prlimit --as=3623878656 -- python estudios/aprendizaje/p106_p
 ```
 
 En los NPZ, `meta` es JSON. `t,x,z,rumbo` contienen la salida y el punto inicial. `av,vigilia` son por tic. P106 añade `gotas` (índices desde cero), `supera` (criterio antes del refractario), `mapa,tono` (inicial y por minuto de entrenamiento), `comps` y `traza` con ejes tic de entrenamiento, variable y compartimento. Las cuatro variables son dopamina fásica, mensaje rectificado y saturado, media previa y mensaje aplicado. Se mantiene la media también en la referencia para poder auditarla.
+
+## P107 · Prueba de recarga y análisis
+
+Plan fijado durante las líneas base de P106. Para cada uno de los ocho estados, recargar el cerebro y el cuerpo sin alterar los ficheros, verificar mapa y tono contra las series finales, las ganancias aplicadas contra el mapa y el peso lento contra el archivo de estado. Restablecer la presión fija de sueño, que quedó en `None` al cargar la prueba técnica. Iniciar un mundo 1 en (20, 34) con rumbo 0, velocidad cero y sin historia del mundo ni objetos en las manos. Mantener el adulto a la edad guardada (412 s de red) y sin premio, guía, exploración ni nueva plasticidad explícita. Comparar un minuto de marcha con el anterior al entrenamiento y con el minuto continuo. Para hablar de robustez del contraste se exige conservar su signo en ambas semillas y revisar la geometría. El reinicio del mundo y de estados transitorios del cuerpo impide atribuir una diferencia solo a la serialización. El ensayo no incluye sueño ni una demora larga.
+
+En la reproducción, repetir la primera orden para cada `nombre` contingente y acoplado con sus CPU. Los sufijos de los estados originales se indican en la [bitácora](RESULTADOS.md). El analizador recalcula las medidas a partir de las trayectorias versionadas, sin necesitar los estados voluminosos.
+
+```sh
+taskset -c "$cpus" prlimit --as=3623878656 -- python estudios/aprendizaje/p107_recarga.py "$salida/estado_$nombre" "$salida/$nombre.npz" "$salida/recarga_$nombre.npz"
+python -m unittest discover -s pruebas -p 'prueba_p106*.py'
+python estudios/aprendizaje/p106_analisis.py docs/coordinacion/ensayos/2112 --recarga
+```
