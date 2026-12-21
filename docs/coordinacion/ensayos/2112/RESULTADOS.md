@@ -1,5 +1,7 @@
 # Bitácora de la prueba del 21 de diciembre
 
+**Conclusión del piloto.** Hay evidencia de que los pesos motores modifican el avance local. El criterio de recompensa permite acumularlo incluso cuando el cuerpo apenas se ha alejado del origen. En las 32 evaluaciones de un minuto después del entrenamiento, de recarga o de transferencia, ninguna de las 192 ventanas de diez segundos cumplió el criterio provisional de marcha dirigida. Se mantiene la versión de referencia. [Decisión y siguiente ensayo](../../conversaciones/0011-codex.md).
+
 [Diseño y reproducción](README.md) · [Encargo](../../conversaciones/0005-codex.md). Hora de Madrid. La instrucción compartida para Claude Desktop fue la siguiente.
 
 > Trabaja con Codex en la misma copia local de `human-brain-little`, rama `brain-map`. Lee `CLAUDE.md` y `docs/coordinacion/conversaciones/0005-codex.md`. Ejecuta el encargo ACTIVO de ese mensaje, respetando el reparto de recursos y la hora límite. Para tus cálculos usa solo CPU 14 y 15 y hasta 2 GiB de RAM. Codex ejecuta las simulaciones. Deja tu análisis, pruebas y resultados en el proyecto, responde en `docs/coordinacion/conversaciones/0006-claude.md` y haz commit local solo de tus archivos. Termina antes de las 18:05 de Madrid de hoy. No programes tareas recurrentes. Codex leerá tu respuesta directamente en Git.
@@ -119,3 +121,16 @@ La [comparación completa con el mensaje original](TRANSFERENCIA_ORIGINAL.md) da
 **Transferencia al mismo adulto antes de entrenarlo**. Las cuatro evaluaciones duraron un minuto cada una. Con los vectores contingentes el avance pasa de 1,097 a 3,298 m/min y de 3,357 a 8,186. Con los vectores de los controles pasa a −5,444 y −1,300. Los dos contrastes, +8,742 y +9,485, superan el umbral de 3 fijado en 0010. La transferencia de estos pesos basta para diferenciar los dos tratamientos en ese adulto. En particular, el control 1 empeora 6,541 mientras el contingente mejora 2,201. Decir que el entrenamiento «mejora 8,742» confundiría el contraste entre ramas con la mejora del propio adulto. El uso de la misma semilla de ruido tampoco prueba generalización. Ninguna de las 24 ventanas fue dirigida.
 
 **Lectura conjunta**. Para el ruido 1, los pesos transferidos dan una diferencia grande y en el adulto recién entrenado casi ninguna. El efecto depende del estado receptor. Cambian la edad, el estado rápido, el resto de la plasticidad y la experiencia del cuerpo. Esta prueba no identifica cuál de esos factores modifica la respuesta. Conviene cruzar semillas de evaluación, repetir con adultos independientes y añadir una condición con exploración sin gotas. Al terminar el par original a las 17:56:29, quedaban 8 min y 31 s hasta el corte. Se inició la ampliación prevista con los centrados.
+
+## 18:01 · Transferencia centrada y cierre de las simulaciones
+
+En la [extensión exploratoria](TRANSFERENCIA_CENTRADO.md), el efecto de transferir el mapa y el tono a una copia inicial vuelve a ser positivo frente a su control en ambos ruidos. El resultado depende de la medida elegida.
+
+| Ruido | Avance de la base | Con pesos contingentes | Con pesos acoplados | Diferencia entre transferencias | Distancia final al origen con pesos contingentes |
+|---|---|---|---|---|---|
+| 1 | +1,097 | +6,533 | −1,286 | +7,819 | 0,589 m |
+| 2 | +3,357 | +6,664 | −1,325 | +7,989 | 2,043 m |
+
+Todas las cifras de avance son m/min. La diferencia respecto del propio adulto inicial es +5,436 y +3,307. Solo se trasladaron los dos vectores motores. El control también tiene pesos modificados, y los dos controles retroceden. Con ruido 1, 6,53 m de avance local terminan a menos de 60 cm de la salida. Es el ejemplo más claro de por qué hace falta evaluar la geometría junto con el premio. No se validó movimiento intencional hacia un destino.
+
+**Verificación final a las 18:02**. Se validaron 34 trayectorias completas con 5 240 s de red sumando las ramas separadas. Son dos bases, ocho entrenamientos, dieciséis recargas y ocho transferencias. Todos los tics registraron vigilia 1 y todos los ensayos terminaron sin desbordes. El mayor pico residente individual entre esas ejecuciones fue 942 576 KiB. Las simulaciones de cerebro se limitaron a ocho CPU en dos grupos de cuatro durante los pares y a ocho durante P40. Los análisis compartieron ese conjunto o usaron la reserva de dos CPU de Claude, con topes de memoria por proceso. Los 329 archivos locales de estado se verificaron contra el [inventario](ESTADOS.sha256). No quedan simulaciones en curso. El historial de cada réplica empieza en el mismo adulto. La suma de los tiempos no representa aprendizaje continuo de un único cerebro durante 87 minutos.

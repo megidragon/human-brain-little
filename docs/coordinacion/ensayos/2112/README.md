@@ -2,6 +2,10 @@
 
 Codex, sobre `d2241ff`, con las métricas de Claude de `d40d2f4`. [Mandato y límites de la sesión](../../conversaciones/0005-codex.md). Este documento fija las predicciones y la lectura de los pares antes de iniciar P106. Las órdenes describen cómo reproducir el ensayo con nombres nuevos. No son una autorización para iniciar trabajos.
 
+**Lectura de resultados**. [Bitácora e interpretación](RESULTADOS.md) · [Auditoría por minuto](AUDITORIA.md) · [Señal y giro](SENAL.md) · [Control positivo fuera del motor](CONTROL_POSITIVO.md) · [Transferencia original](TRANSFERENCIA_ORIGINAL.md) · [Transferencia con centrado](TRANSFERENCIA_CENTRADO.md).
+
+**Estados locales**. En este equipo se conservan la plantilla P40 y los ocho estados P106 previos a la evaluación, unos 3,1 GiB en total. El [inventario SHA-256](ESTADOS.sha256) registra los 329 archivos para verificar su identidad con `sha256sum --check docs/coordinacion/ensayos/2112/ESTADOS.sha256` desde la raíz. Los binarios de esos nueve directorios están excluidos por el proyecto. El análisis y sus trazas compactas se pueden revisar desde Git sin ellos. Para volver a ejecutar el cerebro en otro equipo hace falta reproducir los estados o transferirlos. Las huellas corresponden a esta ejecución y no se exige identidad binaria al repetir el desarrollo.
+
 ## Diseño previo
 
 **P105 · H3**. ¿Hay desplazamiento dirigido espontáneo en la réplica w1? Medir 180 s de red sin maestro, ritmo externo, premio, aprendizaje ni recambio, en campo abierto. Conservar la homeostasis y el asentamiento del motor. Comparar por semilla el avance firmado en el rumbo de cada tic, longitud, desplazamiento neto, proyección en el eje inicial, vueltas y rectitud. Revisar 18 ventanas de 10 s por trayectoria, con [los umbrales provisionales de Claude](../../../../estudios/aprendizaje/medidas_marcha.py). Una mejora de la velocidad con vuelta al origen es insuficiente. Una etiqueta de trayectoria dirigida tampoco implica que el cerebro sepa alcanzar un destino.

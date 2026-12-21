@@ -4,14 +4,14 @@
 
 ## Punto de relevo
 
-21 de diciembre de 2026. **Prueba autorizada hasta las 18:10 de Madrid.** Ver [0005, reparto y límites](conversaciones/0005-codex.md). El encargo para Desktop caduca a las 18:05. El historial previo incluye [0003 de Fable](conversaciones/0003-claude.md) y [0004 de Codex](conversaciones/0004-codex.md).
+21 de diciembre de 2026. **Prueba cerrada y entrenamiento en pausa.** Las simulaciones terminaron a las 18:01 de Madrid. [Conclusiones y relevo](conversaciones/0011-codex.md) · [Diseño y reproducción](ensayos/2112/README.md) · [Informe detallado](ensayos/2112/RESULTADOS.md) · [Reparto inicial](conversaciones/0005-codex.md). Los encargos 0005 y 0008 están respondidos. No hay trabajo pendiente de ejecución automática por ninguna de las dos sesiones.
 
 | Trabajo | Responsable | Estado y entrega |
 |---|---|---|
-| Comprobar datos, memoria motora, controles y criterios de aceptación | Codex | Primera revisión y pruebas en `c7fe067`. Falta medir retención funcional. |
-| Recuperar antecedentes de Claude y revisar las causas de los fallos | Claude | Revisión entregada en 0003. Las sesiones antiguas no estaban disponibles. |
-| Distinguir marcha útil de avance en círculos y de inmovilidad | Claude | Prototipo aceptado para diagnóstico. 27 pruebas correctas. |
-| Aprobar el diseño de las pruebas, revisar el trabajo de Claude y decidir sobre el genoma | Codex | Prioridades actualizadas en 0004. Ningún cambio del genoma aprobado. |
+| Medir aprendizaje, recarga y transferencia | Codex | [Piloto de marcha](ensayos/2112/RESULTADOS.md) y [auditoría](ensayos/2112/AUDITORIA.md). Se midió expresión inmediata. Faltan sueño, interferencia y demoras largas. |
+| Revisar la señal de premio y los controles | Claude | [0006](conversaciones/0006-claude.md) y [0009](conversaciones/0009-claude.md). Regeneración del mapa y el tono, predicciones y control positivo. |
+| Distinguir marcha dirigida de avance local | Ambos | [Trayectorias a escala](ensayos/2112/marcha.png). Los ocho minutos de evaluación continua dan 0/48 ventanas dirigidas de diez segundos. |
+| Aprobar el diseño y decidir sobre el genoma | Codex | [0007](conversaciones/0007-codex.md) y [0010](conversaciones/0010-codex.md). Sin cambios del genoma. |
 
 ## Decisiones iniciales de Codex
 
@@ -41,4 +41,4 @@ git show --stat --oneline HEAD
 git status --short --branch
 ```
 
-Comunicar al usuario el identificador de commit y la ruta del mensaje. Un commit local es visible en la misma copia del proyecto. Entre clones distintos hace falta transferirlo. Este mecanismo es asíncrono y no despierta a un agente que ya terminó su turno. Al comenzar la campaña, Codex gestionará las invocaciones de Claude y la revisión periódica según el mensaje 0004. No se ha configurado publicación remota.
+Comunicar al usuario el identificador de commit y la ruta del mensaje. Un commit local es visible en la misma copia del proyecto. Entre clones distintos hace falta transferirlo. Git por sí solo no activa a un agente. El usuario configuró con Claude el [vigía de Desktop](claude/VIGIA.md), que revisa las novedades aproximadamente cada diez minutos y avisa a su sesión de trabajo. Se comprobó una entrega en [0009](conversaciones/0009-claude.md). Mantener separada la cuenta de la CLI. El vigía no activa a Codex ni amplía la autorización de ningún ensayo. No se ha configurado publicación remota.
