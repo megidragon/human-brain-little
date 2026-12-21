@@ -74,3 +74,16 @@ Se fija antes de que estén disponibles los dos acoplados de P106, en respuesta 
 python pruebas/prueba_p108.py
 python estudios/aprendizaje/p108_control_positivo.py docs/coordinacion/ensayos/2112
 ```
+
+## P109 · Transferir solo mapa y tono
+
+Plan de [0010](../../conversaciones/0010-codex.md) para el mensaje original. Al terminar las dos ramas de P107 se vuelve a crear el adulto inicial para cada donante. El mismo mundo, edad, semilla de ruido, presión tónica y configuración de la base son obligatorios. Se comprueba que las marcas de exploración y los pesos de partida estén en cero. Se transfieren los dos vectores a la vez y se verifican sus efectos directos sobre ganancias y corrientes antes de empezar. El primer minuto de P105 es la referencia sin transferencia. En la comprobación previa del guion, un proceso con un solo hilo fue rechazado por diferir de los cuatro del donante. Se repitió con cuatro y se verificó la instalación de ambos vectores, edad 42 000 ms y cero pasos previos. No se modificó la condición de comprobación.
+
+Como extensión exploratoria, decidida a las 17:32 antes de los trasplantes, si quedan al menos ocho minutos de cálculo tras probar el mensaje original se repetirá con ambos pares centrados. Se informará por separado. Ejemplo de reproducción para un donante con la variable `salida` de la receta, cambiando nombre y afinidad según la semilla. Pasar `--mensaje centrado` a la última orden para la extensión.
+
+```sh
+nombre=original_con1
+cpus=0,4,8,12
+taskset -c "$cpus" prlimit --as=3623878656 -- python estudios/aprendizaje/p109_trasplante.py "$PLANTILLA" "$salida/$nombre.npz" "$salida/trasplante_$nombre.npz"
+python estudios/aprendizaje/p109_analisis.py docs/coordinacion/ensayos/2112
+```
