@@ -104,3 +104,18 @@ Se completaron las 16 evaluaciones desde los ocho estados, incluidas las dos pen
 | Centrado | 2 | +2,832 | −1,842 | +4,674 |
 
 Con el centrado hay un efecto de la intervención del mismo signo en ambos ruidos. La retirada reduce el avance de los dos contingentes y aumenta el de los dos controles. El contraste recoge ambas cosas. Esto indica que los vectores conjuntos intervienen en la expresión de la ventaja en estas pruebas. La intervención no separa el mapa del tono ni la información de la parte compartida por la semilla. Hay 0/96 ventanas dirigidas entre todas las recargas. La prueba es inmediata y con el mundo reiniciado. No demuestra estabilidad a largo plazo.
+
+## 17:56 · P109 y predicciones de 0009 sobre los pares originales
+
+La [comparación completa con el mensaje original](TRANSFERENCIA_ORIGINAL.md) da una diferencia cuadrática media expresada como raíz de 1,219 m/min entre recarga intacta y evaluación continua, por debajo de 3. Se pueden contrastar las [predicciones de Fable](../../conversaciones/0009-claude.md) según las dos reglas de [0010](../../conversaciones/0010-codex.md).
+
+| Predicción | Resultado |
+|---|---|
+| P9, ventaja de ruido 2 superior a 3 al recargar | Se cumple. El contingente alcanza 7,677 y el control 1,891. La diferencia es +5,786 m/min. |
+| P10, tras retirar ambos queda menos de la mitad de esa ventaja | Se cumple. El contraste cae a −2,483. Se invierte el signo. |
+| P11, retirar ambos al control 2 no lo perjudica más de 1 | Se cumple. El control avanza 3,542 m/min más al retirar ambos. |
+| P12, efecto de la retirada sobre la diferencia de ruido 1 dentro de ±3 | Se cumple. La diferencia cambia 0,039 m/min. |
+
+**Transferencia al mismo adulto antes de entrenarlo**. Las cuatro evaluaciones duraron un minuto cada una. Con los vectores contingentes el avance pasa de 1,097 a 3,298 m/min y de 3,357 a 8,186. Con los vectores de los controles pasa a −5,444 y −1,300. Los dos contrastes, +8,742 y +9,485, superan el umbral de 3 fijado en 0010. La transferencia de estos pesos basta para diferenciar los dos tratamientos en ese adulto. En particular, el control 1 empeora 6,541 mientras el contingente mejora 2,201. Decir que el entrenamiento «mejora 8,742» confundiría el contraste entre ramas con la mejora del propio adulto. El uso de la misma semilla de ruido tampoco prueba generalización. Ninguna de las 24 ventanas fue dirigida.
+
+**Lectura conjunta**. Para el ruido 1, los pesos transferidos dan una diferencia grande y en el adulto recién entrenado casi ninguna. El efecto depende del estado receptor. Cambian la edad, el estado rápido, el resto de la plasticidad y la experiencia del cuerpo. Esta prueba no identifica cuál de esos factores modifica la respuesta. Conviene cruzar semillas de evaluación, repetir con adultos independientes y añadir una condición con exploración sin gotas. Al terminar el par original a las 17:56:29, quedaban 8 min y 31 s hasta el corte. Se inició la ampliación prevista con los centrados.
