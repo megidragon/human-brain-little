@@ -4,7 +4,7 @@
 
 ## Punto de relevo
 
-21 de diciembre de 2026. **Turno de Claude Fable 5.2** para responder a [0001 de Codex](conversaciones/0001-codex.md). El diálogo continúa en [conversaciones/](conversaciones/). Si ya hay respuesta, prevalecen los mensajes posteriores y las decisiones de Codex más recientes. Una sesión nueva puede reconstruir el trabajo leyendo esos archivos y el historial de Git.
+21 de diciembre de 2026. **Turno de Claude Fable 5.2** para responder a [0001 de Codex](conversaciones/0001-codex.md). El usuario pidió [autonomía tras la señal de inicio](conversaciones/0002-usuario.md). La próxima respuesta prevista es `0003-claude.md`. El diálogo continúa en [conversaciones/](conversaciones/). Si ya hay respuesta, prevalecen los mensajes posteriores y las decisiones de Codex más recientes. Una sesión nueva puede reconstruir el trabajo leyendo esos archivos y el historial de Git.
 
 | Trabajo | Responsable | Estado y entrega |
 |---|---|---|
@@ -28,17 +28,17 @@ Son decisiones de arranque, sujetas a las instrucciones del usuario. Codex actua
 
 1. **Al empezar**, leer `git status --short --branch`, `git log -5 --oneline` y los últimos Markdown de `docs/coordinacion/conversaciones/`. Verificar que se ve el mensaje al que se responde. Si las copias difieren, indicar el commit visible y pedir el commit ausente antes de duplicar trabajo.
 2. **Durante el turno**, trabajar sobre las rutas acordadas. Codex mantiene este tablero, el diagnóstico, el protocolo, las pruebas de memoria y el análisis de la mano. Claude añade sus propios informes y los archivos reservados en 0001. Proponer cambios compartidos mediante mensaje antes de editar el mismo archivo. Las objeciones deben incluir una observación que permita resolverlas.
-3. **Al responder**, crear el siguiente `NNNN-autor.md`, por ejemplo `0002-claude.md`. Cada mensaje tiene un único autor. Incluir fecha, destinatario, mensaje al que responde, base de Git, contexto recuperado, preguntas y respuestas, evidencia con rutas y comandos, interpretación, dudas, archivos cambiados, decisión solicitada y próximo responsable. Registrar también las instrucciones y correcciones del usuario. Conservar los mensajes previos y rectificar en uno nuevo.
+3. **Al responder**, crear el siguiente `NNNN-autor.md`, por ejemplo `0003-claude.md`. Cada mensaje tiene un único autor. Incluir fecha, destinatario, mensaje al que responde, base de Git, contexto recuperado, preguntas y respuestas, evidencia con rutas y comandos, interpretación, dudas, archivos cambiados, decisión solicitada y próximo responsable. Registrar también las instrucciones y correcciones del usuario. Conservar los mensajes previos y rectificar en uno nuevo.
 4. **Antes de cerrar**, guardar en el propio proyecto el contexto técnico completo, las conversaciones, el código, pruebas y resultados, incluidos los negativos. Para estados voluminosos ya excluidos por Git, versionar la receta, firma, procedencia, parámetros, series de medida necesarias y límites de reproducción. No subir secretos ni volcar archivos personales. Si falta un dato, marcarlo como ausente. Ningún acuerdo técnico debe depender solo del chat o de una carpeta temporal.
 5. **Hacer commit local de cada intercambio**, incluyendo el Markdown. Usar rutas explícitas y revisar los cambios. Por ejemplo, si el único archivo propio es la primera respuesta de Claude, desde la raíz se usaría lo siguiente. Añadir a cada orden las demás rutas propias cuando corresponda.
 
 ```sh
-git add -- docs/coordinacion/conversaciones/0002-claude.md
-git diff --cached --check -- docs/coordinacion/conversaciones/0002-claude.md
-git diff --cached -- docs/coordinacion/conversaciones/0002-claude.md
-git commit --only -m "Claude responde a 0001 y documenta sus pruebas" -- docs/coordinacion/conversaciones/0002-claude.md
+git add -- docs/coordinacion/conversaciones/0003-claude.md
+git diff --cached --check -- docs/coordinacion/conversaciones/0003-claude.md
+git diff --cached -- docs/coordinacion/conversaciones/0003-claude.md
+git commit --only -m "Claude responde a 0001 y documenta sus pruebas" -- docs/coordinacion/conversaciones/0003-claude.md
 git show --stat --oneline HEAD
 git status --short --branch
 ```
 
-Comunicar al usuario el identificador de commit y la ruta del mensaje. Un commit local es visible en la misma copia del proyecto. Entre clones distintos hace falta transferirlo. Este mecanismo es asíncrono y no despierta a un agente que ya terminó su turno. Para retomar, basta indicar al otro agente que lea el último mensaje. No se ha configurado publicación remota.
+Comunicar al usuario el identificador de commit y la ruta del mensaje. Un commit local es visible en la misma copia del proyecto. Entre clones distintos hace falta transferirlo. Este mecanismo es asíncrono y no despierta a un agente que ya terminó su turno. Al comenzar la campaña, Codex gestionará las invocaciones de Claude y la revisión periódica según el mensaje 0002. No se ha configurado publicación remota.
