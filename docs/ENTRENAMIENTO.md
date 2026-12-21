@@ -1,5 +1,7 @@
 # Entrenamiento por imitación
 
+> **Seguimiento del estudio.** Los resultados dependen de la versión del genoma. Consultar el [diagnóstico vigente](coordinacion/DIAGNOSTICO.md), el [protocolo de retención](coordinacion/PROTOCOLO.md) y el [registro de decisiones y conversaciones](coordinacion/README.md).
+
 > **Es un experimento.** Ningún bebé aprende así. El control compartido con un maestro y un premio que depende del parecido con él son atajos de ingeniería para enseñar más deprisa. Cada pieza tiene un parecido biológico, que se dice en su apartado, pero el conjunto es una aproximación. Lo que no se sabe o no ha salido se dice al final, en [Qué se ha medido](#qué-se-ha-medido) y [Qué es aproximado](#qué-es-aproximado).
 
 ## Qué es

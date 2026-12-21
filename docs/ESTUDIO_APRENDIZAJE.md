@@ -1,5 +1,7 @@
 # Estudio: por qué el cerebro no aprendía, y qué lo arregló
 
+> **Seguimiento del estudio.** Los resultados dependen de la versión del genoma. Consultar el [diagnóstico vigente](coordinacion/DIAGNOSTICO.md), el [protocolo de retención](coordinacion/PROTOCOLO.md) y el [registro de decisiones y conversaciones](coordinacion/README.md).
+
 *14 de diciembre de 2026. Medido en el cerebro adulto del 2 % (`resultados/estado_adulto_0.02`: 160.970 neuronas, 3,52 millones de sinapsis), en la CPU. Los guiones y los datos están en `estudios/aprendizaje/`. El estudio mide y propone, y no cambia el genoma. Después se ensayaron las propuestas P1 y P2 detrás de un interruptor del núcleo que está apagado, y la parte de P6 que toca a la dopamina con genomas de prueba que no están en el proyecto (apartado 12). Por último se ensayó, igual, un cambio de la vía del premio que sí separa el premio del ruido (apartado 12). Apagado, el núcleo hace exactamente lo mismo que antes.*
 
 *15 de diciembre de 2026: el cerebro ya aprende un movimiento por el premio. Los cambios que lo consiguen están adoptados en el genoma como variante nueva; lo que sigue describe el cerebro anterior, que se conserva, y el final del apartado 12 cuenta el arreglo y sus comprobaciones.*

@@ -2,19 +2,21 @@
 
 Una red de **8.000.000 de neuronas de impulsos** que sigue el mapa del encéfalo documentado en este proyecto ([brain-map/](brain-map/README.md)): las mismas divisiones, los mismos núcleos, las vías que los comunican (con sus cruces) y los sistemas químicos que los modulan. Es una **prueba**, en el espíritu del conectoma de la mosca pero mucho menos real: no reproduce un cerebro concreto, sino una estructura genérica parecida a la humana, para ver cómo se comporta.
 
+> **Estudio en curso.** El objetivo actual es demostrar que un mismo cerebro conserva lo aprendido y puede adquirir otra habilidad. [Estado, decisiones y conversaciones de Codex y Claude](docs/coordinacion/README.md) · [Pruebas y bloqueos](docs/coordinacion/DIAGNOSTICO.md).
+
 Lo que la define:
 
-- **Se cablea sola.** El «genoma» no contiene ni una sinapsis: solo dice qué poblaciones existen y quién *puede* conectarse con quién. La red nace con 0 sinapsis y crea las suyas (174 millones) con crecimiento dependiente de la actividad, sobreproducción y poda.
+- **Se cablea sola.** El «genoma» no contiene ni una sinapsis: solo dice qué poblaciones existen y quién *puede* conectarse con quién. La red nace con 0 sinapsis y crea las suyas (182 millones) con crecimiento dependiente de la actividad, sobreproducción y poda.
 - **Aprende con reglas biológicas.** Sin retropropagación ni función de coste: plasticidad hebbiana (STDP) abierta por la acetilcolina y la noradrenalina, aprendizaje por refuerzo de tres factores gobernado por la **dopamina** y modulado por la **serotonina**, aprendizaje supervisado por la fibra trepadora en el cerebelo, y homeostasis.
 - **Reacciona a los químicos.** 13 sustancias (dopamina, serotonina, noradrenalina, acetilcolina, histamina, orexina, opioides, oxitocina, vasopresina, CRH, cortisol, melatonina, adenosina) que se liberan y difunden por regiones, 22 receptores repartidos según el tipo celular y 22 fármacos (cocaína, anfetamina, ISRS, levodopa, haloperidol, morfina, naloxona, cafeína, benzodiacepinas, alcohol, ketamina…).
-- **Entradas y salidas documentadas una por una.** 14.856 neuronas receptoras y 4.152 efectoras: [docs/ENTRADAS_Y_SALIDAS.md](docs/ENTRADAS_Y_SALIDAS.md).
+- **Entradas y salidas documentadas una por una.** 15.656 neuronas receptoras y 4.152 efectoras: [docs/ENTRADAS_Y_SALIDAS.md](docs/ENTRADAS_Y_SALIDAS.md).
 
 | | |
 |---|---:|
 | Neuronas | 8.000.000 (1/10.750 de un encéfalo humano) |
-| Poblaciones | 1.065, en 86 regiones del atlas del proyecto |
-| Proyecciones permitidas por el genoma | 9.055 |
-| Sinapsis creadas por la red | 174.372.037 |
+| Poblaciones | 1.079, en 86 regiones del atlas del proyecto |
+| Proyecciones permitidas por el genoma | 9.565 |
+| Sinapsis creadas por la red | [182.119.659](resultados/desarrollo_1.md) |
 | Memoria / velocidad | 2,3 GB · ≈ 14 s reales por segundo simulado (CPU de 12 hilos) · 1,9 s en una tarjeta RTX 3060 |
 
 ## Inicio rápido
@@ -90,6 +92,7 @@ Los nombres de las poblaciones son `división.región.lado.población` (`ctx.v1.
 .
 ├── cerebro/
 │   ├── genoma/          qué poblaciones existen y qué puede conectarse con qué
+│   │   ├── aprendizaje.py   variante que aprende por premio y opciones experimentales de marcha
 │   │   ├── corteza.py       36 áreas × 2 hemisferios × 9 poblaciones laminares, fascículos, comisuras
 │   │   ├── subcortical.py   tálamo, ganglios basales, hipocampo, amígdala, hipotálamo, olfato…
 │   │   ├── tronco.py        mesencéfalo, protuberancia, bulbo, núcleos moduladores, vías largas
@@ -103,6 +106,7 @@ Los nombres de las poblaciones son `división.región.lado.población` (`ctx.v1.
 │   ├── simulador.py     la clase Cerebro
 │   ├── documentar.py    genera docs/ a partir del genoma
 │   └── interfaz/        el cuerpo: órganos de los sentidos, músculos, medio interno y protocolo para mundos externos
+├── estudios/aprendizaje/ mediciones de la mano, la marcha y la retención
 ├── experimentos/        desarrollo, estímulos, fármacos, aprendizaje, hemisferios
 ├── ejemplos/            un mundo con físicas y un juego conectados a la interfaz
 ├── minecraft-server/    servidor de Minecraft con el mod que da a cada cerebro un cuerpo de jugador, y su panel de control
@@ -118,14 +122,14 @@ Los nombres de las poblaciones son `división.región.lado.población` (`ctx.v1.
 | División | Neuronas | Qué incluye |
 |---|---:|---|
 | **Cerebelo** | 6.400.000 | 10 lóbulos por hemisferio con granulosas, Golgi, Purkinje e interneuronas moleculares; núcleos dentado, interpuesto y fastigio; oliva inferior |
-| **Neocorteza** | 1.481.632 | 36 áreas por hemisferio; en cada una, capas 2/3, 4, 5 (IT y ET) y 6 más interneuronas PV, SST, VIP y Lamp5 |
+| **Neocorteza** | 1.475.232 | 36 áreas por hemisferio; en cada una, capas 2/3, 4, 5 (IT y ET) y 6 más interneuronas PV, SST, VIP y Lamp5 |
 | Tálamo | 21.400 | 13 núcleos de relevo, asociación e intralaminares, y el núcleo reticular |
 | Ganglios basales | 21.500 | caudado, putamen y accumbens (vías directa D1 e indirecta D2), pálidos, subtalámico, sustancia negra y área tegmental ventral |
 | Hipocampo y sistema olfatorio | 19.200 | giro dentado, CA3, CA1, subículo; bulbo olfatorio y corteza piriforme |
 | Amígdala, claustro, habénula, prosencéfalo basal | 7.780 | núcleos basolateral y central; Ch4 (Meynert) y septum |
-| Hipotálamo | 3.260 | hambre y saciedad, sed, temperatura, estrés, reloj circadiano, sueño y vigilia |
-| Tronco del encéfalo y médula | 26.460 | colículos, sustancia gris periacueductal, rafe, locus coeruleus, pedunculopontino, formación reticular, relevos sensoriales, generador del ritmo respiratorio; centro de la mirada horizontal, generador de la deglución, premotor simpático térmico e interneuronas de la médula (reflejo de retirada) |
-| **Entradas** | 14.856 | olfato, visión, audición, equilibrio, gusto, tacto, propiocepción, dolor, temperatura, vísceras y sensores de la sangre |
+| Hipotálamo | 3.420 | hambre y saciedad, sed, temperatura, estrés, reloj circadiano, sueño y vigilia |
+| Tronco del encéfalo y médula | 31.660 | colículos, sustancia gris periacueductal, rafe, locus coeruleus, pedunculopontino, formación reticular, relevos sensoriales, generador del ritmo respiratorio, centro de la mirada horizontal, generador de la deglución, premotor simpático térmico y circuitos medulares de retirada y control muscular |
+| **Entradas** | 15.656 | olfato, visión, audición, equilibrio, gusto, tacto, propiocepción, fuerza muscular, dolor, temperatura, vísceras y sensores de la sangre |
 | **Salidas** | 4.152 | motoneuronas (ojos, cara, lengua, cuello, médula), sistema autónomo, hormonas, respiración |
 
 El reparto sigue la base de conocimiento (`brain-map/`): el cerebelo tiene el 80 % de las neuronas y la corteza el 19 %. Los núcleos pequeños están sobrerrepresentados a propósito (a esta escala el locus coeruleus tendría dos neuronas).
@@ -135,7 +139,7 @@ El reparto sigue la base de conocimiento (`brain-map/`): el cerebelo tiene el 80
 La red solo se comunica con el exterior por ellas. Están documentadas a tres niveles:
 
 - [docs/ENTRADAS_Y_SALIDAS.md](docs/ENTRADAS_Y_SALIDAS.md): cada población, sus grupos (un sabor, una banda de frecuencia, un músculo…), su tasa, por qué nervio entra o sale y a qué se conecta dentro.
-- `docs/entradas_neuronas.csv` (14.856 filas) y `docs/salidas_neuronas.csv` (4.152 filas): **una fila por neurona**, con su índice global, población, lado, grupo y posición.
+- `docs/entradas_neuronas.csv` (15.656 filas) y `docs/salidas_neuronas.csv` (4.152 filas): **una fila por neurona**, con su índice global, población, lado, grupo y posición.
 - `docs/entradas_salidas.json`: lo mismo en formato legible por programas.
 
 | Entradas (receptoras) | Neuronas | | Salidas (efectoras) | Neuronas |
@@ -146,10 +150,11 @@ La red solo se comunica con el exterior por ellas. Están documentadas a tres ni
 | Olfato | 1.600 | | Cara, masticación, lengua, faringe, cuello | 840 |
 | Audición | 1.200 | | Sistema autónomo (simpático y parasimpático) | 720 |
 | Propiocepción | 920 | | Neuroendocrino (hormonas) | 560 |
+| Fuerza muscular (órganos tendinosos) | 800 | | | |
 | Dolor | 780 | | Respiración | 80 |
 | Temperatura (calor y frío) | 720 | | | |
 | Equilibrio, gusto, vísceras, sensores de la sangre | 1.568 | | | |
-| **Total** | **14.856** | | **Total** | **4.152** |
+| **Total** | **15.656** | | **Total** | **4.152** |
 
 ## Conectarla a un mundo: la interfaz
 
@@ -187,24 +192,26 @@ Minecraft pone la física, la vida y el hambre. Cada bot es un individuo (otra s
 
 ## Qué se ha medido en la red de 8 millones
 
-Todo lo que sigue se midió en la red completa; los informes con todas las tablas están en `resultados/`. Lo que no salió también está aquí, al final de cada apartado. Algunas cifras se comparan con las de cerebros de versiones anteriores del genoma: «el cerebro de la versión anterior» es el de antes de la presión de sueño; «el primer cerebro con los reflejos», el de la versión de antes, la primera con los reflejos innatos del tronco y la médula; «el cerebro adulto anterior» y «los dos cerebros adultos anteriores» son los de antes de esos reflejos.
+Estas mediciones proceden de experimentos a escala 1. Los informes están en `resultados/`. Para los ensayos de aprendizaje motor con el cuerpo y las distintas versiones del genoma, ver el [diagnóstico de aprendizaje](docs/coordinacion/DIAGNOSTICO.md).
+
+En las comparaciones históricas, «el cerebro de la versión anterior» es el de antes de la presión de sueño. «El primer cerebro con los reflejos» designa la primera versión con los reflejos innatos del tronco y la médula. «El cerebro adulto anterior» y «los dos cerebros adultos anteriores» son los de antes de esos reflejos.
 
 ### 1. Se cablea sola
 
-La red nace con **0 sinapsis**. En 20 s de vida simulada crea 208,4 millones (sobreproducción) y la poda las deja en **174,4 millones**: 106,7 en la corteza, 64,4 en el cerebelo y 3,2 en el resto. Nadie fija un solo peso: la homeostasis lleva cada sistema a su tasa de reposo.
+La red nace con **0 sinapsis**. En el desarrollo registrado a escala 1 alcanza un máximo de 216,1 millones. Tras la poda y la maduración quedan **182,1 millones**, con 106,4 millones en la corteza, 72,4 en el cerebelo y 3,3 en el resto.
 
 ![Sinaptogénesis, actividad y neuromoduladores durante el desarrollo](resultados/desarrollo_1.png)
 
-El adulto, sin estímulos, mantiene una actividad irregular, con un vaivén lento (el pico del espectro está en 0,3 Hz y el 11 % de la potencia, por debajo de 1 Hz) y el resto de la potencia sobre todo entre 4 y 13 Hz. Los dos hemisferios están activos a la vez, sin alternarse, y comparten ese vaivén (correlación +0,21; en el cerebro de la versión anterior, +0,02, sin vaivén lento). Los neuromoduladores quedan cerca de su nivel tónico (entre 0,98 y 1,26):
+En los 10 s de registro del adulto en reposo, el espectro cortical tiene su máximo en 6,5 Hz y el 8 % de la potencia queda por debajo de 1 Hz. La correlación entre hemisferios es +0,12 en ventanas de 100 ms. Los neuromoduladores quedan entre 0,93 y 1,09 veces su nivel tónico.
 
 | Sistema | Hz | | Sistema | Hz |
 |---|---:|---|---|---:|
-| Corteza · piramidales | 3,4 | | Neuronas de dopamina | 4,3 |
-| Corteza · interneuronas | 7,9 | | Neuronas de serotonina | 1,9 |
-| Tálamo · relevo | 9,9 | | Locus coeruleus | 2,5 |
-| Estriado (vías directa e indirecta) | 1,3 · 1,3 | | Cerebelo · granulosas | 0,3 |
-| Pálido externo · subtalámico · salida | 40 · 21 · 60 | | Cerebelo · Purkinje | 40 |
-| Hipocampo | 3,1 | | Motoneuronas | 3,9 |
+| Corteza · piramidales | 3,07 | | Neuronas de dopamina | 3,89 |
+| Corteza · interneuronas | 6,92 | | Neuronas de serotonina | 1,64 |
+| Tálamo · relevo | 8,65 | | Locus coeruleus | 2,02 |
+| Estriado (vías directa e indirecta) | 0,90 · 0,85 | | Cerebelo · granulosas | 0,29 |
+| Pálido externo · subtalámico · salida | 40,21 · 19,60 · 59,75 | | Cerebelo · Purkinje | 40,21 |
+| Hipocampo | 1,59 | | Motoneuronas | 1,96 |
 
 ![Actividad espontánea del cerebro adulto](resultados/raster_1.png)
 
@@ -352,7 +359,7 @@ La asimetría es |izquierdo − derecho| / (izquierdo + derecho): 0 significa he
 
 Del cerebro anterior se dijo que lo protegía el componente lento del hipocampo: en seis cerebros desarrollados al 25 % de escala, la asimetría provocada quedaba entre 0,11 y 0,18 en los tres que no lo llevaban y entre 0,05 y 0,09 en los tres que sí. El primero con los reflejos lo llevaba y se desequilibró igual, a escala completa y al 25 % (de 0,03 a 0,19), así que esa explicación no basta. Lo que ha cambiado entre los dos es el genoma de los reflejos, y no está identificado qué parte de él. No es una vía que actúe en el momento: en el cerebro del 25 %, cortar la vía del dorsomedial a la orexina sube la asimetría a 0,30, cortar la del colículo superior al pedunculopontino y al tálamo intralaminar la deja en 0,20, y callar el colículo profundo la sube a 0,28 (el dorsomedial y el colículo son lo único que el genoma de los reflejos cambió y que llega a los sistemas de la vigilia). Lo que sí la baja es dejar bilateral la orexina (0,12). En todas estas pruebas, lo que quita excitación a los sistemas de la vigilia agranda el desequilibrio. Como en el cerebro anterior, la diferencia parece estar en cómo madura la red. En la red del 5 % también aparece con el genoma actual (de 0,02 a 0,11, [resultados/hemisferios_0.05.md](resultados/hemisferios_0.05.md)).
 
-Dos cosas más de la tabla. Cortar el cuerpo calloso sigue sin cambiar la asimetría, con los núcleos bilaterales (0,03 frente a 0,02) y con los ipsilaterales (0,08 frente a 0,09), pero baja la correlación entre las dos cortezas de +0,21 a −0,01, y la deja por debajo de la de la red sin tocar en cada una de las tres repeticiones: las fibras callosas no son lo que mantiene equilibrados los hemisferios, pero sí aportan parte de su sincronía rápida. Y con todo congelado las dos cortezas van tan acompasadas como al final del desarrollo: la correlación es de +0,21 en los dos casos (apartado 1). En el cerebro de la versión anterior, congelado, bajaba a +0,01. Con los cuatro núcleos ipsilaterales varía de una repetición a otra entre +0,05 y +0,21, así que con 8 s es una medida poco fiable.
+Dos cosas más de la tabla. Cortar el cuerpo calloso sigue sin cambiar la asimetría, con los núcleos bilaterales (0,03 frente a 0,02) y con los ipsilaterales (0,08 frente a 0,09), pero baja la correlación entre las dos cortezas de +0,21 a −0,01, y la deja por debajo de la de la red sin tocar en cada una de las tres repeticiones: las fibras callosas no son lo que mantiene equilibrados los hemisferios, pero sí aportan parte de su sincronía rápida. Con todo congelado la correlación es de +0,21 en este ensayo. El registro del adulto tras el desarrollo dio +0,12 en otras condiciones (apartado 1). En el cerebro de la versión anterior, congelado, bajaba a +0,01. Con los cuatro núcleos ipsilaterales varía de una repetición a otra entre +0,05 y +0,21, así que con 8 s es una medida poco fiable.
 
 ![Tasa del tálamo izquierdo y derecho en cada condición](resultados/hemisferios_1.png)
 
@@ -368,10 +375,10 @@ Esto es una prueba, no un modelo validado del cerebro.
 - **Componente lento del hipocampo.** Las vías de avance del hipocampo (de la corteza entorrinal al giro dentado, a CA3 y a CA1; de CA3 a CA1 y de CA1 al subículo) llevan, además de su sinapsis rápida, una proyección NMDA de peso fijo. Sin ella sus células solo respondían a las salvas síncronas de la entorrinal, y un aumento sostenido de su actividad no pasaba del primer eslabón. La base de conocimiento sitúa el receptor NMDA en la vía perforante y en las colaterales de Schaffer; extenderlo a las otras dos vías, el número de contactos y el peso son decisiones del modelo. Hay poco margen para subirlos: en la prueba que se hizo con un peso un 50 % mayor, el hipocampo en reposo se volvió biestable y la red, al congelar la homeostasis, se durmió. En el cerebro adulto anterior pareció además proteger del desequilibrio entre hemisferios del apartado 5, pero el primero con los reflejos, que también lo llevaba, se desequilibró igual.
 - **Medidas con la homeostasis congelada.** Los experimentos congelan la homeostasis para medir efectos agudos y parten del adulto tal como se guarda al terminar de madurar, que está del lado de la vigilia: el preóptico ventrolateral dispara a menos de 1 Hz, y la noradrenalina, la histamina y la serotonina de la corteza quedan entre un 25 y un 40 % por encima de su nivel tónico. Congelado se queda así; con todo vivo, en 10 s el preóptico ventrolateral sube a 1,6 Hz y la noradrenalina baja a 1,1. El hipocampo también está por encima de su punto de trabajo (apartado 2). Cada medida se compara con una línea base tomada en ese mismo estado.
 - **Red del 5 %.** Sirve para probar, no para medir. Sus núcleos son tan pequeños (entre 30 y 120 neuronas en cada parte del hipocampo) que la vigilia de la red entera oscila, y el hipocampo, ahora sensible a sus entradas, amplifica esos vaivenes: su tasa cambia alrededor de un 50 % entre ventanas de 2 s y ese ruido llega a lo que depende de él, como la dopamina del accumbens. Por eso la prueba rápida repite 16 veces su comprobación más ruidosa.
-- **Cuerpo y mundo mínimos.** Los experimentos de este documento encienden receptores y leen efectores directamente. La interfaz ([docs/INTERFAZ.md](docs/INTERFAZ.md)) da a la red un cuerpo y un medio interno, pero simplificados y con parámetros elegidos; y la red no trae generador de la marcha.
+- **Cuerpo y mundo mínimos.** Los experimentos de este documento encienden receptores y leen efectores directamente. La interfaz ([docs/INTERFAZ.md](docs/INTERFAZ.md)) da a la red un cuerpo y un medio interno simplificados y con parámetros elegidos. El generador de la marcha solo se activa en la variante experimental descrita en el [apartado 24 del estudio](docs/ESTUDIO_APRENDIZAJE.md).
 - **Reflejos de recién nacido.** El genoma trae la retirada ante el dolor, la orientación de la mirada, el reflejo vestíbulo-ocular, la deglución y la defensa de la temperatura, pero toscos, como en un recién nacido: los ojos van hacia una mancha de luz a saltos y con desviaciones de unos 5 a 10°, sin seguimiento suave ni integrador que sostenga la posición del ojo. Afinarlos queda para el aprendizaje. Sus circuitos siguen la neuroanatomía clásica (la base de conocimiento solo los sitúa) y sus pesos son valores elegidos.
 - **Termostato sin homeostasis en el adulto.** La homeostasis de la red adulta borra en un minuto cualquier respuesta sostenida. Las poblaciones que defienden la temperatura (preóptico, dorsomedial, rafe pálido y preganglionares simpáticas) no la tienen en el adulto: el desarrollo calibra su punto de trabajo y después se queda así, y por eso pueden sostener un escalofrío o una fiebre durante horas. Con una homeostasis solo 20 veces más lenta se acostumbraban a una cama caliente: subía su punto de consigna, el cuerpo dejaba de sudar y se recalentaba. La necesidad social del preóptico sí tiene homeostasis, 20 veces más lenta que la del resto, porque una soledad dura horas. Las dos son decisiones del modelo.
-- **Efectos agudos.** Los experimentos duran segundos o minutos: no hay tolerancia a los fármacos ni memoria a largo plazo. Con cuerpo, en Minecraft, el cerebro vive días y duerme, pero su sueño no tiene fases (ondas lentas y REM) ni repasa lo vivido.
+- **Efectos agudos.** Los experimentos de esta sección duran segundos o minutos. La tolerancia a los fármacos no está modelada y el aprendizaje motor a largo plazo sigue [pendiente de validación](docs/coordinacion/PROTOCOLO.md). Con cuerpo, en Minecraft, el cerebro vive días y duerme, pero su sueño no tiene fases (ondas lentas y REM) ni repasa lo vivido.
 - **Entrenamiento por imitación.** El control compartido con un maestro y un premio por parecerse a él son atajos de ingeniería, no la forma en que aprende un bebé ([docs/ENTRENAMIENTO.md](docs/ENTRENAMIENTO.md#qué-es-aproximado)).
 - **No modelado.** Glía, sinapsis eléctricas, endocannabinoides, óxido nítrico, glicina, cotransmisión y morfología dendrítica.
 
@@ -379,6 +386,7 @@ Esto es una prueba, no un modelo validado del cerebro.
 
 | Documento | Contenido |
 |---|---|
+| [Coordinación del estudio](docs/coordinacion/README.md) | diagnóstico, protocolo, decisiones y conversaciones entre Codex y Claude |
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | cómo está hecha: genoma, tipos de neurona, autocableado, homeostasis, plasticidad, motor |
 | [docs/NEUROQUIMICA.md](docs/NEUROQUIMICA.md) | química por volumen, receptores, fármacos y aprendizaje modulado |
 | [docs/ENTRADAS_Y_SALIDAS.md](docs/ENTRADAS_Y_SALIDAS.md) | todas las neuronas receptoras y efectoras |
@@ -386,7 +394,7 @@ Esto es una prueba, no un modelo validado del cerebro.
 | [docs/MINECRAFT.md](docs/MINECRAFT.md) | el servidor de Minecraft donde cada cerebro tiene un cuerpo: sentidos, cuerpo articulado, comandos y cuántas neuronas por bot |
 | [docs/ENTRENAMIENTO.md](docs/ENTRENAMIENTO.md) | el entrenamiento por imitación (experimento): el mundo de entrenamiento, el maestro, el premio, las lecciones y lo medido |
 | [docs/ESTUDIO_APRENDIZAJE.md](docs/ESTUDIO_APRENDIZAJE.md) | por qué el cerebro adulto no aprendía (siete causas medidas una por una), los ensayos y el arreglo adoptado: la consigna aprendida y la variante nueva del genoma |
-| [docs/POBLACIONES.md](docs/POBLACIONES.md) | las 1.065 poblaciones y los tipos celulares |
-| [docs/CONEXIONES.md](docs/CONEXIONES.md) | quién puede conectarse con quién (y `docs/proyecciones.csv`, las 9.055 proyecciones) |
+| [docs/POBLACIONES.md](docs/POBLACIONES.md) | las 1.079 poblaciones y los tipos celulares |
+| [docs/CONEXIONES.md](docs/CONEXIONES.md) | quién puede conectarse con quién (y `docs/proyecciones.csv`, las 9.565 proyecciones) |
 | [docs/TABLAS_NEUROQUIMICA.md](docs/TABLAS_NEUROQUIMICA.md) | liberación, receptores por tipo celular y fármacos |
 | `resultados/*.md` | informes de los experimentos |
