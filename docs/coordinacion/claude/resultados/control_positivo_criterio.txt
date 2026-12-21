@@ -1,0 +1,54 @@
+0. Respuesta real a una gota en los controles originales (72 gotas): fondo 0.0021/0.0017; suma del mensaje en 2 s, media 5.72, desviación 2.25, mínimo 0.83, máximo 10.58; de 2 a 4 s queda 1.33 (fondo de 2 s: 0.08)
+
+1. Cuánto dura el parecido de la marca de exploración consigo misma (teoría: 5·exp(−L/5) − 4·exp(−L/4))
+     3.0 s: +0.831 (teoría +0.855)
+     7.3 s: +0.450 (teoría +0.516)
+    15.0 s: +0.072 (teoría +0.155)
+    30.0 s: -0.060 (teoría +0.010)
+    60.0 s: -0.080 (teoría +0.000)
+   150.0 s: -0.028 (teoría +0.000)
+   Parecido entre la marca del lado I y la del D de la diana: +0.90.  Los dos lados no son dos pruebas.
+
+2. Comprobación con las dos semillas del piloto (calendario de P108, respuesta media de 2 s): peso I y D de la diana y puesto
+   ruido 1, premio        , original : +0.958 +0.773; puestos 5 8
+   ruido 1, control 30 s  , original : +0.230 +0.174; puestos 28 31
+   ruido 1, premio        , corregido: +0.954 +0.877; puestos 2 2
+   ruido 1, control 30 s  , corregido: +0.624 +0.649; puestos 4 4
+   ruido 2, premio        , original : +1.622 +1.571; puestos 1 1
+   ruido 2, control 30 s  , original : +1.079 +0.898; puestos 1 1
+   ruido 2, premio        , corregido: +0.801 +0.850; puestos 2 2
+   ruido 2, control 30 s  , corregido: +0.483 +0.459; puestos 4 7
+
+3. Doscientas exploraciones (101 a 300).  Aciertos = % con premio según la diana.  Falsos = % donde no hay nada: control de 30 s solo,
+   o resta de dos controles (30 s y 150 s).  Umbral de z: 3.
+   calendario                | respuesta | mensaje   | gotas (rachas) | puesto: aciertos, falsos | z dentro: mediana, aciertos, falsos | z par: mediana, aciertos, falsos
+   decil, espera 3 s (P108)  | media     | original  | 12.8 (4.5)     |  64 %,   0 %              |  +3.0,  53 %,   0 %             |  +2.7,  32 %,   0 %
+   decil, espera 3 s (P108)  | media     | corregido | 12.8 (4.5)     |  88 %,   0 %              |  +3.6,  80 %,   0 %             |  +2.3,  22 %,   0 %
+   decil, espera 3 s (P108)  | real      | original  | 12.8 (4.5)     |  61 %,   0 %              |  +3.0,  49 %,   0 %             |  +2.7,  30 %,   0 %
+   decil, espera 3 s (P108)  | real      | corregido | 12.8 (4.5)     |  81 %,   0 %              |  +3.4,  76 %,   0 %             |  +2.2,  21 %,   0 %
+   cuartil, espera 20 s      | media     | original  |  7.8 (7.8)     |  26 %,   0 %              |  +2.1,  18 %,   0 %             |  +2.4,  20 %,   0 %
+   cuartil, espera 20 s      | media     | corregido |  7.8 (7.8)     |  42 %,   0 %              |  +2.6,  24 %,   0 %             |  +1.8,   6 %,   0 %
+   cuartil, espera 20 s      | real      | original  |  7.8 (7.8)     |  19 %,   0 %              |  +2.0,  13 %,   0 %             |  +2.1,  11 %,   0 %
+   cuartil, espera 20 s      | real      | corregido |  7.8 (7.8)     |  20 %,   0 %              |  +2.4,  16 %,   0 %             |  +1.6,   3 %,   0 %
+
+4. ¿Importa cuánto se desplaza el control?  Peso medio de la diana en el control, como fracción del peso con premio (media ± desviación
+   entre exploraciones), y z par mediano.  Calendario de P108.
+   respuesta media, original : premio +1.39 (±0.32); 7.3 s +0.44 ±0.28, z 2.5;  15 s +0.05 ±0.29, z 2.9;  30 s -0.07 ±0.30, z 2.7;  60 s -0.11 ±0.28, z 2.8;  150 s -0.08 ±0.35, z 2.8
+      los otros 79 pares con premio: media +0.00, desviación dentro de un ensayo 0.32, el mayor 0.79
+   respuesta media, corregido: premio +1.24 (±0.21); 7.3 s +0.51 ±0.22, z 1.9;  15 s +0.12 ±0.23, z 2.3;  30 s +0.01 ±0.25, z 2.3;  60 s -0.04 ±0.24, z 2.6;  150 s -0.04 ±0.31, z 2.6
+      los otros 79 pares con premio: media +0.00, desviación dentro de un ensayo 0.28, el mayor 0.69
+   respuesta real, original : premio +1.40 (±0.37); 7.3 s +0.44 ±0.30, z 2.4;  15 s +0.06 ±0.29, z 2.8;  30 s -0.07 ±0.31, z 2.7;  60 s -0.10 ±0.29, z 2.8;  150 s -0.08 ±0.36, z 2.7
+      los otros 79 pares con premio: media +0.00, desviación dentro de un ensayo 0.33, el mayor 0.81
+   respuesta real, corregido: premio +1.24 (±0.26); 7.3 s +0.51 ±0.25, z 1.8;  15 s +0.13 ±0.24, z 2.3;  30 s +0.01 ±0.26, z 2.2;  60 s -0.04 ±0.25, z 2.5;  150 s -0.04 ±0.32, z 2.5
+      los otros 79 pares con premio: media +0.00, desviación dentro de un ensayo 0.29, el mayor 0.70
+
+5. ¿Y con más minutos?  Calendario de P108, cien exploraciones (301 a 400), respuesta real distinta en cada gota.  El peso se da en
+   desviaciones de los otros 79 pares (z dentro).  Falsos: el control de 30 s.
+    5 min, original : 12.7 gotas en  4.3 rachas; z mediana +3.3, el 10 % peor +2.2; z > 3:  67 %, falsos 1 %;  z > 2,5:  80 %, falsos 1 %;  primero en los dos lados:  66 %, falsos 1 %
+    5 min, corregido: 12.7 gotas en  4.3 rachas; z mediana +3.5, el 10 % peor +2.7; z > 3:  80 %, falsos 0 %;  z > 2,5:  92 %, falsos 0 %;  primero en los dos lados:  83 %, falsos 0 %
+   10 min, original : 25.1 gotas en  8.1 rachas; z mediana +4.5, el 10 % peor +3.5; z > 3:  96 %, falsos 0 %;  z > 2,5: 100 %, falsos 0 %;  primero en los dos lados:  99 %, falsos 0 %
+   10 min, corregido: 25.1 gotas en  8.1 rachas; z mediana +5.0, el 10 % peor +3.9; z > 3:  99 %, falsos 0 %;  z > 2,5: 100 %, falsos 0 %;  primero en los dos lados:  99 %, falsos 0 %
+   15 min, original : 37.4 gotas en 12.0 rachas; z mediana +5.4, el 10 % peor +4.3; z > 3: 100 %, falsos 0 %;  z > 2,5: 100 %, falsos 0 %;  primero en los dos lados: 100 %, falsos 0 %
+   15 min, corregido: 37.4 gotas en 12.0 rachas; z mediana +6.2, el 10 % peor +5.0; z > 3: 100 %, falsos 0 %;  z > 2,5: 100 %, falsos 1 %;  primero en los dos lados: 100 %, falsos 0 %
+   30 min, original : 74.2 gotas en 22.9 rachas; z mediana +7.6, el 10 % peor +6.7; z > 3: 100 %, falsos 1 %;  z > 2,5: 100 %, falsos 1 %;  primero en los dos lados: 100 %, falsos 3 %
+   30 min, corregido: 74.2 gotas en 22.9 rachas; z mediana +8.5, el 10 % peor +7.7; z > 3: 100 %, falsos 1 %;  z > 2,5: 100 %, falsos 4 %;  primero en los dos lados: 100 %, falsos 4 %

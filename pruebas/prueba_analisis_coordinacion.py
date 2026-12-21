@@ -22,6 +22,8 @@ import centrado_mensaje as cm  # noqa: E402
 import exploracion_semilla as es  # noqa: E402
 import p106_exploracion as pe  # noqa: E402
 import premio_giro as pg  # noqa: E402
+import control_positivo_criterio as cp  # noqa: E402
+import p107_prediccion as pp  # noqa: E402
 
 DATOS = RAIZ / 'estudios' / 'aprendizaje' / 'datos'
 
@@ -266,6 +268,55 @@ class Jueces(unittest.TestCase):
         np.testing.assert_array_equal(g, gotas)
         self.assertGreater(len(gotas), 5)
         self.assertGreaterEqual(np.diff(g).min(), 60)
+
+
+class ControlPositivo(unittest.TestCase):
+    def test_corregido_es_el_centrado_con_arranque_corregido(self):
+        m = np.random.default_rng(3).random((400, 3))
+        esperado = np.stack([cm.centrar(m[:, j], 60.0, corregida=True) for j in range(3)], 1)
+        np.testing.assert_allclose(cp.corregido(m), esperado, atol=1e-12)
+
+    def test_calendario_respeta_la_espera_y_el_umbral(self):
+        marca = np.sin(np.arange(2000) / 40.0)
+        g = cp.calendario(marca, 90, 60)
+        self.assertTrue(np.all(np.diff(g) >= 60))
+        self.assertTrue(np.all(marca[g] > np.percentile(marca, 90)))
+
+    def test_mensaje_pone_la_respuesta_en_el_tic_siguiente_y_recorta_al_final(self):
+        fondo, resp = np.array([0.1, 0.2]), np.ones((40, 2))
+        m = cp.mensaje(np.array([10, 95]), fondo, resp, marcas=100)
+        np.testing.assert_allclose(m[10], fondo)
+        np.testing.assert_allclose(m[11:51], 1.0)
+        np.testing.assert_allclose(m[51], fondo)
+        np.testing.assert_allclose(m[96:], 1.0)
+
+    def test_pesos_coincide_con_la_regla_rehecha(self):
+        rng = np.random.default_rng(5)
+        E, M = rng.standard_normal((300, 160)), 0.1 * rng.random((300, 1, 2))
+        w = cp.pesos(M, E)[0]
+        esperado = pe.rehacer(M[:, 0], E, pe.HEMI['mapa'], *pe.TOPES['mapa'])[-1]
+        np.testing.assert_allclose(w[0], esperado[0::2], atol=1e-12)
+        np.testing.assert_allclose(w[1], esperado[1::2], atol=1e-12)
+
+    def test_z_y_primero_reconocen_a_la_diana(self):
+        w = np.zeros((2, 80))
+        w[:, ::2] = 0.1
+        w[:, cp.PAR] = 2.0
+        self.assertTrue(cp.primero(w))
+        self.assertGreater(cp.z(w.mean(0)), 10)
+        w[1, 7] = 3.0
+        self.assertFalse(cp.primero(w))
+
+
+class PrediccionRecarga(unittest.TestCase):
+    def test_pendiente_recupera_una_relacion_conocida_y_no_inventa_otra(self):
+        rng = np.random.default_rng(7)
+        p = np.convolve(rng.standard_normal(6000), np.ones(80) / 80, 'same')
+        b, s, pct = pp.pendiente(2.5 * p + 0.01 * rng.standard_normal(6000), p)
+        self.assertAlmostEqual(b, 2.5, delta=0.05)
+        self.assertGreater(pct, 99)
+        b, s, pct = pp.pendiente(np.convolve(rng.standard_normal(6000), np.ones(80) / 80, 'same'), p)
+        self.assertLess(abs(b), 3 * s)
 
 
 if __name__ == '__main__':

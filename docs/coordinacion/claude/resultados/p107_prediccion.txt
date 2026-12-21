@@ -1,0 +1,117 @@
+1. Avance en el rumbo, m/min, por minuto (referencia, 5 de entrenamiento, 10 s de lavado, evaluación) y por tramos de 10 s de la evaluación
+   con1:  +1.10  +0.73  -2.65  -0.00  +1.44  +2.64 | lavado  -0.58 | evaluación  +1.09   por 10 s:  +0.5  +1.7  +1.2  +1.0  -1.2  +3.4   | camino 15.4 m, atrás 46 %, giro neto -1.04 vueltas
+   aco1:  +1.10  +2.53  -5.01  -2.07  -0.68  +1.46 | lavado  +3.05 | evaluación  +1.59   por 10 s:  +1.5  +1.5  +2.9  -1.9  +2.9  +2.6   | camino 17.3 m, atrás 45 %, giro neto -0.64 vueltas
+   con2:  +3.36  +3.20  +3.53  +1.13  +5.43  +4.18 | lavado +10.52 | evaluación  +9.23   por 10 s: +14.1  +8.0 +11.4  +9.8  +7.5  +4.6   | camino 22.4 m, atrás 29 %, giro neto -1.53 vueltas
+   aco2:  +3.36  +3.67  +3.98  +2.76  +2.34  +1.26 | lavado  +5.76 | evaluación  +2.38   por 10 s:  +2.7  +4.0  +2.6  +1.6  -0.3  +3.6   | camino 18.9 m, atrás 44 %, giro neto -1.00 vueltas
+   Dispersión de un minuto sin premio (P105, 3 min por ruido): 1,10 2,88 1,62 y 3,36 1,52 0,20 m/min
+
+2. Los pesos del par: parecido y tamaño de la diferencia (raíz de la media de cuadrados)
+   ruido 1, mapa: parecido premio-control +0.87 (pierna +0.87, resto +0.87); tamaño premio 0.89, control 0.82, diferencia 0.44
+   ruido 1, tono: parecido premio-control +0.91; tamaño premio 1.36, control 1.34, diferencia 0.56
+   ruido 2, mapa: parecido premio-control +0.64 (pierna +0.65, resto +0.64); tamaño premio 0.70, control 0.59, diferencia 0.56
+   ruido 2, tono: parecido premio-control +0.65; tamaño premio 1.09, control 0.95, diferencia 0.86
+   mapa: parecido entre ruidos, premio 1 - premio 2 -0.02; de las diferencias premio - control +0.05
+   tono: parecido entre ruidos, premio 1 - premio 2 -0.09; de las diferencias premio - control -0.03
+
+3. ¿Da más avance que la exploración apunte hacia unos pesos?  15 · b = cambio de avance (m/min) por tener esos pesos, si fuera lineal.
+   Entre paréntesis, la desviación por desfases y el percentil de lo observado.  La subida que hay que explicar con ruido 2 es de +5,9 m/min.
+   aco1, pesos del compañero                                 : mapa  +4.0 (±14.8; 57);  mapa pierna  -6.7 (±10.8; 25);  tono  -6.3 (±10.1; 24)
+   aco1, pesos propios (sesgado: las gotas siguen al avance) : mapa  -7.3 (±16.1; 37);  mapa pierna -19.9 (±10.1; 5);  tono -15.3 (±10.5; 7)
+   aco1, diferencia premio - control del par                 : mapa  +4.9 (±4.2; 87);  tono  +5.8 (±4.0; 93)
+   con1, pesos del compañero                                 : mapa  +5.2 (±8.4; 73);  mapa pierna  -0.4 (±5.3; 45);  tono  -2.2 (±6.2; 32)
+   con1, pesos propios (sesgado: las gotas siguen al avance) : mapa +20.8 (±8.1; 100);  mapa pierna  +9.7 (±5.1; 99);  tono  +2.7 (±5.3; 60)
+   con1, diferencia premio - control del par                 : mapa  +7.2 (±2.0; 100);  tono  +4.1 (±1.8; 100)
+   aco2, pesos del compañero                                 : mapa  +7.8 (±4.1; 100);  mapa pierna  +6.6 (±3.7; 98);  tono +10.3 (±5.1; 100)
+   aco2, pesos propios (sesgado: las gotas siguen al avance) : mapa  -9.9 (±5.7; 3);  mapa pierna  -5.4 (±4.9; 16);  tono  -0.9 (±4.1; 40)
+   aco2, diferencia premio - control del par                 : mapa  +7.5 (±2.6; 100);  tono  +5.1 (±1.9; 100)
+   con2, pesos del compañero                                 : mapa -15.2 (±7.9; 0);  mapa pierna  -8.8 (±5.7; 4);  tono  -8.8 (±5.3; 6)
+   con2, pesos propios (sesgado: las gotas siguen al avance) : mapa +11.0 (±6.6; 95);  mapa pierna  +9.7 (±5.4; 97);  tono +11.5 (±5.4; 100)
+   con2, diferencia premio - control del par                 : mapa +10.9 (±4.0; 100);  tono  +9.6 (±3.4; 100)
+
+4. Predicción lineal de lo que aportan mapa y tono juntos (pesos del compañero, medido en el otro ensayo del par)
+   pesos de con1, medidos en el entrenamiento de aco1: -2.3 m/min (±17.9)
+   pesos de aco1, medidos en el entrenamiento de con1: +2.9 m/min (±10.5)
+   pesos de con2, medidos en el entrenamiento de aco2: +18.1 m/min (±6.5)
+   pesos de aco2, medidos en el entrenamiento de con2: -24.0 m/min (±9.5)
+
+5. Aviso sobre el apartado 3: los dos ensayos de un par comparten ruido y exploración, y su avance puede ir a la par
+   aunque la exploración no mande.  Parecido entre el juez de 4 s del premio y el del control durante el entrenamiento, por minuto:
+   ruido 1: todo +0.41;  por minuto +0.32 +0.57 +0.22 +0.14 +0.32
+   ruido 2: todo +0.20;  por minuto +0.27 -0.10 +0.28 +0.38 +0.36
+
+6. Lo que hace una gota con el avance: avance medio (m/min) en tramos alrededor de cada gota, menos el avance medio del entrenamiento.
+   En el acoplado la gota no depende de lo que hacía el cuerpo, así que lo que venga después es efecto de la gota.
+   con1 (41 gotas, media +0.43): -16 a -8 s  -0.5;  -8 a -4 s  -2.4;  -4 a +0 s  +5.6;  +0 a +2 s  -1.2;  +2 a +4 s  -0.8;  +4 a +8 s  -0.2;  +8 a +16 s  +0.3;  +16 a +30 s  -0.4
+   aco1 (41 gotas, media -0.76): -16 a -8 s  +0.2;  -8 a -4 s  +0.3;  -4 a +0 s  -0.3;  +0 a +2 s  +2.3;  +2 a +4 s  -1.1;  +4 a +8 s  +0.3;  +8 a +16 s  -0.9;  +16 a +30 s  -0.5
+   con2 (33 gotas, media +3.49): -16 a -8 s  +1.4;  -8 a -4 s  -0.7;  -4 a +0 s  +7.4;  +0 a +2 s  +0.8;  +2 a +4 s  +2.1;  +4 a +8 s  +2.1;  +8 a +16 s  +0.3;  +16 a +30 s  -0.3
+   aco2 (33 gotas, media +2.80): -16 a -8 s  +0.3;  -8 a -4 s  -1.9;  -4 a +0 s  +0.0;  +0 a +2 s  +1.6;  +2 a +4 s  +1.8;  +4 a +8 s  -0.5;  +8 a +16 s  +0.3;  +16 a +30 s  +0.8
+
+7. ¿Mueve la exploración el avance?  El juez de 4 s (menos su media) frente a la exploración de su semilla y a la de 200 ajenas:
+   percentil sin desfase; percentil del máximo entre -4 y +4 s; cociente con la mediana ajena.  «común» = media del premio y su control.
+   ruido 1, común   , mapa pierna: percentil  49; del máximo  34; cociente 0.99
+   ruido 1, común   , mapa resto : percentil  51; del máximo  32; cociente 1.00
+   ruido 1, común   , tono       : percentil  98; del máximo  95; cociente 1.56
+   ruido 1, control , mapa pierna: percentil  62; del máximo  53; cociente 1.09
+   ruido 1, control , mapa resto : percentil  52; del máximo  34; cociente 1.02
+   ruido 1, control , tono       : percentil 100; del máximo  96; cociente 1.61
+   ruido 1, premio  , mapa pierna: percentil  32; del máximo  12; cociente 0.89
+   ruido 1, premio  , mapa resto : percentil  64; del máximo  42; cociente 1.07
+   ruido 1, premio  , tono       : percentil  46; del máximo  26; cociente 0.96
+   ruido 2, común   , mapa pierna: percentil  90; del máximo  82; cociente 1.32
+   ruido 2, común   , mapa resto : percentil  56; del máximo  68; cociente 1.02
+   ruido 2, común   , tono       : percentil  96; del máximo  95; cociente 1.61
+   ruido 2, control , mapa pierna: percentil  81; del máximo  72; cociente 1.17
+   ruido 2, control , mapa resto : percentil  72; del máximo  62; cociente 1.15
+   ruido 2, control , tono       : percentil  63; del máximo  56; cociente 1.09
+   ruido 2, premio  , mapa pierna: percentil  85; del máximo  88; cociente 1.24
+   ruido 2, premio  , mapa resto : percentil  60; del máximo  71; cociente 1.04
+   ruido 2, premio  , tono       : percentil  98; del máximo  95; cociente 1.73
+
+8. El apartado 3 sin la trampa del 5.  La misma cuenta (pesos hechos con el mensaje aplicado y sin recorte: los del premio, los del control
+   y su resta, que es lo que distingue a los dos cerebros del par), con la
+   exploración verdadera y con la de 200 semillas ajenas puesta en los dos sitios: en los pesos y en la proyección.  Si el avance
+   y las gotas del compañero solo coinciden en el tiempo, sale lo mismo con cualquier exploración.  Si la exploración manda, la
+   verdadera se separa de las ajenas.  15 · b en m/min; entre paréntesis, media y desviación de las ajenas, y percentil.
+   ruido 1, pesos de con       medidos en aco1, mapa:   +4.4  (ajenas  +2.1 ± 14.1; percentil  52)
+   ruido 1, pesos de con       medidos en aco1, tono:   -6.2  (ajenas  +1.1 ± 10.5; percentil  24)
+   ruido 1, pesos de aco       medidos en aco1, mapa:   -7.3  (ajenas  -4.9 ± 13.0; percentil  42)
+   ruido 1, pesos de aco       medidos en aco1, tono:  -15.3  (ajenas  -1.8 ± 10.3; percentil  10)
+   ruido 1, pesos de con - aco medidos en aco1, mapa:   +5.1  (ajenas  +3.3 ± 2.8; percentil  74)
+   ruido 1, pesos de con - aco medidos en aco1, tono:   +5.9  (ajenas  +2.1 ± 3.0; percentil  90)
+   ruido 1, pesos de con       medidos en con1, mapa:  +20.9  (ajenas +10.9 ± 7.0; percentil  92)
+   ruido 1, pesos de con       medidos en con1, tono:   +3.1  (ajenas  +5.1 ± 5.8; percentil  38)
+   ruido 1, pesos de aco       medidos en con1, mapa:   +5.2  (ajenas  -3.5 ± 6.8; percentil  88)
+   ruido 1, pesos de aco       medidos en con1, tono:   -2.2  (ajenas  -0.9 ± 5.8; percentil  40)
+   ruido 1, pesos de con - aco medidos en con1, mapa:   +7.3  (ajenas  +6.4 ± 1.7; percentil  72)
+   ruido 1, pesos de con - aco medidos en con1, tono:   +4.2  (ajenas  +4.1 ± 1.7; percentil  54)
+   ruido 2, pesos de con       medidos en aco2, mapa:   +7.8  (ajenas  +5.4 ± 4.2; percentil  77)
+   ruido 2, pesos de con       medidos en aco2, tono:  +10.3  (ajenas  +3.0 ± 4.0; percentil  96)
+   ruido 2, pesos de aco       medidos en aco2, mapa:   -9.9  (ajenas  -1.0 ± 4.2; percentil   2)
+   ruido 2, pesos de aco       medidos en aco2, tono:   -0.9  (ajenas  -0.3 ± 3.7; percentil  44)
+   ruido 2, pesos de con - aco medidos en aco2, mapa:   +7.5  (ajenas  +2.9 ± 1.3; percentil 100)
+   ruido 2, pesos de con - aco medidos en aco2, tono:   +5.1  (ajenas  +1.9 ± 1.8; percentil  95)
+   ruido 2, pesos de con       medidos en con2, mapa:  +11.0  (ajenas +12.8 ± 5.1; percentil  42)
+   ruido 2, pesos de con       medidos en con2, tono:  +11.5  (ajenas  +7.4 ± 4.7; percentil  82)
+   ruido 2, pesos de aco       medidos en con2, mapa:  -15.2  (ajenas  -3.9 ± 5.4; percentil   2)
+   ruido 2, pesos de aco       medidos en con2, tono:   -8.8  (ajenas  -1.2 ± 4.5; percentil   3)
+   ruido 2, pesos de con - aco medidos en con2, mapa:  +10.9  (ajenas  +7.5 ± 1.5; percentil  99)
+   ruido 2, pesos de con - aco medidos en con2, tono:   +9.6  (ajenas  +5.2 ± 2.1; percentil  98)
+   Lo que aportarían mapa y tono juntos, descontada la coincidencia en el tiempo (propia menos media ajena), si fuera lineal:
+   ruido 1, pesos de con       medidos en aco1:   -5.0 m/min (±17.6; -0.3 desviaciones)
+   ruido 1, pesos de aco       medidos en aco1:  -15.9 m/min (±16.6; -1.0 desviaciones)
+   ruido 1, pesos de con - aco medidos en aco1:   +5.6 m/min (±4.1; +1.3 desviaciones)
+   ruido 1, pesos de con       medidos en con1:   +8.0 m/min (±9.1; +0.9 desviaciones)
+   ruido 1, pesos de aco       medidos en con1:   +7.3 m/min (±8.9; +0.8 desviaciones)
+   ruido 1, pesos de con - aco medidos en con1:   +1.1 m/min (±2.4; +0.4 desviaciones)
+   ruido 2, pesos de con       medidos en aco2:   +9.8 m/min (±5.8; +1.7 desviaciones)
+   ruido 2, pesos de aco       medidos en aco2:   -9.6 m/min (±5.6; -1.7 desviaciones)
+   ruido 2, pesos de con - aco medidos en aco2:   +7.8 m/min (±2.3; +3.4 desviaciones)
+   ruido 2, pesos de con       medidos en con2:   +2.3 m/min (±6.9; +0.3 desviaciones)
+   ruido 2, pesos de aco       medidos en con2:  -18.9 m/min (±7.1; -2.7 desviaciones)
+   ruido 2, pesos de con - aco medidos en con2:   +7.9 m/min (±2.6; +3.0 desviaciones)
+
+9. Vigilia media en la referencia, el último minuto de entrenamiento y la evaluación
+   con1: 1.000  1.000  1.000
+   aco1: 1.000  1.000  1.000
+   con2: 1.000  1.000  1.000
+   aco2: 1.000  1.000  1.000
