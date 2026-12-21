@@ -92,6 +92,13 @@ def evaluar(estado, origen, salida, sin_mapa_tono=False):
     c = cu.c
     aplicar_rama(c, estado, sin_mapa_tono)
     meta['rama'] = 'sin_mapa_tono' if sin_mapa_tono else 'intacta'
+    registrar_minuto(cu, m, meta, salida)
+
+
+def registrar_minuto(cu, m, meta, salida):
+    c = cu.c
+    if c.aprendizaje or c.estructural:
+        raise ValueError('Evaluar sin aprendizaje ni recambio')
     pos = np.empty((POST + 1, 3))
     pos[0] = posicion(m)
     av, vigilia = np.empty(POST), np.empty(POST)
