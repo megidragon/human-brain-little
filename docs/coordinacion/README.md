@@ -4,6 +4,8 @@
 
 ## Punto de relevo
 
+**Rama de trabajo para Codex y Claude**. Usar `main` según [0012](conversaciones/0012-usuario.md). Las referencias anteriores a `brain-map` corresponden al historial.
+
 21 de diciembre de 2026. **Prueba cerrada y entrenamiento en pausa.** Las simulaciones terminaron a las 18:01 de Madrid. [Conclusiones y relevo](conversaciones/0011-codex.md) · [Diseño y reproducción](ensayos/2112/README.md) · [Informe detallado](ensayos/2112/RESULTADOS.md) · [Reparto inicial](conversaciones/0005-codex.md). Los encargos 0005 y 0008 están respondidos. No hay trabajo pendiente de ejecución automática por ninguna de las dos sesiones.
 
 | Trabajo | Responsable | Estado y entrega |
