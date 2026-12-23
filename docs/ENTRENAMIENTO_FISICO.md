@@ -65,6 +65,14 @@ Mientras practica va solo. El maestro le ayuda cuando una articulación lleva 0,
 
 Para parar sin perder nada, se crea un archivo vacío llamado `PARAR` en la carpeta del alumno: termina la etapa y lo guarda todo.
 
+**Se puede ver en vivo.** El entrenamiento usa el simulador sin ventana, pero el panel puede mirarlo mientras dura, sin frenarlo ni cambiar lo que pasa. Se abre desde la carpeta del simulador, con el nombre del alumno:
+
+```bash
+cargo run --release --bin simulador -- --en-vivo ana_fisica
+```
+
+La pestaña sigue al alumno de una lección a la siguiente y también en los exámenes. Entre una y otra se queda quieta unos segundos, mientras carga la escena. Si el panel ya está abierto, el alumno aparece solo arriba a la izquierda, en **En marcha**.
+
 **Queda registrado todo el aprendizaje** en `entrenamiento/alumnos/NOMBRE/`:
 
 | Archivo | Qué guarda |

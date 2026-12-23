@@ -65,7 +65,7 @@ def vivir(leccion, alumno, ayuda=0.0, semilla=1, dificultad=None, segundos=None,
         return Clase(e, le.c, le, alumno, ayuda, apuntes).vivir()
 
 
-def _con_movimientos(leccion, alumno, semilla, dificultad):
+def _con_movimientos(leccion, alumno, semilla, dificultad, **escena):
     """Vive un examen y guarda además lo que ordenó el alumno, intento a intento, para un `Repetidor`."""
     intentos = []
 
@@ -73,7 +73,7 @@ def _con_movimientos(leccion, alumno, semilla, dificultad):
         if m.empieza or not intentos:
             intentos.append([])
         intentos[-1].append(en_fila(accion))
-    return vivir(leccion, alumno, 0.0, semilla, dificultad, apuntes=apunta), [np.array(x) for x in intentos]
+    return vivir(leccion, alumno, 0.0, semilla, dificultad, apuntes=apunta, **escena), [np.array(x) for x in intentos]
 
 
 # ====================================================================== lo que no necesita un cerebro va en otros procesos
@@ -213,15 +213,15 @@ def problemas(v, aprobado, depende):
 
 
 # ====================================================================== el examen de un alumno
-def examinar(leccion, alumno, dificultad=None, a_ciegas=True, otras=0):
-    """Lo examina en todas las situaciones de la lección.  Con `otras`, en unas distintas de las de siempre.
+def examinar(leccion, alumno, dificultad=None, a_ciegas=True, otras=0, **escena):
+    """Lo examina en todas las situaciones de la lección.  Con `otras`, en unas distintas de las de siempre.  `escena`: más opciones de `Escena`.
 
     Devuelve algo que espera a la nota «a ciegas», que se calcula en otro proceso mientras el alumno sigue con otra cosa."""
     sit, hechas, movimientos = [s + 1000 * otras for s in situaciones(leccion)], [], []
     for s in sit:
         if hasattr(alumno, 'empezar'):
             alumno.empezar()
-        r, mov = _con_movimientos(leccion, alumno, s, dificultad)
+        r, mov = _con_movimientos(leccion, alumno, s, dificultad, **escena)
         hechas.append(r)
         movimientos.append(mov)
     copias = _cruzar(leccion, dificultad, sit, movimientos) if a_ciegas else []

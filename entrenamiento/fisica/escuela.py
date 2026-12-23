@@ -75,7 +75,7 @@ class Escuela(Alumno):
                 fuerza.append(np.mean([abs(m.par[a]) / le.c.fuerza(a, m.par[a]) for a in le.aprende]))
         self.alumno.empezar()
         premio = Premio(self.alumno, self.premio, rng)
-        r = vivir(o.leccion, premio, cuanta, 10 ** 6 + n, o.dificultad, segundos, apunta)
+        r = vivir(o.leccion, premio, cuanta, 10 ** 6 + n, o.dificultad, segundos, apunta, en_vivo=self.nombre)
         self.reg['episodios'] += 1
         self.reg['minutos'] += segundos / 60.0
         fila = dict(fecha=time.strftime('%Y-%m-%d %H:%M:%S'), objetivo=o.nombre, leccion=o.leccion, repaso=int(repaso),
@@ -128,7 +128,7 @@ class Escuela(Alumno):
         """Lo examina de unos objetivos, apunta cómo están los pesos y lo guarda todo."""
         t0 = time.time()
         with self.alumno.sin_aprender(), self.tasas() as hz:
-            esperas = [examinar(o.leccion, self.alumno, o.dificultad, otras=otras) for o in objetivos]
+            esperas = [examinar(o.leccion, self.alumno, o.dificultad, otras=otras, en_vivo=self.nombre) for o in objetivos]
         notas = {}
         for o, espera, v in zip(objetivos, esperas, varas([o.examen for o in objetivos])):
             r = espera()

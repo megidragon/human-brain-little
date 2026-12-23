@@ -110,7 +110,7 @@ class Escena:
     experimento   una de las escenas del cuerpo humano (sentado, mover, comer, de-pie, ir, acostado) o la ruta de un archivo
     cambios       lo que tiene otro valor que en el archivo, con sus mismas claves (ver `leer_experimento`)
     al_guardar    función(nombre) a la que se llama cuando el simulador guarda un estado
-    opciones      las de `Simulador`: segundos, intentos, semilla, guardar"""
+    opciones      las de `Simulador`: segundos, intentos, semilla, guardar, en_vivo"""
 
     def __init__(self, experimento, puerto=0, lanzar=True, al_guardar=None, manifiesto=None, cambios=None, **opciones):
         e = leer_experimento(experimento, cambios)

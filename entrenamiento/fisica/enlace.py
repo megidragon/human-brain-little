@@ -14,6 +14,7 @@ siguiente.  Aquí está el lado que contesta:
 `cerebro.interfaz` ya sabe contestar a un simulador (python -m cerebro.interfaz).  Este enlace es para lo que
 va en medio de los dos: el maestro, los exámenes y las pruebas sin cerebro.
 """
+import functools
 import json
 import os
 import re
@@ -130,16 +131,26 @@ def ejecutable():
     return ruta
 
 
+@functools.lru_cache(maxsize=None)
+def _admite(opcion):
+    """¿Conoce esta opción el simulador compilado?  Uno de antes puede que no."""
+    ayuda = subprocess.run([ejecutable(), '--ayuda'], cwd=CARPETA, stdin=subprocess.DEVNULL, capture_output=True, encoding='utf-8', errors='replace')
+    return f'--{opcion} ' in ayuda.stdout
+
+
 class Simulador:
     """El simulador sin ventana, en marcha con un experimento y conectado a un `Enlace`.
 
     experimento   ruta de un archivo, relativa a la carpeta del simulador, o «autor/modulo:pieza»
+    en_vivo       nombre con el que se puede mirar desde el panel mientras dura.  Mirarla no la cambia
     opciones      las de simulador-cli: segundos, ticks, intentos, semilla, guardar"""
 
-    def __init__(self, experimento, enlace=None, **opciones):
+    def __init__(self, experimento, enlace=None, en_vivo=None, **opciones):
         orden = [ejecutable(), str(experimento)]
         if enlace is not None:
             orden += ['--direccion', enlace.direccion]
+        if en_vivo and _admite('en-vivo'):
+            opciones['en-vivo'] = re.sub(r'[^\w-]', '-', en_vivo)
         for k, v in opciones.items():
             if v is True:
                 orden.append(f'--{k}')
