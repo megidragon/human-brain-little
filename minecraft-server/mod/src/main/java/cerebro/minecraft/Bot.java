@@ -132,6 +132,11 @@ final class Bot {
 
 	// ---- lo último que ordenó la red
 	private final double[][] qCerebro = new double[2][10];
+	/**
+	 * A dónde irían las articulaciones si nadie las sujetara: lo que quiere el cerebro.  Coincide con qCerebro menos en las que
+	 * impone el mundo: de esas, el cerebro devuelve en qCerebro el ángulo que le han puesto.
+	 */
+	private final double[][] qIntencion = new double[2][10];
 	double salud = 1.0, hambre, cansancio, malestar, temperatura = 37.0, dolorMedio;
 	private double voz;
 	private boolean conBocado, tragado;
@@ -140,6 +145,10 @@ final class Bot {
 	// ---- el cuerpo en el mundo
 	private final double[][] qAntes = new double[2][10];
 	private final boolean[][] impuesto = new boolean[2][10];
+	/** El brazo topó con un bloque en el tic anterior. */
+	private final boolean[] frenado = new boolean[2];
+	/** Lo que avanza en un tic el brazo que empuja un bloque, para ver si sigue topando (recorrido completo = 2). */
+	private static final double EMPUJE = 0.1;
 	private final double[][] carga = new double[2][10];
 	private final Vector3d[] dedosAntes = {new Vector3d(), new Vector3d()};
 	private final Vector3d[] velMano = {new Vector3d(), new Vector3d()};
@@ -566,6 +575,7 @@ final class Bot {
 				JsonObject j = Datos.obj(art, Cinematica.SEGMENTOS[s] + "_" + Cinematica.LADOS[l]);
 				if (j != null) {
 					this.qCerebro[l][s] = Datos.acota(Datos.num(j, "angulo", this.qCerebro[l][s]), -1.0, 1.0);
+					this.qIntencion[l][s] = Datos.acota(Datos.num(j, "intencion", this.qCerebro[l][s]), -1.0, 1.0);
 					this.cin.par[l][s] = Datos.num(j, "par", 0.0);
 				}
 			}
@@ -686,6 +696,7 @@ final class Bot {
 			for (int l = 0; l < 2; l++) {
 				for (int s = 0; s < 10; s++) {
 					this.qCerebro[l][s] *= 0.95;
+					this.qIntencion[l][s] = this.qCerebro[l][s];
 				}
 			}
 			this.voz = 0.0;
@@ -762,9 +773,14 @@ final class Bot {
 		CerebroMod.LOG.info("{} reaparece en {}", this.nombre, this.jugador.blockPosition());
 	}
 
-	/** Una articulación que el mundo pone en un ángulo (el asiento, la mano del cuidador): el cerebro nota la carga. */
-	private void imponer(int l, int s, double q) {
-		this.carga[l][s] = Datos.acota(3.0 * (this.qCerebro[l][s] - q), -1.0, 1.0);
+	/**
+	 * Una articulación que el mundo pone en un ángulo (el asiento, la mano del cuidador, un bloque): el cerebro nota la carga, lo
+	 * que sus músculos tiran en contra.  `sinCarga` es el ángulo al que irían los músculos sin notar ninguna: el que le ponen, si
+	 * lo lleva una mano o lo frena un bloque, y el de reposo si lo sostiene el asiento, que aguanta el peso de unas piernas
+	 * relajadas.
+	 */
+	private void imponer(int l, int s, double q, double sinCarga) {
+		this.carga[l][s] = Datos.acota(3.0 * (this.qIntencion[l][s] - sinCarga), -1.0, 1.0);
 		this.cin.q[l][s] = q;
 		this.impuesto[l][s] = true;
 	}
@@ -785,9 +801,9 @@ final class Bot {
 		if (a != null && a.postura() == Cinematica.SENTADO) {
 			// el asiento pone los muslos en horizontal; sentado en el suelo, además, las piernas estiradas
 			for (int l = 0; l < 2; l++) {
-				this.imponer(l, Cinematica.CADERA, Cinematica.qDe(Cinematica.CADERA, 90.0));
+				this.imponer(l, Cinematica.CADERA, Cinematica.qDe(Cinematica.CADERA, 90.0), 0.0);
 				if (a.suelo() > -0.05) {
-					this.imponer(l, Cinematica.RODILLA, Cinematica.qDe(Cinematica.RODILLA, 5.0));
+					this.imponer(l, Cinematica.RODILLA, Cinematica.qDe(Cinematica.RODILLA, 5.0), 0.0);
 				}
 			}
 		}
@@ -798,24 +814,32 @@ final class Bot {
 			double avance = Math.min(1.0, (this.guiaTotal - this.guiaTics + 1) / (double) this.guiaAcercar);
 			int[] segs = {Cinematica.HOMBRO, Cinematica.CODO, Cinematica.MUNECA, Cinematica.DEDOS_MANO};
 			for (int k = 0; k < 4; k++) {
-				this.imponer(l, segs[k], this.guiaDesde[k] + avance * (this.guia[k] - this.guiaDesde[k]));
+				double q = this.guiaDesde[k] + avance * (this.guia[k] - this.guiaDesde[k]);
+				this.imponer(l, segs[k], q, q);
 			}
 			if (--this.guiaTics <= 0) {
 				this.guia = null;
 			}
 		}
-		// un brazo que se metería en un bloque sólido se queda donde estaba y nota la carga
+		// un brazo que se metería en un bloque sólido se queda donde estaba y nota la carga.  Una vez frenado, el cerebro devuelve
+		// el ángulo en el que se quedó: si sigue empujando se sabe por su intención, un poco más allá de donde está
 		Vector3d tmp = new Vector3d();
+		int[] brazo = {Cinematica.HOMBRO, Cinematica.CODO, Cinematica.MUNECA};
 		for (int l = 0; l < 2; l++) {
 			if (this.impuesto[l][Cinematica.HOMBRO]) {
+				this.frenado[l] = false;
 				continue;                                       // lo lleva el cuidador
 			}
-			this.cin.manoCon(l, this.qCerebro[l][Cinematica.HOMBRO], this.qCerebro[l][Cinematica.CODO], this.qCerebro[l][Cinematica.MUNECA], tmp);
-			if (this.hayAntes && solido(nivel, this.mundo(tmp))) {
-				for (int s : new int[]{Cinematica.HOMBRO, Cinematica.CODO, Cinematica.MUNECA}) {
-					this.cin.q[l][s] = this.qAntes[l][s];
-					this.impuesto[l][s] = true;
-					this.carga[l][s] = Datos.acota(3.0 * (this.qCerebro[l][s] - this.qAntes[l][s]), -1.0, 1.0);
+			double[] q = new double[3];
+			for (int k = 0; k < 3; k++) {
+				double antes = this.qAntes[l][brazo[k]];
+				q[k] = this.frenado[l] ? antes + Datos.acota(this.qIntencion[l][brazo[k]] - antes, -EMPUJE, EMPUJE) : this.qCerebro[l][brazo[k]];
+			}
+			this.cin.manoCon(l, q[0], q[1], q[2], tmp);
+			this.frenado[l] = this.hayAntes && solido(nivel, this.mundo(tmp));
+			if (this.frenado[l]) {
+				for (int s : brazo) {
+					this.imponer(l, s, this.qAntes[l][s], this.qAntes[l][s]);
 				}
 			}
 		}
@@ -996,7 +1020,7 @@ final class Bot {
 			this.ticsSentarse = this.ticsLevantarse = this.ticsTumbarse = this.ticsIncorporarse = 0;
 			return;
 		}
-		double[][] q = this.qCerebro;
+		double[][] q = this.qIntencion;                          // sentado, las caderas las pone el asiento: cuenta lo que quiere
 		double ext = Math.max(Cinematica.extensionDe(q[IZQ][Cinematica.CADERA], q[IZQ][Cinematica.RODILLA], q[IZQ][Cinematica.TOBILLO]),
 			Cinematica.extensionDe(q[DER][Cinematica.CADERA], q[DER][Cinematica.RODILLA], q[DER][Cinematica.TOBILLO]));
 		double qTronco = 0.5 * (q[IZQ][Cinematica.TRONCO] + q[DER][Cinematica.TRONCO]);

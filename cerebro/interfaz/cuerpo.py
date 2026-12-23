@@ -107,7 +107,9 @@ OBSERVACION = {
 ACCION = {
     't_ms': 'tiempo de la red al terminar el tic',
     'musculos': 'activación 0-1 de cada músculo (40 del cuerpo y los de ojos, cara, boca, cuello y diafragma)',
-    'articulaciones': "{'codo_D': {'par' -1..+1 (flexor - extensor, ya con la fuerza disponible), 'rigidez', 'angulo'}}",
+    'articulaciones': "{'codo_D': {'par' -1..+1 (flexor - extensor, ya con la fuerza disponible), 'rigidez', 'angulo', "
+                      "'intencion'}}; 'intencion' es el ángulo al que irían si nadie las sujetara: el de siempre, menos en las que "
+                      "impone el mundo.  Quien lleve una le debe la carga 3·(intencion - angulo impuesto), entre -1 y 1",
     'ojos': "{'I': {'azimut', 'elevacion' (grados), 'parpado' 0-1, 'pupila' mm}, 'D': ...}",
     'boca': "{'mandibula' 0-1, 'mordida', 'lengua' -1..+1, 'voz' 0-1, 'con_bocado', 'tragado'}",
     'cabeza': "{'giro' (+ derecha), 'cabeceo' (+ arriba), 'ladeo' (+ izquierda)} en -1..+1",
@@ -190,7 +192,11 @@ class Esqueleto:
     la postura de reposo en cada postura del cuerpo.  De pie los brazos cuelgan; sentado y tumbado
     descansan en la postura de flexión del recién nacido (q = 0: caderas a 30°, rodillas a 40°, codos
     a 60°).  Frecuencias propias de cada segmento con los músculos relajados de 1 a 4 Hz (los
-    segmentos grandes, más lentos), ζ = 0,8 y 1,5 tumbado: valores elegidos."""
+    segmentos grandes, más lentos), ζ = 0,8 y 1,5 tumbado: valores elegidos.
+
+    `libre` es el mismo esqueleto con los mismos músculos, pero sin nadie que lo sujete: adonde irían las articulaciones por
+    su cuenta.  Quien lleva una (la mano del cuidador) o la frena (un bloque) necesita saberlo para calcular la carga que
+    notan sus músculos: el ángulo de la que está sujeta es el que le han puesto, y no dice nada de lo que quiere el cerebro."""
     # GANANCIA: lo que mueve un músculo con toda su fuerza, en recorridos de la articulación (de -1 a +1).  Era 2,5 y
     # con la rigidez contando la fuerza de un músculo solo: ni con toda la fuerza del bíceps llegaba la mano a la boca
     # desde el brazo colgando (1,56), cosa que un recién nacido hace.  Con 5, un tercio de la fuerza basta
@@ -207,6 +213,7 @@ class Esqueleto:
     def __init__(self):
         self.q = {lado: np.zeros(len(SEGMENTOS)) for lado in LADOS}       # -1 extensión ... +1 flexión
         self.w = {lado: np.zeros(len(SEGMENTOS)) for lado in LADOS}
+        self.libre, self.w_libre = ({lado: np.zeros(len(SEGMENTOS)) for lado in LADOS} for _ in range(2))
         self.carga = {lado: np.zeros(len(SEGMENTOS)) for lado in LADOS}
         self.externo = {lado: np.zeros(len(SEGMENTOS), bool) for lado in LADOS}
         self.omega = 2.0 * math.pi * np.array([self.HZ[s] for s in SEGMENTOS])
@@ -229,7 +236,7 @@ class Esqueleto:
             k = 1.0 + self.C_RIGIDEZ * co
             amort = 2.0 * zeta * om * np.sqrt(k)
             empuje = self.GANANCIA * p
-            q, w = self.q[lado].copy(), self.w[lado].copy()
+            q, w = np.stack([self.q[lado], self.libre[lado]]), np.stack([self.w[lado], self.w_libre[lado]])
             for _ in range(n):                                # Euler semiimplícito
                 w = w + h * (om * om * (empuje - k * (q - q0)) - amort * w)
                 q = q + h * w
@@ -237,8 +244,9 @@ class Esqueleto:
                 q = np.clip(q, -1.0, 1.0)
                 w = np.where(tope, 0.0, w)
             ext = self.externo[lado]
-            self.q[lado] = np.where(ext, self.q[lado], q)
-            self.w[lado] = np.where(ext, self.w[lado], w)
+            self.q[lado] = np.where(ext, self.q[lado], q[0])
+            self.w[lado] = np.where(ext, self.w[lado], w[0])
+            self.libre[lado], self.w_libre[lado] = q[1], w[1]
 
     def movimiento(self):
         """Velocidad media de las articulaciones del cuerpo (1/s; recorrido completo = 2)."""
@@ -490,7 +498,8 @@ class Cuerpo:
             for s, seg in enumerate(SEGMENTOS):
                 art[f'{seg}_{lado}'] = dict(par=round(float(f[2 * s] - f[2 * s + 1]), 4),
                                             rigidez=round(float(f[2 * s] + f[2 * s + 1]), 4),
-                                            angulo=round(float(self.esqueleto.q[lado][s]), 4))
+                                            angulo=round(float(self.esqueleto.q[lado][s]), 4),
+                                            intencion=round(float(self.esqueleto.libre[lado][s]), 4))
         ojos = {}
         for lado, e in self.ojos.estado.items():
             ojos[lado] = dict(azimut=round(e['azimut'], 2), elevacion=round(e['elevacion'], 2), parpado=round(e['parpado'], 3),
@@ -555,7 +564,7 @@ class Cuerpo:
         out = {'musculos': (vars(self.musculos), 'hz'), 'fuerza': (vars(self.musculos), 'fuerza'),
                'organos': (vars(self.organos), 'hz')}
         for lado in LADOS:
-            for k in ('w', 'carga', 'externo'):
+            for k in ('w', 'carga', 'externo', 'libre', 'w_libre'):
                 out[f'esqueleto.{k}.{lado}'] = (getattr(self.esqueleto, k), lado)
             for k in ('Lad', 'Lp'):
                 out[f'vista.{k}.{lado}'] = (self.vista.ojos[lado], k)
@@ -616,6 +625,8 @@ class Cuerpo:
             self.c.q.inyectar('ADO', self.medio.adenosina_extra())
         ruta = os.path.join(carpeta, 'cuerpo.npz')       # los guardados antes no lo tienen: los filtros, de estreno
         z = dict(np.load(ruta)) if os.path.exists(ruta) else {}
+        for lado in LADOS:
+            z.setdefault(f'esqueleto.libre.{lado}', self.esqueleto.q[lado])
         for k, (d, clave) in self._filtros().items():
             v = z.get(k, self._reposo[k])
             d[clave] = (v.copy() if v.ndim else v.item()) if isinstance(v, np.ndarray) else v

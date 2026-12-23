@@ -14,9 +14,9 @@ En cada tic (50 ms, el de Minecraft):
    la boca se mezclan igual.  Lo que el maestro no guía lo mueve el cerebro solo, y los ojos y los
    párpados nunca se guían.
 
-3. «Lo que quiere el cerebro» es su intención propia: un esqueleto virtual, el mismo Esqueleto con
-   peso de la interfaz, que sigue a la fuerza que reclutan sus músculos y al que nunca se le impone
-   nada; y lo mismo para la mandíbula.
+3. «Lo que quiere el cerebro» es su intención propia: adonde llevaría su fuerza el cuerpo si nadie lo
+   sujetara (`libre`, el esqueleto de la interfaz al que nunca se le impone nada); y lo mismo para la
+   mandíbula.
 
 4. En los canales que cuentan en la lección se compara esa intención con el maestro:
    - acierto = 1 - el error medio (0-1): cuánto se parece;
@@ -48,7 +48,6 @@ import time
 import numpy as np
 
 from cerebro.genoma.salidas import SEGMENTOS
-from cerebro.interfaz.cuerpo import Esqueleto
 from cerebro.sueno import PRESION_TONICA
 
 from .cinematica import LADOS
@@ -99,8 +98,7 @@ class Sesion:
         self.m = mundo
         self.rng = rng
         self.premio = Premio(premio, rng)
-        self.qc = np.zeros((2, 10))             # intención propia del cerebro (esqueleto virtual)
-        self.virtual = Esqueleto()
+        self.qc = np.zeros((2, 10))             # intención propia del cerebro (Esqueleto.libre)
         self.mand = 0.15
         self.cab_c = np.zeros(3)
         self.q_ejec = np.zeros((2, 10))
@@ -113,13 +111,7 @@ class Sesion:
 
     # ---------------------------------------------------------------- intención del cerebro
     def _intencion(self, accion):
-        art = accion['articulaciones']
-        par = np.array([[art[n]['par'] for n in fila] for fila in NOMBRES])
-        rig = np.array([[art[n]['rigidez'] for n in fila] for fila in NOMBRES])
-        v = self.virtual
-        v.paso({lado: par[k] for k, lado in enumerate(LADOS)}, DT_MS,
-               rigidez={lado: rig[k] for k, lado in enumerate(LADOS)}, postura=self.cu.postura)
-        self.qc = np.stack([v.q[lado] for lado in LADOS])
+        self.qc = np.stack([self.cu.esqueleto.libre[lado] for lado in LADOS])
         mu = self.cu.musculos
         obj = min(1.0, max(0.0, 0.15 + 2.5 * (mu.par('apertura_mandibula') - mu.par('cierre_mandibula'))))
         self.mand += K_MAND * (obj - self.mand)

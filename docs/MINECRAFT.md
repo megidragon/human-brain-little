@@ -372,7 +372,7 @@ El jugador de Minecraft que lleva la física es invisible. El cuerpo con el que 
 | Muñeca | −60° | 0° | 70° |
 | Dedos de la mano: el cierre, de 0 (abierta) a 1 (puño) | 0° | 45° | 90° |
 
-- **Brazos.** Cada brazo es independiente, con su hombro, su codo y su muñeca. Si la mano fuera a meterse en un bloque sólido, el brazo se queda donde estaba. Esas articulaciones le devuelven a la propiocepción su ángulo y la **carga** del choque.
+- **Brazos.** Cada brazo es independiente, con su hombro, su codo y su muñeca. Si la mano fuera a meterse en un bloque sólido, el brazo se queda donde estaba. Esas articulaciones le devuelven a la propiocepción su ángulo y la **carga** del choque: cuánto empuja, 3·(a dónde irían sus músculos si nadie los frenara − donde está), entre −1 y 1.
 - **Cabeza.** La gira el cuello hasta ±70°, la inclina ±50° y la ladea ±35°, según la acción `cabeza` de la red. El tronco la lleva consigo cuando se flexiona. El segmento `cuello` del esqueleto y los dedos del pie no mueven nada en Minecraft.
 - **La marcha.** No hay una orden de «andar». El pie que apoya (el más bajo) no resbala, así que cuando la pierna lo barre hacia atrás el cuerpo avanza esa distancia. Ese avance se le da al jugador de Minecraft como si se pulsara la tecla de andar: a 4,3 m/s pulsada del todo, y corriendo por encima de 4,6 m/s.
   - **Girar:** si un pie empuja más que el otro, el cuerpo gira, hasta 8° por tic.
@@ -428,7 +428,7 @@ Un recién nacido no se sienta solo: lo sientan o lo acuestan el cuidador o los 
 
 Las presiones las pone el cuerpo con su peso (`apoyo` en [INTERFAZ.md](INTERFAZ.md)): el mod solo dice qué parte apoya y la blandura del material (lana 0,9, musgo 0,6, hierba 0,4, arena 0,35, tierra 0,3, madera 0,15, piedra 0).
 
-- **El asiento sostiene el cuerpo.** Pone las caderas a 90° (en el suelo, también las rodillas estiradas) y el cerebro nota la carga en esas articulaciones. Los brazos y la cabeza siguen libres. Si el asiento desaparece, se levanta.
+- **El asiento sostiene el cuerpo.** Pone las caderas a 90° (en el suelo, también las rodillas estiradas). Con las piernas relajadas no hay carga; si el cerebro empuja contra el asiento, la nota. Los brazos y la cabeza siguen libres. Para levantarse solo cuenta lo que quieren sus piernas, no el ángulo en el que las tiene el asiento: antes contaba ese, y ningún bot con cerebro podía levantarse por su cuenta. Si el asiento desaparece, se levanta.
 - **La postura le llega al medio interno** (`postura` en [INTERFAZ.md](INTERFAZ.md)). De pie se cansan las piernas y la espalda. Sentado se recuperan las piernas, y la espalda solo si hay respaldo; sin respaldo la espalda se sigue cansando un poco. Tumbado se recupera todo, y más deprisa. Por encima de 0,35 (en una escala de 0 a 1), ese cansancio duele de forma sorda en los pies, las piernas o el tronco.
 - **El tacto del asiento.** El asiento, el respaldo y los pies, si llegan al suelo. Tumbado: el colchón, la almohada y la manta, que se calientan hacia 33 °C en un minuto. Cada apoyo lleva la temperatura y la efusividad de su material, a un tercio por debajo de la ropa (ver [Tocar el mundo](#tocar-el-mundo)).
 - **Un asiento duro acaba molestando.** Una presión sostenida por encima de 0,4 acumula, en unas horas del cuerpo, una molestia que duele de forma sorda. La lana no llega a ese umbral. Tumbado, el mod lleva al cuerpo el material de lo que tiene debajo: hoy los bots solo se tumban en la cama, pero en el suelo cargarían 0,6 en la espalda y las piernas.

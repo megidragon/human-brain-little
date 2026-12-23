@@ -33,7 +33,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 from cerebro import Cerebro  # noqa: E402
+from cerebro.genoma.salidas import SEGMENTOS  # noqa: E402
 from cerebro.interfaz import Cuerpo, MedioInterno  # noqa: E402
+from cerebro.interfaz.cuerpo import Esqueleto  # noqa: E402
 from cerebro.interfaz.efectores import Boca  # noqa: E402
 from cerebro.interfaz.juego import Jugador, Mando, musculos_de  # noqa: E402
 from cerebro.interfaz.protocolo import Cliente, Servidor  # noqa: E402
@@ -181,6 +183,19 @@ def codificacion(cu):
     comprobar('el ángulo que da el mundo manda en ese tic y la articulación queda libre en el siguiente',
               dado and not cu.esqueleto.externo['D'].any())
     cu.esqueleto.q['D'][7] = 0.0
+    # una articulación sujeta: el ángulo es el que le ponen y la intención sigue siendo la del cerebro
+    e, fuerza = Esqueleto(), np.zeros(len(SEGMENTOS))
+    fuerza[7] = 0.1                                    # el codo tira hacia la flexión: iría a 5 · 0,1 = 0,5
+    for _ in range(60):
+        e.imponer({'codo_D': dict(angulo=-0.4, velocidad=0.0, carga=1.0)})
+        e.paso({'I': fuerza, 'D': fuerza}, 50)
+    sujeta, quiere = e.q['D'][7], e.libre['D'][7]
+    for _ in range(60):
+        e.imponer(None)
+        e.paso({'I': fuerza, 'D': fuerza}, 50)
+    comprobar('de una articulación sujeta se sabe a dónde iría si la soltaran, y al soltarla va allí',
+              sujeta == -0.4 and abs(quiere - 0.5) < 0.01 and abs(e.q['D'][7] - quiere) < 0.01 and e.q['I'][7] == e.libre['I'][7],
+              f'sujeta en {sujeta:.2f}, iría a {quiere:.2f}')
     # vestíbulo y sensores internos
     cu.vestibulo.sentir(giro=(2.0, 0.0, 0.0))
     comprobar('girar la cabeza a la izquierda excita el canal horizontal izquierdo y frena el derecho',

@@ -122,7 +122,7 @@ Cada tic dura 50 ms, como en Minecraft:
 
    como cuando la Madre lleva el brazo de un bot. Lo que el maestro no guía lo mueve el cerebro solo. Los ojos y los párpados nunca se guían.
 3. **El cerebro siente el movimiento guiado.** Le llegan el ángulo impuesto, su velocidad y la carga, por la propiocepción (ver [El error del cerebelo](#el-error-del-cerebelo)). Siente también todo lo demás que da el mundo: la imagen, los olores, el tacto de los pies, del asiento y de lo que tiene en la mano, el vestíbulo, la temperatura y la comida en la boca. Todo llega en el mismo formato que el mod de Minecraft, así que un alumno puede vivir después en cualquiera de los dos mundos.
-4. **La intención del cerebro.** Es lo que haría su cuerpo si nadie lo guiara: un esqueleto virtual que sigue a la fuerza que reclutan sus músculos (el mismo esqueleto con peso de la interfaz) y al que nunca se impone nada. Lo mismo vale para la mandíbula.
+4. **La intención del cerebro.** Es lo que haría su cuerpo si nadie lo guiara: el esqueleto con peso de la interfaz sigue a la fuerza que reclutan sus músculos, y lleva la cuenta de a dónde iría si nunca se le impusiera nada (`intencion`). Lo mismo vale para la mandíbula.
 5. **Se compara esa intención con el maestro** en los canales que cuentan en la lección. Salen tres cifras:
    - **acierto** = 1 − el error medio (de 0 a 1): cuánto se parece al maestro;
    - **ganancia** = cuánto se acerca al maestro más que su postura de costumbre, que es la media de su propia intención en los últimos 10 s. Es positiva si se mueve hacia donde va el maestro, 0 si no hace nada y negativa si va al revés. La ganancia decide el premio;
@@ -214,7 +214,7 @@ carga = 3 · (intención del cerebro − ángulo impuesto), entre −1 y 1.
 
 La carga se suma a la fuerza que sienten los flexores o los extensores: una carga que extiende la soportan los flexores. En el genoma, la propiocepción del cuerpo llega a la oliva inferior contralateral por la vía espino-olivar (`cerebelo.py`). De ahí sale la fibra trepadora de cada célula de Purkinje, la señal de error del aprendizaje del cerebelo. Así, cuanto más se separa lo que el cerebro manda de lo que hace el cuerpo, más señal de error recibe el cerebelo.
 
-En Minecraft, el mod calcula la carga de una articulación impuesta con el último ángulo que dio el cerebro, y ese ángulo ya era el impuesto. Mientras la Madre lleva un brazo, la carga solo refleja lo deprisa que lo mueve, no el esfuerzo del cerebro en contra. En el entrenamiento se calcula con la intención del esqueleto virtual, que nunca se impone. Llevar esta mejora al mod queda por hacer.
+En Minecraft es lo mismo: la acción del cerebro da el `angulo` de cada articulación y también su `intencion`, y el mod calcula la carga con esta. Antes la calculaba con el último ángulo, que en una articulación impuesta era el que le habían puesto: mientras el cuidador llevaba un brazo, la carga solo reflejaba lo deprisa que lo movía, y el cerebelo no recibía señal de error.
 
 ## Las lecciones
 
