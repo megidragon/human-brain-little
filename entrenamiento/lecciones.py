@@ -298,7 +298,7 @@ class Pasos(Andar):
                 if math.hypot(destino[0] - m.pos[0], destino[2] - m.pos[2]) < 1.2 or abs(r) > 80.0:
                     break
                 g = mae.guia('andar')
-                mae.piernas_andar(g, acota(r / 40.0, -0.6, 0.6))
+                mae.piernas_pasito(g, acota(r / 40.0, -0.6, 0.6))
                 yield g
 
 

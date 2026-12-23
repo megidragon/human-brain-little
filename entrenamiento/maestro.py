@@ -39,6 +39,11 @@ T_PASO = 0.8                   # un ciclo de la marcha (s): unos 0,74 m/s, el pa
 X_PASO = 0.15                  # medio paso: el tobillo va de +X a -X bajo la cadera
 X_GIRO = 0.08                  # medio barrido del giro en el sitio: unos 32°/s
 ALTO_PIE = 0.08                # lo que se levanta el pie en el aire
+# El paso sencillo, para aprender a andar: caderas y rodillas van y vienen alrededor de la postura de reposo (centro, amplitud,
+# grados de adelanto) y el tobillo se queda en la suya.  El paso de arriba, con el pie plano y las rodillas dobladas, pide el
+# tobillo a -0,65 todo el rato, y hecho a medias apenas anda (sin mover el tobillo, a tres cuartos y con temblor: de 2 a 14
+# metros por minuto; este, 15).  Los primeros pasos de un niño también van con caderas y rodillas dobladas y sin juego de tobillo
+PASITO_CADERA, PASITO_RODILLA = (-0.08, 0.19, 0.0), (0.21, 0.18, 102.0)
 DEDOS_ABIERTOS, DEDOS_CERRADOS, DEDOS_SUELTOS = -0.4, 0.5, 0.0   # cierre 0,3 / 0,75 / 0,5
 DEDOS_SOLTAR = -0.7                               # cierre 0,15: por debajo de 0,25 la mano suelta lo que lleva (Bot.manos)
 BOCA_ABIERTA = 0.7
@@ -295,6 +300,18 @@ class Maestro:
                 s, h = -xl + 2 * xl * (0.5 - 0.5 * math.cos(math.pi * u)), E_PIE - TALON - ALTO_PIE * math.sin(math.pi * u)
             self.tob[l] = s
             g.q[l, CADERA], g.q[l, RODILLA], g.q[l, TOBILLO] = pierna(s, h)
+
+    def piernas_pasito(self, g, giro=0.0, amplitud=1.0):
+        """Un tic del paso sencillo; giro como en piernas_andar."""
+        self.fase = (self.fase + TIC_S / T_PASO) % 1.0
+        for l, desfase in ((IZQ, 0.0), (DER, 0.5)):
+            a = amplitud * (1.0 + giro if l == IZQ else 1.0 - giro)
+            f = 2.0 * math.pi * (self.fase + desfase)
+            for seg, (centro, amp, adelanto) in ((CADERA, PASITO_CADERA), (RODILLA, PASITO_RODILLA)):
+                g.q[l, seg] = centro + a * amp * math.cos(f + math.radians(adelanto))
+            g.q[l, TOBILLO] = 0.0
+            th = math.radians(grados(CADERA, g.q[l, CADERA]))
+            self.tob[l] = MUSLO * math.sin(th) + PIERNA * math.sin(th - math.radians(grados(RODILLA, g.q[l, RODILLA])))
 
     def paso_aire(self, l, s_fin, segundos, fase):
         """Lleva el pie l por el aire de donde está hasta s_fin; el otro no se mueve."""
