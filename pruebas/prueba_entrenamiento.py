@@ -49,6 +49,7 @@ CRITERIOS = {
     'volver_a_casa': lambda r: r['en_casa_s'] is not None and r['en_cama_s'] is not None,
     'descansar': lambda r: r['sentarse'] >= 1 and r['levantarse'] >= 1 and r['sentado_s'] >= 20.0,
     'dormir': lambda r: r['tumbado_s'] >= 60.0,
+    'pasar': lambda r: r['movidos'] >= 8,
     'recoger': lambda r: r['movidos'] >= 5,
     'llevar': lambda r: r['movidos'] >= 2 and r['movido_m'] >= 4.0,
 }

@@ -574,6 +574,45 @@ class Recoger(Leccion):
         return r
 
 
+class Pasar(Recoger):
+    """El primer escalón de recoger: lo que hay que coger sale siempre en el mismo sitio y se deja siempre en otro, sin volver a la
+    postura de descanso entre medias.  Así, lo que toca hacer en cada momento depende solo de dónde está la mano y de si lleva algo:
+    no hace falta acordarse de lo que se hizo antes."""
+    nombre = 'pasar'
+    descripcion = 'coger lo que aparece siempre en el mismo sitio de la mesa y dejarlo un poco más allá'
+    IR_S, ESPERA_S = 0.4, 0.5                                 # va deprisa a cada postura y se queda en ella: lo que se aprende es a dónde ir, no el camino
+
+    def _preparar(self):
+        self._delante_de_una_mesa()
+        self._otro()
+        self._vigilar()
+
+    def _otro(self):
+        p = self._sitio(self.CERCA)
+        self.objeto = self.m.poner_comida(self.comida_al_azar(), p[0], p[2])
+
+    def guion(self):
+        m, mae = self.m, self.maestro
+        while True:
+            o = self.objeto
+            mae.mirada = lambda o=o: m.pos_objeto(o)
+            if m.mano[DER] is None:
+                yield from mae.alcanzar(o, DER, recoge=False, segundos=self.IR_S, espera=self.ESPERA_S)
+            if m.mano[DER] is self.objeto:
+                p = self._sitio(self.LEJOS)
+                mae.mirada = lambda p=p: p
+                yield from mae.dejar(p, DER, retira=False, segundos=self.IR_S, espera=self.ESPERA_S)
+
+    def _tic(self, accion, andado):
+        m, antes = self.m, self.medidas['movidos']
+        super()._tic(accion, andado)
+        o = self.objeto
+        if self.medidas['movidos'] > antes or o.pos is not None and np.linalg.norm(o.pos - m.en_mundo(m.cin.mano[DER])) > 1.2:
+            m.quitar(o)                          # lo que ya está en su sitio (o se cayó lejos) se retira, y sale otro
+            self._otro()
+            self.tenia, self.ultimo = False, np.array(self.objeto.pos)
+
+
 class Llevar(Recoger):
     nombre = 'llevar'
     descripcion = 'coger lo que hay en la mesa, llevarlo andando en la mano y dejarlo en el suelo a unos metros'
@@ -603,5 +642,5 @@ class Llevar(Recoger):
             mae.medir_pies()
 
 
-LECCIONES = {c.nombre: c for c in (Mirar, Comer, Pasos, Andar, IrAComida, Buscar, VolverACasa, Descansar, Dormir, Recoger, Llevar)}
+LECCIONES = {c.nombre: c for c in (Mirar, Comer, Pasos, Andar, IrAComida, Buscar, VolverACasa, Descansar, Dormir, Pasar, Recoger, Llevar)}
 ORDEN = list(LECCIONES)

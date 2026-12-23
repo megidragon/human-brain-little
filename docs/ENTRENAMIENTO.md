@@ -231,6 +231,7 @@ Van de la más fácil a la más difícil. «Cuenta» es lo que decide el premio;
 | `volver_a_casa` | 70 s | de 15 a 18 h | desde un sitio del prado a 2-12 m del patio, anda hasta la puerta mirándola, entra, va junto a la cama mirándola y se sienta en ella | piernas, tronco y cabeza | segundos hasta entrar en casa y hasta sentarse en la cama |
 | `descansar` | 40 s | de día | de pie 2 s, se sienta en el suelo, descansa 10-18 s y se levanta, una y otra vez | piernas y tronco | segundos sentado; veces que se sienta y se levanta |
 | `dormir` | 90 s | de 19 a 20 h | desde la puerta, por dentro, va a la cama, se sienta, se tumba y se queda quieto | todas las articulaciones (quedarse quieto) | segundos tumbado; segundos con los ojos cerrados; cuándo se tumbó |
+| `pasar` | 60 s | de día | el primer escalón de `recoger`: lo que hay que coger sale siempre en el mismo sitio de la mesa y se deja siempre en otro, sin volver a la postura de descanso entre medias. Va deprisa a cada postura (0,4 s) y se queda en ella medio segundo; si la mano se cierra sin nada, la abre y vuelve a probar | brazo derecho, tronco y cabeza | como en `recoger` |
 | `recoger` | 60 s | de día | de pie ante una mesa del prado, con un objeto a 0,55 o 0,85 m: alarga el brazo, cierra la mano, lo levanta, lo deja en el otro sitio abriendo la mano, y vuelta a empezar | brazo derecho, tronco y cabeza | veces que lo coge; veces que lo deja a 15 cm o más de donde estaba; metros que lo mueve; segundos que lo sostiene |
 | `llevar` | 60 s | de día | lo coge de la mesa, lo lleva andando en la mano 2,5-4,5 m y lo deja en el suelo; después, otra cosa de otra mesa | piernas, tronco, brazo derecho y cabeza | lo mismo, pero solo cuenta si queda a 1,5 m o más de la mesa |
 
@@ -255,6 +256,9 @@ Se probó con un alumno perfecto: el cuerpo hace exactamente lo que pide el maes
 | `volver_a_casa` | entra en casa a los 16-28 s y se sienta en la cama a los 30-39 s en todas |
 | `descansar` | sentado 28-33 de los 40 s; se sienta 2 o 3 veces |
 | `dormir` | tumbado desde los 9-12 s, 78-81 de los 90 s |
+| `pasar` | mueve 31 cosas por minuto |
+| `recoger` | mueve 12 o 13 cosas por minuto |
+| `llevar` | mueve 3 cosas por minuto, de 9 a 12 m entre todas |
 
 ### Un primer entrenamiento: no aprende en 10 minutos
 

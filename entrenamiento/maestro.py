@@ -481,30 +481,47 @@ class Maestro:
             g.boca = boca
             yield g
 
-    def alcanzar(self, objeto, l=DER, limite_s=4.0):
-        """Alarga el brazo hasta el objeto (inclinando el tronco si hace falta), cierra la mano y lo coge."""
+    def alcanzar(self, objeto, l=DER, limite_s=4.0, recoge=True, segundos=1.0, espera=0.0):
+        """Alarga el brazo hasta el objeto (inclinando el tronco si hace falta), cierra la mano y lo coge; con `recoge`, vuelve
+        con él a la postura de descanso.  `segundos`, lo que tarda en llegar; `espera`, lo que se queda allí antes de cerrar la mano.
+        Si la mano se cierra sin coger nada, la abre y vuelve a probar."""
         m = self.m
         p = m.pos_objeto(objeto) - m.ref()
         s, h = float(p @ m.cin.adelante), float(p[1])
         (qt, qh, qc, qm), _ = alcance(s, h, m.cin.altura_cadera)
-        yield from self.mover_brazo(l, (qh, qc, qm), 1.0, 'alcanzar', dedos=DEDOS_ABIERTOS, tronco=qt)
+        yield from self.mover_brazo(l, (qh, qc, qm), segundos, 'alcanzar', dedos=DEDOS_ABIERTOS, tronco=qt)
+        for _ in range(int(espera / TIC_S)):
+            g = self.guia('alcanzar')
+            self._postura(g)
+            self.tronco(g, qt)
+            self.brazo(g, l, qh, qc, qm, DEDOS_ABIERTOS)
+            yield g
+        abre = m.cin.cierre(l) > 0.6
         for _ in range(int(limite_s / TIC_S)):
+            c = m.cin.cierre(l)
+            abre = c > 0.45 if abre else c > 0.62             # cerrada y sin nada: se abre y se vuelve a cerrar
             g = self.guia('coger')
+            self._postura(g)
+            self.tronco(g, qt)
+            self.brazo(g, l, qh, qc, qm, DEDOS_ABIERTOS if abre else DEDOS_CERRADOS)
+            yield g
+            if m.mano[l] is objeto:
+                break
+        if recoge:
+            yield from self.mover_brazo(l, BRAZO_REPOSO, 0.8, 'recoger', dedos=DEDOS_CERRADOS, tronco=0.0)
+
+    def dejar(self, punto, l=DER, limite_s=3.0, retira=True, segundos=1.0, espera=0.0):
+        """Lleva lo que tiene en la mano l hasta `punto` (donde se apoyará), abre la mano para soltarlo y, con `retira`, la retira."""
+        m = self.m
+        p = np.asarray(punto, np.float64) - m.ref()
+        (qt, qh, qc, qm), _ = alcance(float(p @ m.cin.adelante), float(p[1]) + 0.12, m.cin.altura_cadera)
+        yield from self.mover_brazo(l, (qh, qc, qm), segundos, 'acercar', dedos=DEDOS_CERRADOS, tronco=qt)
+        for _ in range(int(espera / TIC_S)):
+            g = self.guia('acercar')
             self._postura(g)
             self.tronco(g, qt)
             self.brazo(g, l, qh, qc, qm, DEDOS_CERRADOS)
             yield g
-            if m.mano[l] is objeto:
-                break
-        for g in self.mover_brazo(l, BRAZO_REPOSO, 0.8, 'recoger', dedos=DEDOS_CERRADOS, tronco=0.0):
-            yield g
-
-    def dejar(self, punto, l=DER, limite_s=3.0):
-        """Lleva lo que tiene en la mano l hasta `punto` (donde se apoyará), abre la mano para soltarlo y la retira."""
-        m = self.m
-        p = np.asarray(punto, np.float64) - m.ref()
-        (qt, qh, qc, qm), _ = alcance(float(p @ m.cin.adelante), float(p[1]) + 0.12, m.cin.altura_cadera)
-        yield from self.mover_brazo(l, (qh, qc, qm), 1.0, 'acercar', dedos=DEDOS_CERRADOS, tronco=qt)
         for _ in range(int(limite_s / TIC_S)):
             g = self.guia('soltar')
             self._postura(g)
@@ -513,8 +530,8 @@ class Maestro:
             yield g
             if m.mano[l] is None:
                 break
-        for g in self.mover_brazo(l, BRAZO_REPOSO, 0.8, 'retirar', dedos=DEDOS_ABIERTOS, tronco=0.0):
-            yield g
+        if retira:
+            yield from self.mover_brazo(l, BRAZO_REPOSO, 0.8, 'retirar', dedos=DEDOS_ABIERTOS, tronco=0.0)
 
     def a_la_boca(self, l=DER, limite_s=4.0):
         """Lleva a la boca lo que tiene en la mano l: gira la cabeza hacia la mano, abre la boca y espera el bocado."""
