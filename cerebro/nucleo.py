@@ -28,14 +28,18 @@ from numba import njit, prange
 # --------------------------------------------------------------------------
 # Constantes compartidas
 # --------------------------------------------------------------------------
-R_ANILLO = 128            # ranuras del anillo de espigas (ms)
-MASCARA = R_ANILLO - 1
+R_ANILLO = 128            # ranuras del anillo de espigas (ms).  Potencia de 2; Red lo dobla si alguna vía mira más atrás, y los
+                          # núcleos leen cuántas hay en el propio anillo
 L_STDP = 24               # retardo de la visita B para STDP (ms)
-L_CB = 80                 # retardo de la visita B en fibra paralela->Purkinje
+L_CB = 80                 # retardo de la visita B en fibra paralela->Purkinje (si la proyección no trae su `plazo`)
 RET_MAX = 40              # retardo axonal máximo (ms)
 
 # canales sinápticos
-C_EXC, C_INH, C_INH_LENTA, C_NMDA, C_TREPADORA = 0, 1, 2, 3, 4
+# C_CONTRARIA: la trepadora del músculo contrario.  No despolariza: resta de la traza de enseñanza lo que la propia suma.
+# Las trepadoras excitan a las interneuronas de la capa molecular, que frenan a las Purkinje vecinas (Coddington y cols.
+# 2013), y ese freno le da la vuelta a lo que enseña la trepadora (Rowan y cols. 2018).  Que la vecina sea la del músculo
+# contrario es una elección del modelo
+C_EXC, C_INH, C_INH_LENTA, C_NMDA, C_TREPADORA, C_CONTRARIA = 0, 1, 2, 3, 4, 5
 # reglas de plasticidad
 R_FIJA, R_STDP, R_DA_D1, R_DA_D2, R_CEREBELO, R_INH = 0, 1, 2, 3, 4, 5
 # modos de simulación de una población
@@ -66,14 +70,14 @@ RELOJ = 1 << 24
 RELOJ_M = RELOJ - 1
 BARRIDO = 1 << 22         # ≈ 70 min; ha de ser menor que RELOJ - 256
 EDAD_ENS = 256            # edad desde la que la traza de enseñanza cuenta como cero (ms)
-EDAD_GR = 64              # ídem, el potencial de la granulosa
+EDAD_GR = 512             # ídem, el potencial de la granulosa (la tabla vale cero desde 8 constantes de tiempo)
 
 
 # espigas (bits a 1) de cada byte de la historia postsináptica: el filtro de ráfaga de la regla hebbiana
 BITS = np.array([bin(i).count('1') for i in range(256)], np.int64)
 
 
-def construir_luts(tau_mas=17.0, tau_menos=34.0, a_menos=0.55, tau_sim=20.0):
+def construir_luts(tau_mas=17.0, tau_menos=34.0, a_menos=0.55, tau_sim=20.0, tau_gr=TAU_GR):
     """Tablas por byte para evaluar STDP sobre una historia de 64 bits.
 
     El bit m de la historia desplazada corresponde a una espiga postsináptica
@@ -101,7 +105,8 @@ def construir_luts(tau_mas=17.0, tau_menos=34.0, a_menos=0.55, tau_sim=20.0):
             lut_d[b, val] = sd
             lut_s[b, val] = ss
     lut_ens = np.exp(-np.arange(EDAD_ENS) / TAU_ENS).astype(np.float32)
-    lut_gr = np.exp(-np.arange(EDAD_GR) / TAU_GR).astype(np.float32)
+    lut_gr = np.exp(-np.arange(EDAD_GR) / tau_gr).astype(np.float32)
+    lut_gr[int(8 * tau_gr):] = 0.0
     return lut_p, lut_d, lut_s, lut_ens, lut_gr
 
 
@@ -150,6 +155,7 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
     lut_p, lut_d, lut_s, lut_ens, lut_gr = LUT
     nb = bin_off.shape[0] - 1
     gcap = gbuf.shape[1]
+    mascara = anillo_off.shape[0] - 1
     for b in prange(nb):
         for qq in range(bin_off[b], bin_off[b + 1]):
             p = bin_pr[qq]
@@ -161,7 +167,7 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
             d = pr_ret[p]
             canal = pr_canal[p]
             # ---------------- visita A: entrega ----------------
-            slot = (t - d) & MASCARA
+            slot = (t - d) & mascara
             i0 = anillo_off[slot, S]
             i1 = anillo_off[slot, S + 1]
             if i1 > i0:
@@ -227,6 +233,21 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                         n = syn_cnt[coff + s]
                         for k in range(n):
                             g_n[syn_tgt[base + k]] += gan * syn_w[base + k]
+                elif canal == C_CONTRARIA:
+                    for kk in range(i0, i1):
+                        s = anillo[slot, kk] - iniS
+                        base = off + s * K
+                        n = syn_cnt[coff + s]
+                        for k in range(n):
+                            j = syn_tgt[base + k]
+                            tr = ens[j, 0]
+                            dte = (t - np.int64(ens[j, 1])) & RELOJ_M
+                            if dte < EDAD_ENS:
+                                tr *= lut_ens[dte]
+                            else:
+                                tr = 0.0
+                            ens[j, 0] = tr - 1.0
+                            ens[j, 1] = t & RELOJ_M
                 else:   # fibra trepadora: despolarización fuerte + traza de enseñanza
                     for kk in range(i0, i1):
                         s = anillo[slot, kk] - iniS
@@ -247,7 +268,7 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
             regla = pr_regla[p]
             if regla == R_FIJA:
                 continue
-            slot2 = (t - d - pr_L[p]) & MASCARA
+            slot2 = (t - d - pr_L[p]) & mascara
             j0 = anillo_off[slot2, S]
             j1 = anillo_off[slot2, S + 1]
             if j1 <= j0:
@@ -340,14 +361,17 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                     for k in range(n):
                         j = syn_tgt[base + k]
                         tr = ens[j, 0]
-                        if tr > 0.0:
+                        if tr != 0.0:
                             dte = (t - np.int64(ens[j, 1])) & RELOJ_M
                             if dte < EDAD_ENS:
                                 tr *= lut_ens[dte]
                             else:
                                 tr = 0.0
                         w = syn_w[base + k]
-                        w += eta * (alfa * (wmax - w) - tr * w)
+                        if alfa > 0.0:
+                            w += eta * (alfa * (wmax - w) - tr * w)
+                        else:           # regla con signo ('cerebelo_signo'): sin error, ni sube ni baja
+                            w -= eta * wmax * tr
                         if w < 0.0:
                             w = 0.0
                         elif w > wmax:
@@ -496,7 +520,7 @@ def correr(t0, npasos, semilla, ruido_f, n_fuente, n_din, n_pop_din, gr_theta,
     for t in range(t0, t0 + npasos):
         entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_off, LUT, n_raf, s_ld)
         actualizar(t, semilla, ruido_f, n_fuente, ch_ini, EST, PP, spk_tmp, spk_n)
-        pos = volcar(t & MASCARA, n_pop_din, pop_ini, anillo, anillo_off,
+        pos = volcar(t & (anillo_off.shape[0] - 1), n_pop_din, pop_ini, anillo, anillo_off,
                      spk_tmp, spk_n, pop_cuenta, gbuf, gbuf_n)
         if pos >= anillo.shape[1]:
             desbordes += 1
@@ -681,6 +705,7 @@ def crecer(t, semilla, n_din, t_act, p_base, BIN, POB, PRO, CRE, SIN, hist,
             w0 = pr_w0[p]
             hebb = pr_hebb[p] != 0
             unico = (pr_unico[p] & 1) != 0
+            sello = 2 if pr_canal[p] == C_CONTRARIA else 1      # una trepadora propia y una contraria, cada una única
             multiple = (pr_unico[p] & 2) != 0
             inhib = (pr_canal[p] == C_INH) or (pr_canal[p] == C_INH_LENTA)
             if inhib:
@@ -757,7 +782,7 @@ def crecer(t, semilla, n_din, t_act, p_base, BIN, POB, PRO, CRE, SIN, hist,
                     else:
                         if grado_e[jg] >= capT:
                             continue
-                    if unico and marca[jg] != 0:
+                    if unico and (marca[jg] & sello) != 0:
                         continue
                     if hebb and din_T:
                         if hist[jg, 0] == 0 or (t - np.int64(hist[jg, 1])) > t_act:
@@ -783,7 +808,7 @@ def crecer(t, semilla, n_din, t_act, p_base, BIN, POB, PRO, CRE, SIN, hist,
                     else:
                         grado_e[jg] += 1
                     if unico:
-                        marca[jg] = 1
+                        marca[jg] |= sello
                     nuevos += 1
                     if n >= K:
                         break
@@ -835,6 +860,7 @@ def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca, f_azar, 
             coff = pr_coff[p]
             eoff = pr_eoff[p]
             unico = (pr_unico[p] & 1) != 0
+            sello = 2 if pr_canal[p] == C_CONTRARIA else 1
             inhib = (pr_canal[p] == C_INH) or (pr_canal[p] == C_INH_LENTA)
             sem = semilla + p * 104729
             quitados = 0
@@ -867,7 +893,7 @@ def podar(t, semilla, BIN, POB, PRO, CRE, SIN, grado_e, grado_i, marca, f_azar, 
                         else:
                             grado_e[j] -= 1
                         if unico:
-                            marca[j] = 0
+                            marca[j] &= ~sello
                         n -= 1
                         syn_tgt[base + k] = syn_tgt[base + n]
                         syn_w[base + k] = syn_w[base + n]

@@ -18,7 +18,7 @@ from .genoma import construir_genoma
 from .genoma.base import TIPOS
 
 CANAL = {'exc': nk.C_EXC, 'inh': nk.C_INH, 'inh_lenta': nk.C_INH_LENTA,
-         'nmda': nk.C_NMDA, 'trepadora': nk.C_TREPADORA}
+         'nmda': nk.C_NMDA, 'trepadora': nk.C_TREPADORA, 'contraria': nk.C_CONTRARIA}
 MODO = {'dinamica': nk.M_DIN, 'fuente': nk.M_FUENTE, 'eventos': nk.M_EVENTOS}
 VEL_MM_MS = 6.0          # velocidad de conducción efectiva para los retardos
 RUIDO_P = 0.2            # probabilidad por ms de un evento de fondo (200 Hz)
@@ -241,7 +241,7 @@ class Red:
             td = TIPOS[pobs[T].tipo]
             if modos[T] == nk.M_DIN:
                 g = {'exc': AJUSTE['g_exc'], 'nmda': AJUSTE['g_exc'], 'inh': AJUSTE['g_inh'],
-                     'inh_lenta': AJUSTE['g_inh_lenta'], 'trepadora': 1.0}[pr.canal]
+                     'inh_lenta': AJUSTE['g_inh_lenta'], 'trepadora': 1.0, 'contraria': 1.0}[pr.canal]
                 pr_wmax[q] *= g
                 pr_w0[q] *= g
             if pr.regla == 'da':
@@ -250,10 +250,11 @@ class Red:
                 eoff += nS * K
             else:
                 pr_regla[q] = {'fija': nk.R_FIJA, 'stdp': nk.R_STDP, 'cerebelo': nk.R_CEREBELO,
-                               'inh': nk.R_INH}[pr.regla]
+                               'cerebelo_signo': nk.R_CEREBELO, 'inh': nk.R_INH}[pr.regla]
             if pr_regla[q] == nk.R_CEREBELO:
-                pr_L[q] = nk.L_CB
-                pr_alfa[q] = ALFA_CB
+                pr_L[q] = nk.L_CB if pr.plazo is None else int(pr.plazo)
+                # con signo: aprende la diferencia entre su trepadora y la del músculo contrario, y no tiende a ningún peso
+                pr_alfa[q] = 0.0 if pr.regla == 'cerebelo_signo' else ALFA_CB
             elif pr_regla[q] == nk.R_INH:
                 # punto de equilibrio: disparo asíncrono a la tasa objetivo del destino
                 pr_alfa[q] = self.pp_obj[T] * VENTANA_INH
@@ -266,8 +267,8 @@ class Red:
                 ret = int(pr.retardo)
             else:
                 dist = float(np.linalg.norm(self.pop_mni[S] - self.pop_mni[T]))
-                ret = int(round(1.0 + dist / VEL_MM_MS))
-            pr_ret[q] = max(1, min(ret, nk.RET_MAX))
+                ret = min(int(round(1.0 + dist / VEL_MM_MS)), nk.RET_MAX)
+            pr_ret[q] = max(1, ret)
             if pr.canal in ('inh', 'inh_lenta'):
                 cap_i[T] += pr.k
             else:
@@ -279,7 +280,9 @@ class Red:
             if modos[T] == nk.M_EVENTOS:
                 c *= 2.0
             carga[q] = c
-        assert int(pr_ret.max()) + nk.L_CB < nk.R_ANILLO
+        self.r_anillo = nk.R_ANILLO                            # ranuras del anillo: las que pida la vía que mira más atrás
+        while int((pr_ret + pr_L).max()) >= self.r_anillo:
+            self.r_anillo *= 2
         self.n_sin_cap = off
         self.n_proy = Q
         pop_cap_e = np.array([p.cap_e if p.cap_e else int(math.ceil(cap_e[i] * 1.6)) + 2
@@ -331,8 +334,8 @@ class Red:
 
         # ------------------------------------------------------------ anillo de espigas
         cap = max(8192, nd // 8 + self.n_gr // 64)
-        self.anillo = np.zeros((nk.R_ANILLO, cap), i32)
-        self.anillo_off = np.zeros((nk.R_ANILLO, P + 1), i32)
+        self.anillo = np.zeros((self.r_anillo, cap), i32)
+        self.anillo_off = np.zeros((self.r_anillo, P + 1), i32)
         cap_c = int(np.diff(ch_ini).max()) + 1
         self.spk_tmp = np.zeros((nch, cap_c), i32)
         self.spk_n = np.zeros(nch, i32)
@@ -342,7 +345,12 @@ class Red:
         self.gbuf_n = np.zeros(max(1, self.n_pop_gr), i32)
 
         # ------------------------------------------------------------ tuplas para numba
-        self.LUT = nk.construir_luts()
+        # cuánto integra una granulosa (`tau_gr` en el extra de su población): una tabla para todas
+        taus = {p.extra.get('tau_gr', nk.TAU_GR) for p in pobs[self.n_pop_din:]} or {nk.TAU_GR}
+        if len(taus) > 1:
+            raise ValueError('las granulosas comparten constante de tiempo (tau_gr)')
+        self.tau_gr = float(taus.pop())
+        self.LUT = nk.construir_luts(tau_gr=self.tau_gr)
         self.POB = (pop_ini, pop_n, modos, pop_gidx, pop_alto, pop_cap_e, pop_cap_i)
         self.PP = (self.pp_a, self.pp_b, self.pp_c, self.pp_d, self.pp_kn, self.pp_rp, self.pp_rw,
                    self.pp_imod, self.pp_gan, self.pp_ginh)
@@ -411,6 +419,9 @@ class Red:
                        VENTANA_INH, ALFA_CB, GR_THETA, VEL_MM_MS)).encode())
         for p in self.pobs:
             h.update(repr((p.nombre, p.tipo, p.n, p.tasa, p.grupos, p.forma, p.homeostasis)).encode())
+            for ajuste in ('golgi', 'tau_gr'):
+                if p.extra.get(ajuste):
+                    h.update(repr((ajuste, p.extra[ajuste])).encode())
         from .genoma.aprendizaje import TIPOS_NUEVOS
         aprende = getattr(self.genoma, 'aprende', False)
         for t in sorted(TIPOS.values(), key=lambda t: t.nombre):
@@ -420,6 +431,8 @@ class Red:
         for pr in self.proys:
             h.update(repr((pr.origen, pr.destino, pr.k, pr.canal, pr.regla, pr.w, pr.w0, pr.sigma,
                            pr.o, pr.d, pr.eta, pr.retardo, pr.unico, pr.sobre)).encode())
+            if pr.plazo is not None:
+                h.update(repr(('plazo', pr.plazo)).encode())
         # la química en la que maduró la red forma parte de ella (la homeostasis se ajustó con ella)
         Q = self.genoma.quimica
         h.update(repr((Q.SUSTANCIAS, Q.LIBERACION, Q.RECEPTORES, Q.PERFIL)).encode())

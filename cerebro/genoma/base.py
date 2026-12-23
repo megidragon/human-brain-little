@@ -222,8 +222,8 @@ class Proyeccion:
     origen: str
     destino: str
     k: float                 # grado de entrada objetivo por neurona destino
-    canal: str = None        # 'exc' | 'inh' | 'inh_lenta' | 'nmda' | 'trepadora'
-    regla: str = None        # 'fija' | 'stdp' | 'da' | 'cerebelo' | 'inh'
+    canal: str = None        # 'exc' | 'inh' | 'inh_lenta' | 'nmda' | 'trepadora' | 'contraria'
+    regla: str = None        # 'fija' | 'stdp' | 'da' | 'cerebelo' | 'cerebelo_signo' | 'inh'
     w: float = None          # peso máximo (o peso fijo)
     w0: float = None         # peso inicial de una sinapsis nueva
     sigma: float = 0.15      # dispersión topográfica (>=1: uniforme)
@@ -233,9 +233,11 @@ class Proyeccion:
     vigor: float = 0.25      # fracción del déficit que se intenta cubrir por ciclo
     eta: float = None        # tasa de aprendizaje
     hebb: bool = None        # crecimiento dependiente de coactividad
-    retardo: int = None      # ms (None: por distancia)
+    retardo: int = None      # ms (None: por distancia, hasta 40; puesto a mano puede ser mayor: el anillo de espigas se alarga)
     unico: bool = False      # como mucho una sinapsis de esta clase por destino
     sobre: float = None      # sobreproducción transitoria (fracción sobre k)
+    plazo: int = None        # ms (reglas del cerebelo): lo que espera cada espiga de la fibra paralela antes de mirar si llegó la
+                             # trepadora.  Cuenta más la que llega al final de ese plazo; de media, 50 ms antes (None: 80)
 
 
 class Genoma:
@@ -314,13 +316,13 @@ class Genoma:
                 pr.regla = 'fija'
             if pr.w is None:
                 pr.w = {'exc': 0.06, 'inh': 0.15, 'inh_lenta': 0.02,
-                        'nmda': 0.02, 'trepadora': 1.0}[pr.canal]
+                        'nmda': 0.02, 'trepadora': 1.0, 'contraria': 1.0}[pr.canal]
             if pr.w0 is None:
                 pr.w0 = {'fija': 1.0, 'stdp': 0.3, 'da': 0.35, 'cerebelo': 0.5,
-                         'inh': 0.3}[pr.regla] * pr.w
+                         'cerebelo_signo': 0.5, 'inh': 0.3}[pr.regla] * pr.w
             if pr.eta is None:
                 pr.eta = {'fija': 0.0, 'stdp': 0.05, 'da': 0.02, 'cerebelo': 0.2,
-                          'inh': 0.03}[pr.regla]
+                          'cerebelo_signo': 0.2, 'inh': 0.03}[pr.regla]
             if pr.hebb is None:
                 pr.hebb = pr.regla in ('stdp', 'da')
             if pr.sobre is None:

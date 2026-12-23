@@ -190,6 +190,10 @@ class Cerebro:
         )
         r = self.red
         self._gr_prev = r.pop_cuenta[r.n_pop_din:].copy()
+        # el freno de las células de Golgi como control de ganancia (`golgi` en el extra de la población de granulosas, en
+        # fracción por ciclo): en décimas de segundo la capa vuelve a su tasa, cambie lo que cambie la entrada
+        self._golgi = np.array([p.extra.get('golgi', 0.0) for p in r.pobs[r.n_pop_din:]], np.float64)
+        self._golgi_prev, self._golgi_tasa = self._gr_prev.copy(), None
         self._gr_tasa = np.zeros(r.n_pop_gr)
         self._gr_obj = r.pp_obj[r.n_pop_din:].astype(np.float64)
         self._gr_n = r.pop_n[r.n_pop_din:].astype(np.float64)
@@ -361,6 +365,8 @@ class Cerebro:
                                   self._dec1, r.pr_puerta)
                 else:
                     g.consolidar()
+            if r.n_pop_gr and self._golgi.any():
+                self._golgi_paso(CICLO)
             if self._k_cons > 0.0 and t % cfg['T_CONS'] == 0:
                 self._consigna_paso(cfg['T_CONS'])
                 if t % 10000 == 0 and self.aprendizaje:
@@ -793,7 +799,24 @@ class Cerebro:
             self._gr_tasa += cfg['alfa'] * (tasa - self._gr_tasa)
             if cfg['eta_gr'] > 0:
                 err = np.clip((self._gr_obj - self._gr_tasa) / self._gr_obj, -3.0, 1.0)
+                err[self._golgi > 0.0] = 0.0                    # esas las lleva el freno de Golgi
                 r.gr_esc[:] = np.clip(r.gr_esc * np.exp(cfg['eta_gr'] * err), 0.05, 20.0)
+
+    golgi_tau_ms = 0.0          # memoria del freno de Golgi.  Con 30 ms el lazo oscilaba a unos 10 Hz (p115_sincronia.py)
+
+    def _golgi_paso(self, T):
+        """La inhibición de Golgi sobre las granulosas, por capa: sube cuando disparan de más y baja cuando de menos, y así
+        la parte de las fibras paralelas activas no depende de cuánta entrada haya (Marr 1969; Albus 1971)."""
+        r = self.red
+        cu = r.pop_cuenta[r.n_pop_din:]
+        tasa = (cu - self._golgi_prev) / (self._gr_n * T * 1e-3)
+        self._golgi_prev = cu.copy()
+        if self._golgi_tasa is None:
+            self._golgi_tasa = tasa
+        k = 1.0 - math.exp(-T / self.golgi_tau_ms) if self.golgi_tau_ms > 0.0 else 1.0
+        self._golgi_tasa = self._golgi_tasa + k * (tasa - self._golgi_tasa)
+        err = np.clip((self._gr_obj - self._golgi_tasa) / self._gr_obj, -3.0, 1.0)
+        r.gr_esc[:] = np.clip(r.gr_esc * np.exp(self._golgi * err), 0.05, 20.0)
 
     def medir(self, ms):
         """Avanza `ms` y devuelve la actividad media de ese tramo."""
@@ -1070,6 +1093,8 @@ class Cerebro:
         self.al_dia()
         self.red.guardar(carpeta)
         aux = dict(gr_prev=self._gr_prev, gr_tasa=self._gr_tasa, tasa_base=self.red.tasa_base)
+        if self._golgi_tasa is not None:
+            aux['golgi_tasa'] = self._golgi_tasa
         if puesto is not None:
             np.save(os.path.join(carpeta, 'tono_motor.npy'), self._expl['tono'])
             self._explora_poner(puesto)
@@ -1130,6 +1155,8 @@ class Cerebro:
         elif self.fase == 'adulto':
             self._memoria_del_genoma()
         self._gr_prev, self._gr_tasa = aux['gr_prev'], aux['gr_tasa']
+        self._golgi_prev = self.red.pop_cuenta[self.red.n_pop_din:].copy()
+        self._golgi_tasa = aux['golgi_tasa'] if 'golgi_tasa' in aux else None
         self.q.restaurar(dict(np.load(os.path.join(carpeta, 'quimica.npz'))), seguir=meta.get('formato', 1) >= 2)
         self.red.fijar_sobreproduccion(0.0 if self.fase == 'adulto' else 1.0)
         self.a_la_tarjeta()
@@ -1252,10 +1279,10 @@ class Raster:
         t = self.c.t
         P = r.n_pop_din
         if self.c.gpu is not None:
-            self.c.gpu.anillo_reciente([(t - CICLO + k) & nk.MASCARA for k in range(CICLO)])
+            self.c.gpu.anillo_reciente([(t - CICLO + k) & (r.r_anillo - 1) for k in range(CICLO)])
         for k in range(CICLO):
             paso = t - CICLO + k
-            slot = paso & nk.MASCARA
+            slot = paso & (r.r_anillo - 1)
             n = r.anillo_off[slot, P]
             if n:
                 f = self.fila_de[r.anillo[slot, :n]]

@@ -47,7 +47,6 @@ SONDEO_LISTA = 500
 CAB = 16                # cabecera del paquete de parámetros
 T0 = 32                 # cabecera del área de trabajo
 
-MASCARA = nk.MASCARA
 _f = np.float32
 F0, F1, F05 = _f(0.0), _f(1.0), _f(0.5)
 F_MS = _f(0.001)
@@ -82,7 +81,8 @@ F_FIJO, F_DEFIJO = _f(2.0 ** 20), _f(2.0 ** -20)
 # PAR (float32):      cabecera CAB | 13 filas por población | 2 por proyección (ganancia, eta) | gr_esc | tasa_ent
 #                     cabecera: 0-1 t (dos trozos de 20 bits), 2 ruido, 3 umbral granulosa, 4 pasos
 # GR (float32, n_gr × 2): potencial y hora de la última actualización (como red.gr: las dos en el mismo sector)
-# ACU (int32, n_din): entradas del paso en coma fija: 0 g_a, 1 g_n, 2 g_i, 3 g_b; 4 llegadas de fibra trepadora.
+# ACU (int32, n_din): entradas del paso en coma fija: 0 g_a, 1 g_n, 2 g_i, 3 g_b; 4 llegadas de fibra trepadora
+#      (las del músculo contrario, C_CONTRARIA, restan).
 #                     La fase B las pasa a la neurona y las deja a cero
 # ENT (int32, n_gr):  entrada del paso de cada granulosa en coma fija (≠ 0: hay que ponerla al día en la fase B)
 # TRAB (int64):       0 semilla, 1 n_fuente, 2 n_din, 3 n_pop_din, 4 G, 5 n_gr, 6 W, 7 P, 8 Q, 9 tareas de entrega,
@@ -168,7 +168,7 @@ if cuda is not None:
     @cuda.jit(device=True)
     def _cuentas(tp, tid, nth, P, POBI, CNT, TRAB, SAL):
         """Suma a pop_cuenta las espigas que entraron en el anillo en el paso tp."""
-        sl = tp & MASCARA
+        sl = tp & (CNT.shape[0] - 1)
         for p in range(tid, P, nth):
             c = int64(CNT[sl, p])
             rc = POBI[8, p]
@@ -183,7 +183,8 @@ if cuda is not None:
 
     @cuda.jit(device=True, fastmath=True)
     def _granulo(gi, ei, vv, hora, t, theta, n_din, n_pop_din, P, slot, par, POBI, ANI, CNT, TRAB, LUT, ENT, GR):
-        """Pone al día una granulosa que recibió entrada en este paso (vv y hora: su estado, ya leído)."""
+        """Pone al día una granulosa que recibió entrada en este paso (vv y hora: su estado, ya leído).  Su tabla
+        (nucleo.construir_luts) es la última de LUT y mide nk.EDAD_GR."""
         ENT[gi] = 0
         dtg = (t - int64(hora)) & nk.RELOJ_M
         if dtg > 0:
@@ -217,7 +218,7 @@ if cuda is not None:
         """Una tarea del reparto, hecha por los GS hilos de un grupo: `lps` hilos por espiga y GS / lps
         espigas a la vez."""
         S = int64(TAREA[6, tk])
-        sl = (t - TAREA[7, tk]) & MASCARA
+        sl = (t - TAREA[7, tk]) & (CNT.shape[0] - 1)
         r = int64(TAREA[2, tk])
         nsp = int64(CNT[sl, S])
         rc = POBI[8, S]
@@ -269,6 +270,13 @@ if cuda is not None:
                         j = STGT[base + k]
                         cuda.atomic.add(ACU, (0, j), _fijo(gan * SW[base + k]))
                         cuda.atomic.add(ACU, (4, j), int32(1))     # la traza de enseñanza, en la fase B
+            elif canal == nk.C_CONTRARIA:
+                for kk in range(r + sub * paso, nsp, paso * nsub):
+                    s = ANI[sl, rb + kk] - iniS
+                    base = off + s * K
+                    n = int64(SCNT[coff + s])
+                    for k in range(k0, n, dk):
+                        cuda.atomic.add(ACU, (4, STGT[base + k]), int32(-1))
             else:
                 if canal == nk.C_EXC:
                     fila = 0
@@ -297,14 +305,17 @@ if cuda is not None:
                     j = STGT[base + k]
                     if regla == nk.R_CEREBELO:
                         tr = ENS[j, 0]
-                        if tr > F0:
+                        if tr != F0:
                             dte = (t - int64(ENS[j, 1])) & nk.RELOJ_M
                             if dte < nk.EDAD_ENS:
                                 tr *= LUT[6144 + dte]
                             else:
                                 tr = F0
                         w = SW[base + k]
-                        w += eta * (alfa * (wmax - w) - tr * w)
+                        if alfa > F0:
+                            w += eta * (alfa * (wmax - w) - tr * w)
+                        else:                                  # con signo ('cerebelo_signo'): sin error, quieta
+                            w -= eta * wmax * tr
                         if w < F0:
                             w = F0
                         elif w > wmax:
@@ -397,8 +408,9 @@ if cuda is not None:
         grupo = tid // GS
         ngrupos = nth // GS
         carril = tid - grupo * GS
+        mascara = CNT.shape[0] - 1
         for t in range(t0, t0 + npasos):
-            slot = t & MASCARA
+            slot = t & mascara
             par = t & 1
             # ================= fase A: cuentas del paso anterior, reparto (visita A) y plasticidad (visita B)
             if t > t0:
@@ -418,7 +430,7 @@ if cuda is not None:
                 for tk in range(tid, NT, nth):
                     S = int64(TAREA[6, tk])
                     r = TAREA[2, tk]
-                    if r < CNT[(t - TAREA[7, tk]) & MASCARA, S] and r < POBI[8, S]:
+                    if r < CNT[(t - TAREA[7, tk]) & mascara, S] and r < POBI[8, S]:
                         if tk < NT0:
                             LIS[cuda.atomic.add(TRAB, 14 + par, int64(1))] = tk
                         else:
@@ -438,7 +450,7 @@ if cuda is not None:
                     tk = k
                     S = int64(TAREA[6, tk])
                     r = TAREA[2, tk]
-                    if r >= CNT[(t - TAREA[7, tk]) & MASCARA, S] or r >= POBI[8, S]:
+                    if r >= CNT[(t - TAREA[7, tk]) & mascara, S] or r >= POBI[8, S]:
                         continue
                 _tarea(t, tk, carril, n_din, o_q, o_g, Q, POBI, PROI, PROF, TAREA, PAR, LUT, ACU, ENT, HIST, ENS,
                        STGT, SW, SE, SCNT, ANI, CNT)
@@ -450,7 +462,7 @@ if cuda is not None:
                     tk = NT0 + k
                     S = int64(TAREA[6, tk])
                     r = TAREA[2, tk]
-                    if r >= CNT[(t - TAREA[7, tk]) & MASCARA, S] or r >= POBI[8, S]:
+                    if r >= CNT[(t - TAREA[7, tk]) & mascara, S] or r >= POBI[8, S]:
                         continue
                 _tarea(t, tk, carril, n_din, o_q, o_g, Q, POBI, PROI, PROF, TAREA, PAR, LUT, ACU, ENT, HIST, ENS,
                        STGT, SW, SE, SCNT, ANI, CNT)
@@ -869,6 +881,7 @@ if cuda is not None:
             eoff = PROI[5, p]
             hebb = PROI[10, p] != 0
             unico = (PROI[11, p] & 1) != 0
+            sello = int32(2) if PROI[6, p] == nk.C_CONTRARIA else int32(1)      # como nucleo.crecer
             multiple = (PROI[11, p] & 2) != 0
             canal = PROI[6, p]
             inhib = (canal == nk.C_INH) or (canal == nk.C_INH_LENTA)
@@ -937,7 +950,7 @@ if cuda is not None:
                     continue
                 if GRAD[fila, jg] >= capT:
                     continue
-                if unico and GRAD[2, jg] != 0:
+                if unico and (GRAD[2, jg] & sello) != 0:
                     continue
                 if hebb and din_T:
                     if HIST[jg, 0] == 0 or (t - int64(HIST[jg, 1])) > t_act:
@@ -952,12 +965,12 @@ if cuda is not None:
                     if dup:
                         continue
                 if unico:
-                    if cuda.atomic.cas(GRAD, (2, jg), int32(0), int32(1)) != 0:
+                    if (cuda.atomic.or_(GRAD, (2, jg), sello) & sello) != 0:
                         continue
                 if cuda.atomic.add(GRAD, (fila, jg), int32(1)) >= capT:
                     cuda.atomic.sub(GRAD, (fila, jg), int32(1))
                     if unico:
-                        GRAD[2, jg] = 0
+                        cuda.atomic.and_(GRAD, (2, jg), ~sello)
                     continue
                 STGT[base + n] = jg
                 SW[base + n] = w0
@@ -1004,6 +1017,7 @@ if cuda is not None:
             base = PROI[3, p] + s * K
             eoff = PROI[5, p]
             unico = (PROI[11, p] & 1) != 0
+            sello = int32(2) if PROI[6, p] == nk.C_CONTRARIA else int32(1)      # como nucleo.crecer
             canal = PROI[6, p]
             fila = 1 if (canal == nk.C_INH or canal == nk.C_INH_LENTA) else 0
             sem = semilla + p * 104729
@@ -1029,7 +1043,7 @@ if cuda is not None:
                     j = STGT[base + k]
                     cuda.atomic.sub(GRAD, (fila, j), int32(1))
                     if unico:
-                        GRAD[2, j] = 0
+                        cuda.atomic.and_(GRAD, (2, j), ~sello)
                     n -= 1
                     STGT[base + k] = STGT[base + n]
                     SW[base + k] = SW[base + n]
@@ -1280,8 +1294,8 @@ class MotorGPU:
         self.d_SW = cuda.device_array(r.syn_w.shape, np.float32, stream=st)
         self.d_SE = cuda.device_array(r.syn_e.shape, np.float32, stream=st)
         self.d_SCNT = cuda.device_array(r.syn_cnt.shape, np.uint16, stream=st)
-        self.d_ANI = cuda.device_array((nk.R_ANILLO, max(1, self.RC)), np.int32, stream=st)
-        self.d_CNT = cuda.device_array((nk.R_ANILLO, P), np.int32, stream=st)
+        self.d_ANI = cuda.device_array((r.r_anillo, max(1, self.RC)), np.int32, stream=st)
+        self.d_CNT = cuda.device_array((r.r_anillo, P), np.int32, stream=st)
         self.n_par = CAB + NPP * P + 2 * Q + self.G + max(1, r.n_fuente)
         self.h_PAR = cuda.pinned_array(self.n_par, np.float32)
         self.h_PAR[:] = 0.0
@@ -1637,9 +1651,9 @@ class MotorGPU:
 
     def _anillo_a_tarjeta(self):
         r, P = self.red, self.P
-        A = np.zeros((nk.R_ANILLO, max(1, self.RC)), np.int32)
-        C = np.zeros((nk.R_ANILLO, P), np.int32)
-        for sl in range(nk.R_ANILLO):
+        A = np.zeros((r.r_anillo, max(1, self.RC)), np.int32)
+        C = np.zeros((r.r_anillo, P), np.int32)
+        for sl in range(r.r_anillo):
             off = r.anillo_off[sl].astype(np.int64)
             cnt = np.minimum(np.diff(off), self.rcap)
             C[sl] = cnt
@@ -1655,7 +1669,7 @@ class MotorGPU:
         """Pasa el anillo de la tarjeta (un tramo por población) al formato de la CPU (todas seguidas)."""
         r, P = self.red, self.P
         C = self.d_CNT.copy_to_host(stream=self.flujo)
-        slots = range(nk.R_ANILLO) if slots is None else slots
+        slots = range(r.r_anillo) if slots is None else slots
         filas = {sl: self.d_ANI[sl].copy_to_host(stream=self.flujo) for sl in slots}
         self.flujo.synchronize()
         cap = r.anillo.shape[1]

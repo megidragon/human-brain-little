@@ -58,9 +58,11 @@ CORTO = OrderedDict([
 ])
 LADO = {'I': 'izquierdo', 'D': 'derecho', 'M': 'línea media'}
 CANAL = {'exc': 'excitadora (AMPA+NMDA)', 'inh': 'inhibidora (GABA-A)', 'inh_lenta': 'inhibidora lenta (GABA-B)',
-         'nmda': 'excitadora (NMDA)', 'trepadora': 'fibra trepadora'}
+         'nmda': 'excitadora (NMDA)', 'trepadora': 'fibra trepadora',
+         'contraria': 'trepadora del músculo contrario (por interneuronas)'}
 REGLA = {'fija': 'fija', 'stdp': 'hebbiana (STDP)', 'da': 'tres factores (dopamina)',
-         'cerebelo': 'cerebelosa (error de la oliva)', 'inh': 'inhibitoria homeostática'}
+         'cerebelo': 'cerebelosa (error de la oliva)',
+         'cerebelo_signo': 'cerebelosa con signo (error propio menos el del contrario)', 'inh': 'inhibitoria homeostática'}
 
 
 def miles(n):
@@ -120,7 +122,7 @@ class Contexto:
         if self.P[pr.destino].modo != 'dinamica':
             return pr.w
         return pr.w * {'exc': AJUSTE['g_exc'], 'nmda': AJUSTE['g_exc'], 'inh': AJUSTE['g_inh'],
-                       'inh_lenta': AJUSTE['g_inh_lenta'], 'trepadora': 1.0}[pr.canal]
+                       'inh_lenta': AJUSTE['g_inh_lenta'], 'trepadora': 1.0, 'contraria': 1.0}[pr.canal]
 
     def sinapsis_objetivo(self, pr):
         return pr.k * self.n(pr.destino) * (pr.d[1] - pr.d[0])

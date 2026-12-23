@@ -120,18 +120,36 @@ def _ensayo():
 GUIA = _guia()
 GUIA.update(_ensayo())
 TENDON = 'ent.tendon.{h}.cuerpo'
-OLIVA_Z, PURK_Z, NUC_Z = 'bul.oliva.{h}.zonas', 'cbl.zonas.{h}.purkinje', 'cbl.zonas.{h}.nucleo'
+OLIVA_Z, PURK_Z, NUC_Z, MLI_Z = 'bul.oliva.{h}.zonas', 'cbl.zonas.{h}.purkinje', 'cbl.zonas.{h}.nucleo', 'cbl.zonas.{h}.mli'
 ROJO_Z = 'mes.rojo.{c}.zonas'      # el núcleo rojo del otro lado: su vía vuelve a cruzar hasta la médula
 if GUIA.get('pint'):
     # ENSAYO: la capa premotora ajusta su tasa con su umbral (homeostasis intrínseca), no escalando sus sinapsis:
     # con el escalado, cada entrada nueva (la del cerebelo) le quita mando a la corteza
     TIPOS_NUEVOS += ('GLU_P',)
-    TIPOS['GLU_P'] = dataclasses.replace(TIPOS['GLU'], nombre='GLU_P', homeo='intrinseca')
+    # «pnm», «mnm»: parte lenta (NMDA) de sus entradas.  Con la de las demás neuronas (1), respondían a los golpes sincronizados y
+    # casi nada a una orden sostenida: el ruido de la microzona, un 12 % de su orden, llegaba a las premotoras como un 43 %
+    TIPOS['GLU_P'] = dataclasses.replace(TIPOS['GLU'], nombre='GLU_P', homeo='intrinseca', ruido=GUIA.get('pru', 1.0),
+                                         nmda=GUIA.get('pnm', TIPOS['GLU'].nmda))
+if GUIA.get('mint'):
+    # ENSAYO: lo mismo en las motoneuronas del cuerpo.  El escalado las dejaba en 0,27 de su entrada y a las premotoras en
+    # 0,12: entre las dos, la orden entera de una microzona movía el músculo 1 o 2 Hz (p111_zonas.py).  En la médula
+    # embrionaria la actividad motora se recupera cambiando la excitabilidad de la célula, no escalando las sinapsis
+    # (Wilhelm, Rich y Wenner 2009)
+    TIPOS_NUEVOS += ('MOTO_I',)
+    TIPOS['MOTO_I'] = dataclasses.replace(TIPOS['MOTO_S'], nombre='MOTO_I', homeo='intrinseca', ruido=GUIA.get('mru', 0.2),
+                                          nmda=GUIA.get('mnm', TIPOS['MOTO_S'].nmda))
 if GUIA.get('zonas'):
     # el relevo del núcleo rojo: poca adaptación (como las neuronas de los núcleos del cerebelo) y reposo bajo
     TIPOS_NUEVOS += ('GLU_Z',)
     TIPOS['GLU_Z'] = dataclasses.replace(TIPOS['DCN'], nombre='GLU_Z', tasa=3.0, clase='glu',
                                          doc='núcleo rojo magnocelular: relevo de poca adaptación')
+if GUIA.get('pznm'):
+    # ENSAYO: parte lenta (100 ms) de las fibras paralelas sobre las Purkinje de las microzonas y sus interneuronas.  Las
+    # granulosas detectan coincidencias y disparan a golpes con el ritmo de la corteza (variación de 0,85 en 10 ms; al azar,
+    # 0,10); con sinapsis rápidas cada golpe pasaba al núcleo y a los músculos (p115_sincronia.py)
+    TIPOS_NUEVOS += ('PURK_Z', 'MLI_Z')
+    TIPOS['PURK_Z'] = dataclasses.replace(TIPOS['PURK'], nombre='PURK_Z', nmda=GUIA['pznm'])
+    TIPOS['MLI_Z'] = dataclasses.replace(TIPOS['MLI'], nombre='MLI_Z', nmda=GUIA['pznm'])
 if GUIA.get('paso'):
     # el marcapasos de la marcha: ráfagas con recurrencia y cansancio lento (p98_medios_centros.py); callado sin impulso
     TIPOS_NUEVOS += ('RITMO_M',)
@@ -143,9 +161,14 @@ if GUIA.get('mus'):
     TIPOS_NUEVOS += ('TC_M',)
     TIPOS['TC_M'] = dataclasses.replace(TIPOS['TC'], nombre='TC_M', tasa=GUIA.get('mtasa', 20.0), ruido=GUIA.get('mruido', 1.0),
                                         doc='tálamo-cortical del sentido muscular: disparo sostenido, poco ruido')
+if GUIA.get('vsc'):
+    # el relevo de la copia del generador hacia el cerebelo: responde al ritmo y poco a cada espiga; una parte, más lenta
+    TIPOS_NUEVOS += ('GLU_V', 'GLU_VL')
+    TIPOS['GLU_V'] = dataclasses.replace(TIPOS['GLU'], nombre='GLU_V', ruido=0.5, nmda=GUIA.get('vnm', 1.0), doc='neurona del tracto espinocerebeloso ventral')
+    TIPOS['GLU_VL'] = dataclasses.replace(TIPOS['GLU'], nombre='GLU_VL', ruido=0.5, nmda=GUIA.get('vnml', 12.0), doc='neurona del tracto espinocerebeloso ventral, de entrada lenta')
 MAPA_M = 'tálamo-cortical, mapa muscular: '        # las que explora y ajusta el premio (Cerebro.activar_memoria, explora_mapa)
 RELEVO_M, TALAMO_M = 'bul.musculo.{h}.glu', 'tal.vpl.{h}.musculo'
-CENTRO, FRENO = 'med.marcha.{h}.centro', 'med.marcha.{h}.freno'
+CENTRO, FRENO, COPIA = 'med.marcha.{h}.centro', 'med.marcha.{h}.freno', 'med.espinocerebelosa.{h}.'
 ORDEN = [f'{x}_flexor' for x in SEGMENTOS] + [f'{x}_extensor' for x in SEGMENTOS]
 
 # Valores de Cerebro.activar_memoria para este genoma (los de la sesión en la que aprendió frente a su
@@ -168,7 +191,7 @@ def poblaciones(G):
         G.pobs[f'ent.gusto.{h}.ganglios'].extra['tasa_base'] = TASA_GUSTO
         G.pobs[f'ctx.m1.{h}.L5_ET'].tipo = 'PIR_ET_R'
         mot = G.pobs[f'sal.medular.{h}.motoneuronas']
-        mot.tipo = 'MOTO_S'
+        mot.tipo = 'MOTO_I' if GUIA.get('mint') else 'MOTO_S'
         mot.homeostasis = 0.0
         G.pobs[f'med.asta.{h}.flexora'].tasa = TASA_ASTA
         G.pobs[f'bul.deglucion.{h}.glu'].tasa = TASA_DEGLUCION
@@ -190,8 +213,15 @@ def poblaciones(G):
         zx = {'m_min': int(GUIA['zmin'])} if GUIA.get('zmin') else {}     # neuronas mínimas por microzona
         G.pob(OLIVA_Z, 'IO', 400, 'inferior_olive', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx),
               doc='oliva inferior, parte de los miembros: una microzona por músculo')
-        G.pob(PURK_Z, 'PURK', 2000, 'cb_anterior', grupos=ORDEN, forma='columna', n_min=60, extra=dict(zx), division='cerebelo',
+        G.pob(PURK_Z, 'PURK_Z' if GUIA.get('pznm') else 'PURK', 2000, 'cb_anterior', grupos=ORDEN, forma='columna', n_min=60, extra=dict(zx), division='cerebelo',
               homeostasis=hz, doc='zona intermedia del cerebelo: células de Purkinje de la microzona de cada músculo')
+        if GUIA.get('mli'):
+            # ENSAYO: las interneuronas de la capa molecular de las microzonas.  Sin ellas, cada subida y bajada de toda la capa
+            # de granulosas movía a la vez todas las Purkinje de las microzonas; el núcleo respondía en bloque y arrastraba a
+            # la salida de la corteza motora y a las motoneuronas (correlación por pares de 0,38 y 0,67; sin el núcleo, 0,02 y
+            # 0,04: p115_sincronia.py).  Reciben las mismas fibras paralelas y restan lo que es común a todas
+            G.pob(MLI_Z, 'MLI_Z' if GUIA.get('pznm') else 'MLI', GUIA.get('mln', 6000), 'cb_anterior', n_min=400, division='cerebelo',
+                  doc='zona intermedia del cerebelo: interneuronas estrelladas y en cesta de las microzonas')
         G.pob(NUC_Z, 'DCN', 800, 'interposed', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx), division='cerebelo',
               tasa=GUIA.get('nuc', 10.0), homeostasis=hz, doc='núcleo interpuesto: la salida de la microzona de cada músculo')
         G.pob('mes.rojo.{h}.zonas', 'GLU_Z', 600, 'red_nucleus', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx), tasa=GUIA.get('rojo', 3.0),
@@ -204,6 +234,10 @@ def poblaciones(G):
               doc='generador de la marcha: los dos medios centros de la pierna, flexor y extensor')
         G.pob(FRENO, 'GABA', 240, 'medula_espinal', grupos=dos, forma='columna', tasa=40.0, homeostasis=0.0, extra={'m_min': 12, 'innata': True},
               doc='generador de la marcha: interneuronas que alternan flexor con extensor y una pierna con la otra')
+        if GUIA.get('vsc'):
+            for parte, tipo in (('ventral', 'GLU_V'), ('ventral_lenta', 'GLU_VL')):
+                G.pob(COPIA + parte, tipo, 1000, 'medula_espinal', grupos=dos, forma='columna', tasa=GUIA.get('vtasa', 20.0), extra={'m_min': int(GUIA.get('vmin', 150))},
+                      doc='tracto espinocerebeloso ventral: la copia del ritmo del generador que va al cerebelo')
     if GUIA.get('mus'):
         G.pob(RELEVO_M, 'GLU', 400, 'medulla', grupos=ORDEN, forma='columna', tasa=15.0, extra={'m_min': 10},
               doc='relevo bulbar del sentido muscular (núcleo Z y parte rostral del cuneiforme): una columna por músculo')
@@ -214,6 +248,32 @@ def poblaciones(G):
               doc='ventral posterolateral, parte oral: el sentido muscular, aparte del tacto, hacia el área 3a y la 4')
         for h in 'ID':
             G.pobs[f'ent.propio.{h}.cuerpo'].extra['m_min'] = int(GUIA.get('husos', 40))
+    elif GUIA.get('husos'):
+        for h in 'ID':
+            G.pobs[f'ent.propio.{h}.cuerpo'].extra['m_min'] = int(GUIA['husos'])
+    if GUIA.get('gzh'):
+        # ENSAYO: las granulosas de los lóbulos del cuerpo, a más tasa que las demás (0,3 Hz): entre ellas tienen que
+        # contar, en cada décima de segundo, cómo están los miembros
+        for h in 'ID':
+            for b in ('ant', 'VIII'):
+                G.pobs[f'cbl.{b}.{h}.granulo'].tasa = GUIA['gzh']
+    if GUIA.get('tgr'):
+        # ENSAYO: cuánto tiempo suma una granulosa lo que le llega.  Con 8 ms solo dispara cuando coinciden tres de sus cuatro
+        # fibras: no cuenta cuánto dispara cada una, y la capa entera va a golpes (ocho veces la variación del azar).  Las de
+        # verdad suman durante decenas de milisegundos por sus receptores NMDA (Schwartz y cols. 2012)
+        for nombre, p in G.pobs.items():
+            if nombre.startswith('cbl.') and nombre.endswith('.granulo'):
+                p.extra['tau_gr'] = GUIA['tgr']
+    if GUIA.get('npm'):
+        for h in 'ID':
+            G.pobs[f'pon.np.{h}.motor'].n_min = int(GUIA['npm'])        # fibras pontocerebelosas motoras (al 10 % salían 150)
+    if GUIA.get('golgi'):
+        # ENSAYO: el freno de Golgi como control de ganancia de cada capa de granulosas (simulador._golgi_paso).  Sin él, en
+        # cuanto el cuerpo se movía entraban más fibras paralelas, las Purkinje de las microzonas pasaban de 39 a 60-90 Hz
+        # y el núcleo se quedaba callado (p111_zonas.py)
+        for nombre, p in G.pobs.items():
+            if nombre.startswith('cbl.') and nombre.endswith('.granulo'):
+                p.extra['golgi'] = GUIA['golgi']
     # neuronas mínimas por músculo («mmin») y en la salida de la corteza motora («etmin»): estudio, apartado 24
     if GUIA.get('mmin'):
         for h in 'ID':
@@ -311,9 +371,18 @@ def conexiones(G):
             for seg in ('cadera', 'rodilla', 'tobillo'):
                 j = ORDEN.index(seg + ('_extensor' if q else '_flexor'))
                 G.con(CENTRO, PREMOTORA, 6, o=mitad[q], d=(j / 20.0, (j + 1) / 20.0), sigma=1.0, w=GUIA['paso'], via='generador de la marcha', **F)
+        if GUIA.get('vsc'):
+            for q in (0, 1):
+                for parte in ('ventral', 'ventral_lenta'):
+                    G.con(CENTRO, COPIA + parte, 12, o=mitad[q], d=mitad[q], sigma=1.0, w=0.12, via='copia del generador', **F)
         # lo pone en marcha la región locomotora del mesencéfalo, por la reticular, y la planta del pie al apoyar
         G.con('bul.frb.{h}.glu', CENTRO, 4, sigma=1.0, w=GUIA.get('pimp', 0.10), via='reticuloespinal: orden de andar', **F)
         G.con('ent.tacto.{h}.cuerpo', CENTRO, 6, o=(0.0, 0.2), sigma=1.0, w=GUIA.get('pimp', 0.10), via='planta del pie: apoyo', **F)
+        if GUIA.get('pcad'):
+            # ENSAYO: la cadera pone el generador en hora.  La cadera extendida (huso del flexor) empieza el paso; la flexionada
+            # (huso del extensor), el apoyo (Pang y Yang 2000, en niños de 5 a 12 meses)
+            for q, seg_ext in ((0, False), (1, True)):
+                G.con('ent.propio.{h}.cuerpo', CENTRO, 8, o=musculo('cadera', seg_ext), d=mitad[q], sigma=1.0, w=GUIA['pcad'], w0=GUIA['pcad'], via='husos de la cadera', **F)
     if GUIA.get('mus'):
         # El sentido muscular con vía propia (estudio, apartado 24).  En el genoma de siempre los husos comparten relevo con el
         # tacto y los del flexor y el extensor, de signo contrario, se juntan: a la corteza no llegaba en qué momento está
@@ -367,6 +436,10 @@ def conexiones(G):
                   via='espino-olivar (cruzada): el error que la microzona corrige', **F)
             G.con('bul.oliva.{c}.zonas', PURK_Z, 1, canal='trepadora', o=oj, d=oj, sigma=1.0, w=GUIA.get('cfw', 0.6), unico=True,
                   sobre=0.6, vigor=0.6, via='fibra trepadora de la microzona (cruzada)', **F)
+            if GUIA.get('signo'):
+                op = ORDEN.index(seg + ('_flexor' if ext else '_extensor'))
+                G.con('bul.oliva.{c}.zonas', PURK_Z, 1, canal='contraria', o=(op / 20.0, (op + 1) / 20.0), d=oj, sigma=1.0, w=1.0, unico=True,
+                      sobre=0.6, vigor=0.6, via='trepadora del músculo contrario, por las interneuronas moleculares', **F)
             G.con('bul.oliva.{c}.zonas', NUC_Z, 3, o=oj, d=oj, sigma=1.0, w=GUIA.get('col', 0.05),
                   via='colaterales trepadoras de la microzona', **F)
             G.con(PURK_Z, NUC_Z, 20, o=oj, d=oj, sigma=1.0, w=GUIA.get('pcn', 0.15), via='corticonuclear de la microzona', **F)
@@ -390,7 +463,70 @@ def conexiones(G):
         # las fibras paralelas traen el contexto: el cuerpo y la orden (lóbulo anterior y VIII), y lo que la corteza
         # ve, oye y se propone (VI y Crus I)
         for bloque, k in (('ant', 1000), ('VIII', 400), ('VI', 300), ('crusI', 300)):
-            G.con(f'cbl.{bloque}.' + '{h}.granulo', PURK_Z, k, regla='cerebelo', w=GUIA.get('pfw', 0.03),
-                  eta=GUIA.get('pfeta', 0.02), sigma=1.0, sobre=0.0, vigor=0.5, hebb=False, via='fibras paralelas')
+            G.con(f'cbl.{bloque}.' + '{h}.granulo', PURK_Z, k, regla='cerebelo_signo' if GUIA.get('signo') else 'cerebelo', w=GUIA.get('pfw', 0.03),
+                  eta=GUIA.get('pfeta', 0.02), sigma=1.0, sobre=0.0, vigor=0.5, hebb=False, via='fibras paralelas',
+                  plazo=int(GUIA['plz']) if GUIA.get('plz') else None)
+            if GUIA.get('mli'):
+                G.con(f'cbl.{bloque}.' + '{h}.granulo', MLI_Z, k * GUIA.get('mlg', 500) / 2000.0, w=GUIA.get('mlp', 0.06), sigma=1.0, via='fibras paralelas', **F)
+        if GUIA.get('mli'):
+            G.con(MLI_Z, PURK_Z, GUIA.get('mlk', 200), sigma=1.0, w=GUIA['mli'], via='células estrelladas y en cesta', **F)
         G.con('pon.np.{c}.motor', NUC_Z, 8, sigma=1.0, w=0.05, via='colaterales musgosas', **F)
         G.con('ent.propio.{h}.cuerpo', NUC_Z, 4, sigma=1.0, w=0.05, via='colaterales musgosas', **F)
+    if GUIA.get('gesp'):
+        # ENSAYO: en los lóbulos del cuerpo (anterior y VIII), más dendritas de cada granulosa para el sentido muscular
+        # (espinocerebelosa) y menos para la corteza motora.  Cada una tiene cuatro
+        for pr in G.proys:
+            if pr.destino.split('.')[1] in ('ant', 'VIII') and pr.destino.endswith('.granulo'):
+                if pr.origen.startswith('ent.propio.'):
+                    pr.k = GUIA['gesp']
+                elif pr.origen.startswith('pon.np.'):
+                    pr.k = max(0.25, 3.75 - GUIA['gesp'])
+                elif pr.origen.startswith('bul.lrn.'):
+                    pr.k = 0.25
+    if GUIA.get('paso') and GUIA.get('pcop'):
+        # ENSAYO: la copia del generador de pasos al cerebelo (tracto espinocerebeloso ventral: Arshavsky y cols. 1978, que
+        # disparan con el ritmo también sin movimiento).  «pcop»: cuántas de las cuatro dendritas de cada granulosa la reciben.
+        # Sin ella, el cuerpo suelto se salía del ciclo del paso y ya no volvía (p112_banco.py)
+        for b in ('ant', 'VIII'):
+            for pr in G.proys:
+                if pr.destino in (f'cbl.{b}.I.granulo', f'cbl.{b}.D.granulo') and pr.canal != 'inh' and '.golgi' not in pr.origen:
+                    pr.k *= (4.0 - GUIA['pcop']) / 4.0
+            # sus neuronas disparan en ráfagas, a 90 Hz de media (las demás fibras musgosas, a 5-17): con el peso de las otras
+            # («pcw» 0,42) la capa entera iba detrás del generador.  Y son pocas y van juntas: por un relevo de cientos de
+            # neuronas («vsc»), la copia llega repartida
+            # «ubc»: con la copia tal cual, las fibras paralelas distinguen una mitad del paso de la otra, pero no el principio de
+            # cada mitad de su final, y las rodillas, que van un cuarto de ciclo por delante de las caderas, aprendían a
+            # destiempo (p118_codigo.py).  Las células en penacho de la capa granulosa devuelven más tarde lo que les llega, cada
+            # una a su tiempo (Guo y cols. 2021); en el pez eléctrico son las que reparten en el tiempo la copia de la orden
+            # motora (Kennedy y cols. 2014).  Aquí, resumidas: la misma copia con cuatro retrasos, el mayor de «ubc» ms
+            retrasos = [None] + [int(GUIA['ubc'] * i / 3.0) for i in (1, 2, 3)] if GUIA.get('ubc') else [None]
+            for o, kk in ((COPIA + 'ventral', 0.5), (COPIA + 'ventral_lenta', 0.5)) if GUIA.get('vsc') else ((CENTRO, 1.0),):
+                for ret in retrasos:
+                    G.con(o, f'cbl.{b}.' + '{h}.granulo', kk * GUIA['pcop'] / len(retrasos), w=GUIA.get('pcw', 0.08), sigma=1.0, sobre=0.0, vigor=0.5, hebb=False,
+                          via='fibras musgosas: espinocerebelosa ventral (copia del generador)' + (f', por células en penacho, {ret} ms' if ret else ''), retardo=ret, **F)
+    if GUIA.get('ubm'):
+        # ENSAYO: lo mismo para una parte («ubm») de las demás fibras musgosas de los lóbulos del cuerpo: dónde estaban los
+        # miembros, y qué se les mandó, hace una y dos décimas
+        for pr in list(G.proys):
+            if pr.destino.split('.')[1] in ('ant', 'VIII') and pr.destino.endswith('.granulo') and pr.canal != 'inh' \
+                    and '.golgi' not in pr.origen and not pr.origen.startswith('med.'):
+                for ret in (100, 200):
+                    G.proys.append(dataclasses.replace(pr, k=pr.k * GUIA['ubm'] / 2.0, retardo=ret, via=(pr.via or '') + f', por células en penacho, {ret} ms'))
+                pr.k *= 1.0 - GUIA['ubm']
+    # ENSAYO («pesc», «mesc»): con la homeostasis intrínseca nadie baja ya las entradas de las premotoras y de las
+    # motoneuronas; estos factores ponen su tamaño (el escalado del desarrollo las dejaba en 0,12 y 0,27)
+    for pr in G.proys:
+        f = GUIA.get('pesc') if pr.destino.startswith('med.premotora.') else \
+            GUIA.get('mesc') if pr.destino.startswith('sal.medular.') and pr.destino.endswith('.motoneuronas') else None
+        if pr.origen.startswith('med.ia.'):
+            f = GUIA.get('iam')                        # la inhibición recíproca, a la medida de las entradas
+        elif pr.origen.endswith('.inhibidora'):
+            f = None
+        elif f and pr.origen.startswith('ctx.m1.'):
+            f *= GUIA.get('cstw', 1.0)                 # la vía corticoespinal del recién nacido, aún floja
+        elif f and pr.origen.startswith('med.premotora.') and pr.destino.startswith('med.premotora.'):
+            f *= GUIA.get('rec', 1.0)                  # recurrencia dentro de cada grupo premotor
+        if f is not None and f != 1.0:
+            pr.w *= f
+            if pr.w0 is not None:
+                pr.w0 *= f
