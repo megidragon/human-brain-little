@@ -66,6 +66,7 @@ class Leccion:
     descripcion = ''
     duracion_s = 60.0
     relevantes = Relevantes()
+    clave, mejor = '', 1                    # la cifra del resultado que dice si sabe hacerlo, y si es mejor más (1) o menos (-1)
     hora = (1000, 11000)                    # de día
     presion = None                          # presión de sueño durante la lección (None: descansado; cerebro/sueno.py)
 
@@ -127,6 +128,7 @@ class Leccion:
 class Mirar(Leccion):
     nombre = 'mirar'
     descripcion = 'girar la cabeza hacia la comida que aparece en el patio'
+    clave, mejor = 'mirando', 1
     relevantes = Relevantes(cabeza=(0, 1))
 
     def _preparar(self):
@@ -177,6 +179,7 @@ class Mirar(Leccion):
 class Comer(Leccion):
     nombre = 'comer'
     descripcion = 'llevarse a la boca la comida que tiene en la mano derecha'
+    clave, mejor = 'bocados_por_minuto', 1
     relevantes = Relevantes(articulaciones=BRAZO_D, cabeza=(0, 1), boca=True)
 
     def _preparar(self):
@@ -215,6 +218,7 @@ class Comer(Leccion):
 class Andar(Leccion):
     nombre = 'andar'
     descripcion = 'andar por el prado hasta sitios al azar, girando para esquivar árboles y mesas'
+    clave, mejor = 'adelante_por_minuto', 1
     relevantes = Relevantes(articulaciones=PIERNAS)
 
     def _preparar(self):
@@ -306,6 +310,7 @@ class Pasos(Andar):
 class IrAComida(Leccion):
     nombre = 'ir_a_comida'
     descripcion = 'ir hasta la comida que se ve en una mesa, cogerla y comérsela'
+    clave, mejor = 'bocados', 1
     relevantes = Relevantes(articulaciones=PIERNAS + BRAZO_D + TRONCO_AMBOS, cabeza=(0, 1), boca=True)
     duracion_s = 45.0
     de_espaldas = False
@@ -378,6 +383,7 @@ class Buscar(IrAComida):
 class VolverACasa(Leccion):
     nombre = 'volver_a_casa'
     descripcion = 'volver a casa desde el prado y sentarse en la cama'
+    clave, mejor = 'distancia_final', -1
     relevantes = Relevantes(articulaciones=PIERNAS + TRONCO_AMBOS, cabeza=(0, 1))
     duracion_s = 70.0
     hora = (9000, 12000)
@@ -421,6 +427,7 @@ class VolverACasa(Leccion):
 class Descansar(Leccion):
     nombre = 'descansar'
     descripcion = 'sentarse en el suelo a descansar y levantarse después'
+    clave, mejor = 'sentado_s', 1
     relevantes = Relevantes(articulaciones=PIERNAS + TRONCO_AMBOS)
     duracion_s = 40.0
 
@@ -452,6 +459,7 @@ class Descansar(Leccion):
 class Dormir(Leccion):
     nombre = 'dormir'
     descripcion = 'de noche, ir a la cama, sentarse, tumbarse y quedarse quieto'
+    clave, mejor = 'tumbado_s', 1
     relevantes = Relevantes(articulaciones=TODO)
     duracion_s = 90.0
     hora = (13200, 14000)
@@ -490,6 +498,7 @@ class Dormir(Leccion):
 class Recoger(Leccion):
     nombre = 'recoger'
     descripcion = 'coger lo que hay en la mesa de delante, levantarlo y dejarlo en otro sitio de la mesa'
+    clave, mejor = 'movidos_por_minuto', 1
     relevantes = Relevantes(articulaciones=BRAZO_D + TRONCO_AMBOS, cabeza=(0, 1))
     CERCA, LEJOS = 0.55, 0.85               # los dos sitios de la mesa, en metros por delante del cuerpo
     SOLTADO_A = 0.15                        # se cuenta como movido si queda al menos a esa distancia de donde estaba

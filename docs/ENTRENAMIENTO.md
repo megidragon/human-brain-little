@@ -39,6 +39,7 @@ Los archivos están en `entrenamiento/`:
 | `lecciones.py` | las once lecciones |
 | `premio.py` | el premio y sus controles |
 | `sesion.py` | un episodio: el control compartido, la intención del cerebro y lo que se mide |
+| `escuela.py`, `figura_escuela.py` | lecciones por etapas, con examen de todas después de cada una y registro de los pesos (ver [La escuela](#la-escuela-lecciones-por-etapas-y-registro-del-aprendizaje)) |
 | `minecraft.py` | el maestro, sin red, moviendo un bot del servidor de Minecraft (ver [El maestro en Minecraft](#el-maestro-en-minecraft)) |
 | `operante.py` | condicionamiento operante: una gota dulce cuando el cerebro hace por sí solo un movimiento (ver [Condicionamiento operante](#condicionamiento-operante)) |
 
@@ -90,6 +91,25 @@ La carpeta `entrenamiento/alumnos/` no se versiona.
 **Prueba.** `python pruebas/prueba_entrenamiento.py` comprueba en alrededor de un minuto, sin cerebro, que el maestro sigue sabiendo hacer las once lecciones. También prueba su rutina de Minecraft, con el mundo de entrenamiento haciendo de mod. Con `--cerebro` vive además 20 s de `comer` con la plantilla de 0,02, para comprobar la sesión entera.
 
 **Velocidad.** A escala 0,02 en la GPU (RTX 3060), un episodio de 60 s simulados tarda unos 15 s, cuatro veces más deprisa que el tiempo real. Con tres alumnos a la vez tarda unos 22-24 s cada uno. El mundo cuesta en la CPU alrededor de 1,5 ms por tic; casi todo el tiempo es del cerebro.
+
+## La escuela: lecciones por etapas y registro del aprendizaje
+
+```
+python -m entrenamiento.escuela entrenar NOMBRE --plan pasos:2,comer:4,vivir:3,recoger:6 --eta 0.05 --dispositivo gpu
+python -m entrenamiento.escuela evaluar NOMBRE
+python -m entrenamiento.escuela informe NOMBRE
+```
+
+Sirve para contestar tres preguntas que un entrenamiento lección a lección no contesta: si lo nuevo borra lo de antes, si lo aprendido sigue ahí después de un rato de vida libre, y qué ha cambiado por dentro.
+
+- **Las etapas.** El plan es una lista de `LECCIÓN:MINUTOS`. El maestro lleva el cuerpo y el cerebelo corrige lo que el cerebro quería hacer; en las lecciones de brazo, la segunda mitad la hacen a medias (α = 0,5). Entre medias se repasan las lecciones ya dadas (`--repaso 0.25`: un minuto de repaso por cada cuatro de lección nueva). `vivir:MINUTOS` es tiempo sin maestro, con el cuerpo suelto y el aprendizaje en marcha.
+- **El examen.** Antes de empezar y después de cada etapa se hacen todas las lecciones del plan con el cuerpo suelto (α = 0), sin premio y con el aprendizaje parado, siempre en las mismas situaciones. Se juzga por lo que hace el cuerpo (metros hacia delante, bocados, cosas movidas), y al lado va lo que consigue el maestro con ese mismo cuerpo.
+- **El control.** Con `--control` las fibras paralelas de las microzonas no aprenden. Lo que mejore así no es aprendizaje de la lección. La escuela comprueba que esos pesos no se hayan movido, y si se mueven se para.
+- **Los pesos.** `cerebro/registro.py` sigue la misma muestra de sinapsis de cada vía plástica desde el principio, y no solo su media, que puede no moverse mientras la mitad sube y la otra mitad baja. De cada vía dice cuánto se ha apartado de su peso de partida, cuánto desde la mirada anterior, si el cambio es el mismo de antes y cuántas sinapsis se han renovado. De las microzonas, lo mismo por músculo y lado.
+
+En la carpeta del alumno quedan `escuela.json` (las etapas y los exámenes), `pesos.npz` y `pesos.jsonl` (unos 13 MB de muestra y 0,2 MB por mirada), `episodios.csv`, y el informe, `informe.md` e `informe.png`, que se rehace después de cada etapa. `python -m cerebro.registro entrenamiento/alumnos/NOMBRE/pesos` resume los pesos en texto.
+
+El alumno recuerda el genoma con el que se crió (`CEREBRO_GUIA`) y se reanuda con él. `python pruebas/prueba_registro.py` prueba el registro y la escuela en menos de un minuto.
 
 ## Un tic
 

@@ -231,6 +231,7 @@ def main(salida, op):
         c.red.pr_eta0[z.proy] = float(op['eta'])
     premiar = op.get('premio', 'no') != 'no'
     zan = Zancada(s)
+    s.sigue = 0.0                                              # aquí el compás lo toma Zancada, con «sigue» y «sigues»
     zan.relevo = float(op.get('relevo', zan.relevo))
     lec = LECCIONES[nombre](s.m, np.random.default_rng(999))
     lec.duracion_s = 10.0

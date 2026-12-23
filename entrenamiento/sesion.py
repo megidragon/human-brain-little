@@ -62,7 +62,38 @@ K_COSTUMBRE = 1.0 - math.exp(-DT_MS / 10000.0)  # la postura de costumbre del ce
 NOMBRES = [[f'{s}_{lado}' for s in SEGMENTOS] for lado in LADOS]
 
 
+class Compas:
+    """El maestro que lleva las piernas le toma el compás al alumno: cuando nota que la izquierda empieza el paso (el flexor del
+    generador de la médula toma el relevo), adelanta o atrasa el suyo una parte `sigue` de lo que se separan.  Si no, los dos ritmos se
+    cruzan y lo que se aprende en un momento del paso se desaprende en el siguiente (estudio, apartado 25)."""
+    RELEVO = 0.42            # fase del maestro cuando el flexor izquierdo toma el relevo
+
+    def __init__(self, c):
+        self.c, r = c, c.red
+        self.ids = [np.arange(*r.rango(f'med.marcha.{h}.centro', g)) for h in 'ID' for g in ('flexor', 'extensor')] \
+            if 'med.marcha.I.centro' in r.nombres else []
+        self.reiniciar()
+
+    def reiniciar(self):
+        self.x, self.antes = 0.0, None
+
+    def paso(self, maestro, sigue):
+        if not self.ids or not sigue:
+            return
+        self.c.al_dia('cuenta')
+        n = [int(self.c.red.cuenta[i].sum()) for i in self.ids]
+        if self.antes is not None:
+            d = [a - b for a, b in zip(n, self.antes)]
+            x = self.x + 0.5 * ((d[0] - d[1]) - (d[2] - d[3]) - self.x)
+            if self.x < 0 <= x:
+                maestro.fase = (maestro.fase + sigue * ((self.RELEVO - maestro.fase + 0.5) % 1.0 - 0.5)) % 1.0
+            self.x = x
+        self.antes = n
+
+
 class Sesion:
+    SIGUE = 0.6              # cuánto sigue el maestro el compás del alumno (solo con el genoma que tiene generador de pasos)
+
     def __init__(self, cuerpo, mundo, rng, premio='dulce'):
         self.cu = cuerpo
         self.m = mundo
@@ -77,6 +108,8 @@ class Sesion:
         self._g_cab = np.full(3, np.nan)
         self._g_boca = np.nan
         self.costumbre = None                    # (q, cabeza, mandíbula): la intención media reciente del cerebro
+        self.compas, self.sigue = Compas(cuerpo.c), self.SIGUE
+        self.adapta, self._habitual = None, {}   # ENSAYO: (parte, segundos) de la carga de costumbre que deja de contar como error
 
     # ---------------------------------------------------------------- intención del cerebro
     def _intencion(self, accion):
@@ -109,6 +142,15 @@ class Sesion:
         else:
             b0 = self.cu.boca.apertura if math.isnan(self._g_boca) else self._g_boca
             self._g_boca = b0 + K_GUIA * (g.boca - b0)
+
+    def _carga(self, canal, x):
+        """La carga que nota el alumno en un canal que le llevan, entre -1 y 1."""
+        if self.adapta:
+            parte, tau = self.adapta
+            m = self._habitual.get(canal, 0.0)
+            self._habitual[canal] = m + (1.0 - math.exp(-TIC_S / tau)) * (x - m)
+            x -= parte * m
+        return round(float(np.clip(x, -1, 1)), 4)
 
     # ---------------------------------------------------------------- un episodio
     def _errores(self, rel, guiadas, guiada_c, cq, cc, cm):
@@ -160,6 +202,7 @@ class Sesion:
         self._g_q[:] = np.nan
         self._g_cab[:] = np.nan
         self._g_boca = np.nan
+        self.compas.reiniciar()
         try:
             for k in range(n):
                 g = next(guion)
@@ -172,7 +215,7 @@ class Sesion:
                     for l, s in zip(*np.nonzero(guiadas)):
                         art[NOMBRES[l][s]] = dict(angulo=round(float(q_imp[l, s]), 4),
                                                   velocidad=round(float((q_imp[l, s] - self.q_ejec[l, s]) / TIC_S), 4),
-                                                  carga=round(float(np.clip(3.0 * (self.qc[l, s] - q_imp[l, s]), -1, 1)), 4))
+                                                  carga=self._carga((l, s), 3.0 * (self.qc[l, s] - q_imp[l, s])))
                     obs['articulaciones'] = art
                 # lo mismo con la cabeza y la boca: si no se le dice cuánto se aparta de donde se las llevan, no puede aprenderlas
                 llevada = {}
@@ -183,12 +226,14 @@ class Sesion:
                     llevada['mandibula'] = alfa * (self.mand - self._g_boca)
                     cu.boca.apertura = alfa * self._g_boca + (1.0 - alfa) * self.mand
                 if llevada:
-                    obs['cabeza_llevada'] = {k: round(float(np.clip(3.0 * v, -1, 1)), 4) for k, v in llevada.items()}
+                    obs['cabeza_llevada'] = {k: self._carga(k, 3.0 * v) for k, v in llevada.items()}
                 if entrenar and premiar:
                     self.premio.observacion(obs)
                 accion = cu.paso(obs)
                 m.tras_accion(accion)
                 self._intencion(accion)
+                if alfa > 0:
+                    self.compas.paso(leccion.maestro, self.sigue)
                 if self.costumbre is None:
                     self.costumbre = [self.qc.copy(), self.cab_c.copy(), self.mand]
                 cq, cc, cm = self.costumbre

@@ -238,6 +238,7 @@ Varios cerebros pueden compartir la tarjeta, cada uno en su proceso: tres del 5 
 | `experimentos/` | desarrollo, estímulos, fármacos, aprendizaje y equilibrio entre hemisferios |
 | `pruebas/prueba_rapida.py` | comprobación de regresión en dos minutos |
 | `pruebas/prueba_recarga.py` | guardar, cargar y congelar, en medio minuto |
+| `pruebas/prueba_registro.py` | el registro de los pesos (`cerebro/registro.py`) y la escuela por etapas, en menos de un minuto |
 
 ## 9. Qué es aproximado
 
