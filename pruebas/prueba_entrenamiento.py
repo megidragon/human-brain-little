@@ -14,6 +14,9 @@ Además, el maestro de Minecraft (entrenamiento/minecraft.py) en el mismo mundo,
 rutina a ciegas tiene que comer, andar, dar medias vueltas contadas por el vestíbulo (lo que cuenta
 tiene que coincidir con lo que gira el cuerpo), sentarse y, en la cama, tumbarse y levantarse.
 
+Y el listón del aprendizaje operante (entrenamiento/operante.py): sube con lo que hace el alumno, no baja
+del mínimo y nunca queda por encima de lo que da una articulación.
+
 Con --cerebro, además, vive 20 s de la lección de comer con la plantilla de cerebro nuevo de
 escala 0,02 (en CEREBRO_DISPOSITIVO, o en la CPU): comprueba que la sesión entera funciona con
 un cerebro de verdad (el control compartido, el premio y lo que se mide).
@@ -118,6 +121,19 @@ def maestro_en_minecraft():
     return bien and en_cama
 
 
+def liston_alcanzable():
+    """Un alumno que mantuviera la mano arriba del todo aún tiene que poder ganar una gota al volver a levantarla."""
+    from entrenamiento.operante import MINIMO, TOPE, liston
+    casos = [('quieto', [0.0] * 600, MINIMO), ('a medias', [0.0] * 540 + [0.5] * 60, 0.5), ('arriba', [1.0] * 600, TOPE)]
+    bien = True
+    for nombre, historia, techo in casos:
+        u = liston(historia)
+        ok = MINIMO <= u <= techo < 1.0
+        bien &= ok
+        print(f"  {'bien ' if ok else 'FALLA'} listón de un alumno {nombre}: {u:.3f}", flush=True)
+    return bien
+
+
 def con_cerebro():
     """20 s de comer con la plantilla de 0,02: la sesión entera con un cerebro de verdad."""
     from entrenamiento.__main__ import cargar
@@ -146,6 +162,8 @@ def main():
                 fallos.append(f'{nombre} (situación {semilla})')
     if not maestro_en_minecraft():
         fallos.append('el maestro en Minecraft')
+    if not liston_alcanzable():
+        fallos.append('el listón del aprendizaje operante')
     if '--cerebro' in sys.argv[1:]:
         if not con_cerebro():
             fallos.append('la sesión con cerebro')

@@ -21,7 +21,8 @@ mancha de luz que va y viene.  Cada tic (50 ms):
 - contingente: si el objetivo arranca por encima del percentil 90 de sus valores de los últimos
   60 s y de un mínimo, cae una gota dulce (0,8 que se desvanece con 400 ms), con 1,5 s de periodo
   refractario.  El listón sube si el cerebro lo hace más: se premia hacerlo más de lo que suele
-  (moldeado).
+  (moldeado).  No pasa de TOPE: una articulación no se flexiona más de 1, y un alumno que tuviera la
+  mano arriba del todo la décima parte del tiempo pondría el listón en 1 y no volvería a ganar una gota.
 - azar: el control entre cerebros.  Las gotas caen al azar con el ritmo que se le diga (el que tuvo
   el contingente), sin relación con lo que hace el cuerpo.
 - nada: sin gotas (línea de base o extinción).
@@ -50,7 +51,7 @@ from .__main__ import cargar, guardar
 
 DT_MS = 50
 GOTA, TAU_GOTA_MS, REFRACTARIO_S = 0.8, 400.0, 1.5
-PERCENTIL, VENTANA_S, MINIMO = 90.0, 60.0, 0.005
+PERCENTIL, VENTANA_S, MINIMO, TOPE = 90.0, 60.0, 0.005, 0.95
 HECHO = 0.05
 DESPERTAR_S = 120.0
 
@@ -84,6 +85,11 @@ def medida(accion, objetivo):
     return float(sube['D']), float(sube['I'])
 
 
+def liston(historia):
+    """La altura que hay que superar para ganar una gota, según lo hecho en el último minuto."""
+    return min(TOPE, max(MINIMO, float(np.percentile(historia, PERCENTIL))))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--alumno', required=True)
@@ -97,11 +103,13 @@ def main(argv=None):
     p.add_argument('--hilos', type=int)
     p.add_argument('--hasta', help='hora local HH:MM a la que parar aunque falten minutos')
     p.add_argument('--azar', type=int, default=0)
+    p.add_argument('--escala', type=float, default=0.02, help='solo para un alumno nuevo: la plantilla de la que parte')
+    p.add_argument('--semilla', type=int, default=1, help='solo para un alumno nuevo')
     a = p.parse_args(argv)
 
     from cerebro.interfaz import Cuerpo
     _, carpeta, prog = None, None, None
-    cu, carpeta, prog = cargar(a.alumno, False, dispositivo=a.dispositivo, hilos=a.hilos)
+    cu, carpeta, prog = cargar(a.alumno, False, a.escala, a.semilla, dispositivo=a.dispositivo, hilos=a.hilos)
     c = cu.c
     cu = Cuerpo(c, dt_ms=DT_MS, fisiologia=False, compresion=72.0, deglucion='refleja', detalle='minimo')
     c.q.plast = float(a.plasticidad)
@@ -114,11 +122,15 @@ def main(argv=None):
             break
     c.sueno.fija = 0.0          # descansado: en alerta tranquila, como se entrena a los recién nacidos
     print(f'vigilia {c.sueno.vigilia:.2f} al empezar', flush=True)
-    rng = np.random.default_rng(a.azar + 7919 * prog.get('episodios', 0) + 31)
+    # cada sesión del mismo alumno, con otro azar: con el mismo, las gotas del control caían siempre en los mismos instantes
+    sesion = prog.get('operante_sesiones', 0)
+    prog['operante_sesiones'] = sesion + 1
+    rng = np.random.default_rng([a.azar, sesion, 31])
     hasta = None
     if a.hasta:
         h, m = (int(x) for x in a.hasta.split(':'))
         hasta = datetime.datetime.now().replace(hour=h, minute=m, second=0, microsecond=0)
+    os.makedirs(carpeta, exist_ok=True)              # un alumno nuevo aún no tiene carpeta
     ruta = os.path.join(carpeta, 'operante.csv')
     nueva = not os.path.exists(ruta)
     f = open(ruta, 'a', encoding='utf-8', newline='')
@@ -145,7 +157,7 @@ def main(argv=None):
         gusto *= k_gota
         espera = max(0, espera - 1)
         if len(historia) > 200:
-            umbral = max(MINIMO, float(np.percentile(historia, PERCENTIL)))
+            umbral = liston(historia)
         historia.append(x)
         dar = False
         if a.modo == 'contingente':

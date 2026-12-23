@@ -23,7 +23,7 @@ import comun
 from comun import DATOS, cerebro, guardar, nk
 
 sys.path.insert(0, comun.RAIZ)
-from entrenamiento.operante import (DT_MS, GOTA, HECHO, MINIMO, PERCENTIL, REFRACTARIO_S, TAU_GOTA_MS, VENTANA_S,
+from entrenamiento.operante import (DT_MS, GOTA, HECHO, MINIMO, REFRACTARIO_S, TAU_GOTA_MS, VENTANA_S, liston,
                                     medida, observacion)
 
 
@@ -205,7 +205,7 @@ def main():
         gusto *= k_gota
         espera = max(0, espera - 1)
         if len(historia) > 200:
-            umbral = max(MINIMO, float(np.percentile(historia, PERCENTIL)))
+            umbral = liston(historia)
         historia.append(x)
         dar = False
         if linea <= k < linea + total:
