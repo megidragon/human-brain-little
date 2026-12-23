@@ -24,7 +24,7 @@ VER = {'piramidales': 'ctx.*.L5_IT', 'salida M1': 'ctx.m1.*.L5_ET', 'premotoras'
        'rojo zonas': 'mes.rojo.*.zonas', 'interpuesto': 'cbl.interpuesto.*.glu', 'dopamina': 'gb.vta.*.DA'}
 
 if __name__ == '__main__':
-    c = Cerebro(escala=ESCALA, semilla=1, hilos=int(os.environ.get('HILOS', '6')), verbose=False,
+    c = Cerebro(escala=ESCALA, semilla=int(os.environ.get('SEMILLA', '1')), hilos=int(os.environ.get('HILOS', '6')), verbose=False,
                 dispositivo=os.environ.get('DISPOSITIVO', 'gpu'), genoma=construir_genoma())
     c.desarrollar(30.0, informe=30.0)
     c.madurar()

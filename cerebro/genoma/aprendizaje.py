@@ -141,8 +141,14 @@ if GUIA.get('mint'):
 if GUIA.get('zonas'):
     # el relevo del núcleo rojo: poca adaptación (como las neuronas de los núcleos del cerebelo) y reposo bajo
     TIPOS_NUEVOS += ('GLU_Z',)
-    TIPOS['GLU_Z'] = dataclasses.replace(TIPOS['DCN'], nombre='GLU_Z', tasa=3.0, clase='glu',
+    TIPOS['GLU_Z'] = dataclasses.replace(TIPOS['DCN'], nombre='GLU_Z', tasa=3.0, clase='glu', nmda=GUIA.get('rnm', TIPOS['DCN'].nmda),
                                          doc='núcleo rojo magnocelular: relevo de poca adaptación')
+if GUIA.get('nfs'):
+    # ENSAYO: el núcleo y el rojo de las microzonas, de disparo gradual (como las de disparo rápido) en vez de con la dinámica del
+    # tálamo, que rebota en ráfagas y pasa de callada a muchas espigas de golpe
+    TIPOS_NUEVOS += ('DCN_Z',)
+    TIPOS['DCN_Z'] = dataclasses.replace(TIPOS['DCN'], nombre='DCN_Z', abcd=TIPOS['PURK'].abcd)
+    TIPOS['GLU_Z'] = dataclasses.replace(TIPOS['GLU_Z'], abcd=TIPOS['PURK'].abcd)
 if GUIA.get('pznm'):
     # ENSAYO: parte lenta (100 ms) de las fibras paralelas sobre las Purkinje de las microzonas y sus interneuronas.  Las
     # granulosas detectan coincidencias y disparan a golpes con el ritmo de la corteza (variación de 0,85 en 10 ms; al azar,
@@ -196,7 +202,7 @@ def poblaciones(G):
         G.pobs[f'med.asta.{h}.flexora'].tasa = TASA_ASTA
         G.pobs[f'bul.deglucion.{h}.glu'].tasa = TASA_DEGLUCION
         G.pobs[f'med.asta.{h}.flexora'].tipo = 'GLU_S'
-    G.pob(PREMOTORA, 'GLU_P' if GUIA.get('pint') else 'GLU', 1000, 'medula_espinal', grupos=ORDEN, forma='columna', n_min=4, tasa=1.5, homeostasis=0.0,
+    G.pob(PREMOTORA, 'GLU_P' if GUIA.get('pint') else 'GLU', 1000, 'medula_espinal', grupos=ORDEN, forma='columna', n_min=4, tasa=GUIA.get('prt', 1.5), homeostasis=0.0,
           doc='interneuronas premotoras de la médula: un grupo por músculo (flexores y después extensores)')
     G.pob(IA, 'GABA', 600, 'medula_espinal', grupos=ORDEN, forma='columna', n_min=4, tasa=3.0, homeostasis=0.0,
           doc='interneuronas inhibidoras Ia: inhibición recíproca del antagonista')
@@ -222,7 +228,7 @@ def poblaciones(G):
             # 0,04: p115_sincronia.py).  Reciben las mismas fibras paralelas y restan lo que es común a todas
             G.pob(MLI_Z, 'MLI_Z' if GUIA.get('pznm') else 'MLI', GUIA.get('mln', 6000), 'cb_anterior', n_min=400, division='cerebelo',
                   doc='zona intermedia del cerebelo: interneuronas estrelladas y en cesta de las microzonas')
-        G.pob(NUC_Z, 'DCN', 800, 'interposed', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx), division='cerebelo',
+        G.pob(NUC_Z, 'DCN_Z' if GUIA.get('nfs') else 'DCN', 800, 'interposed', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx), division='cerebelo',
               tasa=GUIA.get('nuc', 10.0), homeostasis=hz, doc='núcleo interpuesto: la salida de la microzona de cada músculo')
         G.pob('mes.rojo.{h}.zonas', 'GLU_Z', 600, 'red_nucleus', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx), tasa=GUIA.get('rojo', 3.0),
               homeostasis=hz, doc='núcleo rojo magnocelular, parte somatotópica: una columna por músculo (rubroespinal)')
@@ -462,7 +468,12 @@ def conexiones(G):
     if GUIA.get('zonas'):
         # las fibras paralelas traen el contexto: el cuerpo y la orden (lóbulo anterior y VIII), y lo que la corteza
         # ve, oye y se propone (VI y Crus I)
-        for bloque, k in (('ant', 1000), ('VIII', 400), ('VI', 300), ('crusI', 300)):
+        # «pfl»: cuántas de las 600 de VI y Crus I se quedan (las demás pasan a los lóbulos del cuerpo).  Una Purkinje solo recibe
+        # las de su laminilla, así que a las del lóbulo anterior no les llegan; y esas capas disparan a golpes (15 y 32 veces la
+        # variación del azar; la del lóbulo anterior, 6): sin ellas, el mismo cerebro recién enseñado andaba 21 m/min en vez de 5
+        # (p120_ruido.py)
+        lat = GUIA.get('pfl', 1.0)
+        for bloque, k in (('ant', 1000 + 430 * (1.0 - lat)), ('VIII', 400 + 170 * (1.0 - lat)), ('VI', 300 * lat), ('crusI', 300 * lat)):
             G.con(f'cbl.{bloque}.' + '{h}.granulo', PURK_Z, k, regla='cerebelo_signo' if GUIA.get('signo') else 'cerebelo', w=GUIA.get('pfw', 0.03),
                   eta=GUIA.get('pfeta', 0.02), sigma=1.0, sobre=0.0, vigor=0.5, hebb=False, via='fibras paralelas',
                   plazo=int(GUIA['plz']) if GUIA.get('plz') else None)

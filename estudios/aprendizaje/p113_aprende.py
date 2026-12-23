@@ -220,10 +220,11 @@ def main(salida, op):
     evals, seg = int(op.get('evals', 2)), float(op.get('seg', 30))
     etapas = [float(x) for x in op.get('etapas', '1,2,4').split(',')]
     z = Zonas(c)
-    if op.get('control') == '1':
+    control = op.get('control') == '1'
+    if control:
         c.red.pr_eta0[z.proy] = 0.0
         c.red.pr_eta[z.proy] = 0.0
-    if op.get('eta'):
+    elif op.get('eta'):
         c.red.pr_eta0[z.proy] = float(op['eta'])
     premiar = op.get('premio', 'no') != 'no'
     zan = Zancada(s)
@@ -258,6 +259,8 @@ def main(salida, op):
             np.savez_compressed(os.path.join(DATOS, salida + '_traza.npz'), **zan.todo)
         fila['tasas'] = {k: round(float(np.mean(v)), 2) for k, v in hz0.items()}
         fila['microzonas'], fila['vias'] = z.mira(), vias(s.cu.c)
+        if control and max(fila['microzonas']['cambio']) > 0:
+            raise SystemExit('esto no es un control: las fibras paralelas de las microzonas han cambiado')
         registro['etapas'].append(fila)
         m = lambda k: np.mean([x[k] for x in rr if x[k] is not None])
         mz = fila['microzonas']
@@ -288,7 +291,7 @@ def main(salida, op):
     alfas, sigues, etas = lista('alfas', alfa), lista('sigues', float(op.get('sigue', 0))), lista('etas', None)
     for i, e in enumerate([x for x in etapas if x <= minutos + 1e-9]):
         op['sigue'] = sigues[min(i, len(sigues) - 1)]
-        if etas[0] is not None:
+        if etas[0] is not None and not control:
             c.red.pr_eta0[z.proy] = etas[min(i, len(etas) - 1)]
         r = practica(nombre, e - hecho, alfas[min(i, len(alfas) - 1)], premiar)
         zan.filas = []
