@@ -32,6 +32,8 @@ Opciones de entrenar:
     --examen NxS       N veces S segundos cada lección, en vez de lo propio de cada una (para pruebas: 1x5)
 
 El genoma se elige como siempre (CEREBRO_GUIA).  Se apunta con el alumno, y al reanudarlo o examinarlo se usa el suyo.
+
+Para el cuerpo del simulador de física hay otra: entrenamiento/fisica/escuela.py.
 """
 import argparse
 import json
@@ -41,15 +43,13 @@ import time
 
 import numpy as np
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ALUMNOS = os.path.join(RAIZ, 'entrenamiento', 'alumnos')
+from .alumno import ALUMNOS, Alumno, escribir_json, num, tablas_de_pesos
+
 EXAMEN = dict(pasos=(3, 12.0), andar=(2, 20.0), mirar=(2, 15.0), descansar=(1, 40.0), dormir=(1, 90.0))     # (veces, segundos); el resto:
 EXAMEN_OTRAS = (2, 30.0)
 ALFAS = dict(pasos=(1.0,), andar=(1.0,), mirar=(1.0,), descansar=(1.0,), dormir=(1.0,))                     # por tramos de la etapa; el resto:
 ALFAS_OTRAS = (1.0, 0.5)
 TROZO_S = 30.0                                        # cada episodio de práctica
-TASAS = {'M1': 'ctx.m1.*.L5_ET', 'oliva': 'bul.oliva.*.zonas', 'Purkinje': 'cbl.zonas.*.purkinje', 'núcleo': 'cbl.zonas.*.nucleo',
-         'rojo': 'mes.rojo.*.zonas', 'motoneuronas': 'sal.medular.*.motoneuronas'}
 
 
 def leer_plan(texto):
@@ -65,49 +65,15 @@ def leer_plan(texto):
     return plan
 
 
-class Escuela:
-    def __init__(self, nombre, plantilla=None, escala=0.1, semilla=1, dispositivo=None, plasticidad=2.0, control=False, hilos=None, examen=None, eta=None):
-        self.nombre, self.carpeta, self.como = nombre, os.path.join(ALUMNOS, nombre), examen
-        self.ruta = os.path.join(self.carpeta, 'escuela.json')
-        self.reg = None
-        if os.path.exists(self.ruta):
-            with open(self.ruta, encoding='utf-8') as f:
-                self.reg = json.load(f)
-            suya, mia = self.reg.get('guia', ''), os.environ.get('CEREBRO_GUIA', '')
-            if mia and mia != suya:
-                raise SystemExit(f'{nombre} se crió con otro genoma (CEREBRO_GUIA distinta de la de {self.ruta})')
-            if suya:                                  # antes de importar el cerebro, que lee el genoma al cargarse
-                os.environ['CEREBRO_GUIA'] = suya
-        from cerebro.interfaz.__main__ import carpeta_adulto, cerebro_adulto
-        from cerebro.registro import RegistroPesos
+class Escuela(Alumno):
+    ARCHIVO = 'escuela.json'
 
-        from .__main__ import _cuerpo
+    def __init__(self, nombre, examen=None, **opciones):
+        super().__init__(nombre, dict(lecciones=[], maestro={}), **opciones)
         from .mundo import Mundo
         from .sesion import Sesion
-        estado = os.path.join(self.carpeta, 'cerebro')
-        sigue = self.reg is not None and os.path.exists(os.path.join(estado, 'cerebro.json'))
-        if not sigue and os.path.exists(estado):
-            raise SystemExit(f'{estado} ya tiene un cerebro que no es de la escuela: usa otro nombre')
-        origen = estado if sigue else (plantilla or carpeta_adulto(escala, semilla))
-        c = cerebro_adulto(carpeta=origen, hilos=hilos, dispositivo=dispositivo)
-        self.cu = _cuerpo(c)
-        if sigue:
-            self.cu.cargar(estado, cerebro=False)
-        else:
-            self.reg = dict(alumno=nombre, plantilla=os.path.relpath(origen, RAIZ).replace('\\', '/'), guia=os.environ.get('CEREBRO_GUIA', ''),
-                            escala=c.red.escala, semilla=c.red.semilla, control=bool(control), eta=eta, creado=time.strftime('%Y-%m-%d %H:%M'),
-                            lecciones=[], maestro={}, etapas=[], minutos=0.0, episodios=0)
-        c.q.plast = float(plasticidad)
-        self.c = c
-        if self.reg['control'] or self.reg.get('eta'):
-            for q, pr in enumerate(c.red.proys):
-                if pr.regla.startswith('cerebelo') and ('.zonas.' in pr.destino or '.cabeza.' in pr.destino):
-                    c.red.pr_eta0[q] = 0.0 if self.reg['control'] else float(self.reg['eta'])
-                    if self.reg['control']:
-                        c.red.pr_eta[q] = 0.0
+        self.como = examen
         self.s = Sesion(self.cu, Mundo(1), np.random.default_rng(38 + 7919 * self.reg['episodios']), premio='ninguno')
-        self.pesos = RegistroPesos(c, os.path.join(self.carpeta, 'pesos'))
-        self.nueva = not sigue
 
     # ---------------------------------------------------------------- examen
     def _episodio(self, nombre, rng, alfa, segundos, entrenar):
@@ -130,27 +96,17 @@ class Escuela:
 
     def examen(self, etapa, practica=None):
         """Examina de todas las lecciones, apunta los pesos y lo guarda todo."""
-        c, r, t0 = self.c, self.c.red, time.time()
+        t0 = time.time()
         for n in self.reg['lecciones']:
             if n not in self.reg['maestro']:          # lo que consigue el maestro llevando el cuerpo de este alumno
                 self.reg['maestro'][n] = self._nota(n, 1.0, 1)['media']
-        c.al_dia('cuenta')
-        antes, t = r.cuenta.copy(), c.t
-        notas = {n: self._nota(n, 0.0) for n in self.reg['lecciones']}
-        c.al_dia('cuenta')
-        tasas = {}
-        for k, patron in TASAS.items():
-            quienes = c.ids(patron)
-            if len(quienes):
-                ids = np.concatenate([np.arange(*r.rango(r.nombres[i])) for i in quienes])
-                tasas[k] = round(float((r.cuenta[ids] - antes[ids]).mean() / ((c.t - t) * 1e-3)), 2)
+        with self.tasas() as tasas:
+            notas = {n: self._nota(n, 0.0) for n in self.reg['lecciones']}
         fila = dict(etapa=etapa, minutos=round(self.reg['minutos'], 2), fecha=time.strftime('%Y-%m-%d %H:%M:%S'),
                     practica=practica, examen=notas, tasas=tasas)
-        w = self.pesos.mirar(etapa=etapa, minutos=fila['minutos'])
-        if w.get('musculos'):
-            fila['cambio_microzonas'] = round(float(np.mean([x['cambio'] for x in w['musculos'].values()])), 4)
-            if self.reg['control'] and fila['cambio_microzonas'] > 0:
-                raise SystemExit('esto no es un control: las fibras paralelas de las microzonas han cambiado')
+        cambio = self.mirar_pesos(etapa)
+        if cambio is not None:
+            fila['cambio_microzonas'] = cambio
         fila['reloj_s'] = round(time.time() - t0, 1)
         self.reg['etapas'].append(fila)
         self.guardar()
@@ -160,13 +116,11 @@ class Escuela:
         return fila
 
     def guardar(self):
-        from .__main__ import guardar
-        guardar(self.cu, self.carpeta, dict(plantilla=self.reg['plantilla'], escala=self.reg['escala'], semilla=self.reg['semilla'], alfa={},
-                                            episodios=self.reg['episodios'], minutos=round(self.reg['minutos'], 3), creado=self.reg['creado']))
-        tmp = self.ruta + '.tmp'
-        with open(tmp, 'w', encoding='utf-8') as f:
-            json.dump(self.reg, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, self.ruta)
+        super().guardar()
+        # con esto, `python -m entrenamiento` también sabe seguir con él
+        escribir_json(os.path.join(self.carpeta, 'progreso.json'),
+                      dict(plantilla=self.reg['plantilla'], escala=self.reg['escala'], semilla=self.reg['semilla'], alfa={},
+                           episodios=self.reg['episodios'], minutos=round(self.reg['minutos'], 3), creado=self.reg['creado']))
 
     # ---------------------------------------------------------------- práctica
     def practicar(self, nombre, minutos, repaso=0.0):
@@ -217,45 +171,25 @@ def leer(nombre):
     return carpeta, reg, leer_pesos(os.path.join(carpeta, 'pesos'))
 
 
-def _num(x, d=2):
-    return '—' if x is None else f'{x:.{d}f}'.replace('.', ',')
-
-
 def informe(nombre, salida=None):
     """informe.md e informe.png, en la carpeta del alumno o con el nombre que diga `salida` (sin extensión)."""
-    from cerebro.registro import que_aprenden
-
     from .lecciones import LECCIONES
     carpeta, reg, pesos = leer(nombre)
     salida = salida or os.path.join(carpeta, 'informe')
     lecs, et = reg['lecciones'], reg['etapas']
     L = [f'# {nombre}: lo que sabe hacer solo, etapa a etapa', '',
          f'Cerebro de partida: `{reg["plantilla"]}` (escala {reg["escala"]:g}, semilla {reg["semilla"]}). Creado el {reg["creado"]}. '
-         f'{_num(reg["minutos"], 1)} minutos de práctica.' + (' **Control: las microzonas no aprenden.**' if reg['control'] else ''), '',
+         f'{num(reg["minutos"], 1)} minutos de práctica.' + (' **Control: las microzonas no aprenden.**' if reg['control'] else ''), '',
          f'![Progreso y pesos]({os.path.basename(salida)}.png)', '',
          'Examen con el cuerpo suelto, sin premio y con el aprendizaje parado. Entre paréntesis, cada episodio.', '',
          '| Después de | Minutos | ' + ' | '.join(f'{n} ({LECCIONES[n].clave.replace("_", " ")})' for n in lecs) + ' | Cambio de las microzonas |',
          '|' + '---|' * (len(lecs) + 3)]
     for e in et:
-        L.append(f'| {e["etapa"]} | {_num(e["minutos"], 1)} | ' + ' | '.join(
-            f'{_num(e["examen"][n]["media"])} ({" ".join(_num(x, 1) for x in e["examen"][n]["episodios"])})' if n in e['examen'] else '—' for n in lecs)
-            + f' | {_num(e.get("cambio_microzonas"), 3)} |')
-    L.append('| *el maestro, llevando el cuerpo* | | ' + ' | '.join(_num(reg['maestro'].get(n)) for n in lecs) + ' | |')
-    ult = pesos[-1]
-    if ult.get('musculos'):
-        L += ['', '## Los músculos que más han cambiado', '',
-              'Peso medio de las fibras paralelas de su microzona, en proporción al máximo. Si baja, las células de Purkinje frenan menos y el músculo tira más.', '',
-              '| Músculo | ' + ' | '.join(p['etapa'] for p in pesos) + ' |', '|' + '---|' * (len(pesos) + 1)]
-        for k in sorted(ult['musculos'], key=lambda k: -ult['musculos'][k]['cambio'])[:14]:
-            L.append(f'| {k} | ' + ' | '.join(_num(p['musculos'][k]['peso']) for p in pesos) + ' |')
-    for aprenden, titulo, texto, n in (
-            (True, 'Las vías que más han aprendido', 'Cuánto se ha apartado cada sinapsis de su peso de partida, en proporción al máximo '
-             '(raíz de la media de los cuadrados).', 14),
-            (False, 'Las vías inhibidoras que más se han reajustado', 'Su regla solo acomoda el freno de cada neurona a su actividad: aquí no hay nada '
-             'aprendido, pero dice qué partes del cerebro trabajan de otra manera.', 5)):
-        L += ['', f'## {titulo}', '', texto, '', '| Vía | ' + ' | '.join(p['etapa'] for p in pesos) + ' |', '|' + '---|' * (len(pesos) + 1)]
-        for k in sorted(que_aprenden(ult, aprenden), key=lambda k: -ult['vias'][k]['cambio'])[:n]:
-            L.append(f'| `{k}` | ' + ' | '.join(_num(p['vias'].get(k, {}).get('cambio'), 3) for p in pesos) + ' |')
+        L.append(f'| {e["etapa"]} | {num(e["minutos"], 1)} | ' + ' | '.join(
+            f'{num(e["examen"][n]["media"])} ({" ".join(num(x, 1) for x in e["examen"][n]["episodios"])})' if n in e['examen'] else '—' for n in lecs)
+            + f' | {num(e.get("cambio_microzonas"), 3)} |')
+    L.append('| *el maestro, llevando el cuerpo* | | ' + ' | '.join(num(reg['maestro'].get(n)) for n in lecs) + ' | |')
+    L += tablas_de_pesos(pesos)
     with open(salida + '.md', 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(L) + '\n')
     try:
@@ -309,7 +243,8 @@ def main(argv=None):
         plan = leer_plan(a.plan)
     except ValueError as x:
         p.error(str(x))
-    s = Escuela(a.nombre, a.plantilla, a.escala, a.semilla, a.dispositivo, a.plasticidad, a.control, a.hilos, a.examen, a.eta)
+    s = Escuela(a.nombre, a.examen, plantilla=a.plantilla, escala=a.escala, semilla=a.semilla, dispositivo=a.dispositivo, plasticidad=a.plasticidad,
+                control=a.control, hilos=a.hilos, eta=a.eta)
     s.cursar(plan, a.repaso)
     if a.recarga:
         otra = Escuela(a.nombre, dispositivo=a.dispositivo, plasticidad=a.plasticidad, hilos=a.hilos, examen=a.examen)

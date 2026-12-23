@@ -50,6 +50,7 @@ import numpy as np
 from cerebro.genoma.salidas import SEGMENTOS
 from cerebro.sueno import PRESION_TONICA
 
+from .ayuda import Ayuda                         # noqa: F401 (los ensayos la piden desde aquí)
 from .cinematica import LADOS
 from .mundo import TIC_S
 from .premio import Premio
@@ -88,40 +89,6 @@ class Compas:
                 maestro.fase = (maestro.fase + sigue * ((self.RELEVO - maestro.fase + 0.5) % 1.0 - 0.5)) % 1.0
             self.x = x
         self.antes = n
-
-
-class Ayuda:
-    """Cuánto lleva el maestro el cuerpo en cada momento (α), cuando deja que el alumno lo intente y solo ayuda si se equivoca.
-
-    El alumno va solo.  Cuando lleva `espera` segundos con alguna articulación de la lección a más de `umbral` de donde se la pediría el
-    maestro, este coge el cuerpo tal como está, lo lleva a su sitio y lo suelta al cabo de `lleva` segundos.
-
-    Con el cuerpo llevado siempre del todo, la postura del alumno es en todo momento la que pide el maestro (correlación 1,00:
-    estudios/aprendizaje/p123_lectura.py), y lo primero que se aprende es a querer la postura en la que ya se está: al soltarlo, se queda
-    donde está o agranda lo que tiembla.  Aquí se practica desde las posturas a las que el alumno llega por su cuenta, que son desde las que
-    tendrá que saber volver."""
-
-    def __init__(self, umbral=0.25, espera=0.3, lleva=0.5):
-        self.umbral, self.espera, self.lleva = umbral, espera, lleva
-        self.reiniciar()
-
-    def reiniciar(self):
-        self.mal, self.queda, self.veces, self.ayudado, self.tics = 0.0, 0.0, 0, 0, 0
-
-    def paso(self, lejos):
-        """`lejos`: lo que más se aparta la intención del alumno de lo que pide el maestro.  Devuelve (α, si acaba de cogerlo)."""
-        self.tics += 1
-        if self.queda > 0:
-            self.queda -= TIC_S
-            self.ayudado += 1
-            return 1.0, False
-        self.mal = self.mal + TIC_S if lejos > self.umbral else 0.0
-        if self.mal < self.espera:
-            return 0.0, False
-        self.mal, self.queda = 0.0, self.lleva
-        self.veces += 1
-        self.ayudado += 1
-        return 1.0, True
 
 
 class Sesion:

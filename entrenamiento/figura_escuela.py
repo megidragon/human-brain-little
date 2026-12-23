@@ -92,15 +92,32 @@ def _mapa(fig, ax, Z, filas, columnas, cmap, norm, titulo, sub, barra, marcas=No
     cb.ax.yaxis.set_major_formatter(lambda v, _: f'{v:.2f}'.replace('.', ','))
 
 
-def dibujar(reg, pesos, ruta):
+def dibujar_pesos(fig, pesos):
+    """Los dos mapas de cómo cambian los pesos, mirada a mirada: por músculos y por vías."""
     from cerebro.registro import que_aprenden
+    columnas, ult = [p['etapa'] for p in pesos], pesos[-1]
+    m = fig.subplots(1, 2 if ult.get('musculos') else 1, squeeze=False)[0]
+    if ult.get('musculos'):
+        filas = sorted(ult['musculos'], key=lambda k: -max(p['musculos'][k]['cambio'] for p in pesos))[:18]
+        filas = sorted(filas, key=lambda k: (k.rsplit('.', 1)[1], list(ult['musculos']).index(k)))
+        Z = np.array([[p['musculos'][k]['peso'] - pesos[0]['musculos'][k]['peso'] for p in pesos] for k in filas])
+        lejos = max(0.05, float(np.abs(Z).max()))
+        _mapa(fig, m[0], Z, [_musculo(k) for k in filas], columnas, DIVERGENTE, TwoSlopeNorm(0.0, -lejos, lejos),
+              'Los músculos que más han aprendido', 'peso medio de las fibras paralelas de su microzona del cerebelo, menos el que tenía al empezar',
+              'rojo: tira más que al empezar; azul: tira menos')
+    filas = sorted(que_aprenden(ult), key=lambda k: -max(p['vias'].get(k, {}).get('cambio', 0.0) for p in pesos))[:18]
+    Z = np.array([[p['vias'].get(k, {}).get('cambio', 0.0) for p in pesos] for k in filas])
+    _mapa(fig, m[-1], Z, [k.replace('>', ' → ') for k in filas], columnas, SECUENCIAL, plt.Normalize(0, max(0.05, float(Z.max()))),
+          'Las vías que más han aprendido', 'cuánto se ha apartado cada sinapsis de su peso de partida; sin las inhibidoras',
+          'en proporción al peso máximo')
 
+
+def dibujar(reg, pesos, ruta):
     from .lecciones import LECCIONES
     plt.rcParams['font.family'] = ['Segoe UI', 'DejaVu Sans']
     lecs, et = reg['lecciones'], reg['etapas']
     ncol = min(max(len(lecs), 1), 4)
     nfil = int(np.ceil(len(lecs) / ncol))
-    musculos = bool(pesos[-1].get('musculos'))
     fig = plt.figure(figsize=(max(4.0 * ncol, 13.0), 3.3 * nfil + 6.6), facecolor='white', layout='constrained')
     fig.get_layout_engine().set(w_pad=0.12, h_pad=0.12, hspace=0.04, wspace=0.03)
     arriba, abajo = fig.subfigures(2, 1, height_ratios=[3.3 * nfil, 6.3])
@@ -111,21 +128,6 @@ def dibujar(reg, pesos, ruta):
         ax.axis('off')
     arriba.suptitle(f'{reg["alumno"]}: lo que hace solo en cada examen, con el cuerpo suelto y sin aprender. En azul claro, cuándo se practica cada lección',
                     x=0.01, ha='left', fontsize=12, color=TINTA)
-    columnas = [p['etapa'] for p in pesos]
-    m = abajo.subplots(1, 2 if musculos else 1, squeeze=False)[0]
-    ult = pesos[-1]
-    if musculos:
-        filas = sorted(ult['musculos'], key=lambda k: -max(p['musculos'][k]['cambio'] for p in pesos))[:18]
-        filas = sorted(filas, key=lambda k: (k.rsplit('.', 1)[1], list(ult['musculos']).index(k)))
-        Z = np.array([[p['musculos'][k]['peso'] - pesos[0]['musculos'][k]['peso'] for p in pesos] for k in filas])
-        lejos = max(0.05, float(np.abs(Z).max()))
-        _mapa(abajo, m[0], Z, [_musculo(k) for k in filas], columnas, DIVERGENTE, TwoSlopeNorm(0.0, -lejos, lejos),
-              'Los músculos que más han aprendido', 'peso medio de las fibras paralelas de su microzona del cerebelo, menos el que tenía al empezar',
-              'rojo: tira más que al empezar; azul: tira menos')
-    filas = sorted(que_aprenden(ult), key=lambda k: -max(p['vias'].get(k, {}).get('cambio', 0.0) for p in pesos))[:18]
-    Z = np.array([[p['vias'].get(k, {}).get('cambio', 0.0) for p in pesos] for k in filas])
-    _mapa(abajo, m[-1], Z, [k.replace('>', ' → ') for k in filas], columnas, SECUENCIAL, plt.Normalize(0, max(0.05, float(Z.max()))),
-          'Las vías que más han aprendido', 'cuánto se ha apartado cada sinapsis de su peso de partida; sin las inhibidoras',
-          'en proporción al peso máximo')
+    dibujar_pesos(abajo, pesos)
     fig.savefig(ruta, dpi=110, facecolor='white')
     plt.close(fig)
