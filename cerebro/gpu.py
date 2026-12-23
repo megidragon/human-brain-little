@@ -65,6 +65,7 @@ F_CONS_MIN, F_CONS_MAX = _f(nk.CONS_MIN), _f(nk.CONS_MAX)
 # espigas, así que dos simulaciones desde el mismo estado dan las mismas espigas; con sumas atómicas en coma
 # flotante no, porque el redondeo cambia con el orden.
 F_FIJO, F_DEFIJO = _f(2.0 ** 20), _f(2.0 ** -20)
+F_UNENS = _f(1.0 / nk.UNO_ENS)
 
 # Filas de los paquetes de la tarjeta
 # POBI (int64, P+1):  0 inicio, 1 n, 2 modo, 3 índice de granulosas, 4 alto, 5 tope exc., 6 tope inh.,
@@ -81,8 +82,8 @@ F_FIJO, F_DEFIJO = _f(2.0 ** 20), _f(2.0 ** -20)
 # PAR (float32):      cabecera CAB | 13 filas por población | 2 por proyección (ganancia, eta) | gr_esc | tasa_ent
 #                     cabecera: 0-1 t (dos trozos de 20 bits), 2 ruido, 3 umbral granulosa, 4 pasos
 # GR (float32, n_gr × 2): potencial y hora de la última actualización (como red.gr: las dos en el mismo sector)
-# ACU (int32, n_din): entradas del paso en coma fija: 0 g_a, 1 g_n, 2 g_i, 3 g_b; 4 llegadas de fibra trepadora
-#      (las del músculo contrario, C_CONTRARIA, restan).
+# ACU (int32, n_din): entradas del paso en coma fija: 0 g_a, 1 g_n, 2 g_i, 3 g_b; 4 llegadas de fibra trepadora, en
+#      partes de 1/UNO_ENS (las del músculo contrario, C_CONTRARIA, ponen el pr_alfa de su proyección: -1, restan).
 #                     La fase B las pasa a la neurona y las deja a cero
 # ENT (int32, n_gr):  entrada del paso de cada granulosa en coma fija (≠ 0: hay que ponerla al día en la fase B)
 # TRAB (int64):       0 semilla, 1 n_fuente, 2 n_din, 3 n_pop_din, 4 G, 5 n_gr, 6 W, 7 P, 8 Q, 9 tareas de entrega,
@@ -269,14 +270,15 @@ if cuda is not None:
                     for k in range(k0, n, dk):
                         j = STGT[base + k]
                         cuda.atomic.add(ACU, (0, j), _fijo(gan * SW[base + k]))
-                        cuda.atomic.add(ACU, (4, j), int32(1))     # la traza de enseñanza, en la fase B
+                        cuda.atomic.add(ACU, (4, j), int32(nk.UNO_ENS))     # la traza de enseñanza, en la fase B
             elif canal == nk.C_CONTRARIA:
+                contra = int32(PROF[1, p] * float32(nk.UNO_ENS))
                 for kk in range(r + sub * paso, nsp, paso * nsub):
                     s = ANI[sl, rb + kk] - iniS
                     base = off + s * K
                     n = int64(SCNT[coff + s])
                     for k in range(k0, n, dk):
-                        cuda.atomic.add(ACU, (4, STGT[base + k]), int32(-1))
+                        cuda.atomic.add(ACU, (4, STGT[base + k]), contra)
             else:
                 if canal == nk.C_EXC:
                     fila = 0
@@ -314,8 +316,8 @@ if cuda is not None:
                         w = SW[base + k]
                         if alfa > F0:
                             w += eta * (alfa * (wmax - w) - tr * w)
-                        else:                                  # con signo ('cerebelo_signo'): sin error, quieta
-                            w -= eta * wmax * tr
+                        else:                                  # con signo ('cerebelo_signo'): sin error, quieta; con alfa < 0, sube
+                            w -= eta * wmax * (tr + alfa)
                         if w < F0:
                             w = F0
                         elif w > wmax:
@@ -549,7 +551,7 @@ if cuda is not None:
                             tr *= LUT[6144 + dte]
                         else:
                             tr = F0
-                        ENS[i, 0] = tr + float32(q4)
+                        ENS[i, 0] = tr + float32(q4) * F_UNENS
                         ENS[i, 1] = float32(t & nk.RELOJ_M)
                 if disparo:
                     bits = HIST[i, 0]
@@ -1678,6 +1680,16 @@ class MotorGPU:
             self._anillo_a_cpu()
             nombres += ['anillo', 'anillo_off']
         self.al_dia |= set(nombres)
+
+    def bajar_cuentas(self, tramos):
+        """Pone al día en la CPU solo la cuenta de espigas de las neuronas de esos tramos [(desde, hasta)]."""
+        if 'cuenta' in self.al_dia:
+            return
+        fila = self.d_EI[self.EI['cuenta']]
+        trozos = [fila[a:b].copy_to_host(stream=self.flujo) for a, b in tramos]
+        self.flujo.synchronize()
+        for (a, b), x in zip(tramos, trozos):
+            self.red.cuenta[a:b] = x
 
     def _anillo_a_tarjeta(self):
         r, P = self.red, self.P

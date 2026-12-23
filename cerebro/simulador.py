@@ -176,6 +176,7 @@ class Cerebro:
         self._dec1 = 0.0
         self._s_ld = -1.0                        # signo de la coincidencia inversa en la traza de premio
         self._lista_cov = None
+        self._olivas = None                        # qué olivas de las microzonas avisan de un error (activar_memoria, coac_cb)
         self._cons = np.ones(self.red.n_din, np.float32)   # consigna de cada neurona, en proporción a la de su población
         self._k_cons = 0.0
         self._cons_viva = False
@@ -355,6 +356,8 @@ class Cerebro:
                 self._t_barrido = self.t
             q.tick(float(CICLO))
             self.sueno.paso(CICLO)
+            if self._olivas is not None:
+                self._microzonas_paso()
             if not self.aprendizaje:
                 r.pr_eta[:] = 0.0
                 r.pr_fda[:] = 0.0
@@ -420,7 +423,8 @@ class Cerebro:
     def activar_memoria(self, n_rafaga=3, banda_da=0.5, banda_na=0.5, tau_vuelta_s=600.0, tau_cons_s=60.0,
                         sueno=0.2, tau_permiso_s=0.0, k_permiso=1.0, banda_global=0.0, media_da_s=0.0, marca_s=0.0, coincidencia=False,
                         consigna=0.0, consigna_pobs='', consigna_marca_s=0.15, consigna_traza_s=0.6,
-                        tau_cons_cb_s=0.0, tau_vuelta_cb_s=0.0, sube_da=0.0, consigna_zona_ancho=0.0, consigna_zona_n=0,
+                        tau_cons_cb_s=0.0, tau_vuelta_cb_s=0.0, coac_cb=-1.0, bloque_cb=2.5, afloja_cb=0.0, homeo_oliva=1.0,
+                        sube_da=0.0, consigna_zona_ancho=0.0, consigna_zona_n=0,
                         explora=0.0, explora_s=5.0, explora_media_s=4.0, explora_paso=0.025, explora_espejo=0.9,
                         explora_mapa=0.0, explora_mapa_paso=0.025, explora_mapa_espejo=0.9):
         """ENSAYO (docs/ESTUDIO_APRENDIZAJE.md, propuestas P1 y P2).  Apagado, que es lo normal, no cambia nada.
@@ -456,6 +460,21 @@ class Cerebro:
                          (la consolidación de la corteza del cerebelo a los núcleos no espera a un premio:
                          Kassardjian y cols. 2005; Shutoh y cols. 2006), y el rápido vuelve al lento en
                          tau_vuelta_cb_s.  Con 0, como las demás sinapsis.
+          coac_cb        cuánto le enseña a cada músculo el error de su contrario.  -1, como siempre: lo mismo que el
+                         propio y al revés, así que lo que gana uno lo pierde el otro, y tensar los dos a la vez no se puede
+                         aprender.  0: a cada uno le enseña solo su error.  Más de 0: el error de cualquiera de los dos los
+                         tensa a los dos, más al suyo (la regla en V con la que una persona aprende a sujetar lo que no es
+                         estable: Franklin y cols. 2008).  En las microzonas de verdad, cuando los dos músculos se contraen a
+                         la vez la mayoría de las Purkinje baja y casi todas las neuronas del núcleo suben (Frysinger y
+                         cols. 1984; Wetts y cols. 1985).
+          bloque_cb      solo es un error lo que la oliva de un músculo avisa en bloque: cuando pasa de tantas veces la
+                         descarga de fondo.  Con la de fondo la contraria resta entera, como siempre, y no enseña nada.
+          afloja_cb      lo que sube cada fibra paralela en cada espiga suya, haya error o no, en espigas de trepadora: con
+                         más de 0, el músculo que no se corrige se va aflojando.
+          homeo_oliva    por cuánto se multiplica en el adulto la homeostasis de las olivas de las microzonas.  Con 1, como
+                         siempre, la oliva se acostumbra al error en un par de minutos, y cuando desaparece se queda
+                         muda otro minuto y medio en el que se borra casi la mitad de lo aprendido (p132_oliva.py).  Con 0
+                         avisa igual del primer error que del último.
           media_da_s     > 0: a la señal de dopamina que escribe se le resta su media de ese tiempo (el
                          premio esperado): un premio frecuente deja de empujar todos los pesos a la vez.
           tau_permiso_s  0: el permiso dura lo que la señal que lo da.  Mayor que 0: cada señal lo abre y
@@ -496,7 +515,8 @@ class Cerebro:
                             marca_s=float(marca_s), coincidencia=bool(coincidencia), consigna=float(consigna),
                             consigna_pobs=str(consigna_pobs), consigna_marca_s=float(consigna_marca_s),
                             consigna_traza_s=float(consigna_traza_s), tau_cons_cb_s=float(tau_cons_cb_s),
-                            tau_vuelta_cb_s=float(tau_vuelta_cb_s), sube_da=float(sube_da),
+                            tau_vuelta_cb_s=float(tau_vuelta_cb_s), coac_cb=float(coac_cb), bloque_cb=float(bloque_cb),
+                            afloja_cb=float(afloja_cb), homeo_oliva=float(homeo_oliva), sube_da=float(sube_da),
                             consigna_zona_ancho=float(consigna_zona_ancho), consigna_zona_n=int(consigna_zona_n),
                             explora=float(explora), explora_s=float(explora_s), explora_media_s=float(explora_media_s),
                             explora_paso=float(explora_paso), explora_espejo=float(explora_espejo),
@@ -548,6 +568,7 @@ class Cerebro:
             self.gpu.s_ld = self._s_ld
         self._lista_cov = np.nonzero((regla == nk.R_DA_D1) | (regla == nk.R_DA_D2))[0] if coincidencia else None
         self._umbral()
+        self._activar_microzonas()
         if marca_s > 0.0:
             self._dec1 = math.exp(-self.cfg['T_CONS'] / (1000.0 * float(marca_s)))
             if self._syn_e2.shape != r.syn_e.shape:
@@ -748,6 +769,58 @@ class Cerebro:
             r.PRO[13][p] = S * float(r.tasa[i0:i0 + r.pop_n[d]].mean()) * 1e-3
         if self.gpu is not None:
             self.gpu.subir_umbral()
+
+    def _activar_microzonas(self):
+        """Lo que la memoria cambia en las microzonas del cerebelo con la regla de signo (activar_memoria: coac_cb, bloque_cb,
+        afloja_cb y homeo_oliva)."""
+        r, m = self.red, self.memoria
+        self._olivas = None
+        contra = [q for q, pr in enumerate(r.proys) if pr.canal == 'contraria']
+        if not contra:
+            return
+        alfa = r.PRO[13]
+        alfa[contra], alfa[[q for q, pr in enumerate(r.proys) if pr.regla == 'cerebelo_signo']] = -1.0, -m['afloja_cb']
+        pobs = sorted({int(r.pr_src[q]) for q in contra})
+        for p in pobs:
+            r.pp_hf[p] = m['homeo_oliva'] * r.pobs[p].homeostasis
+        if m['coac_cb'] > -1.0:
+            grupos = [len(r.pobs[p].grupos) for p in pobs]             # cada grupo es la oliva de un músculo
+            primero = dict(zip(pobs, np.cumsum([0] + grupos)))
+            tramos = [(int(r.pop_ini[p]), int(r.pop_ini[p + 1])) for p in pobs]
+            self.al_dia('cuenta')
+            o = self._olivas = dict(
+                contra=contra, tramos=tramos, grupos=grupos, b=round(m['coac_cb'] * nk.UNO_ENS) / nk.UNO_ENS,
+                de=np.array([primero[int(r.pr_src[q])] + round(r.proys[q].o[0] * len(r.pobs[r.pr_src[q]].grupos)) for q in contra]),
+                hz_por=np.concatenate([np.full(g, 1000.0 / CICLO * g / (b - a)) for (a, b), g in zip(tramos, grupos)]))
+            o.update(n=self._espigas_olivas(), hz=np.ones(sum(grupos)), fondo=1.0, bloque=np.zeros(sum(grupos), bool))
+        if self.gpu is not None:
+            self.gpu.subir_umbral()
+
+    def _espigas_olivas(self):
+        o = self._olivas
+        return np.concatenate([self.red.cuenta[a:b].reshape(g, -1).sum(1) for (a, b), g in zip(o['tramos'], o['grupos'])])
+
+    def _microzonas_paso(self):
+        """Con coac_cb mayor que -1, mira en cada ciclo qué olivas disparan en bloque: es lo que hacen cuando avisan de un error, y es
+        lo que distingue el aviso de su descarga de fondo, que va suelta.  Mientras dura, lo que esa oliva le dice al músculo contrario
+        es también que se tense; el resto del tiempo, lo de siempre, y así la descarga de fondo de las dos se anula y no enseña nada."""
+        o, m = self._olivas, self.memoria
+        if self.gpu is not None:
+            self.gpu.bajar_cuentas(o['tramos'])
+        n = self._espigas_olivas()
+        o['hz'] += (1.0 - math.exp(-CICLO / nk.TAU_ENS)) * ((n - o['n']) * o['hz_por'] - o['hz'])
+        o['n'] = n
+        o['fondo'] += CICLO / 10000.0 * (float(np.median(o['hz'])) - o['fondo'])     # la mediana de los músculos, en 10 s: corregir, corrigen pocos
+        self._avisan(o['hz'] > m['bloque_cb'] * max(o['fondo'], 0.5))
+
+    def _avisan(self, bloque):
+        """Qué olivas avisan de un error: las suyas son las contrarias que ponen coac_cb en vez de -1."""
+        o = self._olivas
+        if (bloque != o['bloque']).any():
+            o['bloque'] = bloque
+            self.red.PRO[13][o['contra']] = np.where(bloque[o['de']], o['b'], -1.0)
+            if self.gpu is not None:
+                self.gpu.subir_umbral()
 
     def _asentar(self):
         r, q, m = self.red, self.q, self.memoria
@@ -1103,6 +1176,8 @@ class Cerebro:
         if memoria:
             np.save(os.path.join(carpeta, 'syn_l.npy'), self.peso_lento)
             aux['ventana'] = self._ventana
+            if self._olivas is not None:
+                aux.update(olivas_hz=self._olivas['hz'], olivas_fondo=self._olivas['fondo'], olivas_bloque=self._olivas['bloque'])
             if self._cons_viva:
                 np.save(os.path.join(carpeta, 'consigna.npy'), self.consigna)
                 if self.gpu is not None:
@@ -1178,6 +1253,9 @@ class Cerebro:
         self.activar_memoria(**memoria)
         if 'ventana' in aux:
             self._ventana[:] = aux['ventana']
+        if self._olivas is not None and 'olivas_hz' in aux:
+            self._olivas.update(hz=aux['olivas_hz'], fondo=float(aux['olivas_fondo']))
+            self._avisan(aux['olivas_bloque'])
         if self._cons_viva and 'cons_z' in aux:
             self._cons_prev[:], self._cons_z[:] = aux['cons_prev'], aux['cons_z']
             if self.gpu is not None:
