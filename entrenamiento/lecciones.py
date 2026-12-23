@@ -15,7 +15,7 @@ import math
 import numpy as np
 
 from .cinematica import CADERA, CODO, DEDOS_MANO, DER, HOMBRO, MUNECA, RODILLA, SENTADO, TOBILLO, TRONCO, TUMBADO
-from .maestro import BRAZO_REPOSO, DEDOS_CERRADOS, Maestro
+from .maestro import BRAZO_REPOSO, DEDOS_CERRADOS, Maestro, acota
 from .mundo import COMIDAS, LADOS_I, TIC_S, angulo, yaw_hacia
 
 PIERNAS = [(l, s) for l in LADOS_I for s in (CADERA, RODILLA, TOBILLO)]
@@ -221,8 +221,8 @@ class Andar(Leccion):
         m = self.m
         p = self.sitio_libre(m.patio, 0.0, 6.0)
         m.colocar(p[0], p[2], float(self.rng.uniform(-180, 180)))
-        self.destino, self.previo = None, None
-        self.medidas.update(metros=0.0, acercado=0.0)
+        self.destino, self.previo, self.antes = None, None, m.pos.copy()
+        self.medidas.update(metros=0.0, adelante=0.0, acercado=0.0)
 
     def guion(self):
         m, mae = self.m, self.maestro
@@ -233,8 +233,12 @@ class Andar(Leccion):
             yield from mae.quieto(float(self.rng.uniform(0.5, 1.5)), 'quieto')
 
     def _tic(self, accion, andado):
+        # tres medidas, de menos a más: `metros` suma también lo que el cuerpo se mece adelante y atrás (unas piernas que solo
+        # tiemblan hacen 40 por minuto); `adelante` solo lo que avanza hacia donde mira el cuerpo, restando lo que retrocede; y
+        # `acercado`, lo que se acerca a donde iba (dar vueltas en redondo no lleva a ningún sitio)
         self.medidas['metros'] += andado
-        # lo que se ha acercado a donde iba: un cuerpo que da vueltas en redondo anda muchos metros y no llega a ningún sitio
+        self.medidas['adelante'] += float((self.m.pos - self.antes) @ self.m.cin.adelante)
+        self.antes = self.m.pos.copy()
         if self.destino is not None:
             d = math.hypot(self.destino[0] - self.m.pos[0], self.destino[2] - self.m.pos[2])
             if self.previo is not None and self.previo[0] is self.destino:
@@ -244,8 +248,58 @@ class Andar(Leccion):
     def resultado(self):
         r = dict(self.medidas)
         r['metros_por_minuto'] = 60.0 * r['metros'] / max(r['segundos'], 1e-9)
-        r['acercado_por_minuto'] = 60.0 * r.pop('acercado') / max(r['segundos'], 1e-9)
+        for k in ('adelante', 'acercado'):
+            r[f'{k}_por_minuto'] = 60.0 * r.pop(k) / max(r['segundos'], 1e-9)
         return r
+
+
+class Pasos(Andar):
+    nombre = 'pasos'
+    descripcion = 'dar pasos seguidos hacia delante, sin pararse, con curvas suaves para seguir por donde hay sitio'
+    CONO, LEJOS = 40.0, 9.0                 # grados a cada lado y metros por delante donde se elige el siguiente destino
+
+    def _hueco(self, yaw):
+        """Metros libres en línea recta mirando a `yaw` (hasta LEJOS)."""
+        m, a = self.m, math.radians(yaw)
+        for d in np.arange(0.4, self.LEJOS + 0.01, 0.2):
+            x, z = m.pos[0] - d * math.sin(a), m.pos[2] + d * math.cos(a)
+            if not (m.libre(x, z) and m.libre(x + 0.3, z) and m.libre(x - 0.3, z) and m.libre(x, z + 0.3) and m.libre(x, z - 0.3)) \
+                    or m.dentro_de_casa(x, z):
+                return d - 0.2
+        return self.LEJOS
+
+    def _delante(self):
+        """El destino siguiente: hacia delante, por un lado al azar de los que tienen sitio."""
+        m = self.m
+        rumbos = self.rng.uniform(-self.CONO, self.CONO, 9)
+        libres = np.array([self._hueco(m.yaw + r) for r in rumbos])
+        k = int(np.argmax(np.minimum(libres, 5.0) + 0.01 * self.rng.random(9)))
+        if libres[k] < 2.0:
+            return None
+        a, d = math.radians(m.yaw + rumbos[k]), libres[k]
+        return m.pos + d * np.array([-math.sin(a), 0.0, math.cos(a)])
+
+    def guion(self):
+        m, mae = self.m, self.maestro
+        mae.fase = 0.25
+        while True:
+            destino = self.destino = self._delante()
+            if destino is None:                                    # un rincón: media vuelta en el sitio y a seguir
+                mae.mirada = None
+                yield from mae.juntar_pies()
+                lado = max((-90.0, 90.0, 180.0), key=lambda r: self._hueco(m.yaw + r))
+                a = math.radians(m.yaw + lado)
+                yield from mae.girar_hacia(m.pos + 5.0 * np.array([-math.sin(a), 0.0, math.cos(a)]))
+                mae.fase = 0.25
+                continue
+            mae.mirada = lambda d=destino: d + np.array([0.0, 1.4, 0.0])
+            for _ in range(int(20.0 / TIC_S)):
+                r = mae.rumbo(destino)
+                if math.hypot(destino[0] - m.pos[0], destino[2] - m.pos[2]) < 1.2 or abs(r) > 80.0:
+                    break
+                g = mae.guia('andar')
+                mae.piernas_andar(g, acota(r / 40.0, -0.6, 0.6))
+                yield g
 
 
 # ====================================================================== 4. ir a la comida
@@ -540,5 +594,5 @@ class Llevar(Recoger):
             mae.medir_pies()
 
 
-LECCIONES = {c.nombre: c for c in (Mirar, Comer, Andar, IrAComida, Buscar, VolverACasa, Descansar, Dormir, Recoger, Llevar)}
+LECCIONES = {c.nombre: c for c in (Mirar, Comer, Pasos, Andar, IrAComida, Buscar, VolverACasa, Descansar, Dormir, Recoger, Llevar)}
 ORDEN = list(LECCIONES)

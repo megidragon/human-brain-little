@@ -5,7 +5,7 @@ Prueba del entrenamiento por imitación: ¿el maestro sigue sabiendo hacer cada 
 
     python pruebas/prueba_entrenamiento.py [--cerebro]
 
-Pasa las diez lecciones con un alumno perfecto, en dos situaciones cada una. El alumno perfecto es
+Pasa las once lecciones con un alumno perfecto, en dos situaciones cada una. El alumno perfecto es
 un cuerpo que hace exactamente lo que pide el maestro, con una boca que traga sola a los 600 ms,
 como la de la interfaz.  Comprueba, con márgenes amplios, que mira la comida, come, anda, va a por
 la comida y la busca, vuelve a casa, se sienta y se levanta, se tumba en la cama, y coge cosas de una mesa y las deja en otro
@@ -42,6 +42,7 @@ from entrenamiento.mundo import TIC_S, Mundo, angulo  # noqa: E402
 CRITERIOS = {
     'mirar': lambda r: r['mirando'] >= 0.9 and r['error_medio'] < 5.0,
     'comer': lambda r: r['bocados'] >= 10,
+    'pasos': lambda r: r['adelante_por_minuto'] >= 25.0,
     'andar': lambda r: r['metros_por_minuto'] >= 20.0 and r['acercado_por_minuto'] >= 0.7 * r['metros_por_minuto'],
     'ir_a_comida': lambda r: r['bocados'] >= 1,
     'buscar': lambda r: r['bocados'] >= 1,

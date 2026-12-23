@@ -17,7 +17,7 @@ Es un proceso aparte para enseñar a un cerebro de la red lo que en Minecraft ap
 
 No usa el servidor de Minecraft ni toca a los bots que viven en él. Cada alumno es un cerebro propio: empieza como una copia de la plantilla de cerebro nuevo de su escala y su semilla, que no se toca, y se guarda en `entrenamiento/alumnos/NOMBRE/`.
 
-**Quién aprende.** El que aprende es el alumno, un cerebro de la red. El maestro no aprende nada: es un programa fijo, sin red, que ya sabe hacer las diez lecciones. Tampoco aprende el bot `Maestro` del servidor de Minecraft: es el mismo maestro moviendo un cuerpo del mod, sin alumno (ver [El maestro en Minecraft](#el-maestro-en-minecraft)).
+**Quién aprende.** El que aprende es el alumno, un cerebro de la red. El maestro no aprende nada: es un programa fijo, sin red, que ya sabe hacer las once lecciones. Tampoco aprende el bot `Maestro` del servidor de Minecraft: es el mismo maestro moviendo un cuerpo del mod, sin alumno (ver [El maestro en Minecraft](#el-maestro-en-minecraft)).
 
 **Lo conseguido hasta ahora (16 de diciembre de 2026, por la noche).** El alumno todavía no aprende las lecciones. El cerebro aprende del premio y lo conserva (par operante: de 25 a 57–62 respuestas por minuto; con las mismas gotas sin relación con la mano baja a 9), y el premio puesto en una sola parte del cuerpo enseña en una lección tranquila (`descansar`, brazo derecho, 20 min: +0,05 de acierto frente a +0,005 con gotas al azar). Una lección entera con el entrenador «partes» todavía no mejora de forma que se distinga del azar. Las causas encontradas, lo arreglado y los siguientes pasos están en [ESTUDIO_APRENDIZAJE.md](ESTUDIO_APRENDIZAJE.md), apartado 22. El entrenamiento largo de Claudio sigue parado hasta que la prueba corta salga bien.
 
@@ -36,7 +36,7 @@ Los archivos están en `entrenamiento/`:
 | `cinematica.py` | el cuerpo articulado del mod (`Cinematica.java`), traducido a Python |
 | `vision.py` | la imagen de luminancia del mod (`Vision.java`), con numba |
 | `maestro.py` | el piloto automático: mirar, girar, andar por un camino, alcanzar, llevar a la boca, sentarse, tumbarse |
-| `lecciones.py` | las diez lecciones |
+| `lecciones.py` | las once lecciones |
 | `premio.py` | el premio y sus controles |
 | `sesion.py` | un episodio: el control compartido, la intención del cerebro y lo que se mide |
 | `minecraft.py` | el maestro, sin red, moviendo un bot del servidor de Minecraft (ver [El maestro en Minecraft](#el-maestro-en-minecraft)) |
@@ -87,7 +87,7 @@ Cada alumno tiene:
 
 La carpeta `entrenamiento/alumnos/` no se versiona.
 
-**Prueba.** `python pruebas/prueba_entrenamiento.py` comprueba en alrededor de un minuto, sin cerebro, que el maestro sigue sabiendo hacer las diez lecciones. También prueba su rutina de Minecraft, con el mundo de entrenamiento haciendo de mod. Con `--cerebro` vive además 20 s de `comer` con la plantilla de 0,02, para comprobar la sesión entera.
+**Prueba.** `python pruebas/prueba_entrenamiento.py` comprueba en alrededor de un minuto, sin cerebro, que el maestro sigue sabiendo hacer las once lecciones. También prueba su rutina de Minecraft, con el mundo de entrenamiento haciendo de mod. Con `--cerebro` vive además 20 s de `comer` con la plantilla de 0,02, para comprobar la sesión entera.
 
 **Velocidad.** A escala 0,02 en la GPU (RTX 3060), un episodio de 60 s simulados tarda unos 15 s, cuatro veces más deprisa que el tiempo real. Con tres alumnos a la vez tarda unos 22-24 s cada uno. El mundo cuesta en la CPU alrededor de 1,5 ms por tic; casi todo el tiempo es del cerebro.
 
@@ -204,7 +204,8 @@ Van de la más fácil a la más difícil. «Cuenta» es lo que decide el premio;
 |---|---:|---|---|---|---|
 | `mirar` | 60 s | de día | en el patio aparece comida en el suelo, a 1,5-3 m y hasta 80° a un lado, durante 3-5 s; gira la cabeza hacia ella | giro y cabeceo de la cabeza | ángulo medio entre la cabeza y la comida; tiempo a menos de 20° |
 | `comer` | 60 s | de día | le aparece comida en la mano derecha; cierra los dedos, lleva la mano a la boca, gira un poco la cabeza y abre la boca cuando la palma está a menos de 25 cm; baja el brazo y mastica 1 s | hombro, codo, muñeca y dedos derechos; cabeza; boca | bocados por minuto; tiempo con la mano a menos de 25 cm de la boca |
-| `andar` | 60 s | de día | anda hasta sitios al azar a 5-11 m por el prado, y gira en el sitio si el siguiente punto queda a más de 50° | caderas, rodillas y tobillos | metros por minuto; metros por minuto que se acerca a donde iba (dar vueltas en redondo no cuenta) |
+| `pasos` | 60 s | de día | anda hacia delante sin pararse, con curvas suaves hacia donde hay sitio; solo da media vuelta si llega a un rincón. Es el andar sin lo demás: en `andar`, dos tercios del tiempo se le van en girar en el sitio y pararse | caderas, rodillas y tobillos | como en `andar` |
+| `andar` | 60 s | de día | anda hasta sitios al azar a 5-11 m por el prado, y gira en el sitio si el siguiente punto queda a más de 50° | caderas, rodillas y tobillos | metros por minuto: en total (cuenta también mecerse adelante y atrás), hacia delante y hacia donde iba |
 | `ir_a_comida` | 45 s | de día | hay comida en una mesa a 3-7 m, a menos de 60° del frente: se gira hacia ella, anda hasta tenerla al alcance, se orienta, la coge y se la come | piernas, tronco, brazo derecho, cabeza y boca | bocados; segundos hasta el primero |
 | `buscar` | 55 s | de día | como la anterior, pero con la comida a la espalda: primero gira en el sitio hacia un lado al azar hasta tenerla delante | lo mismo | lo mismo |
 | `volver_a_casa` | 70 s | de 15 a 18 h | desde un sitio del prado a 2-12 m del patio, anda hasta la puerta mirándola, entra, va junto a la cama mirándola y se sienta en ella | piernas, tronco y cabeza | segundos hasta entrar en casa y hasta sentarse en la cama |
@@ -227,6 +228,7 @@ Se probó con un alumno perfecto: el cuerpo hace exactamente lo que pide el maes
 |---|---|
 | `mirar` | la cabeza apunta a la comida con un error medio de 0,02 a 1,6°; a menos de 20° el 100 % del tiempo |
 | `comer` | 15 bocados por minuto |
+| `pasos` | de 38 a 41 m por minuto hacia delante |
 | `andar` | de 26 a 33 m por minuto |
 | `ir_a_comida` | come en todas, a los 14-22 s |
 | `buscar` | come en todas, a los 19-28 s |
