@@ -7,7 +7,6 @@ import argparse
 import json
 import os
 from pathlib import Path
-import resource
 import sys
 import time
 
@@ -67,6 +66,28 @@ def posicion(m):
     return m.pos[0], m.pos[2], m.yaw
 
 
+def pico_kib():
+    """Pico de memoria del proceso en KiB, en Linux y en Windows."""
+    try:
+        import resource
+    except ImportError:
+        import ctypes
+        from ctypes import wintypes
+
+        class Memoria(ctypes.Structure):              # PROCESS_MEMORY_COUNTERS
+            _fields_ = [('cb', wintypes.DWORD), ('fallos', wintypes.DWORD)] + [
+                (n, ctypes.c_size_t) for n in ('pico', 'actual', 'q1', 'q2', 'q3', 'q4', 'pag', 'pico_pag')]
+        m = Memoria()
+        m.cb = ctypes.sizeof(m)
+        k = ctypes.WinDLL('kernel32', use_last_error=True)
+        k.GetCurrentProcess.restype = wintypes.HANDLE
+        k.K32GetProcessMemoryInfo.argtypes = wintypes.HANDLE, ctypes.POINTER(Memoria), wintypes.DWORD
+        if not k.K32GetProcessMemoryInfo(k.GetCurrentProcess(), ctypes.byref(m), m.cb):
+            raise ctypes.WinError(ctypes.get_last_error())
+        return m.pico // 1024
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+
+
 def resumen(t, x, z, rumbo):
     trayectoria = t, x, z, rumbo
     total = medir(*trayectoria, giro_max_grados_s=160)
@@ -86,7 +107,7 @@ def guardar(salida, meta, pos, av, vigilia, **series):
     x, z, rumbo = pos.T
     trayectoria = t, x, z, rumbo
     np.testing.assert_allclose(medir(*trayectoria)['avance_rumbo_m'], av.sum(), atol=1e-8)
-    meta['pico_kib'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    meta['pico_kib'] = pico_kib()
     with salida.open('xb') as f:
         np.savez_compressed(f, t=t, x=x, z=z, rumbo=rumbo, av=av, vigilia=vigilia,
                             meta=json.dumps(meta, ensure_ascii=False, allow_nan=False), **series)
