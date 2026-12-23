@@ -1,0 +1,553 @@
+# -*- coding: utf-8 -*-
+"""
+Las lecciones, de la más fácil a la más difícil.  `leccion.py` cuenta cómo es una.
+
+Sentado, con alguien que le ofrece una cosa:   cabeza, mirar, tocar, agarrar, boca
+Sentado ante una mesa:                         mover, comer
+De pie, con un andador:                        de_pie, pasos, andar, ir
+Acostado:                                      descansar, dormir
+"""
+import math
+
+import numpy as np
+
+from .leccion import CABEZA, CORREA, PIERNAS, SENTADO, Leccion, brazo
+from .maestro import MANO_ABIERTA, MANO_CERRADA, Brazo, Marcha, en_los_dos, mirar_a, rad, suave
+
+IMAN = {f'iman_{e}': 1.0 for e in ('x', 'y', 'z', 'giro_x', 'giro_y', 'giro_z')}
+ABAJO = np.array([0.0, 0.0, -1.0])
+# un trozo de pan (cerebro/interfaz/medio.py entiende estos campos)
+PAN = dict(sabores=dict(dulce=0.5, salado=0.2, umami=0.2), olor=dict(comida=0.6), nutrientes=0.25, volumen=0.03,
+           temperatura=33.0)
+
+
+def huele(m, de, a='boca', fuerza=0.6, lejos=1.2):
+    """El olor de una cosa: más fuerte cuanto más cerca de la nariz."""
+    d = float(np.linalg.norm(m.lugar[de] - m.lugar[a]))
+    return round(fuerza * max(0.0, 1.0 - d / lejos), 3)
+
+
+# ====================================================================== sentado, con alguien que le ofrece una cosa
+class Ofrecida(Leccion):
+    """Alguien le ofrece una cosa.  `ofrecer` la lleva a un sitio; `soltar` la deja en el aire."""
+    escena = 'sentado'
+    arranque = IMAN                                    # la tiene quien la ofrece, desde el principio
+
+    def preparar(self):
+        self.origen = self.c.partes[self.c.indice['presentador']].lugar
+        self.brazo = Brazo(self.c, 'D')
+
+    def ofrecer(self, punto, giro=0.0):
+        d = np.asarray(punto, float) - self.origen
+        self.motores.update(IMAN, ofrece_x=float(d[0]), ofrece_y=float(d[1]), ofrece_z=float(d[2]), ofrece_giro=float(giro))
+
+    def soltar(self):
+        self.motores.update({k: 0.0 for k in IMAN})
+
+    def llevar_cosa(self, hasta, segundos, giro=0.0, fase=None):
+        """La cosa va de donde se ofrece ahora a otro sitio, sin saltos."""
+        if fase:
+            self.empezar(fase)
+        desde = self.origen + [self.motores.get(f'ofrece_{e}', 0.0) for e in 'xyz']
+        giro0 = self.motores.get('ofrece_giro', 0.0)
+        n = max(1, round(segundos / self.m.dt))
+        for k in range(1, n + 1):
+            u = k / n
+            self.ofrecer(desde + u * (np.asarray(hasta, float) - desde), giro0 + u * (giro - giro0))
+            yield
+
+    def giro_de_la_mano(self, q):
+        """Cuánto hay que girar la cosa para que cruce la palma, desde como empezó."""
+        eje = self.c.lugar('agarre_D', q)[1][:, 1]
+        a = math.atan2(-eje[0], eje[1]) - math.radians(40)
+        return (a + math.pi / 2) % math.pi - math.pi / 2         # un palito es igual del derecho y del revés
+
+
+class Cabeza(Ofrecida):
+    """La silla se inclina despacio adelante y atrás, y la cabeza tiene que quedar derecha."""
+    nombre, titulo = 'cabeza', 'Sostener la cabeza'
+    aprende, sujeta = ('cuello',), CORREA
+    segundos, aprobado = 40.0, 0.8
+    vaiven = 12.0                                      # cuántos grados se inclina la silla
+
+    def guion(self):
+        self.ofrecer([0.9, 0.0, 1.3])
+        t0 = float(self.rng.uniform(0, 8))
+        while True:
+            a = math.radians(self.vaiven) * math.sin(2 * math.pi * (self.m.t + t0) / 8.0) * min(1.0, self.m.t / 2.0)
+            self.postura.update(tronco=a, cuello=-a)
+            self.fase = 'adelante' if a > 0 else 'atras'
+            yield
+
+    def medir(self, m):
+        if m.t > 2.0:                                  # lo que tarda en caerse una cabeza que nadie sostiene
+            self.apuntar('derecha', m.medidas['cabeza']['logrado'])
+            self.apuntar('adelante_grados', m.medidas['cabeza']['adelante'])
+
+    def nota(self):
+        return self.media('derecha')
+
+
+class Mirar(Ofrecida):
+    """Una cosa aparece cada vez en otro lado, y hay que volver la cara hacia ella."""
+    nombre, titulo = 'mirar', 'Mirar lo que aparece'
+    aprende, sujeta = CABEZA, CORREA
+    segundos, aprobado = 60.0, 0.7
+    ancho, alto, cada, tarda = 55.0, 20.0, 4.0, 1.5
+
+    def guion(self):
+        while True:
+            a = math.radians(float(self.rng.uniform(-self.ancho, self.ancho)))
+            b = math.radians(float(self.rng.uniform(-self.alto, self.alto * 0.5)))
+            ojos = self.c.lugar('cabeza', {})[0] + [0.0, 0.0, 0.14]
+            punto = ojos + 0.65 * np.array([math.cos(b) * math.cos(a), -math.cos(b) * math.sin(a), math.sin(b)])
+            self.ofrecer(punto)
+            self.empezar('derecha' if a > 0 else 'izquierda')
+            yield from self.quieto(0.2)                # lo que se tarda en verla
+            yield from self.ir(mirar_a(self.c, self.m.q, punto), 0.8)
+            yield from self.quieto(self.cada - 1.0)
+
+    def medir(self, m):
+        if self.en_fase > self.tarda:
+            self.apuntar('mirando', m.medidas['mirar']['logrado'])
+            self.apuntar('desvio_grados', m.medidas['mirar']['angulo'])
+
+    def nota(self):
+        return self.media('mirando')
+
+
+class Tocar(Ofrecida):
+    """Le ofrecen una cosa a su alcance, cada vez en otro sitio, y hay que tocarla con la mano derecha."""
+    nombre, titulo = 'tocar', 'Alcanzar lo que le ofrecen'
+    aprende, sujeta = brazo('D')[:3], CORREA + CABEZA
+    segundos, aprobado = 60.0, 0.7
+    cerca, lejos, abajo, arriba = 0.28, 0.48, 0.80, 1.20
+    radio = 0.06                                       # del centro de la palma a la cosa: ya la rozan los dedos
+    reposo = {**SENTADO, 'dedos_mano_D': MANO_ABIERTA}
+
+    def al_alcance(self):
+        """Un sitio que la mano puede tocar, y la postura con la que se llega."""
+        while True:
+            x, z = float(self.rng.uniform(self.cerca, self.lejos)), float(self.rng.uniform(self.abajo, self.arriba))
+            postura, falta = self.brazo.a([x, 0.0, z], {**self.m.q, 'tronco': 0.0, 'tronco_lado': 0.0})
+            if falta < 0.01:
+                return self.c.lugar('agarre_D', postura)[0], postura
+
+    def guion(self):
+        yield from self.quieto(0.5, 'reposo')
+        while True:
+            punto, postura = self.al_alcance()
+            self.toco = False
+            self.ofrecer(punto, self.giro_de_la_mano(postura))
+            yield from self.quieto(0.3, 'ver')
+            yield from self.ir(postura, 0.9, 'ir')
+            yield from self.quieto(1.8, 'tocar')
+            self.apuntar('tocadas', self.toco)
+            self.ofrecer(punto + [0.35, 0.0, 0.1])
+            yield from self.ir({n: self.reposo[n] for n in self.aprende}, 0.8, 'volver')
+            yield from self.quieto(0.7, 'reposo')
+
+    def medir(self, m):
+        if self.fase in ('ir', 'tocar'):
+            self.toco |= m.medidas['mano-d']['distancia'] < self.radio
+        if self.fase == 'tocar':
+            self.apuntar('distancia', m.medidas['mano-d']['distancia'])
+
+    def nota(self):
+        return self.media('tocadas')
+
+
+class Agarrar(Ofrecida):
+    """Le ponen un palito en la mano, lo sueltan, y hay que sostenerlo."""
+    nombre, titulo = 'agarrar', 'Agarrar y no soltar'
+    aprende, sujeta = ('dedos_mano_D',), CORREA + CABEZA + brazo('D')[:3]
+    segundos, aprobado = 60.0, 0.7
+    sostiene = 3.0
+    reposo = {**SENTADO, 'dedos_mano_D': MANO_ABIERTA}
+
+    def guion(self):
+        postura, _ = self.brazo.a([0.32, 0.0, 0.92], {**self.m.q, 'tronco': 0.0, 'tronco_lado': 0.0}, ABAJO)
+        mano, giro = self.c.lugar('agarre_D', postura)[0], self.giro_de_la_mano(postura)
+        self.postura.update(postura)
+        self.ofrecer(mano + [0.0, 0.0, -0.15], giro)
+        yield from self.quieto(1.0, 'reposo')
+        while True:
+            yield from self.llevar_cosa(mano, 0.8, giro, 'llega')
+            yield from self.ir({'dedos_mano_D': MANO_CERRADA}, 0.4, 'cerrar')
+            yield from self.quieto(0.4)
+            self.soltar()
+            yield from self.quieto(self.sostiene, 'sostener')
+            self.apuntar('sostenidas', self.m.medidas['sostener']['logrado'])
+            self.ofrecer(mano, giro)
+            yield from self.quieto(0.4, 'devolver')
+            yield from self.ir({'dedos_mano_D': MANO_ABIERTA}, 0.4, 'abrir')
+            yield from self.llevar_cosa(mano + [0.0, 0.0, -0.15], 0.6, giro, 'se va')
+            yield from self.quieto(0.5, 'reposo')
+
+    def medir(self, m):
+        if self.fase == 'sostener' and self.en_fase > 0.5:
+            self.apuntar('tiempo_en_la_mano', m.medidas['sostener']['logrado'])
+
+    def nota(self):
+        return self.media('sostenidas')
+
+
+class Boca(Ofrecida):
+    """Tiene pan en la mano: hay que llevarlo a la boca y abrirla."""
+    nombre, titulo = 'boca', 'Llevarse el pan a la boca'
+    aprende, sujeta = brazo('D')[:3] + ('mandibula',), CORREA + ('cuello_lado', 'dedos_mano_D') + CABEZA[:2]
+    segundos, aprobado = 60.0, 0.7
+    reposo = {**SENTADO, 'dedos_mano_D': MANO_ABIERTA}
+    abierta = math.radians(22)
+
+    def a_la_boca(self):
+        """La postura que pone el pan en los labios, con la cara vuelta un poco hacia la mano."""
+        q = {**self.m.q, 'tronco': 0.0, 'tronco_lado': 0.0, **rad(cuello=8, cuello_giro=12, cuello_lado=0)}
+        boca, R = self.c.lugar('boca', q)
+        postura, falta = self.brazo.a(boca + R @ [0.022, 0.0, -0.004], q, costado=True)
+        return {**postura, **{n: q[n] for n in CABEZA}}, falta
+
+    def guion(self):
+        cerca, _ = self.brazo.a([0.32, 0.0, 0.92], {**self.m.q, 'tronco': 0.0, 'tronco_lado': 0.0}, ABAJO)
+        mano, giro = self.c.lugar('agarre_D', cerca)[0], self.giro_de_la_mano(cerca)
+        self.postura.update(cerca)
+        boca, _ = self.a_la_boca()
+        self.ofrecer(mano + [0.0, 0.0, -0.15], giro)
+        yield from self.quieto(0.8, 'reposo')
+        while True:
+            if self.m.medidas['sostener']['mano'] > 0.04:      # se le cayó, o todavía no lo tiene
+                yield from self.ir({**cerca, 'dedos_mano_D': MANO_ABIERTA}, 0.5, 'abrir')
+                yield from self.llevar_cosa(mano, 0.8, giro, 'llega')
+                yield from self.ir({'dedos_mano_D': MANO_CERRADA}, 0.4, 'cerrar')
+                yield from self.quieto(0.3)
+            self.soltar()
+            self.comio = False
+            yield from self.quieto(0.4, 'tiene')
+            yield from self.ir(boca, 1.0, 'subir')
+            yield from self.ir({'mandibula': self.abierta}, 0.3, 'comer')
+            yield from self.quieto(1.2)
+            self.apuntar('bocados', self.comio)
+            yield from self.ir({**cerca, 'mandibula': 0.0}, 1.0, 'bajar')
+            yield from self.quieto(0.4, 'reposo')
+
+    def medir(self, m):
+        self.siente = {'olfato': {'comida': huele(m, 'cosa')}}
+        if self.fase in ('subir', 'comer'):
+            cerca = m.medidas['boca']['logrado'] > 0
+            if cerca and m.q['mandibula'] > math.radians(9):
+                self.comio = True
+            if cerca:
+                self.siente['boca'] = {'alimento': PAN}
+        if self.fase == 'comer':
+            self.apuntar('distancia', m.medidas['boca']['distancia'])
+
+    def nota(self):
+        return self.media('bocados')
+
+
+# ====================================================================== ante la mesa
+class EnLaMesa(Leccion):
+    """Un cubo en la mesa.  Quien lo mueve lo busca donde esté: si se le escapa, vuelve a por él."""
+    aprende, sujeta = brazo('D'), CORREA + CABEZA
+    segundos, intentos, aprobado = 200.0, 10, 0.7
+    reposo = {**SENTADO, 'dedos_mano_D': MANO_ABIERTA, **rad(cuello=30, hombro_D=4, codo_D=118, muneca_D=40)}
+    encima = 0.11                                      # a qué altura se pasa por encima de las cosas
+
+    def preparar(self):
+        self.brazo = Brazo(self.c, 'D')
+
+    def sobre(self, punto, alto=0.0):
+        """La postura con la mano sobre un punto y los dedos hacia abajo."""
+        return self.brazo.a(np.asarray(punto) + [0.0, 0.0, alto], {**self.m.q, 'tronco': 0.0, 'tronco_lado': 0.0}, ABAJO)[0]
+
+    def tiene(self):
+        return self.m.medidas['sostener']['mano'] < 0.045
+
+    def coger(self):
+        """Va a por el cubo y lo levanta.  Lo intenta hasta que lo tiene en la mano."""
+        while True:
+            yield from self.ir({**self.sobre(self.m.lugar['cubo'], self.encima), 'dedos_mano_D': MANO_ABIERTA}, 0.8, 'acercar')
+            yield from self.quieto(0.1)
+            yield from self.ir(self.sobre(self.m.lugar['cubo'], 0.004), 0.5, 'bajar')
+            yield from self.quieto(0.15)
+            yield from self.ir({'dedos_mano_D': MANO_CERRADA}, 0.35, 'cerrar')
+            yield from self.quieto(0.25)
+            yield from self.ir(self.sobre(self.m.lugar['agarre_D'], self.encima), 0.6, 'levantar')
+            if self.tiene():
+                return
+
+
+class Mover(EnLaMesa):
+    """El cubo tiene que acabar en la bandeja, quieto y suelto."""
+    nombre, titulo, escena = 'mover', 'Mover un cubo a la bandeja', 'mover'
+    logro = 'tarea'
+
+    def guion(self):
+        while True:
+            yield from self.coger()
+            meta = self.m.lugar['destino']
+            yield from self.ir(self.sobre(meta, self.encima), 0.7, 'llevar')
+            if not self.tiene():
+                continue
+            yield from self.ir(self.sobre(meta, 0.008), 0.6, 'dejar')
+            yield from self.ir({'dedos_mano_D': MANO_ABIERTA}, 0.3, 'soltar')
+            yield from self.quieto(0.2)
+            yield from self.ir(self.sobre(meta, self.encima + 0.03), 0.5, 'apartar')
+            yield from self.ir({n: self.reposo[n] for n in self.aprende}, 0.6, 'volver')
+            while self.m.medidas['tarea']['logrado'] > 0:
+                yield
+
+    def medir(self, m):
+        self.apuntar('distancia', m.medidas['tarea']['distancia'])
+
+
+class Comer(EnLaMesa):
+    """El cubo es de pan: de la mesa a la boca."""
+    nombre, titulo, escena = 'comer', 'Comer de la mesa', 'comer'
+    logro = 'boca'
+    aprende, sujeta = brazo('D') + ('mandibula',), CORREA + CABEZA
+    abierta = math.radians(22)
+    reposo = {**EnLaMesa.reposo, **rad(cuello=8, cuello_giro=12)}
+
+    def guion(self):
+        while True:
+            yield from self.coger()
+            q = {**self.m.q, 'tronco': 0.0, 'tronco_lado': 0.0, **{n: self.reposo[n] for n in CABEZA}}
+            boca, R = self.c.lugar('boca', q)
+            postura, _ = self.brazo.a(boca + R @ [0.03, 0.0, -0.004], q, costado=True,
+                                      dentro=self.brazo.agarrado(self.m.q, self.m.lugar['cubo']))
+            yield from self.ir(postura, 1.1, 'subir')
+            yield from self.ir({'mandibula': self.abierta}, 0.3, 'comer')
+            yield from self.quieto(1.0)
+            yield from self.ir({**self.sobre([0.32, 0.0, 0.72]), 'mandibula': 0.0}, 1.0, 'volver')
+
+    def medir(self, m):
+        self.siente = {'olfato': {'comida': huele(m, 'cubo')}}
+        if m.medidas['boca']['logrado'] > 0:
+            self.siente['boca'] = {'alimento': PAN}
+        self.apuntar('distancia', m.medidas['boca']['distancia'])
+
+
+# ====================================================================== de pie, con un andador
+class ConAndador(Leccion):
+    """De pie en un andador, que lleva una parte del peso y no deja volcar.  Si el alumno se cae, alguien lo levanta.
+
+    peso     la parte de su peso que lleva el andador, de 0 a 1
+    derecho  cuánto le sostiene la cadera para que no se incline, de 0 a 1"""
+    escena = 'de-pie'
+    peso, derecho = 0.5, 1.0
+    cae_s, levanta_s = 2.0, 2.0                        # lo que se espera antes de levantarlo, y lo que se tarda
+    reposo = {**SENTADO, **en_los_dos(hombro=5, codo=15), **rad(cuello=0)}
+
+    def preparar(self):
+        self.marcha = Marcha(self.c)
+        self.reposo = {**self.reposo, **self.marcha.quieto()}
+        self.arranque = dict(arnes_alto=self.peso, arnes_adelante=1.0, arnes_lado=1.0, arnes_ladeo=self.derecho,
+                             arnes_cabeceo=self.derecho, arnes_giro=1.0, ruedas=1.0)
+        self.caido, self.solo = 0.0, 0.0
+
+    def en_pie(self):
+        return self.m.medidas['de-pie']['logrado'] > 0
+
+    def lo_levantan(self):
+        """¿Hay que levantarlo?  Si lleva un rato caído, sí."""
+        self.caido = 0.0 if self.en_pie() else self.caido + self.m.dt
+        return self.caido > self.cae_s
+
+    def levantar(self):
+        """El andador tira de él hacia arriba, y le ponen las piernas y el tronco derechos."""
+        self.empezar('levantar')
+        self.postura.update(self.marcha.quieto(), **rad(tronco=0, tronco_lado=0))
+        self.motores['arnes_alto'] = 1.0
+        self.tomadas = {n: 1.0 for n in PIERNAS + CORREA}
+        yield from self.quieto(self.levanta_s)
+        self.motores['arnes_alto'] = self.peso
+        yield from self.quieto(0.5)
+        self.tomadas, self.caido, self.solo = {}, 0.0, 0.0
+
+    def medir(self, m):
+        self.solo = 0.0 if self.fase == 'levantar' or m.t < m.dt else self.solo + m.dt
+        if self.solo > 1.0 or self.fase == 'levantar':  # un segundo es lo que tarda en caerse quien no se sostiene
+            self.apuntar('de_pie', self.fase != 'levantar' and self.en_pie())
+            self.apuntar('altura', m.medidas['de-pie']['altura'])
+
+
+class DePie(ConAndador):
+    """Aguantar de pie: las piernas empujan el suelo y el tronco no se dobla."""
+    nombre, titulo = 'de_pie', 'Sostenerse de pie'
+    aprende, sujeta = PIERNAS + CORREA, CABEZA
+    segundos, aprobado = 60.0, 0.8
+    peso, baja = 0.3, 0.06
+
+    def guion(self):
+        while True:
+            # sube y baja un poco, para que las piernas no aprendan una sola postura
+            abajo = self.marcha.abajo - self.baja * float(self.rng.uniform(0.0, 1.0))
+            self.empezar('aguantar')
+            desde, n = dict(self.postura), round(1.5 / self.m.dt)
+            for k in range(1, n + 1 + round(1.0 / self.m.dt)):
+                u = suave(k / n)
+                self.postura.update({a: desde[a] + u * (v - desde[a]) for a, v in self.marcha.quieto(abajo).items()})
+                yield
+                if self.lo_levantan():
+                    yield from self.levantar()
+                    break
+
+    def nota(self):
+        return self.media('de_pie')
+
+
+class Pasos(ConAndador):
+    """Los primeros pasos: una pierna y otra, con el tronco sujeto y casi sin peso."""
+    nombre, titulo = 'pasos', 'Dar pasos'
+    aprende, sujeta = PIERNAS, CORREA + CABEZA
+    segundos, aprobado = 60.0, 0.6
+    peso, tarda, medio = 0.6, 1.2, 0.13
+    zancada = 0.08                                     # cuánto tiene que adelantarse un pie al otro para que sea un paso
+
+    def preparar(self):
+        super().preparar()
+        self.marcha.tarda, self.marcha.medio = self.tarda, self.medio
+        self.delante, self.pasos, self.metros, self.andando = 0, 0, 0.0, 0.0
+        self.pisada = None                             # dónde estaba al dar el último paso
+
+    def guion(self):
+        self.delante, self.pisada = 0, None
+        yield from self.quieto(0.6, 'de pie')
+        while True:
+            self.empezar('andar')
+            while not self.lo_levantan():
+                self.marcha.avanzar(self.m.dt)
+                self.postura.update(self.marcha.postura(min(1.0, self.en_fase / 1.0)))
+                yield
+            yield from self.levantar()
+
+    def medir(self, m):
+        super().medir(m)
+        if self.fase == 'levantar' or not self.en_pie():
+            self.delante, self.pisada = 0, None        # caerse hacia delante no es andar
+        if self.fase == 'levantar' or m.t < 1.0:
+            return
+        self.andando += m.dt
+        w, x, y, z = m.giro['pelvis']
+        rumbo = np.array([1 - 2 * (y * y + z * z), 2 * (x * y + w * z)])
+        rumbo /= np.linalg.norm(rumbo) + 1e-9
+        # un paso es adelantar un pie al otro, y luego el otro: temblar en el sitio, o deslizarse, no lo es
+        d = float((m.lugar['pie_I'] - m.lugar['pie_D'])[:2] @ rumbo)
+        if abs(d) > self.zancada and (d > 0) != (self.delante > 0) and self.en_pie():
+            aqui = m.lugar['pelvis'][:2].copy()
+            if self.delante:
+                self.pasos += 1
+                self.metros += float((aqui - self.pisada) @ rumbo)         # hacia atrás resta
+            self.delante, self.pisada = 1 if d > 0 else -1, aqui
+
+    def pasos_por_minuto(self):
+        return 60.0 * self.pasos / max(self.andando, 1e-9)
+
+    def metros_por_minuto(self):
+        return 60.0 * self.metros / max(self.andando, 1e-9)
+
+    def resultado(self):
+        return dict(super().resultado(), pasos_por_minuto=round(self.pasos_por_minuto(), 2),
+                    metros_por_minuto=round(self.metros_por_minuto(), 3))
+
+    def nota(self):
+        """Los pasos que da, frente a los del maestro, mientras se tenga de pie."""
+        return min(1.0, self.pasos_por_minuto() * self.tarda / 120.0) * self.media('de_pie')
+
+
+class Andar(Pasos):
+    """Caminar: avanzar, con más peso en las piernas y el tronco suelto."""
+    nombre, titulo = 'andar', 'Caminar'
+    aprende, sujeta = PIERNAS + CORREA, CABEZA
+    peso = 0.3
+
+    def nota(self):
+        """Lo que avanza, frente a lo que avanza el maestro, mientras se tenga de pie."""
+        return min(1.0, max(0.0, self.metros_por_minuto() * self.tarda / (240.0 * self.medio))) * self.media('de_pie')
+
+
+class Ir(Andar):
+    """Caminar hasta una meta que cada vez está en otro lado.  El andador va hacia donde mira la cara."""
+    nombre, titulo, escena, logro = 'ir', 'Ir hasta la meta', 'ir', 'meta'
+    aprende, sujeta = PIERNAS + CORREA + ('cuello_giro',), ('cuello', 'cuello_lado')
+    segundos, intentos, aprobado = 400.0, 10, 0.7
+    timon = 0.6
+
+    def guion(self):
+        self.delante, self.pisada = 0, None
+        yield from self.quieto(0.4, 'de pie')
+        while True:
+            self.empezar('andar')
+            while not self.lo_levantan():
+                self.marcha.avanzar(self.m.dt)
+                self.postura.update(self.marcha.postura(min(1.0, self.en_fase / 1.0)))
+                self.postura['cuello_giro'] = math.radians(max(-60.0, min(60.0, self.m.medidas['rumbo']['derecha'])))
+                self.motores['timon'] = -self.timon * self.m.q['cuello_giro']
+                yield
+            self.motores['timon'] = 0.0
+            yield from self.levantar()
+
+    def nota(self):
+        return self.media('logrado')
+
+
+# ====================================================================== sentado sin correa
+class Tronco(Ofrecida):
+    """Sin la correa de la silla.  Alguien lo inclina y lo suelta, y tiene que volver a ponerse derecho."""
+    nombre, titulo = 'tronco', 'Sentarse erguido'
+    aprende, sujeta = CORREA, CABEZA
+    segundos, aprobado = 60.0, 0.7
+    adelante, de_lado, cada = 16.0, 8.0, 5.0
+
+    def guion(self):
+        self.ofrecer([0.9, 0.0, 1.3])
+        while True:
+            # siempre hacia delante: hacia atrás lo sostendría el respaldo
+            a, b = float(self.rng.uniform(0.6, 1.0)) * self.adelante, float(self.rng.uniform(-1.0, 1.0)) * self.de_lado
+            self.tomadas = {n: 1.0 for n in CORREA}
+            yield from self.ir(rad(tronco=a, tronco_lado=b), 0.8, 'lo inclinan')
+            self.tomadas = {}
+            yield from self.ir(rad(tronco=0, tronco_lado=0), 0.9, 'volver')
+            yield from self.quieto(self.cada - 1.7, 'derecho')
+
+    def medir(self, m):
+        if self.fase == 'derecho' and self.en_fase > 0.3:
+            self.apuntar('derecho', m.medidas['tronco']['logrado'])
+            self.apuntar('adelante_grados', m.medidas['tronco']['adelante'])
+
+    def nota(self):
+        return self.media('derecho')
+
+
+# ====================================================================== acostado
+class Dormir(Leccion):
+    """Acostado en una colchoneta.  A oscuras y con sueño tiene que dormirse, y con luz y descansado, estar despierto.
+
+    Cuenta la peor de las dos cosas: ni un cuerpo inerte ni uno que no duerme nunca pasan de cero."""
+    nombre, titulo, escena = 'dormir', 'Dormir de noche y despertar de día', 'acostado'
+    reposo = {}
+    segundos, aprobado = 240.0, 0.8
+    dura, tarda = 60.0, 25.0                           # lo que dura cada noche y cada día, y lo que se le da para cambiar
+
+    def guion(self):
+        self.siente['postura'] = {'tipo': 'tumbado'}
+        while True:
+            self.luz, self.sueno = 0.0, 0.9
+            yield from self.quieto(self.dura, 'noche')
+            self.luz, self.sueno = 1.0, 0.1
+            yield from self.quieto(self.dura, 'dia')
+
+    def notar(self, accion):
+        vigilia = (accion.get('animo') or {}).get('vigilia')
+        if self.en_fase > self.tarda:
+            if self.fase == 'noche':
+                self.apuntar('dormido_de_noche', vigilia is None or vigilia < 0.5)
+            else:
+                self.apuntar('despierto_de_dia', vigilia is not None and vigilia >= 0.5)
+
+    def nota(self):
+        return min(self.media('dormido_de_noche'), self.media('despierto_de_dia'))
+
+
+LECCIONES = {c.nombre: c for c in (Cabeza, Mirar, Tronco, Tocar, Agarrar, Boca, Mover, Comer, DePie, Pasos, Andar, Ir, Dormir)}
