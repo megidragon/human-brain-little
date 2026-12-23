@@ -206,6 +206,7 @@ Todos los campos son opcionales: lo que falte queda en reposo. Un campo desconoc
 | `dolor` | `[{'parte', 'lado', 'intensidad', 'u', 'v', 'radio'}]` |
 | `temperatura_piel` | `{'mano_D': °C, 'cara_I': °C, ...}` |
 | `articulaciones` | `{'codo_D': {'angulo', 'velocidad', 'carga'}}` |
+| `cabeza_llevada` | `{'giro', 'cabeceo', 'mandibula'}`: carga −1…+1 de los músculos que giran la cabeza a la derecha, la levantan y abren la boca cuando otro las lleva. Es la señal con la que el cerebro puede aprenderlos |
 | `cabeza` | `{'giro': [guiñada, cabeceo, balanceo] rad/s, 'aceleracion': [adelante, izquierda, arriba] m/s²}` |
 | `ambiente` | `{'temperatura' °C, 'aire' 0-1, 'viento', 'ropa' 0-0,9}`; `viento` es lo que se lleva el calor de la piel (1 = aire quieto) y `ropa`, el abrigo que se lleve encima de la ropa ligera que el cuerpo ya supone |
 | `postura` | `{'tipo': 'de_pie' \| 'sentado' \| 'tumbado', 'respaldo': bool}`: cómo descansa el cuerpo |

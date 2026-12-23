@@ -38,7 +38,7 @@ import numpy as np
 from p38_imitacion import DATOS, preparar
 
 from cerebro import nucleo as nk                                # noqa: E402
-from cerebro.genoma.aprendizaje import ORDEN                    # noqa: E402
+from cerebro.genoma.aprendizaje import CABEZA, ORDEN            # noqa: E402
 from entrenamiento.cinematica import CADERA, RODILLA, TOBILLO   # noqa: E402
 from entrenamiento.lecciones import LECCIONES                   # noqa: E402
 from entrenamiento.sesion import Sesion                         # noqa: E402
@@ -74,12 +74,15 @@ class Zonas:
     def __init__(self, c):
         self.c, r = c, c.red
         self.nombres = [f'{h}.{m}' for h in 'ID' for m in ORDEN]
+        if 'cbl.cabeza.I.purkinje' in r.idx:             # las de la boca y el cuello (opción «cabz»)
+            self.nombres += [f'{h}.{m}' for h in 'ID' for m in CABEZA]
+        self.nz = len(self.nombres)
         c.al_dia('syn_tgt', 'syn_cnt', 'syn_w')
-        self.proy = [q for q, pr in enumerate(r.proys) if '.zonas.' in pr.destino and pr.regla.startswith('cerebelo')]
+        self.proy = [q for q, pr in enumerate(r.proys) if ('.zonas.' in pr.destino or 'cbl.cabeza.' in pr.destino) and pr.regla.startswith('cerebelo')]
         de = np.full(r.n_din, -1, np.int64)
         for i, n in enumerate(self.nombres):
             h, m = n.split('.')
-            a, b = r.rango(f'cbl.zonas.{h}.purkinje', m)
+            a, b = r.rango(f"cbl.{'cabeza' if m in CABEZA else 'zonas'}.{h}.purkinje", m)
             de[a:b] = i
         sin, zona, tope = [], [], []
         for q in self.proy:
@@ -90,12 +93,12 @@ class Zonas:
             zona.append(de[r.syn_tgt[k]])
             tope.append(np.full(k.size, r.pr_wmax[q], np.float32))
         self.sin, self.zona, self.tope = np.concatenate(sin), np.concatenate(zona), np.concatenate(tope)
-        self.n = np.bincount(self.zona, minlength=40)
+        self.n = np.bincount(self.zona, minlength=self.nz)
         self.w0 = r.syn_w[self.sin] / self.tope
         self.antes = None
 
     def media(self, x):
-        return np.bincount(self.zona, x, minlength=40) / self.n
+        return np.bincount(self.zona, x, minlength=self.nz) / self.n
 
     def mira(self):
         self.c.al_dia('syn_w')

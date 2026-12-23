@@ -128,8 +128,9 @@ if GUIA.get('pint'):
     TIPOS_NUEVOS += ('GLU_P',)
     # «pnm», «mnm»: parte lenta (NMDA) de sus entradas.  Con la de las demás neuronas (1), respondían a los golpes sincronizados y
     # casi nada a una orden sostenida: el ruido de la microzona, un 12 % de su orden, llegaba a las premotoras como un 43 %
+    # «dpr»: su adaptación.  Con la de las demás (8), a una orden sostenida respondían al principio y luego se callaban
     TIPOS['GLU_P'] = dataclasses.replace(TIPOS['GLU'], nombre='GLU_P', homeo='intrinseca', ruido=GUIA.get('pru', 1.0),
-                                         nmda=GUIA.get('pnm', TIPOS['GLU'].nmda))
+                                         nmda=GUIA.get('pnm', TIPOS['GLU'].nmda), abcd=TIPOS['GLU'].abcd[:3] + (GUIA.get('dpr', TIPOS['GLU'].abcd[3]),))
 if GUIA.get('mint'):
     # ENSAYO: lo mismo en las motoneuronas del cuerpo.  El escalado las dejaba en 0,27 de su entrada y a las premotoras en
     # 0,12: entre las dos, la orden entera de una microzona movía el músculo 1 o 2 Hz (p111_zonas.py).  En la médula
@@ -175,6 +176,16 @@ if GUIA.get('vsc'):
 MAPA_M = 'tálamo-cortical, mapa muscular: '        # las que explora y ajusta el premio (Cerebro.activar_memoria, explora_mapa)
 RELEVO_M, TALAMO_M = 'bul.musculo.{h}.glu', 'tal.vpl.{h}.musculo'
 CENTRO, FRENO, COPIA = 'med.marcha.{h}.centro', 'med.marcha.{h}.freno', 'med.espinocerebelosa.{h}.'
+# «cabz»: ENSAYO, microzonas de la cabeza.  La boca se abre y se cierra con el núcleo motor del trigémino y la cabeza gira con el
+# esternocleidomastoideo del otro lado (núcleo del accesorio); ninguno estaba entre los músculos de la médula y ninguno tenía microzona
+# ni señal de error: por mucho que el maestro abriese la boca del alumno, no podía aprenderlo (p121_posturas.py).
+# Cada microzona, su diana (población y tramo).  Van por parejas de contrarios: 0-1 y 2-3
+CABEZA = ['boca_abre', 'boca_cierra', 'giro_propio', 'giro_ajeno']
+DIANA_C = [('sal.masticacion.{h}.V', (0.5, 1.0)), ('sal.masticacion.{h}.V', (0.0, 0.5)), ('sal.cuello.{h}.XI', (0.0, 0.5)), ('sal.cuello.{c}.XI', (0.0, 0.5))]
+TENDON_C, OLIVA_C, PURK_C, NUC_C = 'ent.tendon.{h}.cabeza', 'bul.oliva.{h}.cabeza', 'cbl.cabeza.{h}.purkinje', 'cbl.cabeza.{h}.nucleo'
+RELEVO_C, PREM_C, FRENO_C = 'pon.reticular.{h}.cabeza', 'bul.premotora.{h}.cabeza', 'bul.premotora.{h}.freno_cabeza'
+BRAZO = ('cuello', 'hombro', 'codo', 'muneca', 'dedos_mano')        # los que llevan «bsal» y «brec»
+VIA_BRAZO = 'recurrencia del grupo premotor (cuello y brazo)'
 ORDEN = [f'{x}_flexor' for x in SEGMENTOS] + [f'{x}_extensor' for x in SEGMENTOS]
 
 # Valores de Cerebro.activar_memoria para este genoma (los de la sesión en la que aprendió frente a su
@@ -233,6 +244,26 @@ def poblaciones(G):
         G.pob('mes.rojo.{h}.zonas', 'GLU_Z', 600, 'red_nucleus', grupos=ORDEN, forma='columna', n_min=40, extra=dict(zx), tasa=GUIA.get('rojo', 3.0),
               homeostasis=hz, doc='núcleo rojo magnocelular, parte somatotópica: una columna por músculo (rubroespinal)')
 
+
+        if GUIA.get('cabz'):
+            G.pob(TENDON_C, 'RECEPTOR', 160, 'periferia', grupos=CABEZA, forma='columna', n_min=4, via='cn5 / raíces cervicales', extra={'tasa_base': GUIA.get('ib_base', 2.0)},
+                  doc='la carga de los músculos que abren y cierran la boca y de los que giran la cabeza')
+            G.pob(OLIVA_C, 'IO', 80, 'inferior_olive', grupos=CABEZA, forma='columna', extra=dict(zx), doc='oliva inferior, parte de la cabeza: una microzona por músculo')
+            G.pob(PURK_C, 'PURK_Z' if GUIA.get('pznm') else 'PURK', 400, 'cb_posterior', grupos=CABEZA, forma='columna', extra=dict(zx), division='cerebelo', homeostasis=hz,
+                  doc='células de Purkinje de las microzonas de la boca y del cuello')
+            G.pob(NUC_C, 'DCN_Z' if GUIA.get('nfs') else 'DCN', 160, 'fastigial', grupos=CABEZA, forma='columna', extra=dict(zx), division='cerebelo', tasa=GUIA.get('nuc', 10.0),
+                  homeostasis=hz, doc='núcleos del cerebelo: la salida de las microzonas de la boca y del cuello')
+            G.pob(RELEVO_C, 'GLU_Z', 120, 'pons', grupos=CABEZA, forma='columna', extra=dict(zx), tasa=GUIA.get('rojo', 3.0), homeostasis=hz,
+                  doc='formación reticular pontina: relevo del cerebelo hacia los núcleos motores de la cabeza')
+            G.pob(PREM_C, 'GLU_P' if GUIA.get('pint') else 'GLU', 200, 'medulla', grupos=CABEZA, forma='columna', tasa=GUIA.get('prt', 1.5), homeostasis=0.0, extra=dict(zx),
+                  doc='interneuronas premotoras de la boca y del cuello (formación reticular lateral)')
+            G.pob(FRENO_C, 'GABA', 120, 'medulla', grupos=CABEZA, forma='columna', tasa=3.0, homeostasis=0.0, extra=dict(zx),
+                  doc='interneuronas que frenan al músculo contrario, en la boca y en el cuello')
+            for h in 'ID':
+                for pob in (f'sal.masticacion.{h}.V', f'sal.cuello.{h}.XI'):
+                    q = G.pobs[pob]
+                    q.tipo, q.homeostasis = 'MOTO_I' if GUIA.get('mint') else q.tipo, 0.0
+                    q.extra.update(zx)
 
     if GUIA.get('paso'):
         dos = ('flexor', 'extensor')
@@ -429,7 +460,16 @@ def conexiones(G):
         seg, _, tipo = nom.rpartition('_')
         ext = tipo == 'extensor'
         oj = (j / 20.0, (j + 1) / 20.0)
-        G.con(PREMOTORA, mot, int(GUIA.get('pmk', 10)), o=oj, d=musculo(seg, ext), sigma=1.0, w=0.25, via='premotora -> su músculo', **F)
+        # «bsal», «brec»: en el cuello y el brazo, cuánto más pesa la microzona sobre las premotoras, y la recurrencia del grupo
+        # (peso final; «breck» sinapsis).  Un grupo que se sostiene a sí mismo da 2,7 veces más fuerza a una orden sostenida y un tercio
+        # menos de temblor en reposo; a cambio responde más despacio, y por eso no se pone en las piernas (p119_cadena.py)
+        bs = GUIA.get('bsal', 1.0) if seg in BRAZO else 1.0
+        if GUIA.get('brec') and seg in BRAZO:
+            G.con(PREMOTORA, PREMOTORA, GUIA.get('breck', 12), o=oj, d=oj, sigma=1.0, w=GUIA['brec'], via=VIA_BRAZO, **F)
+        # «brz»: cuánto más manda la médula en los brazos que en las piernas.  De pie, el brazo cuelga y hay que levantarlo; con
+        # la misma ganancia, la microzona del codo se ponía al máximo y la mano no llegaba a la boca (p121_posturas.py)
+        fb = GUIA.get('brz', 1.0) if seg in ('hombro', 'codo', 'muneca', 'dedos_mano') else 1.0
+        G.con(PREMOTORA, mot, int(GUIA.get('pmk', 10)), o=oj, d=musculo(seg, ext), sigma=1.0, w=0.25 * fb, via='premotora -> su músculo', **F)
         G.con(IA, mot, 6, o=oj, d=musculo(seg, not ext), sigma=1.0, w=0.20, via='inhibición recíproca', **F)
         if GUIA.get('ib'):
             # la carga del antagonista: excita a las premotoras de este músculo y a sus Ia, que frenan al cargado
@@ -453,7 +493,7 @@ def conexiones(G):
             # «salk»: sinapsis rubroespinales por neurona (muchas y pequeñas en vez de pocas y grandes);
             # «salia»: peso sobre las Ia (por omisión el mismo que sobre las premotoras)
             if GUIA.get('sal', 0.30) > 0:
-                G.con(ROJO_Z, PREMOTORA, GUIA.get('salk', 8), o=oj, d=oj, sigma=1.0, w=GUIA.get('sal', 0.30),
+                G.con(ROJO_Z, PREMOTORA, GUIA.get('salk', 8), o=oj, d=oj, sigma=1.0, w=GUIA.get('sal', 0.30) * bs,
                       via='rubroespinal (cruzado): la microzona sobre su músculo', **F)
             if GUIA.get('salia', GUIA.get('sal', 0.30)) > 0:
                 G.con(ROJO_Z, IA, GUIA.get('salk', 8), o=oj, d=oj, sigma=1.0, w=GUIA.get('salia', GUIA.get('sal', 0.30)),
@@ -483,6 +523,33 @@ def conexiones(G):
             G.con(MLI_Z, PURK_Z, GUIA.get('mlk', 200), sigma=1.0, w=GUIA['mli'], via='células estrelladas y en cesta', **F)
         G.con('pon.np.{c}.motor', NUC_Z, 8, sigma=1.0, w=0.05, via='colaterales musgosas', **F)
         G.con('ent.propio.{h}.cuerpo', NUC_Z, 4, sigma=1.0, w=0.05, via='colaterales musgosas', **F)
+    if GUIA.get('cabz'):
+        sal = GUIA.get('sal', 0.30)
+        for j, nom in enumerate(CABEZA):
+            oj, op = (j / 4.0, (j + 1) / 4.0), ((j ^ 1) / 4.0, ((j ^ 1) + 1) / 4.0)
+            G.con(TENDON_C, 'bul.oliva.{c}.cabeza', 4, o=op, d=oj, sigma=1.0, w=GUIA.get('err', 0.15), via='trigémino-olivar y espino-olivar (cruzadas): el error que la microzona corrige', **F)
+            for canal, o, w in (('trepadora', oj, GUIA.get('cfw', 0.6)),) + ((('contraria', op, 1.0),) if GUIA.get('signo') else ()):
+                G.con('bul.oliva.{c}.cabeza', PURK_C, 1, canal=canal, o=o, d=oj, sigma=1.0, w=w, unico=True, sobre=0.6, vigor=0.6,
+                      via='fibra trepadora de la microzona (cruzada)' if canal == 'trepadora' else 'trepadora del músculo contrario, por las interneuronas moleculares', **F)
+            G.con('bul.oliva.{c}.cabeza', NUC_C, 3, o=oj, d=oj, sigma=1.0, w=GUIA.get('col', 0.05), via='colaterales trepadoras de la microzona', **F)
+            G.con(PURK_C, NUC_C, 20, o=oj, d=oj, sigma=1.0, w=GUIA.get('pcn', 0.15), via='corticonuclear de la microzona', **F)
+            G.con(NUC_C, 'pon.reticular.{c}.cabeza', 10, o=oj, d=oj, sigma=1.0, w=GUIA.get('nr', 0.30), via='cerebelorreticular (cruzada)', **F)
+            G.con('pon.reticular.{c}.cabeza', PREM_C, GUIA.get('salk', 8), o=oj, d=oj, sigma=1.0, w=sal * GUIA.get('bsal', 1.0), via='reticulobulbar (cruzada)', **F)
+            G.con('pon.reticular.{c}.cabeza', FRENO_C, GUIA.get('salk', 8), o=oj, d=oj, sigma=1.0, w=GUIA.get('salia', sal), via='reticulobulbar (cruzada)', **F)
+            if GUIA.get('brec'):
+                G.con(PREM_C, PREM_C, GUIA.get('breck', 12), o=oj, d=oj, sigma=1.0, w=GUIA['brec'], via=VIA_BRAZO, **F)
+            G.con(PREM_C, FRENO_C, 6, o=oj, d=oj, sigma=1.0, w=0.15, via='local', **F)
+            G.con(FRENO_C, PREM_C, 6, o=oj, d=op, sigma=1.0, w=0.20, via='inhibición del contrario', **F)
+            G.con(PREM_C, DIANA_C[j][0], int(GUIA.get('pmk', 10)), o=oj, d=DIANA_C[j][1], sigma=1.0, w=0.25, via='premotora -> su músculo', **F)
+            G.con(FRENO_C, DIANA_C[j ^ 1][0], 6, o=oj, d=DIANA_C[j ^ 1][1], sigma=1.0, w=0.20, via='inhibición del contrario', **F)
+        lat = GUIA.get('pfl', 1.0)
+        for bloque, k in (('ant', 1000 + 430 * (1.0 - lat)), ('VIII', 400 + 170 * (1.0 - lat)), ('VI', 300 * lat), ('crusI', 300 * lat)):
+            G.con(f'cbl.{bloque}.' + '{h}.granulo', PURK_C, k, regla='cerebelo_signo' if GUIA.get('signo') else 'cerebelo', w=GUIA.get('pfw', 0.03),
+                  eta=GUIA.get('pfeta', 0.02), sigma=1.0, sobre=0.0, vigor=0.5, hebb=False, via='fibras paralelas', plazo=int(GUIA['plz']) if GUIA.get('plz') else None)
+        if GUIA.get('mli'):
+            G.con(MLI_Z, PURK_C, GUIA.get('mlk', 200), sigma=1.0, w=GUIA['mli'], via='células estrelladas y en cesta', **F)
+        G.con('pon.np.{c}.motor', NUC_C, 8, sigma=1.0, w=0.05, via='colaterales musgosas', **F)
+        G.con('ent.propio.{h}.cuerpo', NUC_C, 4, sigma=1.0, w=0.05, via='colaterales musgosas', **F)
     if GUIA.get('gesp'):
         # ENSAYO: en los lóbulos del cuerpo (anterior y VIII), más dendritas de cada granulosa para el sentido muscular
         # (espinocerebelosa) y menos para la corteza motora.  Cada una tiene cuatro
@@ -515,6 +582,16 @@ def conexiones(G):
                 for ret in retrasos:
                     G.con(o, f'cbl.{b}.' + '{h}.granulo', kk * GUIA['pcop'] / len(retrasos), w=GUIA.get('pcw', 0.08), sigma=1.0, sobre=0.0, vigor=0.5, hebb=False,
                           via='fibras musgosas: espinocerebelosa ventral (copia del generador)' + (f', por células en penacho, {ret} ms' if ret else ''), retardo=ret, **F)
+    if GUIA.get('tac'):
+        # ENSAYO: el tacto del cuerpo como fibra musgosa de los lóbulos del cuerpo (parte cutánea de las vías cuneo y espinocerebelosas).
+        # Qué hay en la mano, y si el pie apoya, no se sabe por la postura: sin él, llevarse la mano a la boca con comida o sin ella
+        # era el mismo contexto.  «tac»: cuántas de las cuatro dendritas; las demás ceden en proporción
+        for b in ('ant', 'VIII'):
+            for pr in G.proys:
+                if pr.destino in (f'cbl.{b}.I.granulo', f'cbl.{b}.D.granulo') and pr.canal != 'inh' and '.golgi' not in pr.origen:
+                    pr.k *= (4.0 - GUIA['tac']) / 4.0
+            G.con('ent.tacto.{h}.cuerpo', f'cbl.{b}.' + '{h}.granulo', GUIA['tac'], w=GUIA.get('tacw', 0.42), sigma=GUIA.get('tacs', 0.3), sobre=0.0, vigor=0.5, hebb=False,
+                  via='fibras musgosas: tacto (cuneocerebelosa y espinocerebelosa dorsal)', **F)
     if GUIA.get('ubm'):
         # ENSAYO: lo mismo para una parte («ubm») de las demás fibras musgosas de los lóbulos del cuerpo: dónde estaban los
         # miembros, y qué se les mandó, hace una y dos décimas
@@ -527,9 +604,12 @@ def conexiones(G):
     # ENSAYO («pesc», «mesc»): con la homeostasis intrínseca nadie baja ya las entradas de las premotoras y de las
     # motoneuronas; estos factores ponen su tamaño (el escalado del desarrollo las dejaba en 0,12 y 0,27)
     for pr in G.proys:
-        f = GUIA.get('pesc') if pr.destino.startswith('med.premotora.') else \
-            GUIA.get('mesc') if pr.destino.startswith('sal.medular.') and pr.destino.endswith('.motoneuronas') else None
-        if pr.origen.startswith('med.ia.'):
+        f = GUIA.get('pesc') if pr.destino.startswith('med.premotora.') or pr.destino.endswith('.cabeza') and pr.destino.startswith('bul.premotora.') else \
+            GUIA.get('mesc') if pr.destino.startswith('sal.medular.') and pr.destino.endswith('.motoneuronas') \
+            or GUIA.get('cabz') and pr.destino.startswith(('sal.masticacion.', 'sal.cuello.')) else None
+        if pr.via == VIA_BRAZO:
+            f = None
+        elif pr.origen.startswith('med.ia.') or pr.origen.endswith('.freno_cabeza'):
             f = GUIA.get('iam')                        # la inhibición recíproca, a la medida de las entradas
         elif pr.origen.endswith('.inhibidora'):
             f = None

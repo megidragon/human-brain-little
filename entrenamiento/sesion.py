@@ -174,8 +174,16 @@ class Sesion:
                                                   velocidad=round(float((q_imp[l, s] - self.q_ejec[l, s]) / TIC_S), 4),
                                                   carga=round(float(np.clip(3.0 * (self.qc[l, s] - q_imp[l, s]), -1, 1)), 4))
                     obs['articulaciones'] = art
+                # lo mismo con la cabeza y la boca: si no se le dice cuánto se aparta de donde se las llevan, no puede aprenderlas
+                llevada = {}
+                for i, nombre in enumerate(('giro', 'cabeceo')):
+                    if not math.isnan(self._g_cab[i]):
+                        llevada[nombre] = alfa * (self.cab_c[i] - self._g_cab[i])
                 if not math.isnan(self._g_boca):
+                    llevada['mandibula'] = alfa * (self.mand - self._g_boca)
                     cu.boca.apertura = alfa * self._g_boca + (1.0 - alfa) * self.mand
+                if llevada:
+                    obs['cabeza_llevada'] = {k: round(float(np.clip(3.0 * v, -1, 1)), 4) for k, v in llevada.items()}
                 if entrenar and premiar:
                     self.premio.observacion(obs)
                 accion = cu.paso(obs)

@@ -287,7 +287,7 @@ def corre(E, op, semilla=1, mira=None):
     nacer = sal[200:T // 10].copy()
     if op['tono'] > 0:                                           # impulso tónico del generador sobre las premotoras (mV/ms)
         bias[pops[4, 0]:pops[4, 1]] += op['tono']
-    if op['tonomn'] > 0:
+    if op['tonomn']:
         bias[pops[6, 0]:pops[6, 1]] += op['tonomn']
     sal = np.zeros((T // 10 + 1, 7, 2))
     simula(T, G1, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 1, poisson, sal, 0.0)
@@ -324,6 +324,41 @@ def corre(E, op, semilla=1, mira=None):
         r = q[ok] - q[ok].mean() - (h * np.conj(e)).real
         out[nom] = (abs(h), math.degrees(np.angle(h)), r.std(), q[ok].mean())
     out['fuerza'] = fz[ok].mean()
+    if op.get('est'):
+        # la postura sostenida: las fibras de un músculo a 0,5 - est y las del otro a 0,5 + est (en el cerebro, el codo que
+        # aprende a llevar la mano a la boca acaba en 0,34 y 0,66).  Mando: 5·(flexor - extensor)/rigidez, sin topes
+        for clave, d in (('reposo', 0.0), ('mando', op['est'])):
+            G2 = E.suma(fpc, [op['pfw'] * G_EXC * (0.5 - d)] * nz + [op['pfw'] * G_EXC * (0.5 + d)] * nz)
+            sal2 = np.zeros((T // 10 + 1, 7, 2))
+            simula(T, G2, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 2, poisson, sal2, 0.0)
+            y, x = np.array([op['mn'], op['mn']], float), sal2[:T // 10, 6] / nz * 100.0
+            f2 = np.empty((len(x), 2))
+            for i in range(len(x)):
+                y = y * k + x[i] * (1 - k)
+                s = np.maximum(y - umbral, 0.0) ** 2
+                f2[i] = s / (s + 100.0)
+            m = 5.0 * (f2[:, 0] - f2[:, 1]) / (1.0 + 2.0 * f2.min(1))
+            m = lfilter([1 - math.exp(-0.01 / 0.15)], [1, -math.exp(-0.01 / 0.15)], m)[200:]
+            if clave == 'reposo':
+                # y el temblor de un paso del tamaño justo: lo aprendido, a la medida (g) que mece la cadera 0,2
+                lo, hi = 0.0, 1.0
+                for _ in range(5):
+                    g = 0.5 * (lo + hi)
+                    G3 = E.suma(fpc, [op['pfw'] * G_EXC * (0.5 + g * (w - 0.5)) for w in W])
+                    sal3 = np.zeros((T // 10 + 1, 7, 2))
+                    simula(T, G3, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 3, poisson, sal3, 0.0)
+                    y, x = np.array([op['mn'], op['mn']], float), sal3[:T // 10, 6] / nz * 100.0
+                    f3 = np.empty((len(x), 2))
+                    for i in range(len(x)):
+                        y = y * k + x[i] * (1 - k)
+                        s = np.maximum(y - umbral, 0.0) ** 2
+                        f3[i] = s / (s + 100.0)
+                    q = esqueleto(f3, 1.2)
+                    h = 2 * (q[ok] * e).mean()
+                    r = q[ok] - q[ok].mean() - (h * np.conj(e)).real
+                    out['paso'] = (abs(h), r.std(), g)
+                    lo, hi = (g, hi) if abs(h) < 0.2 else (lo, g)
+            out[clave] = (m.mean(), m.std(), [sal2[200:T // 10, q, 0].mean() / (tam[q] / 2) * 100.0 for q in (2, 3, 4, 6)], esqueleto(f2, 1.2)[200:].std())
     out['nacer'] = nacer.mean((0, 2)) / (np.array(tam) / 2) * 100.0
     out['sesgos'] = [bias[pops[p, 0]:pops[p, 1]].mean() for p in range(7)]
     return out
@@ -338,7 +373,9 @@ def main(nombre, variantes):
         op.update({k: float(x) for k, x in (y.split('=') for y in v.split(',') if '=' in y)})
         r = corre(E, op, int(op.get('semilla', 1)))
         print(f"{v or '(como G5)':<58}" + ''.join(f'{r[n][0]:5.1f}{r[n][1]:5.1f}{r[n][2]:5.1f}{r[n][3]:5.1f}' for n in NOMBRES[1:]) +
-              f"  {r['cadera'][0]:.2f} ({r['cadera'][1]:+.0f}°) ±{r['cadera'][2]:.2f}  {r['tobillo'][0]:.2f} ±{r['tobillo'][2]:.2f}   fuerza {r['fuerza']:.3f}", flush=True)
+              f"  {r['cadera'][0]:.2f} ({r['cadera'][1]:+.0f}°) ±{r['cadera'][2]:.2f}  {r['tobillo'][0]:.2f} ±{r['tobillo'][2]:.2f}   fuerza {r['fuerza']:.3f}" +
+              (f"   mando {r['mando'][0]:.2f} ±{r['mando'][1]:.2f} ({' '.join(f'{x:.0f}' for x in r['mando'][2])} Hz)  en reposo tiembla {r['reposo'][3]:.3f}"
+               f" ({' '.join(f'{x:.0f}' for x in r['reposo'][2])} Hz)  paso {r['paso'][0]:.2f} ±{r['paso'][1]:.3f} (x{r['paso'][2]:.2f})" if 'mando' in r else ''), flush=True)
         if op.get('ver'):
             print('      al nacer: ' + ' '.join(f'{n} {x:.1f}' for n, x in zip(NOMBRES, r['nacer'])) + '   sesgos ' + ' '.join(f'{x:.1f}' for x in r['sesgos']))
 

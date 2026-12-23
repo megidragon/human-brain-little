@@ -93,6 +93,8 @@ OBSERVACION = {
     'temperatura_piel': "{región: °C} (p. ej. 'mano_D', 'cara_I'); lo que falte lo pone el medio interno",
     'articulaciones': "{'codo_D': {'angulo' -1..+1 (+ flexión), 'velocidad' 1/s, 'carga' -1..+1}} o {'codo_D': ángulo}",
     'cabeza': "{'giro': [guiñada, cabeceo, balanceo] rad/s, 'aceleracion': [adelante, izquierda, arriba] m/s² con gravedad}",
+    'cabeza_llevada': "{'giro', 'cabeceo', 'mandibula'}: carga -1..+1 de los músculos que giran la cabeza a la derecha, la levantan y "
+                      "abren la boca, cuando otro las lleva (negativa: la soportan sus contrarios); lo que falte, sin carga",
     'ambiente': "{'temperatura' °C, 'aire' 0-1, 'viento' factor de pérdida de calor (1 = aire quieto; más con viento o "
                 "mojado, menos bajo una manta), 'ropa' 0-0,9 abrigo sobre la ropa ligera que el cuerpo ya supone: "
                 "cuánto calor retiene en el tronco, las piernas y los pies (0 por omisión)}",
@@ -333,7 +335,7 @@ class Cuerpo:
         self._oler(obs.get('olfato'), alimento, dt)
         self._saborear(obs.get('gusto'), alimento, dt)
         self._tocar(obs, alimento, dt)
-        self._moverse(obs.get('articulaciones'))
+        self._moverse(obs.get('articulaciones'), obs.get('cabeza_llevada'))
         self.vestibulo.sentir(**(obs.get('cabeza') or {}))
         senales = m.senales() if m is not None else {}
         senales.update(obs.get('interocepcion') or {})
@@ -447,9 +449,10 @@ class Cuerpo:
             m.sensibilizacion() if m is not None else 0.0), 4)
         self.resumen['caricia'] = round(self.piel.ultimo_ct, 4)
 
-    def _moverse(self, articulaciones):
+    def _moverse(self, articulaciones, cabeza=None):
         e = self.esqueleto
         e.imponer(articulaciones)
+        cuello, cabeceo = 2 * SEGMENTOS.index('cuello'), (cabeza or {}).get('cabeceo', 0.0)
         cap = self.medio.capacidad() if self.medio is not None else None
         fuerza, propia = {}, {}
         for lado in LADOS:
@@ -458,8 +461,10 @@ class Cuerpo:
             f = f.copy()
             f[0::2] += np.maximum(e.carga[lado], 0.0)    # una carga que extiende la soportan los flexores
             f[1::2] += np.maximum(-e.carga[lado], 0.0)
+            f[cuello] += max(-cabeceo, 0.0)              # el cabeceo lo hacen los músculos del cuello: el flexor la baja
+            f[cuello + 1] += max(cabeceo, 0.0)
             fuerza[lado] = f
-        self.propio.sentir(e.q, e.w, fuerza, self.boca.apertura, self.boca.v_apertura, propias=propia)
+        self.propio.sentir(e.q, e.w, fuerza, self.boca.apertura, self.boca.v_apertura, propias=propia, cabeza=cabeza)
 
     def _suceso(self, s):
         m, tipo = self.medio, s.get('tipo')

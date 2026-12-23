@@ -47,6 +47,8 @@ PASITO_CADERA, PASITO_RODILLA = (-0.08, 0.19, 0.0), (0.21, 0.18, 102.0)
 DEDOS_ABIERTOS, DEDOS_CERRADOS, DEDOS_SUELTOS = -0.4, 0.5, 0.0   # cierre 0,3 / 0,75 / 0,5
 DEDOS_SOLTAR = -0.7                               # cierre 0,15: por debajo de 0,25 la mano suelta lo que lleva (Bot.manos)
 BOCA_ABIERTA = 0.7
+MORDER_S = 1.0                                    # lo que la mano sigue en la boca, abierta, después de que entre el bocado: sin eso el
+                                                  # alumno pasaba en esa postura un 2 % del tiempo y no la aprendía (p121_posturas.py)
 
 
 def pierna(s, h):
@@ -533,6 +535,13 @@ class Maestro:
             yield g
             if m.en_boca is not None or m.mano[l] is None:
                 break
+        for _ in range(int(MORDER_S / TIC_S)):
+            g = self.guia('morder')
+            self._postura(g)
+            self.brazo(g, l, *brazo, DEDOS_CERRADOS)
+            g.cabeza[:] = (giro, cabeceo, 0.0)
+            g.boca = BOCA_ABIERTA
+            yield g
         for g in self.mover_brazo(l, BRAZO_REPOSO, 0.8, 'bajar', dedos=DEDOS_SUELTOS):
             yield g
         self.mirada = mirada

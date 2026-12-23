@@ -613,10 +613,14 @@ class Propiocepcion:
         self.mand = {lado: nervios.ent[f'ent.propio.{lado}.mandibula'] for lado in LADOS}
         # órganos tendinosos por músculo (fibras Ib), si el genoma los tiene: la fuerza que soporta cada uno
         self.ib = {lado: nervios.ent.get(f'ent.tendon.{lado}.cuerpo') for lado in LADOS}
+        # lo mismo en la boca y el cuello: la carga de los músculos que la abren y la cierran y de los que giran la cabeza
+        self.ibc = {lado: nervios.ent.get(f'ent.tendon.{lado}.cabeza') for lado in LADOS}
 
-    def sentir(self, angulos, velocidades, fuerzas, mandibula=0.15, v_mandibula=0.0, propias=None):
+    def sentir(self, angulos, velocidades, fuerzas, mandibula=0.15, v_mandibula=0.0, propias=None, cabeza=None):
         """angulos, velocidades: {lado: vector por segmento};  fuerzas: {lado: vector por músculo}
-        (flexor y extensor de cada segmento, en el orden de las motoneuronas)."""
+        (flexor y extensor de cada segmento, en el orden de las motoneuronas);  cabeza: carga -1..+1 de los músculos que
+        abren la boca ('mandibula') y giran la cabeza a la derecha ('giro') cuando otro las lleva (negativa: la de sus contrarios)."""
+        cabeza = cabeza or {}
         for lado in LADOS:
             h = self.haz[lado]
             q = np.asarray(angulos[lado], np.float64)
@@ -637,6 +641,11 @@ class Propiocepcion:
                 if k and propias is not None:
                     fi = np.maximum(f - k * np.asarray(propias[lado], np.float64) / 0.6, 0.0)
                 self.N.fijar(self.ib[lado].nombre, tasa(self.ib[lado], fi[self.ib[lado].g]))
+            if self.ibc[lado] is not None:
+                b = cabeza.get('mandibula', 0.0)
+                g = cabeza.get('giro', 0.0) * (1.0 if lado == 'I' else -1.0)     # a la derecha la gira el esternocleidomastoideo izquierdo
+                r = np.maximum((b, -b, g, -g), 0.0) / 0.6                        # abre, cierra, el de este lado, el del otro (genoma/aprendizaje.CABEZA)
+                self.N.fijar(self.ibc[lado].nombre, tasa(self.ibc[lado], r[self.ibc[lado].g]))
             hm = self.mand[lado]
             self.N.fijar(hm.nombre, tasa(hm, (mandibula - 0.15) / 0.85 + self.K_VEL * max(0.0, v_mandibula)))
 

@@ -99,7 +99,8 @@ def _con_piloto(m, p, segundos, comida_cada_s=None):
         r['giro_mundo'] += angulo(m.yaw - yaw)
         nombre = POSTURAS[m.postura]
         r['posturas'][nombre] = r['posturas'].get(nombre, 0.0) + TIC_S
-    r.update(bocados=len(m.bocados), girado_vestibulo=p.s.girado, al_final=POSTURAS[m.postura])
+    # el vestíbulo va en la cabeza: si la prueba acaba con ella girada hacia la mano, ese giro es del cuello y no del cuerpo
+    r.update(bocados=len(m.bocados), girado_vestibulo=p.s.girado - 70.0 * m.cin.giro, al_final=POSTURAS[m.postura])
     return r
 
 
