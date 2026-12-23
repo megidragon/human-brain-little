@@ -1,0 +1,27 @@
+GPU NVIDIA GeForce RTX 3060: 359 MB de la red, 10.6 de 12.0 GB libres | 56 bloques de 256 hilos (máx. 56) | 19865 tareas de reparto
+cerebro adulto de 801,409 neuronas cargado de C:\Users\Agustin\Proyects\brain\resultados\estado_adulto_0.1 (GPU)
+p111_pul_pc: 99 s {'leccion': 'andar', 'alfa': 0.0, 'entrenar': False, 'acierto': 0.857, 'ganancia': -0.01055, 'parte': -0.0797, 'premios': 0, 'segundos': 240.0, 'reloj_s': 98.5, 'da_accumbens': 1.1584, 'vta_hz': 4.852, 'metros': 42.8503, 'metros_por_minuto': 10.7126}
+GPU NVIDIA GeForce RTX 3060: 359 MB de la red, 10.6 de 12.0 GB libres | 56 bloques de 256 hilos (máx. 56) | 19865 tareas de reparto
+cerebro adulto de 801,409 neuronas cargado de C:\Users\Agustin\Proyects\brain\resultados\estado_adulto_0.1 (GPU)
+p111_pul_m1: 100 s {'leccion': 'andar', 'alfa': 0.0, 'entrenar': False, 'acierto': 0.8454, 'ganancia': -0.01764, 'parte': -0.1288, 'premios': 0, 'segundos': 240.0, 'reloj_s': 99.6, 'da_accumbens': 1.1539, 'vta_hz': 4.844, 'metros': 64.2022, 'metros_por_minuto': 16.0506}
+GPU NVIDIA GeForce RTX 3060: 359 MB de la red, 10.6 de 12.0 GB libres | 56 bloques de 256 hilos (máx. 56) | 19865 tareas de reparto
+cerebro adulto de 801,409 neuronas cargado de C:\Users\Agustin\Proyects\brain\resultados\estado_adulto_0.1 (GPU)
+granulosas que llegan a las microzonas I: 141594
+granulosas que llegan a las microzonas D: 141496
+Traceback (most recent call last):
+  File "C:\Users\Agustin\Proyects\brain\estudios\aprendizaje\p111_zonas.py", line 126, in <module>
+    dict(grabar=grabar, pulsos=pulsos)[modo](salida, dict(a.split('=', 1) for a in sys.argv[3:]))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Agustin\Proyects\brain\estudios\aprendizaje\p111_zonas.py", line 53, in grabar
+    c.vigilar(todo)
+    ~~~~~~~~~^^^^^^
+  File "C:\Users\Agustin\Proyects\brain\cerebro\simulador.py", line 229, in vigilar
+    self.gpu.vigilar(idx)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\Agustin\Proyects\brain\cerebro\gpu.py", line 1364, in vigilar
+    self._vigilancia(np.asarray(idx, np.int64))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Agustin\Proyects\brain\cerebro\gpu.py", line 1336, in _vigilancia
+    self.h_SAL[P + 4:] = r.cuenta[idx]
+                         ~~~~~~~~^^^^^
+IndexError: index 164796 is out of bounds for axis 0 with size 164735
