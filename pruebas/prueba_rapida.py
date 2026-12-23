@@ -173,31 +173,38 @@ def adulto(B):
     comprobar('un sabor dulce sube la dopamina del accumbens', v > b and t > 2.0, f'{b:.2f} → {v:.2f}, t = {t:+.1f}')
 
     print('8 · Aprendizaje del cerebelo')
-    c = B.reponer(aprendizaje=True)
 
     def pf(h):
         w, _ = c.sinapsis_de(f'cbl.crusI.{h}.granulo cbl.crusII.{h}.granulo',
                              f'cbl.crusI.{h}.purkinje cbl.crusII.{h}.purkinje', regla='cerebelo')
         return w
 
-    antes = {h: pf(h) for h in 'DI'}
-    for _ in range(6):
-        c.corriente('pon.np.I.asoc', 4.0)            # contexto -> hemisferio cerebeloso derecho (cruza)
-        c.avanzar(50)
-        c.corriente('bul.oliva.I.IO', 4.0)           # error: fibras trepadoras del hemisferio derecho
-        c.avanzar(250)
-        c.corriente('pon.np.I.asoc', 0.0)
-        c.avanzar(50)
-        c.corriente('bul.oliva.I.IO', 0.0)
-        c.avanzar(250)
-        c.corriente('pon.np.D.asoc', 4.0)            # el mismo contexto en el otro lado, sin error
-        c.avanzar(300)
-        c.corriente('pon.np.D.asoc', 0.0)
-        c.avanzar(300)
-    cambio = {h: float(pf(h).mean() / antes[h].mean() - 1.0) for h in 'DI'}
+    # Las fibras trepadoras disparan solas a 1 Hz y también deprimen algo el lado sin error, según el ruido: de -5 a
+    # -17 % entre semillas, frente a -27 a -37 % con error.  Con una sola muestra el cociente va de 2 a 6: se
+    # decide con la media de tres.
+    muestras = []
+    for k in range(3):
+        c = B.reponer(aprendizaje=True, placebo=k)
+        antes = {h: pf(h) for h in 'DI'}
+        for _ in range(6):
+            c.corriente('pon.np.I.asoc', 4.0)            # contexto -> hemisferio cerebeloso derecho (cruza)
+            c.avanzar(50)
+            c.corriente('bul.oliva.I.IO', 4.0)           # error: fibras trepadoras del hemisferio derecho
+            c.avanzar(250)
+            c.corriente('pon.np.I.asoc', 0.0)
+            c.avanzar(50)
+            c.corriente('bul.oliva.I.IO', 0.0)
+            c.avanzar(250)
+            c.corriente('pon.np.D.asoc', 4.0)            # el mismo contexto en el otro lado, sin error
+            c.avanzar(300)
+            c.corriente('pon.np.D.asoc', 0.0)
+            c.avanzar(300)
+        muestras.append([float(pf(h).mean() / antes[h].mean() - 1.0) for h in 'DI'])
+    con_error, sin_error = np.mean(muestras, axis=0)
     comprobar('las fibras paralelas emparejadas con el error se deprimen',
-              cambio['D'] < -0.10 and cambio['D'] < 2.0 * cambio['I'],
-              f"emparejado {100 * cambio['D']:+.0f} %, lado no emparejado {100 * cambio['I']:+.0f} %")
+              con_error < -0.10 and con_error < 2.0 * sin_error,
+              f'emparejado {100 * con_error:+.0f} %, lado no emparejado {100 * sin_error:+.0f} %; ruidos '
+              + ', '.join(f'{100 * d:+.0f}/{100 * i:+.0f}' for d, i in muestras))
 
 
 def main():

@@ -113,7 +113,7 @@ class Sueno:
         return self.alerta, 1.0
 
     def estado(self):
-        return dict(vigilia=round(self.vigilia, 6), alerta=round(self.alerta, 6), presion=round(self.presion, 6))
+        return dict(vigilia=float(self.vigilia), alerta=float(self.alerta), presion=float(self.presion))
 
     def restaurar(self, d):
         self.vigilia = float(d.get('vigilia', 1.0))

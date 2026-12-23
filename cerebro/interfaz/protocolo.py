@@ -162,7 +162,11 @@ class Servidor:
                     if falta > 0:
                         time.sleep(falta)
                 if self.guardar_cada_ms and self.carpeta and self.cuerpo.c.t - self._ultimo_guardado >= self.guardar_cada_ms:
-                    self._guardar('automatico')
+                    try:
+                        self._guardar('automatico')
+                    except OSError as e:                 # disco lleno, un archivo cogido: queda el guardado anterior
+                        self._ultimo_guardado = self.cuerpo.c.t
+                        self._di(f'no se pudo guardar ({type(e).__name__}: {e}); se sigue y se prueba en el siguiente')
 
     def _guardar(self, nombre):
         if not self.carpeta:

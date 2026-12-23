@@ -1441,13 +1441,13 @@ class MotorGPU:
                                                              self.d_CONS)
         self.al_dia -= self.CAMBIA['homeostasis']
 
-    def activar_consigna(self, cons):
-        """La consigna aprendida (Cerebro.activar_memoria, consigna)."""
+    def activar_consigna(self, cons, previa, z):
+        """La consigna aprendida (Cerebro.activar_memoria, consigna): su valor, la cuenta de espigas de la última
+        vez que se miró y las dos trazas de cada neurona."""
         st = self.flujo
-        self.bajar(['cuenta'])
         self.d_CONS = cuda.to_device(np.ascontiguousarray(cons, np.float32), st)
-        self.d_CPREV = cuda.to_device(np.ascontiguousarray(self.red.cuenta[:self.nd]), st)
-        self.d_Z = cuda.to_device(np.zeros((2, self.nd), np.float32), st)
+        self.d_CPREV = cuda.to_device(np.ascontiguousarray(previa, np.int32), st)
+        self.d_Z = cuda.to_device(np.ascontiguousarray(z, np.float32), st)
         self.h_PPF = np.zeros((2, self.red.n_pop), np.float32)
         self.d_PPF = cuda.to_device(self.h_PPF, st)
         st.synchronize()
@@ -1465,6 +1465,11 @@ class MotorGPU:
 
     def bajar_consigna(self, destino):
         self.d_CONS.copy_to_host(destino, stream=self.flujo)
+        self.flujo.synchronize()
+
+    def bajar_trazas_consigna(self, previa, z):
+        self.d_CPREV.copy_to_host(previa, stream=self.flujo)
+        self.d_Z.copy_to_host(z, stream=self.flujo)
         self.flujo.synchronize()
 
     def _nsin(self, kernel, *args):
@@ -1501,7 +1506,10 @@ class MotorGPU:
         r, st = self.red, self.flujo
         self.n_raf = int(n_raf)
         self.lento = 1
-        self.d_SL = cuda.to_device(np.ascontiguousarray(syn_l, np.float32), st)
+        if self.d_SL.size == syn_l.size:         # al volver a cargar: el mismo sitio, sin pedir otro tanto de memoria
+            self.d_SL.copy_to_device(np.ascontiguousarray(syn_l, np.float32), stream=st)
+        else:
+            self.d_SL = cuda.to_device(np.ascontiguousarray(syn_l, np.float32), st)
         self.d_LPL = cuda.to_device(lista.astype(np.int64), st)
         dpos = np.zeros(lista.size + 1, np.int64)
         dpos[1:] = np.cumsum(r.pop_n[r.pr_src[lista]])
@@ -1554,6 +1562,11 @@ class MotorGPU:
             raise KeyError(f'la tarjeta no guarda {malos}')
         return nombres
 
+    def manda_la_cpu(self):
+        """La copia de la CPU es la buena en todo (acaba de leerse un estado de disco): `bajar` ya no la pisa con lo
+        que queda en la tarjeta del cerebro anterior.  Hay que subirla después (`subir`)."""
+        self.al_dia = set(self.NOMBRES)
+
     def subir(self, nombres=None):
         """Copia a la tarjeta los arrays de la red de la CPU con esos nombres (todos si None)."""
         r, st = self.red, self.flujo
@@ -1578,6 +1591,9 @@ class MotorGPU:
         if 'pop_cuenta' in nombres and hasattr(self, 'h_SAL'):
             self.h_SAL[:self.P] = r.pop_cuenta
             self.d_SAL[:self.P].copy_to_device(np.ascontiguousarray(r.pop_cuenta, np.int64), stream=st)
+        if 'cuenta' in nombres and hasattr(self, 'h_SAL') and self._vig.size:     # las de las neuronas vigiladas
+            self.h_SAL[self.P + 4:] = r.cuenta[self._vig]
+            self.d_SAL[self.P + 4:].copy_to_device(np.ascontiguousarray(r.cuenta[self._vig], np.int64), stream=st)
         st.synchronize()
         self.al_dia |= set(nombres)
 

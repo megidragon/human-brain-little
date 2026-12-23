@@ -125,9 +125,19 @@ Desde el 15 de diciembre de 2026 el genoma tiene dos variantes. `construir_genom
 - **La vía del premio calla en reposo.** Las fibras del gusto descargan a 0,3 Hz y lo dulce pesa el triple sobre el hipotálamo lateral y el pedunculopontino: una gota destaca sobre el ruido de la dopamina.
 - **El movimiento nace en la corteza.** M1 ya no llega directa a las motoneuronas: pasa por una capa premotora de la médula con dos mapas, uno para flexores y otro para extensores, con inhibición recíproca Ia. Las neuronas de salida de M1 disparan en ráfagas, la cadena medular no tiene homeostasis en el adulto, y los reflejos de retirada y de deglución están reajustados para callar en reposo.
 - **La consigna aprendida.** Cada neurona de salida de M1 tiene una consigna que multiplica la tasa objetivo de su homeostasis. Cuando la neurona dispara por encima de su tasa lenta deja una marca (0,15 s) que pasa a una traza (0,6 s); si después llega dopamina fásica a su compartimento, la consigna sube, y baja con una pausa. Está acotada entre un cuarto y cuatro veces, y cada 10 s se reparte para que la media de la población siga en 1. Es aprendizaje operante por excitabilidad intrínseca (Brembs 2002; Mozzachiodi 2008): la neurona que precedió al premio queda más dispuesta a disparar. Está en `nucleo.consigna` y en la GPU.
-- **La memoria.** Un cerebro de esta variante enciende al cargarse `Cerebro.activar_memoria` con los valores de `aprendizaje.MEMORIA`: peso lento que guarda lo consolidado, permiso de consolidación global dado por la dopamina y resta del premio esperado.
+- **La memoria.** Un cerebro de esta variante enciende al madurar, o al cargarse, `Cerebro.activar_memoria` con los valores de `aprendizaje.MEMORIA`: peso lento que guarda lo consolidado, permiso de consolidación global dado por la dopamina y resta del premio esperado.
 
 Un estado guardado lleva su variante en `meta.txt` (`variante=aprende`). Los que no la llevan son del genoma anterior y se cargan con él: así siguen funcionando, sin cambio, los cerebros que ya vivían en el servidor. Las plantillas del genoma anterior están en `resultados/genoma_anterior/`. Las medidas están en [ESTUDIO_APRENDIZAJE.md](ESTUDIO_APRENDIZAJE.md).
+
+### Guardar, cargar y congelar
+
+**Un cerebro guardado es el mismo cerebro.** Cargarlo y seguir da las mismas espigas, los mismos pesos y las mismas acciones del cuerpo que no haber parado, en la CPU y en la GPU (`pruebas/prueba_recarga.py`). Para eso el estado lleva, además de la red, todo lo que cuenta de un ciclo al siguiente: los filtros de la dopamina, la ventana de consolidación, las trazas de la consigna, la exploración motora en curso, y del cuerpo la tasa de los músculos, la boca y la adaptación de cada sentido (`cuerpo.npz`). Lo marca `"formato": 2` en `cerebro.json`; los estados anteriores se cargan como siempre, con esos filtros a cero.
+
+- **Se escribe de una vez** (`cerebro/guardado.py`). Todo va primero a la subcarpeta `.guardando` y pasa a su sitio cuando está entero en el disco. Si el proceso muere escribiendo, queda el estado anterior; si muere pasando los archivos, quien lo cargue termina de pasarlos.
+- **Cargar borra lo anterior.** El objeto queda igual que uno nuevo, también con lo aprendido y con lo que hubiera en la tarjeta.
+- **Congelar es una intervención del experimento**, no parte del cerebro. Con `congelar(aprendizaje=True)` no cambia ningún peso, tampoco el lento ni la consigna, y un cerebro guardado congelado vuelve vivo. Tampoco se guardan las corrientes externas ni los fármacos.
+
+Hasta el 23 de diciembre de 2026 no era así: un cerebro «congelado» seguía cambiando el 10 % de sus sinapsis, guardarlo así lo dejaba para siempre sin homeostasis, cargar dos veces en el mismo proceso mezclaba dos cerebros (en la GPU, 761.251 de 4.094.286 pesos), y el recién madurado vivía sin las reglas de memoria hasta que se guardaba y se volvía a cargar.
 
 ## 7. Cómo se comunican las partes
 
@@ -223,9 +233,11 @@ Varios cerebros pueden compartir la tarjeta, cada uno en su proceso: tres del 5 
 | `cerebro/gpu.py` | el mismo motor en una tarjeta NVIDIA (opcional) |
 | `cerebro/neuroquimica.py` | química por volumen, fármacos y señales de aprendizaje |
 | `cerebro/simulador.py` | la clase `Cerebro`: estimular, avanzar, medir, lesionar, fármacos, guardar |
+| `cerebro/guardado.py` | escribe un estado de una vez, sin mezclas si el proceso muere a medias |
 | `cerebro/documentar.py` | genera la documentación de `docs/` a partir del genoma |
 | `experimentos/` | desarrollo, estímulos, fármacos, aprendizaje y equilibrio entre hemisferios |
 | `pruebas/prueba_rapida.py` | comprobación de regresión en dos minutos |
+| `pruebas/prueba_recarga.py` | guardar, cargar y congelar, en medio minuto |
 
 ## 9. Qué es aproximado
 

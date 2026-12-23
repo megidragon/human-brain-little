@@ -169,6 +169,7 @@ class Red:
         for i in range(P):
             if modos[i] == nk.M_FUENTE:
                 self.tasa_base[pop_ini[i]:pop_ini[i + 1]] = pobs[i].extra.get('tasa_base', 2.0)
+        self.tasa_base0 = self.tasa_base.copy()            # la del genoma (una lesión de receptores cambia la otra)
         self.tasa_ent[:] = self.tasa_base
         self.grado_e = np.zeros(self.N, np.int32)
         self.grado_i = np.zeros(self.N, np.int32)

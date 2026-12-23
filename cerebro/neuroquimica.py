@@ -206,6 +206,8 @@ class Neuroquimica:
         self.aplicar_efectos(dt)
 
     def aplicar_efectos(self, dt=10.0):
+        """Pasa las concentraciones de ahora a la red.  dt: los ms que han pasado desde la última vez, que mueven las
+        referencias («lo esperado») y las medias; 0 si no ha pasado tiempo."""
         red = self.red
         # ---- receptores -> corriente y ganancia de cada población
         cr = self.C[self.r_sus]
@@ -262,9 +264,10 @@ class Neuroquimica:
             # ensayo: permiso global.  La media de la señal de dopamina de todos los sitios que la reciben,
             # suavizada 300 ms; el ruido de cada lado es independiente y se promedia, el premio llega a los dos
             self._d_global += (float(self.d_da[hay].mean()) - self._d_global) * (dt / 300.0)
-            self.permiso += min(1.0, max(abs(self._d_global) - self.banda_global, 0.0))
-            self.permiso_n += 1
-        elif self.permiso is not None:               # ensayo: lo que autoriza a consolidar el peso lento
+            if dt > 0.0:
+                self.permiso += min(1.0, max(abs(self._d_global) - self.banda_global, 0.0))
+                self.permiso_n += 1
+        elif self.permiso is not None and dt > 0.0:  # ensayo: lo que autoriza a consolidar el peso lento
             cna = self.C0[self.i_na]
             fna = np.zeros_like(d)
             hna = cna > 0
@@ -378,15 +381,39 @@ class Neuroquimica:
             out[nombre] = float((C[s][h] / self.C0[s][h]).mean()) if h.any() else float('nan')
         return out
 
-    def estado(self):
-        return dict(C=self.C.copy(), ref_da=self.ref_da.copy(), ref_5ht=self.ref_5ht.copy(),
-                    r0_f=self.r0_f.copy())
+    # lo que lleva la cuenta entre un ciclo y el siguiente y no está en las concentraciones
+    FILTROS = ('_d_media', '_d_lento', '_d_global', 'permiso', 'permiso_n', 'ado_lento')
 
-    def restaurar(self, e):
+    def estado(self):
+        e = dict(C=self.C.copy(), ref_da=self.ref_da.copy(), ref_5ht=self.ref_5ht.copy(),
+                 r0_f=self.r0_f.copy())
+        for k in self.FILTROS:
+            if getattr(self, k) is not None:
+                e[k] = np.array(getattr(self, k))
+        return e
+
+    def restaurar(self, e, seguir=False):
+        """seguir: el estado lleva los filtros y se continúa justo donde se guardó.  Si no (los guardados antes), se
+        ponen a cero y las referencias avanzan un ciclo, como siempre."""
         self.C[...] = e['C']
         self.ref_da[...] = e['ref_da']
         self.ref_5ht[...] = e['ref_5ht']
         if 'r0_f' in e:
             self.r0_f = np.array(e['r0_f'], np.float64)
         self.cu_prev = self.red.pop_cuenta[self.fuentes].copy()
-        self.aplicar_efectos()
+        self._d_media = self._d_lento = self.ado_lento = None
+        self._d_global = 0.0
+        if self.permiso is not None:
+            self.permiso[:] = 0.0
+            self.permiso_n = 0
+        if seguir:
+            for k in ('_d_media', '_d_lento'):
+                if k in e:
+                    setattr(self, k, np.array(e[k], np.float64))
+            for k in ('_d_global', 'ado_lento'):
+                if k in e:
+                    setattr(self, k, float(e[k]))
+            if self.permiso is not None and 'permiso' in e:
+                self.permiso[:] = e['permiso']
+                self.permiso_n = int(e['permiso_n'])
+        self.aplicar_efectos(0.0 if seguir else 10.0)

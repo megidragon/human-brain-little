@@ -11,7 +11,8 @@ Opciones:
                        omisión la del estado guardado
     --estado CARPETA   cerebro adulto que cargar (por omisión resultados/estado_adulto_E, o
                        resultados/estado_adulto_E_sS si la semilla no es 1; si no existe se
-                       desarrolla y se guarda ahí)
+                       desarrolla y se guarda ahí).  Una carpeta sin cerebro solo se estrena si se da
+                       también la escala
     --puerto P         puerto TCP (8765);  --host H: dirección de escucha (127.0.0.1)
     --dt MS            duración por omisión de un tic, múltiplo de 10 (20)
     --sin-fisiologia   sin medio interno (hambre, sed, temperatura, cansancio, enfermedad)
@@ -65,7 +66,7 @@ def cerebro_adulto(escala=None, carpeta=None, hilos=None, verbose=True, homeosta
     None conserva el que tenga el estado.
     `dispositivo`: 'cpu', 'gpu' o None (ver Cerebro); el estado guardado vale en los dos.  Si se pide la
     GPU y no se puede usar, se dice por qué y el cerebro corre en la CPU: un bot sin cerebro es peor."""
-    from .. import Cerebro
+    from .. import Cerebro, guardado
     from ..gpu import disponible, normalizar
     dispositivo = normalizar(dispositivo)
     if dispositivo == 'gpu':
@@ -73,7 +74,15 @@ def cerebro_adulto(escala=None, carpeta=None, hilos=None, verbose=True, homeosta
         if not ok:
             print(f'ojo: se pidió la GPU pero no se puede usar ({motivo}); el cerebro corre en la CPU', flush=True)
             dispositivo = 'cpu'
+    if carpeta:
+        guardado.completar(carpeta)
     meta = leer_meta(carpeta)
+    if carpeta and not os.path.exists(os.path.join(carpeta, 'cerebro.json')):
+        # desarrollar uno nuevo encima de lo que quede de otro, o en una ruta mal escrita, sería perderlo sin decirlo
+        if meta:
+            raise FileNotFoundError(f'{carpeta} tiene un cerebro a medias (sin cerebro.json): no se toca')
+        if escala is None:
+            raise FileNotFoundError(f'no hay ningún cerebro en {carpeta} (para desarrollar uno nuevo ahí, di la escala)')
     escala = float(escala if escala is not None else meta.get('escala', 0.05))
     semilla = int(semilla if semilla is not None else meta.get('semilla', 1))
     carpeta = carpeta or carpeta_adulto(escala, semilla)
@@ -99,7 +108,6 @@ def cerebro_adulto(escala=None, carpeta=None, hilos=None, verbose=True, homeosta
                   f'30 s simulados)...', flush=True)
         c.desarrollar(30.0)
         c.madurar()
-        os.makedirs(carpeta, exist_ok=True)
         c.guardar(carpeta)
     if homeostasis is not None:
         if homeostasis <= 0:

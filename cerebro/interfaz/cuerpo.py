@@ -40,6 +40,7 @@ import os
 
 import numpy as np
 
+from .. import guardado
 from ..genoma.entradas import SABORES
 from ..genoma.salidas import MUSCULOS, SEGMENTOS
 from .efectores import Boca, Musculos, Ojos, Organos
@@ -303,6 +304,8 @@ class Cuerpo:
         self.resumen = {}
         self.vista_obs = None           # la última imagen que llegó a los ojos (para el panel)
         self.N.reposo()
+        self._reposo = {k: np.copy(v) if isinstance(v, np.ndarray) else v
+                        for k, v in ((k, d[clave]) for k, (d, clave) in self._filtros().items())}     # recién estrenado
 
     # ================================================================== un tic
     def paso(self, obs=None, dt_ms=None):
@@ -542,23 +545,52 @@ class Cuerpo:
                            organos=list(self.organos.de)),
             observacion=OBSERVACION, accion=ACCION)
 
+    def _filtros(self):
+        """Lo que cada órgano recuerda de los tics anteriores, por nombre: (dónde está, atributo o clave)."""
+        out = {'musculos': (vars(self.musculos), 'hz'), 'fuerza': (vars(self.musculos), 'fuerza'),
+               'organos': (vars(self.organos), 'hz')}
+        for lado in LADOS:
+            for k in ('w', 'carga', 'externo'):
+                out[f'esqueleto.{k}.{lado}'] = (getattr(self.esqueleto, k), lado)
+            for k in ('Lad', 'Lp'):
+                out[f'vista.{k}.{lado}'] = (self.vista.ojos[lado], k)
+            out[f'oido.onda.{lado}'] = (self.oido._onda, lado)
+        for nombre, tabla in (('oido', self.oido.adapta), ('olfato', self.olfato.adapta), ('gusto', self.gusto.adapta),
+                              ('piel', self.piel.adapta), ('caricia', self.piel.adapta_ct)):
+            for k, ad in tabla.items():
+                out[f"{nombre}.adapta.{'.'.join(k) if isinstance(k, tuple) else k}"] = (vars(ad), 'media')
+        return out
+
+    BOCA = ('apertura', 'v_apertura', 'lengua', 'voz', 'faringe', 'contenido', '_en_boca', '_espera')
+
     def guardar(self, carpeta):
-        """Guarda el cerebro (con todo lo aprendido) y el estado del cuerpo."""
-        os.makedirs(carpeta, exist_ok=True)
-        self.c.guardar(carpeta)
+        """Guarda el cerebro (con todo lo aprendido) y el cuerpo, de una vez: al cargarlos siguen justo donde estaban."""
         e = dict(pasos=self.pasos, ojos=self.ojos.estado, postura=self.postura,
-                 esqueleto={lado: self.esqueleto.q[lado].tolist() for lado in LADOS})
+                 esqueleto={lado: self.esqueleto.q[lado].tolist() for lado in LADOS},
+                 boca={k: getattr(self.boca, k) for k in self.BOCA}, animo=self.animo.hz)
         if self.medio is not None:
-            e['medio'] = {k: v for k, v in vars(self.medio).items() if k != 'fatiga'}
+            e['medio'] = {k: v for k, v in vars(self.medio).items() if k not in ('fatiga',) + self.AJUSTES_MEDIO}
             e['fatiga'] = {lado: f.tolist() for lado, f in self.medio.fatiga.items()}
-        with open(os.path.join(carpeta, 'cuerpo.json'), 'w', encoding='utf-8') as f:
-            json.dump(e, f, ensure_ascii=False, indent=1)
+        filtros = {k: v for k, (d, clave) in self._filtros().items() if (v := d[clave]) is not None}
+
+        def escribir_json(ruta):
+            with open(ruta, 'w', encoding='utf-8') as f:
+                json.dump(e, f, ensure_ascii=False, indent=1, default=float)      # un bocado puede traer números de NumPy
+        self.c.guardar(carpeta, {'cuerpo.json': escribir_json, 'cuerpo.npz': lambda ruta: np.savez(ruta, **filtros)})
+
+    # del medio interno, lo que no es estado sino ajuste de quien crea el cuerpo (el reloj lento y el tono de reposo)
+    AJUSTES_MEDIO = ('K', 'tono')
 
     def cargar(self, carpeta, cerebro=True):
-        """Recupera lo guardado.  `cerebro=False`: solo el cuerpo (el cerebro ya se cargó de esa carpeta)."""
+        """Recupera lo guardado.  `cerebro=False`: solo el cuerpo (el cerebro ya se cargó de esa carpeta).
+
+        La compresión del reloj del cuerpo es la de este `Cuerpo`, no la que tenía el guardado."""
         if cerebro:
             self.c.cargar(carpeta)
+        else:
+            guardado.completar(carpeta)
         self.N.sincronizar()
+        self.animo.prev = self.c.red.pop_cuenta.copy()
         ruta = os.path.join(carpeta, 'cuerpo.json')
         if not os.path.exists(ruta):
             return
@@ -569,6 +601,16 @@ class Cuerpo:
         self.postura = e.get('postura', self.postura)
         for lado, q in e.get('esqueleto', {}).items():
             self.esqueleto.q[lado] = np.array(q)
+        nueva = Boca(self.boca.deglucion)
+        for k in self.BOCA:
+            setattr(self.boca, k, e.get('boca', {}).get(k, getattr(nueva, k)))
+        self.animo.hz = {k: e.get('animo', {}).get(k) for k in self.animo.hz}
         if self.medio is not None and 'medio' in e:
-            vars(self.medio).update(e['medio'])
+            vars(self.medio).update({k: v for k, v in e['medio'].items() if k not in self.AJUSTES_MEDIO})
             self.medio.fatiga = {lado: np.array(f) for lado, f in e['fatiga'].items()}
+            self.c.q.inyectar('ADO', self.medio.adenosina_extra())
+        ruta = os.path.join(carpeta, 'cuerpo.npz')       # los guardados antes no lo tienen: los filtros, de estreno
+        z = dict(np.load(ruta)) if os.path.exists(ruta) else {}
+        for k, (d, clave) in self._filtros().items():
+            v = z.get(k, self._reposo[k])
+            d[clave] = (v.copy() if v.ndim else v.item()) if isinstance(v, np.ndarray) else v

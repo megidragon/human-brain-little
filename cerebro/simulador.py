@@ -29,6 +29,7 @@ import time
 import numba
 import numpy as np
 
+from . import guardado
 from . import nucleo as nk
 from .neuroquimica import Neuroquimica
 from .red import GR_THETA, PREC_AZAR, Red, tasa_activa
@@ -44,6 +45,8 @@ CICLO = 10          # ms por ciclo de control
 VIDA_DEBIL_S = 86400.0          # vida media de la sinapsis que no se ha reforzado: un día
 T_LENTO = 1000                  # ms entre dos pasos del peso lento (activar_memoria)
 K_ESTABLE = math.log(365.0)     # la reforzada al máximo vive 365 veces más: un año
+ETAS = ('eta_e', 'eta_i', 'eta_gr')     # ritmos de la homeostasis (cfg)
+FORMATO = 2     # de los estados: con 2 o más se sigue justo donde se guardó; los anteriores no llevaban todos los filtros
 
 # Agrupación de poblaciones en «sistemas» para los informes
 SISTEMAS = [
@@ -178,6 +181,8 @@ class Cerebro:
         self._cons_viva = False
         self._expl = None                          # exploración lenta de la corteza motora (activar_memoria, explora)
         self._mapa = None                          # la del mapa muscular (activar_memoria, explora_mapa)
+        self._memoria_desde = None                 # cuándo empezó con la memoria del genoma, si no la ha usado aún (guardar)
+        self._cfg_viva = None                      # los ritmos de la homeostasis de antes de congelarla
         self.cfg = dict(
             T_CONS=50, T_HOMEO=250, T_CRECER=200, T_PODAR=1000,
             alfa=0.3, eta_e=0.05, eta_i=0.3, eta_gr=0.15,
@@ -300,7 +305,7 @@ class Cerebro:
         """Corriente externa (unidades de Izhikevich) a poblaciones dinámicas:
         equivale a una estimulación directa (I > 0) o a un silenciamiento (I < 0)."""
         self.red.pp_iext[self.ids(patron)] = I
-        self.q.aplicar_efectos()
+        self.q.aplicar_efectos(0.0)               # no ha pasado tiempo: las referencias de la química no se mueven
 
     def ambiente_aleatorio(self, p=0.12):
         """«Experiencia» durante el desarrollo: activa parches aleatorios de receptores."""
@@ -325,6 +330,9 @@ class Cerebro:
         """Simula `ms` milisegundos (múltiplo de 10)."""
         r, q, cfg, g = self.red, self.q, self.cfg, self.gpu
         t0 = time.perf_counter()
+        if not self.aprendizaje:                     # también en el primer ciclo después de pararlo
+            r.pr_eta[:] = 0.0
+            r.pr_fda[:] = 0.0
         for _ in range(int(round(ms / CICLO))):
             if g is None:
                 self.desbordes += nk.correr(self.t, CICLO, r.semilla, float(self.ruido_f), r.n_fuente,
@@ -355,7 +363,7 @@ class Cerebro:
                     g.consolidar()
             if self._k_cons > 0.0 and t % cfg['T_CONS'] == 0:
                 self._consigna_paso(cfg['T_CONS'])
-                if t % 10000 == 0:
+                if t % 10000 == 0 and self.aprendizaje:
                     self._consigna_reparto()
             if self._expl is not None:
                 if t % cfg['T_CONS'] == 0:
@@ -475,6 +483,7 @@ class Cerebro:
         r = self.red
         if self.gpu is not None:
             self.gpu.bajar(['syn_w'])
+        self._memoria_desde = None
         self.memoria = dict(n_rafaga=int(n_rafaga), banda_da=float(banda_da), banda_na=float(banda_na),
                             tau_vuelta_s=float(tau_vuelta_s), tau_cons_s=float(tau_cons_s), sueno=float(sueno),
                             tau_permiso_s=float(tau_permiso_s), k_permiso=float(k_permiso), banda_global=float(banda_global), media_da_s=float(media_da_s),
@@ -527,7 +536,7 @@ class Cerebro:
             self.al_dia('cuenta')
             self._cons_prev = r.cuenta[:r.n_din].copy()
             if self.gpu is not None:
-                self.gpu.activar_consigna(self._cons)
+                self.gpu.activar_consigna(self._cons, self._cons_prev, self._cons_z)
         self._s_ld = 1.0 if coincidencia else -1.0
         if self.gpu is not None:
             self.gpu.s_ld = self._s_ld
@@ -543,6 +552,20 @@ class Cerebro:
         self.q.permiso_n = 0
         if self.gpu is not None:
             self.gpu.activar_memoria(int(n_rafaga), self._lista_pl, self._syn_l)
+
+    def _memoria_del_genoma(self):
+        """El genoma que aprende vive de adulto con las reglas que callan, el peso lento y la consigna aprendida
+        (genoma/aprendizaje.py, MEMORIA)."""
+        if getattr(self.red.genoma, 'aprende', False):
+            from .genoma.aprendizaje import MEMORIA
+            self.activar_memoria(**MEMORIA)
+            self._memoria_desde = self.t
+
+    def _memoria_sin_usar(self):
+        """True si la memoria es la del genoma y todavía no ha escrito nada: el cerebro recién madurado se guarda sin
+        ella, y quien lo cargue la enciende con los valores que tenga entonces el genoma."""
+        return (self._memoria_desde == self.t and np.array_equal(self.peso_lento, self.red.syn_w)
+                and bool((self.consigna == 1.0).all()))
 
     @property
     def peso_lento(self):
@@ -621,7 +644,8 @@ class Cerebro:
 
     def _explora_marca(self, T):
         e, m, q = self._expl, self.memoria, self.q
-        e['media'] += T / (1000.0 * m['explora_media_s']) * (e['x'] - e['media'])
+        s = max(0.0, min(1.0, float(self.sueno.vigilia)))      # lo que de verdad empuja (_explora_paso): dormido, nada
+        e['media'] += T / (1000.0 * m['explora_media_s']) * (s * e['x'] - e['media'])
         if self.aprendizaje and q.d_fasica is not None:
             # escribe la dopamina fásica tal cual.  La media que se resta para las sinapsis (media_da_s) es aquí solo
             # ruido: entre premio y premio escribía tanto como los premios (estudio, apartado 24)
@@ -726,6 +750,10 @@ class Cerebro:
         per = q.permiso / max(1, q.permiso_n)
         q.permiso[:] = 0.0
         q.permiso_n = 0
+        if not self.aprendizaje:                     # parado: ningún peso se mueve, y la ventana abierta se va cerrando
+            if m['tau_permiso_s'] > 0.0:
+                self._ventana *= math.exp(-T_LENTO * 1e-3 / m['tau_permiso_s'])
+            return
         if m['tau_permiso_s'] > 0.0:
             self._ventana *= math.exp(-T_LENTO * 1e-3 / m['tau_permiso_s'])
             self._ventana += m['k_permiso'] * per
@@ -789,6 +817,7 @@ class Cerebro:
         self.fase = 'desarrollo'
         self.estructural = True
         self.q.plast = plast
+        self._cfg_viva = None
         cfg = self.cfg
         cfg.update(eta_e=0.05, eta_i=0.3, eta_gr=0.15, T_CRECER=200)
         total = int(segundos * 1000)
@@ -817,8 +846,9 @@ class Cerebro:
         encuentre su punto de trabajo sin estimulación; al final se toma como
         referencia tónica de cada núcleo modulador su tasa de reposo (corrección
         pequeña).  Después: plasticidad basal, homeostasis lenta y recambio
-        sináptico lento."""
+        sináptico lento; con el genoma que aprende, también su memoria."""
         self.reposo()
+        self._cfg_viva = None
         self.q.plast = 1.0
         self.red.fijar_sobreproduccion(0.0)
         self.ruido_f = 0.5
@@ -834,13 +864,23 @@ class Cerebro:
             self.q.calibrar((r.pop_cuenta - p0) / (np.maximum(r.pop_n, 1) * dur * 1e-3))
         self.fase = 'adulto'
         self.cfg.update(eta_e=0.005, eta_i=0.02, eta_gr=0.02, T_CRECER=1000)
+        if not self.memoria:
+            self._memoria_del_genoma()
 
     def congelar(self, estructura=True, aprendizaje=False, homeostasis=True):
-        """Para experimentos controlados: detiene el cableado, el aprendizaje o la homeostasis."""
+        """Para experimentos controlados: detiene el cableado, el aprendizaje o la homeostasis.
+
+        Con el aprendizaje parado no cambia ningún peso, tampoco el lento, ni la consigna.  Es una intervención, no
+        parte del cerebro: un estado guardado congelado vuelve vivo, y congelar(False, False, False) lo despierta."""
         self.estructural = not estructura
         self.aprendizaje = not aprendizaje
         if homeostasis:
+            if self._cfg_viva is None:
+                self._cfg_viva = {k: self.cfg[k] for k in ETAS}
             self.cfg.update(eta_e=0.0, eta_i=0.0, eta_gr=0.0)
+        elif self._cfg_viva is not None:
+            self.cfg.update(self._cfg_viva)
+            self._cfg_viva = None
 
     # ================================================================== intervenciones
     def farmaco(self, nombre, dosis=1.0):
@@ -1009,76 +1049,129 @@ class Cerebro:
         return out
 
     # ================================================================== persistencia
-    def guardar(self, carpeta):
+    OPCIONALES = ('syn_l.npy', 'consigna.npy', 'tono_motor.npy', 'mapa_muscular.npy')   # los que no lleva todo estado
+
+    def guardar(self, carpeta, otros=None):
+        """Guarda el cerebro entero, con todo lo que hace falta para seguir justo donde estaba.  Se escribe aparte y se
+        cambia de una vez (guardado.py): si el proceso muere a medias queda el estado anterior.
+
+        No se guardan las intervenciones del experimento: corrientes externas, fármacos, aportes de sustancias, presión
+        de sueño fijada ni lo congelado (`congelar`).
+        otros: {archivo: función(ruta)}, lo que añade a la carpeta quien lleva el cerebro (Cuerpo.guardar)."""
+        def escribir(prov):
+            self._escribir(prov)
+            for nombre, f in (otros or {}).items():
+                f(os.path.join(prov, nombre))
+        guardado.guardar(carpeta, escribir, self.OPCIONALES)
+
+    def _escribir(self, carpeta):
         puesto = None if self._expl is None else self._expl['puesto'].copy()
         self._explora_quitar()                       # el empujón de la exploración no es parte del cerebro; el tono va aparte
         self.al_dia()
         self.red.guardar(carpeta)
+        aux = dict(gr_prev=self._gr_prev, gr_tasa=self._gr_tasa, tasa_base=self.red.tasa_base)
         if puesto is not None:
             np.save(os.path.join(carpeta, 'tono_motor.npy'), self._expl['tono'])
             self._explora_poner(puesto)
-        if self.memoria:
+            aux.update(expl_x=self._expl['x'], expl_media=self._expl['media'], expl_puesto=puesto)
+        memoria = self.memoria and not self._memoria_sin_usar()
+        if memoria:
             np.save(os.path.join(carpeta, 'syn_l.npy'), self.peso_lento)
+            aux['ventana'] = self._ventana
             if self._cons_viva:
                 np.save(os.path.join(carpeta, 'consigna.npy'), self.consigna)
+                if self.gpu is not None:
+                    self.gpu.bajar_trazas_consigna(self._cons_prev, self._cons_z)
+                aux.update(cons_prev=self._cons_prev, cons_z=self._cons_z)
         if self._mapa is not None:
             np.save(os.path.join(carpeta, 'mapa_muscular.npy'), self._mapa['w'])
-        e = self.q.estado()
-        np.savez(os.path.join(carpeta, 'quimica.npz'), **e)
-        np.savez(os.path.join(carpeta, 'aux.npz'), gr_prev=self._gr_prev, gr_tasa=self._gr_tasa)
-        meta = dict(t=self.t, fase=self.fase, ruido_f=self.ruido_f, cfg=self.cfg, plast=self.q.plast,
-                    desbordes=int(self.desbordes), escala=self.red.escala, semilla=self.red.semilla,
+            aux.update(mapa_x=self._mapa['x'], mapa_media=self._mapa['media'], mapa_gan=self.red.pr_gan[self._mapa['proy']])
+        np.savez(os.path.join(carpeta, 'quimica.npz'), **self.q.estado())
+        np.savez(os.path.join(carpeta, 'aux.npz'), **aux)
+        meta = dict(formato=FORMATO, t=self.t, fase=self.fase, ruido_f=self.ruido_f, cfg={**self.cfg, **(self._cfg_viva or {})},
+                    plast=self.q.plast, desbordes=int(self.desbordes), escala=self.red.escala, semilla=self.red.semilla,
                     historia=self.historia, sueno=self.sueno.estado())
-        if self.memoria:
+        if memoria:
             meta['memoria'] = self.memoria
         with open(os.path.join(carpeta, 'cerebro.json'), 'w', encoding='utf-8') as f:
             json.dump(meta, f, ensure_ascii=False, indent=1)
 
     def cargar(self, carpeta, firma=True):
-        """firma=False: también el estado de otro genoma con la misma estructura (cerebro/adaptar.py)."""
+        """Deja el cerebro como estaba el guardado en `carpeta`, sin nada del que hubiera antes en este objeto.
+
+        Las intervenciones del experimento (corrientes externas, fármacos, aportes, aprendizaje o cableado parados)
+        siguen como estén; la homeostasis vuelve al ritmo del estado.
+        firma=False: también el estado de otro genoma con la misma estructura (cerebro/adaptar.py)."""
+        guardado.completar(carpeta)
         if self._mapa is not None:
             self.red.pr_gan[self._mapa['proy']] = 1.0
         self._expl = self._mapa = None               # lo explorado y aprendido hasta aquí era del cerebro anterior
         self.red.cargar(carpeta, firma)
+        if self.gpu is not None:
+            self.gpu.manda_la_cpu()                  # la tarjeta aún tiene el cerebro anterior: que no pise lo leído
         with open(os.path.join(carpeta, 'cerebro.json'), encoding='utf-8') as f:
             meta = json.load(f)
+        aux = dict(np.load(os.path.join(carpeta, 'aux.npz')))
         self.t, self.fase, self.ruido_f = meta['t'], meta['fase'], meta['ruido_f']
         self.red.ajustar_reloj_trazas(self.t)
         self._t_barrido = self.t
+        self._cfg_viva = None
         self.cfg.update(meta['cfg'])
         self.q.plast = meta['plast']
         self.desbordes = meta['desbordes']
         self.historia = meta.get('historia', [])
         self.sueno.restaurar(meta.get('sueno', {}))
+        self.red.tasa_base[:] = aux.get('tasa_base', self.red.tasa_base0)
+        self._cons[...] = 1.0
         if meta.get('memoria'):
-            self.activar_memoria(**meta['memoria'])
-            self._syn_l[...] = np.load(os.path.join(carpeta, 'syn_l.npy'))
-            if os.path.exists(os.path.join(carpeta, 'consigna.npy')):
-                self._cons[...] = np.load(os.path.join(carpeta, 'consigna.npy'))
-                if self.gpu is not None and self._cons_viva:
-                    self.gpu.activar_consigna(self._cons)
-        elif self.memoria:                       # estado sin peso lento en un cerebro con el ensayo activo
-            self._syn_l[...] = self.red.syn_w
-        elif getattr(self.red.genoma, 'aprende', False) and self.fase == 'adulto':
-            # el genoma que aprende vive con las reglas que callan, el peso lento y la consigna aprendida
-            from .genoma.aprendizaje import MEMORIA
-            self.activar_memoria(**MEMORIA)
-        if self._expl is not None:
-            f = os.path.join(carpeta, 'tono_motor.npy')
-            self._expl['tono'][:] = np.load(f) if os.path.exists(f) else 0.0
-            self._expl['puesto'][:] = 0.0            # la red recién leída no lleva ningún empujón
-            self._explora_poner(self.memoria['explora'] * self._expl['tono'])
-        if self._mapa is not None:
-            f = os.path.join(carpeta, 'mapa_muscular.npy')
-            self._mapa['w'][:] = np.load(f) if os.path.exists(f) else 0.0
-            self._mapa_poner(0.0)
-        if self.memoria and self.gpu is not None:
-            self.gpu.subir_lento(self._syn_l)
-        aux = np.load(os.path.join(carpeta, 'aux.npz'))
+            self._cargar_memoria(carpeta, meta['memoria'], aux)
+        elif self.memoria:                           # estado sin peso lento en un cerebro que ya vive con memoria: la suya
+            self._cargar_memoria(carpeta, self.memoria, aux)
+        elif self.fase == 'adulto':
+            self._memoria_del_genoma()
         self._gr_prev, self._gr_tasa = aux['gr_prev'], aux['gr_tasa']
-        self.q.restaurar(dict(np.load(os.path.join(carpeta, 'quimica.npz'))))
+        self.q.restaurar(dict(np.load(os.path.join(carpeta, 'quimica.npz'))), seguir=meta.get('formato', 1) >= 2)
         self.red.fijar_sobreproduccion(0.0 if self.fase == 'adulto' else 1.0)
         self.a_la_tarjeta()
+        if self.gpu is not None:
+            self.gpu.subir_consigna(self._cons)
+
+    def _cargar_memoria(self, carpeta, memoria, aux):
+        """Enciende la memoria con esos ajustes y lo que haya guardado de ella en la carpeta; lo que falte, de nuevas."""
+        def archivo(nombre):
+            f = os.path.join(carpeta, nombre)
+            return np.load(f) if os.path.exists(f) else None
+        lento, cons = archivo('syn_l.npy'), archivo('consigna.npy')
+        if self._syn_l.shape != self.red.syn_w.shape:
+            self._syn_l = np.empty_like(self.red.syn_w)
+        self._syn_l[...] = self.red.syn_w if lento is None else lento
+        self._syn_e2[...] = 0.0
+        if cons is not None:
+            self._cons[...] = cons
+        self.activar_memoria(**memoria)
+        if 'ventana' in aux:
+            self._ventana[:] = aux['ventana']
+        if self._cons_viva and 'cons_z' in aux:
+            self._cons_prev[:], self._cons_z[:] = aux['cons_prev'], aux['cons_z']
+            if self.gpu is not None:
+                self.gpu.activar_consigna(self._cons, self._cons_prev, self._cons_z)
+        e = self._expl
+        if e is not None:
+            tono = archivo('tono_motor.npy')
+            e['tono'][:] = 0.0 if tono is None else tono
+            if 'expl_x' in aux and aux['expl_x'].size == e['x'].size:
+                e['x'][:], e['media'][:] = aux['expl_x'], aux['expl_media']
+                self._explora_poner(aux['expl_puesto'])
+            else:
+                self._explora_poner(self.memoria['explora'] * e['tono'])
+        e = self._mapa
+        if e is not None:
+            w = archivo('mapa_muscular.npy')
+            e['w'][:] = 0.0 if w is None else w
+            self._mapa_poner(0.0)
+            if 'mapa_x' in aux and aux['mapa_x'].size == e['x'].size:
+                e['x'][:], e['media'][:] = aux['mapa_x'], aux['mapa_media']
+                self.red.pr_gan[e['proy']] = aux['mapa_gan']
 
 
 class Registro:

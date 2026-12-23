@@ -290,9 +290,16 @@ def foto(carpeta):
     return out
 
 
+def sin_terminar(carpeta, nombres):
+    """Para copytree: un guardado que no llegó a terminarse (cerebro/guardado.py) no se copia.  Si llegó a
+    terminarse y se cortó al pasar los archivos a su sitio, sí: quien cargue la copia lo completa."""
+    p = '.guardando'
+    return [p] if p in nombres and not os.path.exists(os.path.join(carpeta, p, 'listo.json')) else []
+
+
 def copiar_estado(origen, destino, quieto_s=5.0, intentos=8):
-    """Copia un estado guardado entero.  Un cerebro se guarda archivo a archivo, así que si alguno es de
-    hace menos de quieto_s segundos espera, y si algo cambia mientras copia, vuelve a copiar."""
+    """Copia un estado guardado entero.  Los archivos de un cerebro que se guarda pasan a su sitio uno a uno, así que
+    si alguno es de hace menos de quieto_s segundos espera, y si algo cambia mientras copia, vuelve a copiar."""
     for _ in range(intentos):
         antes = foto(origen)
         hace = time.time() - max(m for m, _ in antes.values()) / 1e9
@@ -301,7 +308,7 @@ def copiar_estado(origen, destino, quieto_s=5.0, intentos=8):
             continue
         if os.path.exists(destino):
             shutil.rmtree(destino)
-        shutil.copytree(origen, destino)
+        shutil.copytree(origen, destino, ignore=sin_terminar)
         if foto(origen) == antes:
             return
     raise Error(f'{origen} no ha dejado de cambiar mientras se copiaba; vuelve a intentarlo')
@@ -656,7 +663,7 @@ def clonar(srv, origen, nombre):
         raise Error(f'para volver a poner a {real} con su cerebro: python versiones.py volver {real}')
     apartar(srv, nombre)
     print(f'copiando el cerebro de {real}...', flush=True)
-    shutil.copytree(fuente, carpeta_estado(srv, nombre))
+    shutil.copytree(fuente, carpeta_estado(srv, nombre), ignore=sin_terminar)
     b0 = b0 or {}
     b = bot_nuevo(cfg, nombre, meta['escala'], meta['semilla'], b0.get('hilos', 2), b0.get('deglucion', 'refleja'),
                   b0.get('plasticidad'), b0.get('dispositivo', 'cpu'))
