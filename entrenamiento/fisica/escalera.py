@@ -93,7 +93,7 @@ class Escalera:
     reg   lo apuntado del alumno: `superados` {nombre: en qué minuto}, `aparcados` {nombre: cuántos tenía superados entonces} y `propios`"""
 
     def __init__(self, reg):
-        self.reg = reg
+        self.reg, self.lecciones = reg, ()             # lecciones: si se dan, solo tocan los objetivos de esas
         for k, v in (('superados', {}), ('aparcados', {}), ('propios', [])):
             reg.setdefault(k, v)
         self.todos = leer()
@@ -129,6 +129,8 @@ class Escalera:
     def toca(self):
         """El que hay que practicar: el primero sin superar del que ya se sabe lo que necesita.  None, si está atascado en todos."""
         for o in self.quedan():
+            if self.lecciones and o.leccion not in self.lecciones:
+                continue
             if set(o.necesita) <= set(self.reg['superados']) and not self.aparcado(o):
                 return o
         return None

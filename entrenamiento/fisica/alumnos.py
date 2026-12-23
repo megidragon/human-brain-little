@@ -81,12 +81,27 @@ class Compas:
         self.antes = n
 
 
+def callar(obs, articulaciones):
+    """Quita de lo que siente la fuerza con la que le sujetan esas articulaciones."""
+    art, llevada = obs['articulaciones'], dict(obs.get('cabeza_llevada') or {})
+    for n in articulaciones:
+        for quien in ([f'tronco_{lado}' for lado in LADOS] if n.startswith('tronco') else [n]):
+            if quien in art:
+                art[quien]['carga'] = 0.0
+        llevada.pop({'cuello': 'cabeceo', 'cuello_giro': 'giro'}.get(n, n), None)
+    obs['cabeza_llevada'] = llevada
+
+
 class Cerebro:
-    """Un cerebro con su interfaz (`cerebro.interfaz.Cuerpo`), en este mismo proceso."""
+    """Un cerebro con su interfaz (`cerebro.interfaz.Cuerpo`), en este mismo proceso.
+
+    correa_callada   no nota lo que le sujeta lo que esa lección no enseña.  La oliva toma por error cualquier empujón, y con una
+                     correa que no deja que nada se mueva el error es el temblor de sus propios músculos, unas veces a un lado y otras a
+                     otro: a quien aprenda a tensarse con los errores lo pondría rígido"""
     nombre = 'cerebro'
 
-    def __init__(self, cu):
-        self.cu, self.c = cu, cu.c
+    def __init__(self, cu, correa_callada=False):
+        self.cu, self.c, self.correa_callada = cu, cu.c, correa_callada
         self.compas = Compas(cu.c)
 
     def empezar(self):
@@ -108,6 +123,8 @@ class Cerebro:
     def paso(self, obs, m, leccion):
         from cerebro.interfaz.protocolo import de_json
         from cerebro.sueno import PRESION_TONICA
+        if self.correa_callada:
+            callar(obs, leccion.sujeta)
         cu, obs = self.cu, de_json(obs)
         if leccion.luz < 1.0 and 'vista' in obs:
             obs['vista'].update({o: (obs['vista'][o] * leccion.luz).astype(np.uint8) for o in LADOS})

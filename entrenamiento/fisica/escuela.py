@@ -45,13 +45,14 @@ CAMPOS = ('fecha', 'objetivo', 'leccion', 'repaso', 'minutos', 'segundos', 'ayud
 
 class Escuela(Alumno):
     """ayuda    'a_demanda' (el alumno va solo, y el maestro le ayuda si se equivoca) o un número fijo, de 0 a 1
-    premio     ver `alumnos.Premio`;  repaso   por cada minuto del objetivo, los que se repasa de lo superado"""
+    premio     ver `alumnos.Premio`;  repaso   por cada minuto del objetivo, los que se repasa de lo superado
+    correa_callada   ver `alumnos.Cerebro`.  Se decide al crearlo, y va con él"""
     ARCHIVO, DT_MS = 'fisica.json', 20
 
-    def __init__(self, nombre, ayuda='a_demanda', premio='ninguno', repaso=0.25, avisa=print, **opciones):
-        super().__init__(nombre, dict(desde={}), **opciones)
+    def __init__(self, nombre, ayuda='a_demanda', premio='ninguno', repaso=0.25, avisa=print, correa_callada=False, **opciones):
+        super().__init__(nombre, dict(desde={}, correa_callada=bool(correa_callada)), **opciones)
         self.ayuda, self.premio, self.repaso, self.avisa = ayuda, premio, repaso, avisa
-        self.alumno = Cerebro(self.cu)
+        self.alumno = Cerebro(self.cu, self.reg.get('correa_callada', False))
         self.escalera = Escalera(self.reg)
 
     def _objetivo(self, nombre):
@@ -187,16 +188,19 @@ class Escuela(Alumno):
             self.escalera.mantener(self.avisa)
         self.guardar()
 
-    def subir(self, minutos, etapa=10.0):
-        """Practica y se examina, objetivo a objetivo, durante esos minutos de práctica."""
+    def subir(self, minutos, etapa=10.0, lecciones=()):
+        """Practica y se examina, objetivo a objetivo, durante esos minutos de práctica.  `lecciones`: solo los objetivos de esas."""
         from .informe import informe
         fin, parar = self.reg['minutos'] + minutos, os.path.join(self.carpeta, 'PARAR')
+        self.escalera.lecciones = tuple(lecciones)
         self.escalera.mantener(self.avisa)
         while self.reg['minutos'] < fin - 1e-6:
             o = self.escalera.toca()
             if o is None:
-                self.avisa('atascado en todo lo que puede practicar: ' + ', '.join(self.reg['aparcados'])
-                           + '.  Hay que mirar por qué no lo aprende, o pensar un objetivo nuevo (docs/ENTRENAMIENTO_FISICO.md)')
+                atascos = [x.nombre for x in self.escalera.quedan() if self.escalera.aparcado(x)]
+                self.avisa('atascado en todo lo que puede practicar: ' + ', '.join(atascos)
+                           + '.  Hay que mirar por qué no lo aprende, o pensar un objetivo nuevo (docs/ENTRENAMIENTO_FISICO.md)' if atascos else
+                           'ya no queda nada que practicar de: ' + ', '.join(self.escalera.lecciones))
                 break
             if not self.notas(o.nombre):               # lo que hace antes de practicarlo
                 if self.examen(f'antes de {o.nombre}', [o])[o.nombre]['aprueba']:
@@ -223,6 +227,8 @@ class Escuela(Alumno):
         from .informe import informe
         with open(os.path.join(ALUMNOS, otro, self.ARCHIVO), encoding='utf-8') as f:
             suyo = json.load(f)
+        if suyo.get('correa_callada', False) != self.reg.get('correa_callada', False):
+            raise SystemExit(f'para comparar, los dos tienen que notar lo mismo: crea este igual que {otro}, con --correa-callada o sin ella')
         self.reg['propios'] = suyo['propios']
         self.escalera = Escalera(self.reg)
         for e in suyo['etapas'][len(self.reg['etapas']):]:

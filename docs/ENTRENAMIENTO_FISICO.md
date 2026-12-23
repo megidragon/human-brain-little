@@ -63,6 +63,11 @@ Mientras practica va solo. El maestro le ayuda cuando una articulación lleva 0,
 | `informe ALUMNO` | Rehacer el informe |
 | `escalera ALUMNO` | Por dónde va |
 
+Dos opciones de `entrenar` para ensayos, las dos apagadas si no se piden:
+
+- `--lecciones cabeza,tronco,de_pie`: solo le tocan los objetivos de esas lecciones. Sirve para practicar una rama mientras otra está atascada.
+- `--correa-callada`: el alumno no nota la correa ni nada de lo que lo sujeta en lo que esa lección no enseña. Se decide al crearlo y va con él.
+
 Para parar sin perder nada, se crea un archivo vacío llamado `PARAR` en la carpeta del alumno: termina la etapa y lo guarda todo.
 
 **Se puede ver en vivo.** El entrenamiento usa el simulador sin ventana, pero el panel puede mirarlo mientras dura, sin frenarlo ni cambiar lo que pasa. Se abre desde la carpeta del simulador, con el nombre del alumno:

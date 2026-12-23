@@ -13,6 +13,7 @@ import types
 from ..alumno import escribir_json
 from . import escalera as E
 from . import escuela as S
+from .alumnos import callar
 from .escalera import DELANTE, Escalera, Objetivo, leer, paso
 from .lecciones import LECCIONES
 
@@ -115,6 +116,14 @@ def main():
         a.subir(5000.0)
         ok('se para y lo dice', any('atascado en todo' in x for x in a.dicho) and a.reg['minutos'] < 5000, a.dicho[-1][:80])
 
+        print('Uno al que solo le tocan algunas lecciones')
+        a = DeMentira(carpeta)
+        a.subir(3000.0, lecciones=('cabeza', 'tronco'))
+        ok('practica esas, y cuando las sabe lo dice', list(a.reg['superados'])[:2] == ['cabeza', 'tronco'] and 'no queda nada' in a.dicho[-1]
+           and {a.escalera[n].leccion for n in a.reg['superados']} == {'cabeza', 'tronco'}, a.dicho[-1][:80])
+        a.subir(60.0)
+        ok('y luego puede seguir con las demás', a.reg['minutos'] < 3000 and any(a.escalera[n].leccion == 'mirar' for n in a.sabe))
+
         print('Uno que olvida')
         a = DeMentira(carpeta, olvida=dict(cabeza=60.0))
         a.subir(200.0)
@@ -139,6 +148,13 @@ def main():
             return [(e['etapa'], round(e['minutos'], 3), (e['practica'] or {}).get('episodios'), list(e['examen'])) for e in x.reg['etapas']]
         ok('el control hace lo mismo, episodio a episodio', que_hizo(b) == que_hizo(a), f'{len(b.reg["etapas"])} etapas')
         ok('y sin aprender, no supera nada', not b.reg['superados'] and not any(r['aprueba'] for e in b.reg['etapas'][3:] for r in e['examen'].values()))
+
+        print('Lo que no nota quien tiene la correa callada')
+        obs = dict(articulaciones={n: dict(angulo=0.1, carga=0.5) for n in ('tronco_I', 'tronco_D', 'hombro_D')}, cabeza_llevada=dict(giro=0.3, cabeceo=0.4))
+        callar(obs, ('tronco', 'tronco_lado', 'cuello'))
+        ok('lo que le sujetan', [obs['articulaciones'][n]['carga'] for n in ('tronco_I', 'tronco_D')] == [0.0, 0.0] and 'cabeceo' not in obs['cabeza_llevada'])
+        ok('y solo eso', obs['articulaciones']['hombro_D'] == dict(angulo=0.1, carga=0.5) and obs['articulaciones']['tronco_I']['angulo'] == 0.1
+           and obs['cabeza_llevada'] == dict(giro=0.3))
 
         print('Lo que está mal escrito')
         ok('un objetivo que no existe se dice claro', _falla(lambda: a.escalera['nada'], KeyError))

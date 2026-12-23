@@ -12,10 +12,13 @@
 # Después de tocarlo:  python -m entrenamiento.fisica comprobar
 
 # ---------------------------------------------------------------------- la cabeza y las manos
+# Tensar a la vez los dos lados del cuello ya sostiene la cabeza (estudios/aprendizaje/p129_sostener.py), y es una buena manera de hacerlo:
+# aquí vale aunque no dependa de hacia dónde se incline el asiento
 [[objetivo]]
 nombre = "cabeza"
 leccion = "cabeza"
-ensena = "Corregir una postura con lo que dice el oído interno. Con la cabeza caída, los ojos no ven lo que tiene delante."
+depende = false
+ensena = "Sostener la cabeza aunque se incline el asiento. Con la cabeza caída, los ojos no ven lo que tiene delante."
 
 [[objetivo]]
 nombre = "mirar"

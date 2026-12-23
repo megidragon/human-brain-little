@@ -61,6 +61,8 @@ def _partes(argv):
     t.add_argument('--plantilla', help='carpeta del cerebro de partida, si no es el de esa escala y esa semilla')
     t.add_argument('--plasticidad', type=float, default=2.0)
     t.add_argument('--eta', type=float, help='cuánto cambian las microzonas')
+    t.add_argument('--correa-callada', action='store_true', help='no nota lo que le sujeta lo que la lección no enseña (alumnos.Cerebro)')
+    t.add_argument('--lecciones', type=lambda x: tuple(x.split(',')), default=(), help='solo los objetivos de esas lecciones, separadas por comas')
     x = sub.add_parser('examinar', help='lo examina, sin que aprenda')
     x.add_argument('alumno')
     x.add_argument('objetivo', nargs='*', help='por omisión, los que ya superó y el que le toca')
@@ -146,7 +148,7 @@ def mostrar(objetivo, quien, puerto, dispositivo, hilos):
     """Espera a que el panel inicie el experimento, y da la lección una y otra vez."""
     if quien not in ('maestro', 'experto', 'nadie') and como_se_crio(_ruta(quien)) is None:
         raise SystemExit(f'no hay ningún alumno «{quien}» en esta escuela')
-    from .alumnos import Cerebro, Relajado
+    from .alumnos import Relajado
     from .escalera import Escalera, leer
     from .escena import Escena
     from .examen import preparar
@@ -155,7 +157,7 @@ def mostrar(objetivo, quien, puerto, dispositivo, hilos):
     if quien not in ('maestro', 'experto', 'nadie'):
         from .escuela import Escuela
         s = Escuela(quien, dispositivo=dispositivo, hilos=hilos)
-        o, alumno = _busca(objetivo, Escalera(s.reg)), Cerebro(s.cu)
+        o, alumno = _busca(objetivo, Escalera(s.reg)), s.alumno
         alumno.c.aprendizaje = alumno.c.estructural = False
     else:
         o, alumno = _busca(objetivo, leer()), None
@@ -209,11 +211,11 @@ def main(argv=None):
     opciones = dict(dispositivo=a.dispositivo, hilos=a.hilos)
     if a.orden == 'entrenar':
         s = Escuela(a.alumno, a.ayuda, a.premio, a.repaso, plantilla=a.plantilla, escala=a.escala, semilla=a.semilla, plasticidad=a.plasticidad,
-                    control=a.control, eta=a.eta, **opciones)
+                    control=a.control, eta=a.eta, correa_callada=a.correa_callada, **opciones)
         if a.como:
             s.seguir_a(a.como)
         else:
-            s.subir(a.minutos, a.etapa)
+            s.subir(a.minutos, a.etapa, a.lecciones)
     else:
         s = Escuela(a.alumno, **opciones)
         if a.orden == 'descansar':
