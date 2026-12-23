@@ -214,6 +214,7 @@ Cómo reparte el trabajo:
 - **Sumas en coma fija.** Las entradas de cada paso se suman con escrituras atómicas sobre enteros en coma fija, con una resolución de 10⁻⁶; en la CPU se reparten por grupos de poblaciones destino disjuntas. La suma entera no depende del orden en que llegan las espigas, así que dos simulaciones desde el mismo estado dan exactamente las mismas espigas, igual que en la CPU.
 - **Un tramo de anillo por población.** El anillo de espigas tiene un tramo por población con sitio para toda ella en cada milisegundo: en la corteza, una ráfaga sincrónica llega al 30 % de una población en 1 ms. Las granulosas tienen sitio para un octavo de la suya.
 - **También el resto.** El crecimiento, la poda, la consolidación de la dopamina y la homeostasis corren en la tarjeta.
+- **Un crecimiento que no depende de los hilos.** Cuando varias neuronas piden a la vez los últimos huecos de otra, antes entraba la del hilo que llegaba primero, y dos cerebros desarrollados con la misma semilla no salían iguales. Ahora se hace en dos pasadas: en la primera cada intento se apunta en su destino; en la segunda, si no caben todos, cada uno entra con la misma probabilidad y según su propio número al azar. La misma semilla da siempre el mismo cerebro, sinapsis a sinapsis (`pruebas/prueba_recarga.py`). Cuesta 24 bytes por neurona: 0,2 GB en la red completa.
 
 El azar es la misma función de (neurona, instante, semilla), pero las sumas se redondean de otra manera, así que la GPU no repite al bit la simulación de la CPU: es otra realización de la misma red. Desde el mismo cerebro adulto coinciden con la CPU dentro de lo que la red varía por sí sola: las tasas de los 27 sistemas en 10 s, el número de sinapsis y el peso medio de cada regla. En la red completa ningún sistema se separa más de un 3,5 % del informe del desarrollo. En las redes del 2 y el 5 %, que varían mucho más por sí solas, las diferencias son del orden de lo que cambia la propia CPU de una ventana de 5 s a la siguiente (hasta un 15 o 20 % en el hipocampo y el tálamo). La prueba rápida y la de la interfaz pasan enteras en la GPU.
 
@@ -221,7 +222,7 @@ El azar es la misma función de (neurona, instante, semilla), pero las sumas se 
 |---|---:|---:|
 | 2 % (160.970 neuronas) | 1,0 s por s simulado (2 hilos) | 0,13 s |
 | 5 % (400.000) | casi tiempo real (12 hilos) | 0,20 s |
-| completa (8 millones) | ≈ 14 s (12 hilos) | **1,9 s** (3,4 GB de la tarjeta) |
+| completa (8 millones) | ≈ 14 s (12 hilos) | **1,9 s** (3,6 GB de la tarjeta) |
 
 Varios cerebros pueden compartir la tarjeta, cada uno en su proceso: tres del 5 % a la vez van a 0,52 s cada uno ([MINECRAFT.md](MINECRAFT.md#en-la-gpu)).
 

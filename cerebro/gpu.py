@@ -841,8 +841,13 @@ if cuda is not None:
                     EF[7, i] = bb
 
     @cuda.jit(cache=True)
-    def k_crecer(t, semilla, t_act, p_base, POBI, PROI, PROF, PROD, NS, HIST, GRAD, STGT, SW, SE, SCNT, SL, lento):
-        """Un hilo por neurona de origen y proyección; el resto, como nucleo.crecer."""
+    def k_crecer(t, semilla, t_act, p_base, POBI, PROI, PROF, PROD, NS, HIST, GRAD, STGT, SW, SE, SCNT, SL, lento, PIDE, pasada):
+        """Un hilo por neurona de origen y proyección; el resto, como nucleo.crecer.
+
+        En dos pasadas, para que el resultado no dependa de qué hilo llega antes: en la primera (pasada 0) cada intento se apunta en
+        su destino; en la segunda, si piden sitio más de los que caben, cada uno entra con la misma probabilidad, según su propio
+        número al azar (el destino puede pasarse de su tope en unos pocos contactos, y entonces no admite más).  Donde solo cabe uno
+        (`unico`) entra el del número más bajo.  PIDE lo deja listo k_pide."""
         Q = PROI.shape[1]
         nfil = SCNT.shape[0]
         for g in range(cuda.grid(1), nfil, cuda.gridsize(1)):
@@ -948,7 +953,8 @@ if cuda is not None:
                 jg = iniT + j
                 if jg == sg:
                     continue
-                if GRAD[fila, jg] >= capT:
+                libres = capT - PIDE[4 + fila, jg]
+                if libres <= 0:
                     continue
                 if unico and (GRAD[2, jg] & sello) != 0:
                     continue
@@ -965,13 +971,20 @@ if cuda is not None:
                     if dup:
                         continue
                 if unico:
-                    if (cuda.atomic.or_(GRAD, (2, jg), sello) & sello) != 0:
+                    num = int32(_h64(sg, t * 64 + a, sem + 3) >> uint64(33))
+                    if pasada == 0:
+                        cuda.atomic.min(PIDE, (1 + sello, jg), num)
                         continue
-                if cuda.atomic.add(GRAD, (fila, jg), int32(1)) >= capT:
-                    cuda.atomic.sub(GRAD, (fila, jg), int32(1))
-                    if unico:
-                        cuda.atomic.and_(GRAD, (2, jg), ~sello)
-                    continue
+                    if PIDE[1 + sello, jg] != num or (cuda.atomic.or_(GRAD, (2, jg), sello) & sello) != 0:
+                        continue
+                else:
+                    if pasada == 0:
+                        cuda.atomic.add(PIDE, (fila, jg), int32(1))
+                        continue
+                    piden = PIDE[fila, jg]
+                    if piden > libres and _u01(sg, t * 64 + a, sem + 3) * piden >= libres:
+                        continue
+                cuda.atomic.add(GRAD, (fila, jg), int32(1))
                 STGT[base + n] = jg
                 SW[base + n] = w0
                 if lento != 0:
@@ -982,8 +995,8 @@ if cuda is not None:
                 nuevos += 1
                 if n >= K:
                     break
-            SCNT[g] = n
             if nuevos:
+                SCNT[g] = n
                 cuda.atomic.add(NS, (2, p), nuevos)
 
     @cuda.jit(cache=True)
@@ -1174,6 +1187,18 @@ def k_barrer(t, ENS, GR):
             GR[i, 0] = F0
 
 
+@cuda.jit(cache=True)
+def k_pide(PIDE, GRAD):
+    """Antes de crecer: nadie ha pedido sitio todavía (filas 0-1, cuántos; 2-3, el número más bajo) y cuánto tiene ya cada neurona (4-5)."""
+    for i in range(cuda.grid(1), PIDE.shape[1], cuda.gridsize(1)):
+        PIDE[0, i] = 0
+        PIDE[1, i] = 0
+        PIDE[2, i] = 2147483647
+        PIDE[3, i] = 2147483647
+        PIDE[4, i] = GRAD[0, i]
+        PIDE[5, i] = GRAD[1, i]
+
+
 class MotorGPU:
     """Estado de una `Red` en la tarjeta y los núcleos que lo hacen avanzar.
 
@@ -1290,6 +1315,7 @@ class MotorGPU:
         self.d_ACU = d(np.zeros((5, nd), np.int32), st)
         self.d_ENT = d(np.zeros(ngr, np.int32), st)
         self.d_GRAD = cuda.device_array((3, r.N), np.int32, stream=st)
+        self.d_PIDE = None                                # quién pide sitio al crecer (crecer)
         self.d_STGT = cuda.device_array(r.syn_tgt.shape, np.int32, stream=st)
         self.d_SW = cuda.device_array(r.syn_w.shape, np.float32, stream=st)
         self.d_SE = cuda.device_array(r.syn_e.shape, np.float32, stream=st)
@@ -1505,9 +1531,13 @@ class MotorGPU:
         self.al_dia -= {'ens', 'gr'}
 
     def crecer(self, t, semilla, t_act, p_base):
-        self._nsin(k_crecer, int(t), int(semilla), int(t_act), float(p_base), self.d_POBI, self.d_PROI,
-                   self.d_PROF, self.d_PROD, self.d_NS, self.d_HIST, self.d_GRAD, self.d_STGT, self.d_SW,
-                   self.d_SE, self.d_SCNT, self.d_SL, self.lento)
+        if self.d_PIDE is None:
+            self.d_PIDE = cuda.device_array((6, self.red.N), np.int32, stream=self.flujo)
+        k_pide[self.bloques_aux, BLOQUE, self.flujo](self.d_PIDE, self.d_GRAD)
+        for pasada in (0, 1):
+            self._nsin(k_crecer, int(t), int(semilla), int(t_act), float(p_base), self.d_POBI, self.d_PROI,
+                       self.d_PROF, self.d_PROD, self.d_NS, self.d_HIST, self.d_GRAD, self.d_STGT, self.d_SW,
+                       self.d_SE, self.d_SCNT, self.d_SL, self.lento, self.d_PIDE, pasada)
 
     def podar(self, t, semilla, f_azar, k_estable):
         self._nsin(k_podar, int(t), int(semilla), float(f_azar), float(k_estable), self.d_POBI, self.d_PROI,

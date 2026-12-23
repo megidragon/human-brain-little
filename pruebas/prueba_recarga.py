@@ -5,6 +5,7 @@ Prueba de guardar, cargar y congelar: ¿un cerebro guardado es el mismo cerebro?
 
     python pruebas/prueba_recarga.py            # CEREBRO_DISPOSITIVO=gpu para el motor de la tarjeta
 
+  0. la misma semilla da siempre el mismo cerebro, también en la tarjeta;
   1. el que se guarda y sigue, y el que lo carga y sigue, dan las mismas espigas, los mismos pesos y las mismas
      acciones del cuerpo; también con la exploración motora y el mapa muscular, que van apagados en el genoma;
   2. cargar en un objeto que ya ha vivido deja lo mismo que cargar en uno nuevo;
@@ -89,6 +90,15 @@ def foto(c):
 
 def distintos(a, b):
     return [k for k in a if k not in b or not np.array_equal(a[k], b[k])]
+
+
+def gemelos():
+    print('0 · La misma semilla, el mismo cerebro')
+    a, b = nuevo(), nuevo()
+    for c in (a, b):
+        c.desarrollar(1.2, informe=1e9)           # el crecimiento reparte los huecos de cada neurona entre los que piden sitio
+    d = distintos(foto(a), foto(b))
+    comprobar('dos cerebros iguales crecen igual', not d, ', '.join(d))
 
 
 def seguir(tmp, plantilla):
@@ -259,6 +269,7 @@ def main():
     t0 = time.time()
     tmp = tempfile.mkdtemp(prefix='cerebro_recarga_')
     try:
+        gemelos()
         c = nuevo()
         c.desarrollar(6.0, informe=1e9)
         c.madurar(2.0)
