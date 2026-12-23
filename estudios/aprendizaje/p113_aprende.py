@@ -25,6 +25,12 @@ sigue=K      el maestro acompasa su paso al del generador del cerebro: en cada r
 vias=O>D:F,...  multiplica por F, antes de empezar, las sinapsis de las vías que van de O a D (por el principio de sus nombres).
 control=1    las fibras paralelas de las microzonas no cambian: lo que gane es costumbre, reflejo u otra vía.
 leccion2     otra lección que se practica después: ¿se lleva por delante la primera?
+pausa=       lo que hace después por su cuenta (α = 0), aprendiendo: «mirar:5», cinco minutos sin practicar; «pasos:5», practicando solo.
+reposo=S     tras cada etapa, S segundos de descanso (mira a su alrededor, con el aprendizaje en marcha) y otro examen: lo que queda de
+             lo practicado cuando la memoria rápida se ha apagado.
+media=M      examina además con la media de los pesos en los últimos M minutos de práctica: lo que guardaría una memoria más lenta.
+compas=1     el compás del maestro lo lleva la sesión (Compas, como en la escuela) y no Zancada; hacen lo mismo.
+CEREBRO_MEMORIA="tau_cons_cb_s=120,tau_vuelta_cb_s=60"   la memoria de dos velocidades del cerebelo, la del motor (simulador.activar_memoria).
 recarga=1    al final guarda el cerebro, lo carga de nuevo y vuelve a medir.
 """
 import json
@@ -96,6 +102,15 @@ class Zonas:
         self.n = np.bincount(self.zona, minlength=self.nz)
         self.w0 = r.syn_w[self.sin] / self.tope
         self.antes = None
+
+    def lee(self):
+        self.c.al_dia('syn_w')
+        return self.c.red.syn_w[self.sin] / self.tope
+
+    def pon(self, w):
+        self.c.al_dia('syn_w')
+        self.c.red.syn_w[self.sin] = np.clip(w, 0.0, 1.0) * self.tope
+        self.c.a_la_tarjeta('syn_w')
 
     def media(self, x):
         return np.bincount(self.zona, x, minlength=self.nz) / self.n
@@ -237,13 +252,14 @@ def main(salida, op):
     lec.duracion_s = 10.0
     s.episodio(lec, 1.0, entrenar=False)                       # la zancada del maestro, según la fase del generador
     zan.cierra('maestro', llevado=True)
-    registro = dict(opciones=op, plantilla=os.environ.get('PLANTILLA', ''), guia=os.environ.get('CEREBRO_GUIA', ''), zonas=z.nombres, etapas=[])
+    registro = dict(opciones=op, plantilla=os.environ.get('PLANTILLA', ''), guia=os.environ.get('CEREBRO_GUIA', ''),
+                    memoria=os.environ.get('CEREBRO_MEMORIA', ''), zonas=z.nombres, etapas=[])
     t0 = time.time()
     clave = CLAVE[nombre]
 
     def mide(etapa, min_practica, s=s, z=z):
         fila, hz0 = dict(etapa=etapa, minutos=min_practica, reloj_s=round(s.cu.c.t / 1000.0, 1)), {}
-        rr = []
+        rr, zan.filas = [], []                                 # la zancada, solo la del examen
         for ep in range(evals):
             lec = LECCIONES[nombre](s.m, np.random.default_rng(1000 + ep))
             lec.duracion_s = seg
@@ -277,15 +293,24 @@ def main(salida, op):
         with open(os.path.join(DATOS, salida + '.json'), 'w', encoding='utf-8') as f:
             json.dump(compacta(registro), f, ensure_ascii=False)
 
-    def practica(otra, mins, a, premio, trozo=30.0):
+    # «media»: además de los pesos del momento, la media de los pesos en los últimos «media» minutos de práctica (exponencial; una
+    # muestra cada 10 s).  Se examina aparte: si lleva mejor el paso, a lo aprendido le falta una memoria más lenta
+    lenta = dict(w=0.0, n=0.0, tau=60.0 * float(op.get('media', 0)))
+
+    def practica(otra, mins, a, premio, trozo=10.0 if op.get('media') else 30.0):
         hecho = 0.0
         while hecho < mins * 60.0 - 1e-6:
             lec = LECCIONES[otra](s.m, s.rng)
             lec.duracion_s = min(trozo, mins * 60.0 - hecho) if otra != 'dormir' else mins * 60.0
             zan.lec, zan.sigue = lec, float(op.get('sigue', 0))
+            if op.get('compas') == '1':                        # que lo tome la sesión, como en la escuela
+                zan.sigue, s.sigue = 0.0, zan.sigue
             r = s.episodio(lec, a, entrenar=True, premiar=premio)
             zan.lec = None
             hecho += r['segundos']
+            if lenta['tau']:
+                f = 1.0 - math.exp(-r['segundos'] / lenta['tau'])
+                lenta['w'], lenta['n'] = lenta['w'] + f * (z.lee() - z.w0 - lenta['w']), lenta['n'] + f * (1.0 - lenta['n'])
         return r
 
     print(f"{salida}: {'CONTROL, ' if op.get('control') == '1' else ''}{nombre}, α {alfa:g}, {os.environ.get('PLANTILLA', '')}", flush=True)
@@ -298,10 +323,17 @@ def main(salida, op):
         if etas[0] is not None and not control:
             c.red.pr_eta0[z.proy] = etas[min(i, len(etas) - 1)]
         r = practica(nombre, e - hecho, alfas[min(i, len(alfas) - 1)], premiar)
-        zan.filas = []
         hecho = e
         print(f"   guiado: acierto {r['acierto']:.3f}, {clave} {r.get(clave)}", flush=True)
         mide(f'tras {e:g} min', e)
+        if lenta['tau']:
+            w = z.lee()
+            z.pon(z.w0 + lenta['w'] / lenta['n'])
+            mide(f'  la media, a los {e:g}', e)
+            z.pon(w)
+        if op.get('reposo'):
+            practica('mirar', float(op['reposo']) / 60.0, 0.0, False)
+            mide(f'  y {op["reposo"]} s de reposo', e)
     if op.get('leccion2'):
         otra, mins = op['leccion2'].split(':')
         practica(otra, float(mins), alfa, premiar)

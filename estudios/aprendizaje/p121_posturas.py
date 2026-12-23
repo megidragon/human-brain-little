@@ -11,6 +11,8 @@ maestro y la intención del cerebro:
 De cada articulación que cuenta en la lección: maestro -> llevado / suelto.  Debajo, la correlación en el tiempo entre lo que pide
 el maestro y la intención («llevado»), que es lo que se puede aprender con el cuerpo en su sitio.
 
+alfas=1:2,0.5:1      en vez de alfa y minutos: tramos de α:minutos, o de α:minutos:eta
+adapta=0.9:10        la oliva se acostumbra al error que no cambia: descuenta 0,9 de su media de los últimos 10 s (Sesion.adapta)
 cadena=codo,hombro   además, fase a fase, los Hz de cada eslabón (flexor/extensor) de esas articulaciones del lado derecho (lado=I: izquierdo)
 """
 import sys
@@ -93,9 +95,13 @@ def main(op):
         cu.c.red.pr_eta0[z.proy] = cu.c.red.pr_eta[z.proy] = 0.0
     elif op.get('eta'):
         cu.c.red.pr_eta0[z.proy] = float(op['eta'])
-    plan = [tuple(map(float, x.split(':'))) for x in op.get('alfas', f"{op.get('alfa', 1)}:{minutos}").split(',')]     # α:minutos, por orden
-    minutos = sum(m_ for _, m_ in plan)
-    for alfa, mins in plan:
+    if op.get('adapta'):
+        s.adapta = tuple(map(float, op['adapta'].split(':')))
+    plan = [tuple(map(float, x.split(':'))) for x in op.get('alfas', f"{op.get('alfa', 1)}:{minutos}").split(',')]     # α:minutos[:eta], por orden
+    minutos = sum(x[1] for x in plan)
+    for alfa, mins, *eta in plan:
+        if eta:
+            cu.c.red.pr_eta0[z.proy] = eta[0]
         hecho = 0.0
         while hecho < mins * 60.0 - 1e-6:
             lec = LECCIONES[nombre](s.m, s.rng)

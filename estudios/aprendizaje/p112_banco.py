@@ -16,11 +16,27 @@ Reglas:
   blanda      w += eta * (alfa * (1 - w)^mu - tr * w^mu)   entre las dos (mu = 1, la actual; mu = 0, la suma)
   signo       w -= eta * (tr - tr del antagonista)      cada microzona aprende también del error contrario: la trepadora del
               antagonista, por las interneuronas, potencia lo que la propia deprime.  Sin error no hay sesgo ninguno
+  optima      no es una sinapsis: cada medio minuto, una regresión con todo lo practicado hasta entonces (`lam`, lo que la
+              frena).  Dice lo más que se puede sacar de lo que cuentan las granulosas; mejor con mapa=1 hzg=20
 Con fase_viva=1 el maestro sigue el paso del cuerpo: pide lo que toca según cómo están las piernas, no según su reloj.
 Con hio=1 la oliva ajusta su excitabilidad para disparar a 1 Hz de media, como la del motor (homeostasis intrínseca de un
 minuto): es el equilibrio de Kenyon, Medina y Mauk (1998), en el que potenciación y depresión se compensan.
 
     python p112_banco.py [leccion=andar] [regla=suma] [mando=8] [husos=10] [hzg=3] [minutos=10] [alfa=auto] [semilla=1]
+
+Para coger y mover cosas (leccion=recoger | pasar), lo que se le puede añadir:
+  contexto=N  lo que sabe de la situación: 1, hacia dónde mira; 2, el tacto de la mano ahora y hace `memoria` s; 3, qué toca
+              ahora, dicho por el maestro (con trampa: el techo de lo que ayudaría saberlo); 4, si lleva algo o no y desde hace
+              cuánto (0, 0,3, 0,8 y 2 s); 5, además, el objeto suelto que le roza la palma (a menos de `roce` m).  `pctx`: a qué
+              parte de las dendritas de las granulosas llega
+  alfa=auto   la guía se retira poco a poco: de 1 a `alfa_min` en la parte `retira` de la práctica.  Un número: siempre esa
+  ligero=1    el maestro señala el error entero aunque apenas mueva el cuerpo;  meta=1 kg=K  el error es la distancia a la
+              postura que pide, y el brazo se acerca a ella en la parte K del camino por tic
+  prension=H  reflejo de prensión del recién nacido: H Hz al flexor de los dedos al rozar algo la palma, que se cansa en `adapta_p` s
+  lenta=M     memoria lenta: se examina con la media de los pesos en los últimos M minutos (con_rapida=1: con los de ahora);
+              `vuelta`: en cuántos minutos la rápida vuelve a ella
+  mapa=1      las granulosas de cada lado solo reciben del brazo y del cuello de ese lado (como «sep» en el genoma)
+  fases=1     al acabar, la postura del brazo en cada fase del guion frente a la que pide el maestro
 """
 import math
 import os
@@ -83,7 +99,11 @@ class Banco:
         self.husos, self.hzg, self.N = g('husos', 10), g('hzg', 3.0), g('n', 3000)
         self.eta, self.base_cf, self.topeP = g('eta', 0.02), g('base_cf', 0.5), g('tope', 1.0)
         self.retraso, self.ruido = g('retraso', 2), g('ruido', 1.0)
-        self.copia, self.contexto = g('copia', 1), g('contexto', 0)
+        self.copia, self.contexto, self.memoria = g('copia', 1), g('contexto', 0), g('memoria', 0.4)
+        self.ligero = g('ligero', 0)                              # 1: el maestro señala el error entero aunque apenas mueva el cuerpo
+        # meta=1: el maestro tira hacia donde quiere llegar y lleva el brazo poco a poco («kg», parte del camino por tic); la carga es la
+        # distancia entre lo que quiere el alumno y esa meta, no entre lo que quiere y por dónde va el brazo
+        self.meta, self.kg = g('meta', 0), g('kg', K_GUIA)
         self.umbral = g('umbral', 0.5)                           # parte del tiempo que cada granulosa calla
         self.reflejo = g('reflejo', 1.5)                         # Hz del reflejo del tendón con carga plena
         self.reciproca, self.fase_viva = g('reciproca', 0.5), g('fase_viva', 0)
@@ -96,22 +116,31 @@ class Banco:
         # (kapa, en Hz).  Al cerebelo le llega una copia: los cuatro medios centros, flexor y extensor de cada pierna
         self.cpg, self.pcpg, self.kapa, self.T0 = g('cpg', 0), g('pcpg', 0.25), g('kapa', 1.5), g('T0', 0.9)
         self.fase, self.marcha, self.qh, self.lento = 0.0, 0.0, None, np.zeros(2)
-        self.nm = NZ + (NZ if self.copia else 0) + 4 + 4
+        self.nctx = {3: 8, 4: 8, 5: 8}.get(self.contexto, 4)      # 3: qué toca ahora, dicho por el maestro; 4: el tacto y cuánto hace
+        #                                                           5: además nota el objeto suelto que tiene en la palma
+        self.prension, self.adapta_p, self.roce = g('prension', 0.0), g('adapta_p', 0.5), g('roce', 0.12)   # reflejo de prensión: Hz, s, m
+        self.pctx = g('pctx', 0.1)
+        self.nm = NZ + (NZ if self.copia else 0) + self.nctx + 4
         # cada granulosa de un lado: 4 musgosas; tres de cada cuatro, de su lado del cuerpo
         self.con = np.zeros((2, self.N, 4), np.int64)
         for l in (0, 1):
             lado = np.where(r.random((self.N, 4)) < 0.75, l, 1 - l)
             m = r.integers(0, 20, (self.N, 4)) + 20 * lado
+            if g('mapa', 0):                                      # solo los músculos del brazo y del cuello de su lado, como con «sep» en el genoma
+                m = r.integers(10, 20, (self.N, 4)) + 20 * l
             if self.copia:
                 m = m + NZ * (r.random((self.N, 4)) < 0.3)
             if self.contexto:
-                c = r.random((self.N, 4)) < 0.1
-                m = np.where(c, self.nm - 8 + r.integers(0, 4, (self.N, 4)), m)
+                c = r.random((self.N, 4)) < self.pctx
+                m = np.where(c, self.nm - 4 - self.nctx + r.integers(0, self.nctx, (self.N, 4)), m)
             if self.cpg:
                 c = r.random((self.N, 4)) < self.pcpg
                 m = np.where(c, self.nm - 4 + r.integers(0, 4, (self.N, 4)), m)
             self.con[l] = m
         self.W = np.full((2, 20, self.N), 0.5, np.float32)
+        # memoria lenta: la media de los pesos en los últimos `lenta` minutos de práctica, a la que la rápida vuelve en `vuelta` minutos
+        # (0: no vuelve).  Con lenta > 0, se examina con ella
+        self.lenta, self.vuelta, self.WL = g('lenta', 0.0), g('vuelta', 0.0), self.W.copy()
         self.mu = np.full((2, self.N), 0.8)                       # suma media de las 4 entradas (se ajusta sola: Golgi)
         self.des = np.full((2, self.N), 0.2)
         self.esq = Esqueleto()
@@ -122,6 +151,26 @@ class Banco:
         self.hist = [np.zeros((2, self.N), np.float32)] * 8
         self.refl = np.zeros(NZ)
         self.y = np.zeros(NZ)
+        # regla=optima: nada que ver con una sinapsis; la mejor lectura lineal de las granulosas que se puede sacar de lo practicado (regresión
+        # con todo lo visto).  Es el techo de cualquier regla: si con ella no se aprende, falta información y no otra regla
+        self.sumas, self.relev = {}, None
+        self.visto, self.lam = [], g('lam', 30.0)
+
+    def optima(self):
+        """Una regresión por articulación con todo lo practicado: granulosas -> la orden que habría llevado a la meta."""
+        for X, Y, V in [self.visto.pop()]:                               # (tics, lado, ...); V, las articulaciones que el maestro guiaba
+            for l in (0, 1):
+                v = V[:, l].any(0) & self.relev[l]
+                if v.any():
+                    t_ = V[:, l][:, v].all(1)
+                    x = X[t_, l].astype(np.float32)
+                    a = self.sumas.setdefault(l, [np.zeros((self.N, self.N)), np.zeros((self.N, 10))])
+                    a[0] += x.T @ x
+                    a[1] += x.T @ (Y[t_, l] * v).astype(np.float32)
+                    A = a[0] + self.lam * np.eye(self.N)
+                    D = -np.linalg.solve(A, a[1][:, v]) * (0.5 * self.hzg * DT * self.N) / self.mando      # W del flexor menos W del extensor
+                    for s, d in zip(np.nonzero(v)[0], D.T):
+                        self.W[l, 2 * s], self.W[l, 2 * s + 1] = np.clip(0.5 + 0.5 * d, 0, 1), np.clip(0.5 - 0.5 * d, 0, 1)
 
     def generador(self, q):
         """La copia de los cuatro medios centros (0-1), y un tic de su fase.  Las caderas la arrastran: una cadera que se
@@ -158,7 +207,7 @@ class Banco:
         if self.copia:
             c = 5.0 + np.clip(self.orden, -5, 35)
             x[NZ:2 * NZ] = rng.poisson(c * DT * self.husos) / (DT * self.husos) / 40.0
-        x[-8:-4] = ctx
+        x[-4 - self.nctx:-4] = ctx
         if self.cpg:
             x[-4:] = self.generador(q)
         e = x[self.con].sum(-1)
@@ -178,7 +227,9 @@ class Banco:
             n0 = self.hist[self.retraso]
             tr = (cf * 0.05).reshape(2, 20)
             alfa = self.alfa_cb or (0.05 if self.hio else self.base_cf * 0.05)
-            if self.regla == 'suma':
+            if self.regla == 'optima':
+                pass
+            elif self.regla == 'suma':
                 self.W += self.eta * (alfa - tr)[:, :, None] * n0[:, None, :]
             elif self.regla == 'signo':
                 ant = tr.reshape(2, 10, 2)[:, :, ::-1].reshape(2, 20)
@@ -188,6 +239,10 @@ class Banco:
             else:
                 al = 0.05
                 self.W += self.eta * (al * (1 - self.W) - tr[:, :, None] * self.W) * n0[:, None, :]
+            if self.lenta:
+                self.WL += (self.W - self.WL) * (DT / 60.0 / self.lenta)
+                if self.vuelta:
+                    self.W += (self.WL - self.W) * (DT / 60.0 / self.vuelta)
             np.clip(self.W, 0.0, 1.0, out=self.W)
         return sal
 
@@ -204,9 +259,11 @@ class Banco:
         qc = np.stack([self.esq.q[l] for l in LADOS])
         km = math.exp(-DT / 0.08)
         err, sel = [], lec.relevantes.q
+        self.traza = []
         acerca, meta, d0 = 0.0, None, 0.0
         apertura, en_boca, tb = 0.15, None, 0
-        cf = np.full(NZ, self.base_cf)
+        cf, toca, habit = np.full(NZ, self.base_cf), [], 0.0
+        reg = []
         self.marcha = 1.0 if nombre in ('pasos', 'andar', 'ir_a_comida', 'buscar', 'volver_a_casa') else 0.0
         self.qh = None
         for k in range(int(dur / DT)):
@@ -214,12 +271,15 @@ class Banco:
             nuevo = ~np.isnan(g.q)
             emp = nuevo & np.isnan(gq)
             gq[emp] = q_ejec[emp]
-            gq = np.where(nuevo, gq + K_GUIA * (np.nan_to_num(g.q) - np.nan_to_num(gq)), np.nan)
+            gq = np.where(nuevo, gq + self.kg * (np.nan_to_num(g.q) - np.nan_to_num(gq)), np.nan)
             gui = ~np.isnan(gq)
             q_imp = np.where(gui, alfa * np.nan_to_num(gq) + (1 - alfa) * qc, qc)
             v_ejec = (q_imp - q_ejec) / DT
             q_ejec = q_imp
-            carga = np.where(gui, np.clip(3 * (qc - q_imp), -1, 1), 0.0)
+            if self.meta:
+                carga = np.where(gui, np.clip(3 * (1.0 if self.ligero and alfa else alfa) * (qc - np.nan_to_num(g.q)), -1, 1), 0.0)
+            else:
+                carga = np.where(gui, np.clip(3 * (qc - (np.nan_to_num(gq) if self.ligero and alfa < 1 and aprende else q_imp)), -1, 1), 0.0)
             # lo que a cada músculo le falta: el flexor cuando la intención se queda por debajo de lo impuesto
             falta = np.stack([np.maximum(-carga, 0), np.maximum(carga, 0)], -1).reshape(NZ)
             hz_io = np.maximum(self.base_cf + 12 * (1 - np.exp(-falta / 0.36)) + self.b_io, 0.0)
@@ -227,15 +287,49 @@ class Banco:
                 self.r_io += (hz_io - self.r_io) * DT / 20.0
                 self.b_io = np.clip(self.b_io + (1.0 - self.r_io) * DT / 20.0, -8.0, 3.0)
             cf = self.rng.poisson(hz_io * DT * 12) / (DT * 12)
-            ctx = [0, 0, 0, 0]
+            ctx = [0] * self.nctx
+            en_palma = m.mano[1] is None and any(np.linalg.norm(m.pos_objeto(o) - m.en_mundo(m.cin.mano[1])) < self.roce for o in m.sueltos()) \
+                if self.contexto == 5 or self.prension else False
             if self.contexto:
                 r = 0.0
                 if lec.maestro.mirada is not None:
                     d = lec.maestro.mirada()
                     r = max(-1, min(1, lec.maestro.rumbo(d) / 60.0))
-                ctx = [max(r, 0), max(-r, 0), 0.5, 0.5]
+                if self.nctx == 4:
+                    ctx = [max(r, 0), max(-r, 0), 0.5, 0.5]
+                if self.contexto == 3:
+                    i = dict(esperar=0, preparar=0, alcanzar=1, coger=2, recoger=3, sostener=4, acercar=5, soltar=6, retirar=7).get(g.fase, 0)
+                    ctx = [float(i == k_) for k_ in range(8)]
+                if self.contexto == 4:                            # lleva algo / no lleva nada, con cuatro memorias de cada cosa
+                    t_ = float(m.mano[1] is not None)
+                    if not toca:
+                        toca.append(np.full(8, 0.0))
+                    ta = np.array([0.0, 0.3, 0.8, 2.0])
+                    u_ = np.concatenate([np.full(4, t_), np.full(4, 1.0 - t_)])
+                    ka = np.tile(np.where(ta > 0, 1 - np.exp(-DT / np.maximum(ta, 1e-6)), 1.0), 2)
+                    toca[0] = toca[0] + ka * (u_ - toca[0])
+                    ctx = list(toca[0])
+                if self.contexto == 5:
+                    t_, p_ = float(m.mano[1] is not None), float(en_palma)
+                    u_ = np.array([t_, t_, t_, t_, 1.0 - t_, 1.0 - t_, p_, p_])
+                    ta = np.array([0.0, 0.3, 0.8, 2.0, 0.0, 0.8, 0.0, 0.3])
+                    if not toca:
+                        toca.append(np.zeros(8))
+                    toca[0] = toca[0] + np.where(ta > 0, 1 - np.exp(-DT / np.maximum(ta, 1e-6)), 1.0) * (u_ - toca[0])
+                    ctx = list(toca[0])
+                if self.contexto == 2:                            # el tacto de la mano derecha: lleva algo, toca algo; ahora y hace un rato
+                    toca.append((float(m.mano[1] is not None), float(m.solido(*m.en_mundo(m.cin.dedos[1])))))
+                    antes = toca[max(0, len(toca) - 1 - int(self.memoria / DT))]
+                    ctx = [toca[-1][0], antes[0], toca[-1][1], antes[1]]
             u = self.cerebelo(q_imp, v_ejec, ctx, aprende, cf)
+            if aprende and self.regla == 'optima':
+                meta_q = np.clip(np.nan_to_num(g.q), -0.95, 0.95)       # la orden que lleva a esa postura (fuerza x²/(x²+100), por 5 en el esqueleto)
+                fz_ = np.abs(meta_q) / 5.0
+                reg.append((self.hist[0].copy(), np.sign(meta_q) * (self.ruido + 10.0 * np.sqrt(fz_ / (1 - fz_))) * (fz_ > 0.004), gui))
             tot = u + self.reflejo * falta
+            if self.prension:                                     # el flexor de los dedos de la mano derecha, con su adaptación
+                habit += (1 - math.exp(-DT / self.adapta_p)) * (float(en_palma) - habit)
+                tot[1 * 20 + 9 * 2] += self.prension * max(0.0, float(en_palma) - habit)
             ant = tot.reshape(-1, 2)[:, ::-1].reshape(NZ)
             self.orden = tot - self.reciproca * np.maximum(ant, 0)
             self.filtro = km * self.filtro + (1 - km) * self.orden
@@ -265,9 +359,14 @@ class Banco:
                 if meta is not None and np.allclose(meta, p):
                     acerca += d0 - d
                 meta, d0 = p, d
+            self.traza.append((g.fase, qc[1, 6], qc[1, 7], qc[1, 9], gq[1, 6], gq[1, 7], gq[1, 9], float(m.mano[1] is not None)))
             s = sel & gui
             if s.any():
                 err.append(np.abs(qc[s] - gq[s]).mean() / 2)
+        if reg:
+            self.relev = sel
+            self.visto.append([np.array([x[i] for x in reg]) for i in range(3)])
+            self.optima()
         r = lec.resultado()
         r['acierto'] = 1 - float(np.mean(err)) if err else float('nan')
         r['hz'] = float(np.abs(self.orden).mean())
@@ -275,7 +374,8 @@ class Banco:
         return r
 
 
-CLAVE = dict(andar='adelante_por_minuto', pasos='adelante_por_minuto', comer='bocados_por_minuto', ir_a_comida='bocados', descansar='sentado_s')
+CLAVE = dict(andar='adelante_por_minuto', pasos='adelante_por_minuto', comer='bocados_por_minuto', ir_a_comida='bocados', descansar='sentado_s',
+             recoger='movidos_por_minuto', pasar='movidos_por_minuto')
 
 
 def main():
@@ -284,14 +384,18 @@ def main():
     b = Banco(op)
     clave = CLAVE.get(nombre)
 
+    agarres = lambda rr: f"  agarres {np.mean([r['agarres'] * 60 / r['segundos'] for r in rr]):.1f}" if 'agarres' in rr[0] else ''
+
     def evalua(et):
         W, rr = b.W.copy(), []
+        if b.lenta and op.get('con_rapida') != '1':
+            b.W = b.WL.copy()
         # ensayos cortos: suelto y sin quien lo guíe, en medio minuto acaba parado contra un árbol o el borde del prado
         for s in range(int(op.get('evals', 6))):
             rr.append(b.episodio(nombre, 0.0, 1000 + s, False, segundos=float(op.get('segev', 12))))
-        b.W = W
         g1 = b.episodio(nombre, 1.0, 1002, False, segundos=20)
-        print(f"  {et:<18} suelto: acierto {np.mean([r['acierto'] for r in rr]):.3f}  {clave} {np.mean([r[clave] for r in rr]):6.2f} ({' '.join(f'{r[clave]:.0f}' for r in rr)})  hacia la meta {np.mean([r['acerca'] for r in rr]):+6.2f}"
+        b.W = W
+        print(f"  {et:<18} suelto: acierto {np.mean([r['acierto'] for r in rr]):.3f}  {clave} {np.mean([r[clave] for r in rr]):6.2f} ({' '.join(f'{r[clave]:.0f}' for r in rr)}){agarres(rr)}  hacia la meta {np.mean([r['acerca'] for r in rr]):+6.2f}"
               f"   llevado: acierto {g1['acierto']:.3f}   W {b.W.mean():.3f} ({(b.W < 0.02).mean():.2f} en 0, {(b.W > 0.98).mean():.2f} en 1)", flush=True)
         return rr
     print(' '.join(sys.argv[1:]), flush=True)
@@ -305,11 +409,22 @@ def main():
         hecho += 0.5
         k += 1
         if op.get('alfa', 'auto') == 'auto':
-            alfa = max(0.2, 1.0 - hecho / (0.7 * minutos))
+            alfa = max(float(op.get('alfa_min', 0.2)), 1.0 - hecho / (float(op.get('retira', 0.7)) * minutos))
         if hecho >= prox:
             evalua(f'{hecho:.0f} min (alfa {a:.2f})')
             prox *= 2 if prox < 4 else 1.5
     evalua('al acabar')
+    if op.get('fases'):
+        for a_ in (0.0, 1.0):
+            T = []
+            for s in range(4):
+                b.episodio(nombre, a_, 1000 + s, False, segundos=30)
+                T += b.traza
+            print('  suelto' if a_ == 0 else '  llevado', '(fase, tiempo: hombro, codo y dedos, lo que quiere él / lo que pide el maestro)')
+            for f in dict.fromkeys(x[0] for x in T):
+                z = np.array([x[1:] for x in T if x[0] == f], float)
+                me = np.ma.masked_invalid(z).mean(0).filled(np.nan)
+                print(f"    {f:<10} {len(z) / len(T):4.0%}  " + '  '.join(f'{me[i]:+.2f}/{me[i + 3]:+.2f}' for i in range(3)) + f"   dedos: por encima de 0,2 el {np.mean(z[:, 2] > 0.2):.0%}, por debajo de -0,5 el {np.mean(z[:, 2] < -0.5):.0%}")
     if op.get('pausa'):
         for _ in range(int(float(op['pausa']) * 2)):
             b.episodio('mirar', 0.0, 9000, True, segundos=30)
