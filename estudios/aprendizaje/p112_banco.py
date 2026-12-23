@@ -113,6 +113,10 @@ class Banco:
         # parte 1 - F.  Sin él, el peso medio persigue a cada fase del gesto y no queda guardado qué toca en cada una
         f_, _, t_ = op.get('desvio', '0:5').partition(':')
         self.desvio, self.t_desvio, self.media_e = float(f_), float(t_ or 5), np.zeros((2, 20))
+        # pre=F:S  la fibra paralela escribe según lo que se aparta de su propia actividad media de los últimos S segundos (de esa media se quita
+        # la parte F).  Lo que todas las fibras hacen siempre no distingue una postura de otra: sin quitarlo, corregir en una corrige en todas
+        f_, _, t_ = op.get('pre', '0:60').partition(':')
+        self.pre, self.t_pre, self.n_media = float(f_), float(t_ or 60), np.zeros((2, self.N), np.float32)
         self.piso = g('piso', 0.0)                                # con «ayuda»: lo que guía el maestro mientras no lleva el cuerpo
         self.umbral = g('umbral', 0.5)                           # parte del tiempo que cada granulosa calla
         self.reflejo = g('reflejo', 1.5)                         # Hz del reflejo del tendón con carga plena
@@ -238,6 +242,9 @@ class Banco:
             sal = self.sal_f.copy()
         if aprende:
             n0 = self.hist[self.retraso]
+            if self.pre:
+                self.n_media += (n0 - self.n_media) * (1.0 - math.exp(-DT / self.t_pre))
+                n0 = n0 - self.pre * self.n_media
             tr = (cf * 0.05).reshape(2, 20)
             alfa = self.alfa_cb or (0.05 if self.hio else self.base_cf * 0.05)
             if self.regla == 'optima':

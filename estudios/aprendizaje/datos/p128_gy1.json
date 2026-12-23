@@ -1,0 +1,118 @@
+{
+ "tocar": {
+  "ent.propio.*.cuerpo": {
+   "hz": 15.653,
+   "contagio": 0.9332,
+   "pendiente": [
+    0.00451,
+    0.00517,
+    0.00902
+   ]
+  },
+  "ent.tacto.*.cuerpo": {
+   "hz": 3.937,
+   "contagio": 0.9071,
+   "pendiente": [
+    0.00856,
+    0.00136,
+    0.00103
+   ]
+  },
+  "pon.np.*.motor": {
+   "hz": 5.01,
+   "contagio": 0.9692,
+   "pendiente": [
+    -6e-05,
+    -7e-05,
+    -3e-05
+   ]
+  },
+  "cbl.ant.I.granulo": {
+   "hz": 0.299,
+   "contagio": 1.384,
+   "pendiente": [
+    -0.00064,
+    -0.00076,
+    -0.00031
+   ]
+  },
+  "cbl.ant.D.granulo": {
+   "hz": 0.301,
+   "contagio": 1.5217,
+   "pendiente": [
+    0.01106,
+    0.00637,
+    0.02041
+   ]
+  },
+  "cbl.VIII.I.granulo": {
+   "hz": 0.282,
+   "contagio": 0.886,
+   "pendiente": [
+    -0.00135,
+    -0.00086,
+    -0.00075
+   ]
+  },
+  "cbl.VIII.D.granulo": {
+   "hz": 0.315,
+   "contagio": 0.7601,
+   "pendiente": [
+    0.05904,
+    0.04045,
+    0.07753
+   ]
+  }
+ },
+ "cabeza": {
+  "ent.propio.*.cuerpo": {
+   "hz": 15.419,
+   "contagio": 0.9303,
+   "pendiente": [
+    0.02042
+   ]
+  },
+  "ent.tacto.*.cuerpo": {
+   "hz": 4.402,
+   "contagio": 0.9419,
+   "pendiente": [
+    -0.0011
+   ]
+  },
+  "pon.np.*.motor": {
+   "hz": 5.003,
+   "contagio": 0.9695,
+   "pendiente": [
+    -1e-05
+   ]
+  },
+  "cbl.ant.I.granulo": {
+   "hz": 0.301,
+   "contagio": 1.5108,
+   "pendiente": [
+    0.01308
+   ]
+  },
+  "cbl.ant.D.granulo": {
+   "hz": 0.304,
+   "contagio": 1.5381,
+   "pendiente": [
+    0.01546
+   ]
+  },
+  "cbl.VIII.I.granulo": {
+   "hz": 0.28,
+   "contagio": 0.8781,
+   "pendiente": [
+    0.05705
+   ]
+  },
+  "cbl.VIII.D.granulo": {
+   "hz": 0.303,
+   "contagio": 0.767,
+   "pendiente": [
+    0.08125
+   ]
+  }
+ }
+}

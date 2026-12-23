@@ -10,6 +10,8 @@
 
 *23 de diciembre de 2026: con el maestro llevándole el cuerpo ya aprende a andar y a llevarse la comida a la boca, en minutos, y lo conserva un rato. Coger cosas y dejarlas en otro sitio, todavía no. Está en el apartado 25. El entrenamiento está parado a petición del usuario.*
 
+*El mismo día, en el simulador de física: aprender a sostener la cabeza apenas funciona, y ya se sabe por qué. Está en el apartado 26, con el arreglo que falta probar.*
+
 ## Conclusión
 
 El cerebro adulto no aprende por diseño. No es un fallo del entrenamiento de Claudio ni un parámetro mal ajustado: son siete causas, medidas una por una, y varias bastan por sí solas.
@@ -1666,3 +1668,101 @@ PLANTILLA=datos/estado_p40_gz2_e0.1 python p113_aprende.py SALIDA leccion=pasar 
 ```
 
 `control=1` repite cada ensayo sin que aprenda el cerebelo. Los datos de cada ensayo están en `datos/ap*.json`: una entrada por etapa, con los pesos de cada microzona y de cada vía. Los del banco están en `datos/p112_banco.txt`, y los de P120 a P125, en `datos/p12*.txt`, con sus opciones.
+
+## 26. Sostener la cabeza: qué hace falta y por qué no lo aprende (23 de diciembre de 2026, sin cerrar)
+
+Es el primer objetivo de la escalera del [simulador de física](ENTRENAMIENTO_FISICO.md): dejar la cabeza derecha mientras la silla se inclina. Lo mismo hará falta para sentarse sin correa y para estar de pie.
+
+**Lo que hay.** En diez minutos de práctica, un cerebro con la receta gy1 pasa de 0,03 a 0,14, y se aprueba con 0,80. Su control, que practica lo mismo sin que aprenda el cerebelo, pasa de 0,03 a 0,00. Algo aprende, pero más minutos no lo arreglan: para sostener la cabeza hay que tensar a la vez los dos lados del cuello, y eso es justo lo que su regla no puede aprender. Además, la señal de error se apaga sola en un par de minutos.
+
+**El arreglo de las dos cosas está escrito y sin probar**, en la rama `ensayo/tensar`. Se probará por la noche, con control ([0019](coordinacion/conversaciones/0019-claude.md)).
+
+![Qué hace falta para sostener la cabeza, y por qué el cerebro no lo aprende](figuras/sostener_la_cabeza.png)
+
+*Figura: `estudios/aprendizaje/p133_figura_sostener.py`. Arriba no hay cerebro: una fórmula mueve los músculos del cuello en el examen de verdad (P129). Abajo a la izquierda, un solo cerebro y su control, de la misma semilla. Abajo a la derecha, las neuronas de la oliva sueltas, sin el resto del cerebro (P132).*
+
+### 26.1 Qué hace falta
+
+Una cabeza es un péndulo boca abajo: si nadie la sujeta, se cae hacia un lado o hacia el otro. Hay dos maneras de evitarlo, y se han medido las dos sin cerebro (`p129_sostener.py`):
+
+- **Tensar a la vez los músculos contrarios.** Un músculo tenso se resiste a que lo estiren sin esperar a ningún nervio. Desde un 30 % de su fuerza saca 1,00, si el reparto es bueno. El que baja la cabeza es más débil, y tiene que tensarse entre 1,15 y 1,45 veces más; cuanto más tensos están los dos, más margen hay.
+- **Corregir según se cae.** Solo sirve si la corrección llega en 60 ms. Con 100 ms, la mejor de las seis probadas saca 0,39. La vía del cerebelo tarda entre 200 y 300 ms en este modelo.
+
+Las personas hacen lo primero cuando lo que sujetan no es estable: aprenden a poner más rígido el brazo ([Burdet y cols. 2001](https://doi.org/10.1038/35106566)), y esa tensión aparece ya en el segundo intento ([Milner y Franklin 2005](https://doi.org/10.1113/jphysiol.2005.090449)).
+
+### 26.2 El circuito puede, y la regla no
+
+**El circuito puede.** Se pusieron a mano los pesos de las fibras paralelas de las dos microzonas del cuello, como si ya hubiera aprendido (`p130_tensar.py`). Con menos peso la Purkinje calla, y la microzona manda más:
+
+| Peso, en partes de su tope (el que baja : el que levanta) | Tensión del que baja la cabeza | Tensión del que la levanta | Inclinación media | Nota |
+|---|---:|---:|---:|---:|
+| el que aprendió (0,49 : 0,51) | 0,14 | 0,06 | 56° adelante | 0,00 |
+| 0,5 : 0,5 | 0,04 | 0,11 | 39° atrás | 0,00 |
+| 0,25 : 0,25 | 0,77 | 0,75 | 21° atrás | 0,10 |
+| 0 : 0 | 0,80 | 0,79 | 21° atrás | 0,10 |
+
+Con el mismo peso en los dos lados, los dos músculos se tensan con fuerza y a la vez. Falta el reparto: se tensan casi igual, y el que baja la cabeza necesita más. Todavía no se ha probado un reparto desigual, así que falta ver un par de pesos con el que este cerebro apruebe.
+
+**La regla no puede.** Cada microzona aprende del error de su músculo y, con signo contrario, del error del músculo opuesto. Con eso aprendió a andar (25.2), pero lo que gana un músculo lo pierde el otro. La suma de los dos no cambia nunca, así que practicar no puede tensarlos a la vez.
+
+En monos, cuando los dos músculos se contraen a la vez, la mayoría de las Purkinje que cambian bajan su descarga ([Frysinger y cols. 1984](https://doi.org/10.1152/jn.1984.51.1.32)) y casi todas las neuronas de los núcleos la suben ([Wetts y cols. 1985](https://doi.org/10.1152/jn.1985.54.2.231)). El cerebelo de verdad sí manda tensar los dos. La regla que lo aprende puede ser como la que [Franklin y cols. (2008)](https://doi.org/10.1523/jneurosci.3099-08.2008) proponen para el brazo: el error de cualquiera de los dos músculos tensa a los dos, más al suyo, y cuando no hay error se aflojan poco a poco.
+
+### 26.3 La oliva se acostumbra al error
+
+La oliva avisa del error a cada microzona. Como casi todas las neuronas del modelo, ajusta su umbral para disparar de media una vez por segundo. En el adulto eso ya estaba quitado en las Purkinje y los núcleos de las microzonas, para que lo aprendido se quede. En la oliva seguía puesto.
+
+Se calculó aparte, con las neuronas de dos olivas y tirones como los de la práctica durante tres minutos (`p132_oliva.py`):
+
+| | Como es hoy | Sin acostumbrarse |
+|---|---:|---:|
+| Avisos por segundo al empezar el error | 5,1 | 5,8 |
+| Un minuto después | 2,3 | 5,8 |
+| A los tres minutos, con el mismo error | 1,1 | 5,8 |
+| Segundos que pasa muda cuando el error se acaba | unos 90 | 0 |
+| De lo que escribió, lo que se borra en ese silencio | 45 % | 0 % |
+
+Lo que se borra se borra porque la oliva del músculo contrario sigue con su descarga de fondo, y esa resta. Toda corrección constante pierde así casi la mitad, y sostener un peso es una corrección constante.
+
+### 26.4 Lo que el cerebelo no sabe
+
+El cuello y el brazo aprenden en el lóbulo VIII. Ahí llegan lo que sienten el cuello, el brazo y la cara, y una copia de lo que manda la corteza motora. No llegan **el oído interno, el tronco ni la vista**. Se midió qué falta con el cuerpo en posturas al azar (`p127_informacion.py`): se intenta leer en cada sitio la postura que pide el maestro, y 1 es acertarla del todo.
+
+| Lección | Qué hay que saber | En lo que siente el cuerpo | En el lóbulo VIII |
+|---|---|---:|---:|
+| `cabeza` | Cuánto se ha inclinado la silla | 0,96 | 0,25 |
+| `mirar` | Dónde está lo que aparece | −0,06 | 0,01 |
+| `tocar` | Dónde está lo que le ofrecen | 0,06 | 0,05 |
+
+- **En `cabeza`, la información existe y no llega.** Para tensar los dos lados no hace falta; para compensar una inclinación mayor, sí.
+- **En `mirar` y `tocar`, la medida no basta para la vista:** tampoco salió de la imagen misma, así que esa lectura es demasiado simple. Pero por los cables se sabe que la vista no llega al lóbulo VIII, y en la copia de la corteza motora tampoco se leyó nada. Mientras siga así, practicar no puede enseñarle a mirar ni a alcanzar.
+- **Lo que aprende en una postura lo aplica en las demás.** Entre el 76 y el 88 % de una corrección aprendida en una postura aparece también en otra cualquiera, y una orden que dependa de la postura se aprende entre 12 y 25 veces más despacio que una constante (`p128_especificidad.py`, con las fibras del lado derecho). Es uno de los motivos por los que coger cosas no sale (25.5).
+
+### 26.5 Otra cosa que se vio de paso
+
+En el banco de mover cosas (P112), restarle a cada fibra paralela su actividad media hace que se aprenda antes: entre 32 y 35 cosas por minuto tras el primer minuto de práctica, frente a 22, 24,5 y 16,5 sin ello, en tres semillas (opción `pre`, con la velocidad a 0,02; sin ella, a 0,012). No cura que practicar más lo estropee: a los seis minutos queda entre 6 y 13,5, y sin ello entre 1 y 6,5.
+
+### 26.6 Qué falta, por orden
+
+1. **Probar la regla que tensa y la oliva que no se acostumbra**, con control, en `cabeza`. Si no sale, no vale la pena alargar el entrenamiento.
+2. **Que lleguen al lóbulo VIII el oído interno y el tronco**, y al cerebelo, dónde están las cosas. Son vías conocidas en animales. Cambian la firma del genoma, así que piden un cerebro nuevo desde cero.
+3. **Seguir con la escalera**: tronco, de pie, agarrar, y después mirar y alcanzar.
+
+### 26.7 Cómo repetirlo
+
+Desde `estudios/aprendizaje`, con el simulador compilado al lado ([cómo se prepara](ENTRENAMIENTO_FISICO.md)):
+
+```sh
+export PYTHONIOENCODING=utf-8 CEREBRO_DISPOSITIVO=gpu CEREBRO_GUIA="$(cat datos/guia_gy1.txt)" CEREBRO_MEMORIA="tau_cons_cb_s=120,tau_vuelta_cb_s=15"
+python p129_sostener.py tensar && python p129_sostener.py corregir           # sin cerebro
+python p132_oliva.py                                                          # sin cerebro ni simulador
+python p127_informacion.py datos/estado_p40_gy1_e0.1 cabeza,mirar,tocar
+python p128_especificidad.py datos/estado_p40_gy1_e0.1 tocar,cabeza
+```
+
+El alumno y su control, desde la raíz, y después sus pesos puestos a mano:
+
+```sh
+python -m entrenamiento.fisica entrenar fis_gy1 --minutos 10 --etapa 5 --plantilla estudios/aprendizaje/datos/estado_p40_gy1_e0.1 --eta 0.05
+python -m entrenamiento.fisica entrenar fis_gy1_control --como fis_gy1 --control --plantilla estudios/aprendizaje/datos/estado_p40_gy1_e0.1 --eta 0.05
+python estudios/aprendizaje/p130_tensar.py entrenamiento/alumnos/fis_gy1/cerebro
+```
