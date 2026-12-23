@@ -107,8 +107,9 @@ OBSERVACION = {
 ACCION = {
     't_ms': 'tiempo de la red al terminar el tic',
     'musculos': 'activación 0-1 de cada músculo (40 del cuerpo y los de ojos, cara, boca, cuello y diafragma)',
-    'articulaciones': "{'codo_D': {'par' -1..+1 (flexor - extensor, ya con la fuerza disponible), 'rigidez', 'angulo', "
-                      "'intencion'}}; 'intencion' es el ángulo al que irían si nadie las sujetara: el de siempre, menos en las que "
+    'articulaciones': "{'codo_D': {'par' -1..+1 (flexor - extensor, ya con la fuerza disponible), 'rigidez', 'flexor' y "
+                      "'extensor' 0-1 (la fuerza de cada músculo, para un cuerpo que los tenga), 'angulo', 'intencion'}}; "
+                      "'intencion' es el ángulo al que irían si nadie las sujetara: el de siempre, menos en las que "
                       "impone el mundo.  Quien lleve una le debe la carga 3·(intencion - angulo impuesto), entre -1 y 1",
     'ojos': "{'I': {'azimut', 'elevacion' (grados), 'parpado' 0-1, 'pupila' mm}, 'D': ...}",
     'boca': "{'mandibula' 0-1, 'mordida', 'lengua' -1..+1, 'voz' 0-1, 'con_bocado', 'tragado'}",
@@ -513,6 +514,7 @@ class Cuerpo:
             for s, seg in enumerate(SEGMENTOS):
                 art[f'{seg}_{lado}'] = dict(par=round(float(f[2 * s] - f[2 * s + 1]), 4),
                                             rigidez=round(float(f[2 * s] + f[2 * s + 1]), 4),
+                                            flexor=round(float(f[2 * s]), 4), extensor=round(float(f[2 * s + 1]), 4),
                                             angulo=round(float(self.esqueleto.q[lado][s]), 4),
                                             intencion=round(float(self.esqueleto.libre[lado][s]), 4))
         ojos = {}

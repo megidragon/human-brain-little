@@ -500,6 +500,11 @@ def protocolo(cu):
             comprobar('un paso con una imagen empaquetada devuelve la acción y avanza el reloj de la red',
                       a['tipo'] == 'accion' and a['t_ms'] == t0 + 40 and len(a['musculos']) == len(cu.musculos.nombres)
                       and a['sentidos']['luz']['I'] > 0.1, f"luz {a['sentidos']['luz']['I']:.2f}")
+            f = cu.musculos.fuerza[cu.musculos.cuerpo['D']] * cu.medio.capacidad()['D']
+            comprobar('la acción da la fuerza de cada músculo, flexor y extensor, además de su resta y su suma',
+                      all(abs(x['flexor'] - f[2 * k]) < 1e-3 and abs(x['extensor'] - f[2 * k + 1]) < 1e-3
+                          and abs(x['flexor'] - x['extensor'] - x['par']) < 2e-4 for k, x in
+                          enumerate(a['articulaciones'][f'{seg}_D'] for seg in SEGMENTOS)))
             try:
                 m.pedir(dict(tipo='paso', dt_ms=15))
                 mal = False
