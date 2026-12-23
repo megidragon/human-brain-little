@@ -10,7 +10,9 @@ Aquí se separan.  Nada de `maestro` llega nunca al alumno.
         for m in escena:
             escena.responder(alumno(m.obs), guia.ordenes(postura, 1.0, m))
 """
+import json
 import os
+import tempfile
 import tomllib
 from types import SimpleNamespace
 
@@ -49,12 +51,50 @@ def separar(turno, t):
                    medidas=m.get('medidas', {}), empieza=turno.empieza, numero=turno.numero, t=t, dt=turno.dt_ms / 1000.0)
 
 
-def _ordenes_en_cero(experimento):
-    """Todo lo que los nervios de un experimento esperan del maestro, en cero: {'guia': {…}, 'freno': {…}, 'motores': {…}}."""
-    ruta = os.path.join(CARPETA, experimento)
+# ====================================================================== el experimento
+def _toml(v):
+    if isinstance(v, bool):
+        return 'true' if v else 'false'
+    if isinstance(v, dict):
+        return '{ ' + ', '.join(f'{json.dumps(k)} = {_toml(x)}' for k, x in v.items()) + ' }'
+    if isinstance(v, (list, tuple)):
+        return '[' + ', '.join(map(_toml, v)) + ']'
+    return json.dumps(v, ensure_ascii=False)
+
+
+def _con(todo, cambios):
+    """Un diccionario con otro encima, también por dentro."""
+    todo = dict(todo)
+    for k, v in cambios.items():
+        todo[k] = _con(todo[k], v) if isinstance(v, dict) and isinstance(todo.get(k), dict) else v
+    return todo
+
+
+def leer_experimento(experimento, cambios=None):
+    """Lo que dice el archivo de un experimento, con las rutas completas y otro valor en lo que se quiera cambiar:
+    leer_experimento('ir', {'variacion': {'objetos': {'meta': [1, 2, 0]}}})."""
+    ruta = os.path.join(CARPETA, archivo_de(experimento))
     with open(ruta, 'rb') as f:
-        nervios = tomllib.load(f)['control']['nervios']
-    with open(os.path.join(os.path.dirname(ruta), nervios), 'rb') as f:
+        e = _con(tomllib.load(f), cambios or {})
+    carpeta = os.path.dirname(ruta)
+
+    def completa(x):
+        return os.path.normpath(os.path.join(carpeta, x)).replace(os.sep, '/')
+    e['modelo'] = completa(e['modelo'])
+    e['control']['nervios'] = completa(e['control']['nervios'])
+    for otro in e.get('agrega', ()):
+        otro['modelo'] = completa(otro['modelo'])
+    return e
+
+
+def archivo_de(experimento):
+    """De una escena del cuerpo humano, su archivo con maestro.  Una ruta se queda como está."""
+    return experimento if experimento.endswith('.toml') else os.path.join(EXPERIMENTOS, f'maestro-{experimento}.toml')
+
+
+def _ordenes_en_cero(e):
+    """Todo lo que los nervios de un experimento esperan del maestro, en cero: {'guia': {…}, 'freno': {…}, 'motores': {…}}."""
+    with open(e['control']['nervios'], 'rb') as f:
         mueve = tomllib.load(f)['mueve']
     todo = dict(guia={}, freno={}, motores={})
     for campo in mueve.values():
@@ -68,17 +108,23 @@ class Escena:
     """Lanza el simulador con un experimento, o espera a que se conecte el panel (`lanzar=False`).
 
     experimento   una de las escenas del cuerpo humano (sentado, mover, comer, de-pie, ir, acostado) o la ruta de un archivo
+    cambios       lo que tiene otro valor que en el archivo, con sus mismas claves (ver `leer_experimento`)
     al_guardar    función(nombre) a la que se llama cuando el simulador guarda un estado
     opciones      las de `Simulador`: segundos, intentos, semilla, guardar"""
 
-    def __init__(self, experimento, puerto=0, lanzar=True, al_guardar=None, manifiesto=None, **opciones):
-        if not experimento.endswith('.toml'):
-            experimento = os.path.join(EXPERIMENTOS, f'maestro-{experimento}.toml')
-        self.experimento = experimento
-        self.cero = _ordenes_en_cero(experimento)
+    def __init__(self, experimento, puerto=0, lanzar=True, al_guardar=None, manifiesto=None, cambios=None, **opciones):
+        e = leer_experimento(experimento, cambios)
+        self.cero, self.temporal, self.sim = _ordenes_en_cero(e), None, None
+        ruta = archivo_de(experimento)
+        if lanzar and e != leer_experimento(experimento):
+            fd, self.temporal = tempfile.mkstemp('.toml', 'escena_')
+            with os.fdopen(fd, 'w', encoding='utf-8') as f:
+                f.writelines(f'{json.dumps(k)} = {_toml(v)}\n' for k, v in e.items())
+            ruta = self.temporal
         self.enlace = Enlace(puerto, espera_s=60.0 if lanzar else 86400.0)
-        self.sim = Simulador(experimento, self.enlace, **opciones) if lanzar else None
-        self._turnos = self.enlace.turnos(manifiesto, al_guardar)
+        if lanzar:
+            self.sim = Simulador(ruta, self.enlace, **opciones)
+        self._turnos = self.enlace.turnos(manifiesto, al_guardar, (lambda: self.sim.proceso.poll() is None) if lanzar else None)
 
     @property
     def direccion(self):
@@ -112,6 +158,9 @@ class Escena:
         self.enlace.cerrar()
         if self.sim is not None:
             self.sim.__exit__()
+        if self.temporal:
+            os.remove(self.temporal)
+            self.temporal = None
 
     def __enter__(self):
         return self

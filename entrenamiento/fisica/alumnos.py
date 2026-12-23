@@ -7,19 +7,16 @@ mueven los mismos músculos.  Los que no son el cerebro sirven para saber qué v
 
 Relajado     no hace nada.  Lo que saque es lo que regala la lección.
 Repetidor    repite lo que hizo otro en otra ocasión: moverse igual, pero sin enterarse de lo que tiene delante.
-Experto      sabe lo que quiere el maestro y dónde está cada cosa, y lo hace con los músculos del alumno.  Es el techo:
-             si él no puede, el examen es imposible y no dice nada del cerebro.
+Experto      (experto.py) sabe lo que quiere el maestro y dónde está cada cosa, y lo hace con los músculos del alumno.  Es el
+             techo: si él no puede, el examen es imposible y no dice nada del cerebro.
 Cerebro      el de verdad.
 """
-import copy
+import contextlib
 import math
 
 import numpy as np
 
-from .escena import LADOS, RELAJADO
-from .modelo import de_cuaternion
-
-G = 9.81
+from .escena import ARTICULACIONES, LADOS, RELAJADO
 
 
 class Relajado:
@@ -30,98 +27,32 @@ class Relajado:
 
 
 class Repetidor:
-    """Las acciones de otro examen, una por turno.  Si se acaban, empieza otra vez."""
+    """Las acciones de otro examen, turno a turno e intento a intento.  Si uno se acaba, se queda como terminó."""
     nombre = 'repetidor'
 
-    def __init__(self, acciones):
-        self.acciones, self.k = acciones, 0
+    def __init__(self, intentos):
+        """intentos   una tabla por intento, con una fila (`en_fila`) por turno"""
+        self.intentos, self.i, self.k = [x for x in intentos if len(x)], -1, 0
 
     def paso(self, obs, m, leccion):
-        a = self.acciones[self.k % len(self.acciones)]
+        if m.empieza or self.i < 0:
+            self.i, self.k = self.i + 1, 0
+        filas = self.intentos[self.i % len(self.intentos)]
         self.k += 1
-        return a
+        return de_fila(filas[min(self.k, len(filas)) - 1])
 
 
-def solo_lo_que_mueve(accion):
-    """De una acción, lo que hace falta para repetirla."""
-    return dict(
-        articulaciones={a: dict(flexor=x['flexor'], extensor=x['extensor']) for a, x in accion['articulaciones'].items()},
-        cabeza={k: accion['cabeza'][k] for k in ('giro', 'cabeceo', 'ladeo')}, boca=dict(mandibula=accion['boca']['mandibula']))
+def en_fila(accion):
+    """Lo que mueve de una acción, en 44 números."""
+    art, cab = accion['articulaciones'], accion['cabeza']
+    return [art[a][k] for a in ARTICULACIONES for k in ('flexor', 'extensor')] + [
+        cab['giro'], cab['cabeceo'], cab['ladeo'], accion['boca']['mandibula']]
 
 
-class Experto:
-    """Sostiene el peso de cada parte y corrige hacia la postura del maestro, todo con los 40 músculos.
-
-    Nota lo mismo que un cuerpo (ángulos, velocidades, cuánto aprieta el suelo cada pie), pero conoce los pesos."""
-    nombre = 'experto'
-    RAPIDEZ = 12.0                                     # con qué rapidez corrige, en 1/s: el turno dura 20 ms, y más deprisa oscila
-
-    def __init__(self, cuerpo):
-        self.c = cuerpo
-        self.con_el = {}                               # qué se mueve con cada giro
-
-    def _suelo(self, obs):
-        """Con cuántos newtons empuja el suelo cada pie."""
-        f = dict.fromkeys(LADOS, 0.0)
-        for t in obs['tacto']:
-            if t['parte'] == 'pie':
-                f[t['lado']] += t['presion'] * (500.0 if t['u'] > 0.8 else 1000.0)
-        return f
-
-    def pares(self, obs, m, postura):
-        """{giro: par} que lleva el cuerpo hacia la postura."""
-        c = self.c
-        base = (m.lugar['pelvis'], de_cuaternion(m.giro['pelvis'])) if 'pelvis' in m.giro else None
-        todas, ejes = c.lugares(m.q, base)
-        suelo = self._suelo(obs) if base is not None else None
-        pares = {}
-        for nombre in c.muelle:
-            if nombre.startswith('dedos_mano') or nombre not in ejes:
-                continue
-            if nombre not in self.con_el:
-                self.con_el[nombre] = [i for i in c.cuelga_de(c.de_quien[nombre]) if c.partes[i].masa > 0]
-            punto, eje = ejes[nombre]
-            peso, inercia = 0.0, c.giros[nombre].inercia
-            for i in self.con_el[nombre]:
-                parte = c.partes[i]
-                r = todas[i][0] + todas[i][1] @ parte.centro - punto
-                peso += eje @ np.cross(r, [0.0, 0.0, -G * parte.masa])
-                inercia += parte.masa * float(np.sum(np.cross(eje, r) ** 2))
-            if suelo is not None and nombre[-2:] in ('_I', '_D') and nombre[:4] in ('cade', 'rodi', 'tobi'):
-                pie = todas[c.indice[f'pie_{nombre[-1]}']][0]
-                peso += eje @ np.cross(pie + [0.02, 0.0, 0.0] - punto, [0.0, 0.0, suelo[nombre[-1]]])
-            K, D = c.muelle[nombre]
-            w = min(self.RAPIDEZ, math.sqrt(0.6 * K / inercia))
-            quiere = postura.get(nombre, m.q[nombre])
-            g = c.giros[nombre]
-            pares[nombre] = (-peso + g.rigidez * (quiere - g.reposo)
-                             + inercia * (w * w * (quiere - m.q[nombre]) - 1.6 * w * m.v[nombre]))
-        return pares
-
-    def paso(self, obs, m, leccion):
-        c, postura = self.c, leccion.postura
-        pares = self.pares(obs, m, postura)
-        a = copy.deepcopy(RELAJADO)
-        art = a['articulaciones']
-
-        def tirar(nombre, par, q, v):
-            for tipo, p in (('flexor', par), ('extensor', -par)):
-                if p > 0:
-                    art[nombre][tipo] = min(1.0, p / c.tira(f'{nombre}_{tipo}', q, v))
-        for nombre, par in pares.items():
-            if nombre in art:
-                tirar(nombre, par, m.q[nombre], m.v[nombre])
-        for lado, s in (('I', 1.0), ('D', -1.0)):
-            # el tronco lo doblan los músculos de los dos lados, en diagonal; el cuello, también los dos
-            tirar(f'tronco_{lado}', 0.5 * pares['tronco'] + s * pares['tronco_lado'] / 0.7,
-                  m.q['tronco'] + s * 0.35 * m.q['tronco_lado'], m.v['tronco'] + s * 0.35 * m.v['tronco_lado'])
-            tirar(f'cuello_{lado}', 0.5 * pares['cuello'], m.q['cuello'], m.v['cuello'])
-            mano = f'dedos_mano_{lado}'
-            tirar(mano, 1.5 * (postura.get(mano, 0.0) - m.q[mano]), m.q[mano], m.v[mano])
-        a['cabeza']['giro'] = max(-1.0, min(1.0, pares['cuello_giro'] / 6.0))
-        a['cabeza']['ladeo'] = max(-1.0, min(1.0, pares['cuello_lado'] / 6.0))
-        a['boca']['mandibula'] = max(0.0, min(1.0, postura.get('mandibula', 0.0) / math.radians(28)))
-        return a
+def de_fila(x):
+    x = [float(v) for v in x]
+    return dict(articulaciones={a: dict(flexor=x[2 * i], extensor=x[2 * i + 1]) for i, a in enumerate(ARTICULACIONES)},
+                cabeza=dict(giro=x[-4], cabeceo=x[-3], ladeo=x[-2]), boca=dict(mandibula=x[-1]))
 
 
 class Compas:
@@ -163,6 +94,17 @@ class Cerebro:
         if self.cu.medio is not None:
             self.cu.medio.reanimar()
 
+    @contextlib.contextmanager
+    def sin_aprender(self):
+        """Mientras dura, ninguna sinapsis cambia: así se examina."""
+        c = self.c
+        antes = c.aprendizaje, c.estructural
+        c.aprendizaje = c.estructural = False
+        try:
+            yield
+        finally:
+            c.aprendizaje, c.estructural = antes
+
     def paso(self, obs, m, leccion):
         from cerebro.interfaz.protocolo import de_json
         from cerebro.sueno import PRESION_TONICA
@@ -179,3 +121,36 @@ class Cerebro:
         if hasattr(leccion, 'marcha'):
             self.compas.paso(leccion.marcha)
         return accion
+
+
+class Premio:
+    """Otro alumno, al que cuando le sale le cae una gota dulce en la lengua.  No hay premio por lo que hizo el maestro.
+
+    logro   la gota cae al acertar;  azar   las mismas gotas, en cualquier otro momento: el control de que lo que se aprende es
+    por lo que se hizo, y no por el dulce;  ninguno"""
+    MODOS = ('ninguno', 'logro', 'azar')
+    GOTA, DURA_S, ESPERA_S = 0.8, 0.4, 1.5             # las de entrenamiento/premio.py, que suben la dopamina del accumbens
+
+    def __init__(self, alumno, modo, rng):
+        if modo not in self.MODOS:
+            raise ValueError(f'premio: {", ".join(self.MODOS)}')
+        self.alumno, self.modo, self.rng = alumno, modo, rng
+        self.t, self.vistos, self.tocan, self.dados, self.cayo = 0.0, 0, 0, 0, -math.inf
+
+    def paso(self, obs, m, leccion):
+        self.t += m.dt
+        acierta, self.vistos = leccion.aciertos > self.vistos, leccion.aciertos
+        lista = self.t - self.cayo > self.ESPERA_S
+        self.tocan += acierta and lista
+        if self.modo == 'logro':
+            cae = acierta and lista
+        else:                                          # tantas como aciertos lleva, repartidas al azar
+            cae = self.modo == 'azar' and lista and self.dados < self.tocan and self.rng.random() < m.dt / 5.0
+        if cae:
+            self.cayo, self.dados = self.t, self.dados + 1
+        dulce = self.GOTA * math.exp((self.cayo - self.t) / self.DURA_S)
+        if dulce > 0.02:
+            gusto = dict(obs.get('gusto') or {})
+            gusto['dulce'] = gusto.get('dulce', 0.0) + dulce
+            obs['gusto'] = gusto
+        return self.alumno.paso(obs, m, leccion)

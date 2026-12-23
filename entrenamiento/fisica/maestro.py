@@ -30,6 +30,7 @@ from .modelo import Modelo
 CARGA = 15.0                    # cuánto pesa en los tendones el par del maestro, en partes del par máximo
 TOPE = 2.0                      # la fuerza máxima del maestro, en partes de la del alumno
 SUAVE_S = 0.06                  # en cuánto sigue lo que se le pide: sin saltos
+COGE_S = 0.15                   # y cuánto más tarda recién cogida una parte del cuerpo, para llevarla a su sitio sin tirones
 
 
 def suave(u):
@@ -53,6 +54,13 @@ class Cuerpo(Modelo):
                 self.musculos[nombre] = float(g.get('gear')), *k          # hacia dónde tira, y su fuerza según el largo y la rapidez
         self.par_maximo['cuello_giro'] = self.par_maximo['cuello_lado'] = 6.0
         self.par_maximo['mandibula'] = 1.0
+
+    def media(self, nombre):
+        """La mitad de lo que recorre una articulación, en radianes."""
+        if nombre.startswith('dedos_mano'):
+            return 0.5 * (MANO_CERRADA - MANO_ABIERTA)
+        g = self.giros[nombre]
+        return 0.5 * (g.maximo - g.minimo)
 
     def tira(self, musculo, q, v):
         """El par que haría un músculo a tope con la articulación en q (rad) y moviéndose a v (rad/s)."""
@@ -79,14 +87,13 @@ class Guia:
         self.reiniciar()
 
     def reiniciar(self):
-        self.ref, self.vel = {}, {}
+        self.ref, self.vel, self.hace = {}, {}, {}
 
     def ordenes(self, postura, alfa, m, motores=None):
         """postura   {articulación: radianes}: lo que quiere el maestro al final de este turno
         alfa         cuánta fuerza pone, de 0 a 1: un número, o {articulación: número}
         motores      {motor de la escena: orden}"""
         guia, freno = {}, {}
-        k = 1.0 - math.exp(-m.dt / SUAVE_S)
         for nombre in self.cuerpo.muelle:
             a = (alfa.get(nombre, 0.0) if isinstance(alfa, dict) else alfa) if nombre in postura else 0.0
             if nombre not in postura:
@@ -96,8 +103,10 @@ class Guia:
                 continue
             antes = self.ref.get(nombre)
             if antes is None:                                  # se la coge de donde está
-                antes, self.vel[nombre] = m.q[nombre], m.v[nombre]
-            ahora = antes + k * (postura[nombre] - antes)
+                antes, self.vel[nombre], self.hace[nombre] = m.q[nombre], m.v[nombre], 0.0
+            self.hace[nombre] += m.dt
+            tarda = SUAVE_S + COGE_S * math.exp(-self.hace[nombre] / COGE_S)
+            ahora = antes + (1.0 - math.exp(-m.dt / tarda)) * (postura[nombre] - antes)
             self.vel[nombre] += 0.5 * ((ahora - antes) / m.dt - self.vel[nombre])
             self.ref[nombre] = ahora
             K, D = self.cuerpo.muelle[nombre]

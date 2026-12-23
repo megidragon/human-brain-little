@@ -18,7 +18,12 @@ class Ayuda:
         self.reiniciar()
 
     def reiniciar(self):
-        self.mal, self.queda, self.veces, self.ayudado, self.tics = 0.0, 0.0, 0, 0, 0
+        self.soltar()
+        self.veces, self.ayudado, self.tics = 0, 0, 0
+
+    def soltar(self):
+        """El cuerpo vuelve a estar en el punto de partida: nadie lo lleva, y todavía no ha hecho nada mal."""
+        self.mal, self.queda = 0.0, 0.0
 
     def paso(self, lejos):
         """`lejos`: lo que más se aparta el alumno de lo que pide el maestro.  Devuelve (α, si acaba de cogerlo)."""

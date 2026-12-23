@@ -2,6 +2,8 @@
 
 > **Seguimiento del estudio.** Los resultados dependen de la versión del genoma. Consultar el [diagnóstico vigente](coordinacion/DIAGNOSTICO.md), el [protocolo de retención](coordinacion/PROTOCOLO.md) y el [registro de decisiones y conversaciones](coordinacion/README.md).
 
+> **Desde el 23 de diciembre de 2026 se entrena en el [simulador de física](ENTRENAMIENTO_FISICO.md).** Este documento describe el entrenamiento anterior, en el mundo de Minecraft, que sigue funcionando y queda en pausa.
+
 > **Es un experimento.** Ningún bebé aprende así. El control compartido con un maestro y un premio que depende del parecido con él son atajos de ingeniería para enseñar más deprisa. Cada pieza tiene un parecido biológico, que se dice en su apartado, pero el conjunto es una aproximación. Lo que no se sabe o no ha salido se dice al final, en [Qué se ha medido](#qué-se-ha-medido) y [Qué es aproximado](#qué-es-aproximado).
 
 ## Qué es
@@ -38,6 +40,8 @@ Los archivos están en `entrenamiento/`:
 | `maestro.py` | el piloto automático: mirar, girar, andar por un camino, alcanzar, llevar a la boca, sentarse, tumbarse |
 | `lecciones.py` | las once lecciones |
 | `premio.py` | el premio y sus controles |
+| `alumno.py`, `ayuda.py` | la carpeta de un alumno, y cuándo le ayuda el maestro: los comparte con el simulador de física |
+| `fisica/` | el entrenamiento en el simulador de física ([ENTRENAMIENTO_FISICO.md](ENTRENAMIENTO_FISICO.md)) |
 | `sesion.py` | un episodio: el control compartido, la intención del cerebro y lo que se mide |
 | `escuela.py`, `figura_escuela.py` | lecciones por etapas, con examen de todas después de cada una y registro de los pesos (ver [La escuela](#la-escuela-lecciones-por-etapas-y-registro-del-aprendizaje)) |
 | `minecraft.py` | el maestro, sin red, moviendo un bot del servidor de Minecraft (ver [El maestro en Minecraft](#el-maestro-en-minecraft)) |

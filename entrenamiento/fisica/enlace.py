@@ -20,6 +20,7 @@ import re
 import socket
 import subprocess
 import threading
+import time
 from typing import NamedTuple
 
 from cerebro.interfaz.protocolo import a_json
@@ -40,8 +41,8 @@ class Enlace:
     """Escucha en un puerto (0: uno libre) y conversa con el simulador que se conecte."""
 
     def __init__(self, puerto=0, host='127.0.0.1', espera_s=120.0):
-        self.sock = socket.create_server((host, int(puerto)))
-        self.sock.settimeout(espera_s)
+        self.sock, self.espera_s = socket.create_server((host, int(puerto))), espera_s
+        self.sock.settimeout(0.5)
         self.host, self.puerto = self.sock.getsockname()[:2]
         self.f = None
         self._debe = False                   # el simulador espera respuesta
@@ -55,12 +56,26 @@ class Enlace:
         self.f.write(json.dumps(msg, ensure_ascii=False, separators=(',', ':'), default=a_json).encode('utf-8') + b'\n')
         self.f.flush()
 
-    def turnos(self, manifiesto=None, guardar=None):
+    def _espera(self, vendra):
+        """La conexión del simulador, o None si ya no va a venir.  Se mira cada poco, y así se puede parar con Ctrl+C."""
+        fin = time.monotonic() + self.espera_s
+        while vendra is None or vendra():
+            try:
+                return self.sock.accept()[0]
+            except TimeoutError:
+                if time.monotonic() > fin:
+                    raise TimeoutError(f'nadie se ha conectado a {self.direccion} en {self.espera_s:.0f} segundos') from None
+        return None
+
+    def turnos(self, manifiesto=None, guardar=None, vendra=None):
         """Los turnos de una sesión, hasta que el simulador se despida.  Hay que `responder` a cada uno.
 
         manifiesto   lo que se cuenta de este cerebro al conectarse
-        guardar      función(nombre) a la que se llama cuando el simulador guarda un estado"""
-        con, _ = self.sock.accept()
+        guardar      función(nombre) a la que se llama cuando el simulador guarda un estado
+        vendra       función que dice si todavía puede conectarse alguien"""
+        con = self._espera(vendra)
+        if con is None:
+            return
         con.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         con.settimeout(None)
         self.f = con.makefile('rwb')

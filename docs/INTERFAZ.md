@@ -253,6 +253,16 @@ python -m cerebro.interfaz [--escala 0.05] [--semilla 1] [--estado CARPETA] [--p
 
 `--dispositivo gpu` corre la red en una tarjeta NVIDIA con CUDA (hace falta `numba-cuda`; ver [ARQUITECTURA.md](ARQUITECTURA.md#en-la-tarjeta-gráfica)). Sin la opción vale la variable de entorno `CEREBRO_DISPOSITIVO`, y si tampoco está, la CPU. Los sentidos, el cuerpo y la química siguen en la CPU, y `--hilos` cuenta para ellos. El estado guardado vale en los dos, así que una sesión empezada en la CPU puede seguir en la GPU. Si se pide la GPU y no se puede usar (no hay tarjeta, falta `numba-cuda`…), el servidor lo dice y arranca en la CPU: es lo que hace falta en Minecraft, donde un bot sin cerebro no sirve de nada.
 
+### Un cuerpo con física de verdad
+
+El [simulador de física](https://github.com/megidragon/trainig-physics-simulator) habla este mismo protocolo: es el mundo, y se conecta él. Tiene un módulo, `cuerpo-humano`, con los músculos y las articulaciones de este cerebro, piel, oído interno y dos ojos. Con el servidor en marcha, basta con iniciar allí «Sentado», «De pie» o cualquiera de sus experimentos:
+
+```
+python -m cerebro.interfaz --escala 0.1 --puerto 8765 --dispositivo gpu --guardar-en sesiones
+```
+
+Para enseñarle con un maestro y examinarlo, ver [ENTRENAMIENTO_FISICO.md](ENTRENAMIENTO_FISICO.md).
+
 ### El panel
 
 El panel de control del servidor de Minecraft ([MINECRAFT.md](MINECRAFT.md#el-panel)) lee cómo va cada cerebro por UDP, en el mismo número de puerto que el protocolo: TCP y UDP tienen cada uno sus puertos. El buzón está en `panel.py`, y `--sin-panel` lo deja cerrado.
@@ -298,7 +308,7 @@ Medido con el cerebro adulto, sin entrenar nada. Las cifras de los bucles son de
 | Sobresalto ante un ruido fuerte | La formación reticular responde (5,9 → 7,1 Hz / 6,1 → 7,2 Hz), las motoneuronas no | No funciona |
 | Reflejo miotático | Estirar el brazo sube entre 0,5 y 1,8 Hz las motoneuronas de ese brazo, sin distinguir flexor de extensor | Débil |
 | Reflejos innatos: retirada, vestíbulo-ocular, mirada, deglución y defensa de la temperatura | Tabla siguiente | Funcionan, toscos |
-| Locomoción | No hay generador de patrón | No existe en el genoma |
+| Locomoción | El genoma de fábrica no tiene generador de patrón. Hay uno como opción (`paso` en `CEREBRO_GUIA`), que hace alternar las piernas: [ESTUDIO_APRENDIZAJE.md](ESTUDIO_APRENDIZAJE.md), apartado 24 | Solo con esa opción |
 | Jugar a «Lluvia» diez minutos (5 %) | Recoge 57 de 140 gotas claras y 28 de 88 oscuras. Un cuenco quieto recoge 56 y 43; uno que se mueve al azar tanto como el del cerebro, entre 45 y 66 claras y entre 29 y 44 oscuras (el 95 % de 200 partidas simuladas). Las claras quedan en lo que da el azar y las oscuras en su borde inferior, sin tendencia a lo largo de los diez minutos | No se aprecia aprendizaje; con una sola partida no se puede decir más |
 
 El barorreflejo, el dolor en la cara, la sed, la saciedad, la luz y el reloj, el reflejo miotático, y el sobresalto son sondas directas: se llevó el receptor a su tasa activa durante 1 s, tres veces. El resto se midió a través del cuerpo completo. Las filas que mide la prueba, del dulce a la orden motora, son del genoma actual; las sondas directas y la partida de «Lluvia» se midieron con genomas anteriores.

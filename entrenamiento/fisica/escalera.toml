@@ -1,0 +1,146 @@
+# La escalera común: los objetivos pensados a mano, del primero al último.  escalera.py cuenta cómo se sube, y
+# docs/ENTRENAMIENTO_FISICO.md, cómo pensar uno nuevo.  Se añaden al final, o donde toque: solo importa el orden.
+#
+#   nombre       el suyo, y único
+#   leccion      una de las de lecciones.py
+#   dificultad   lo que cambia en ella (qué se puede cambiar, y hasta dónde: python -m entrenamiento.fisica lecciones)
+#   necesita     los que hay que haber superado antes: siempre más arriba en este archivo.  Solo los imprescindibles, para que
+#                quien se atasque en uno pueda seguir por otra rama
+#   ensena       qué añade a lo que ya sabía
+#   titulo, aprobado, depende   si no valen los de la lección.  Con depende = false, vale hacerlo de memoria
+#
+# Después de tocarlo:  python -m entrenamiento.fisica comprobar
+
+# ---------------------------------------------------------------------- la cabeza y las manos
+[[objetivo]]
+nombre = "cabeza"
+leccion = "cabeza"
+ensena = "Corregir una postura con lo que dice el oído interno. Con la cabeza caída, los ojos no ven lo que tiene delante."
+
+[[objetivo]]
+nombre = "mirar"
+leccion = "mirar"
+necesita = ["cabeza"]
+ensena = "Que un movimiento dependa de lo que ve."
+
+[[objetivo]]
+nombre = "agarrar"
+leccion = "agarrar"
+ensena = "Cerrar la mano cuando algo la toca, y no aflojar mientras lo sostiene."
+
+[[objetivo]]
+nombre = "tocar"
+leccion = "tocar"
+ensena = "Llevar la mano a donde ven los ojos: tres articulaciones a la vez, y cada vez a otro sitio."
+
+[[objetivo]]
+nombre = "boca-cerca"
+leccion = "boca"
+dificultad = { camino = 0.4 }
+titulo = "Terminar de llevarse el pan a la boca"
+ensena = "El final del camino: acercar lo que huele a comida y abrir la boca. El premio llega en seguida."
+
+[[objetivo]]
+nombre = "boca"
+leccion = "boca"
+necesita = ["boca-cerca"]
+ensena = "El camino entero, encadenado con lo que ya sabía."
+
+# ---------------------------------------------------------------------- sentado, sin que lo sujeten
+[[objetivo]]
+nombre = "tronco"
+leccion = "tronco"
+ensena = "Aguantar su propio peso, y volver a su sitio cuando lo mueven."
+
+[[objetivo]]
+nombre = "tocar-suelto"
+leccion = "tocar"
+dificultad = { sin_correa = true }
+necesita = ["tocar", "tronco"]
+titulo = "Alcanzar sin que lo sujeten a la silla"
+ensena = "Dos cosas a la vez: mover el brazo tira del tronco, y hay que contarlo."
+
+# ---------------------------------------------------------------------- de pie
+[[objetivo]]
+nombre = "de_pie"
+leccion = "de_pie"
+ensena = "Empujar el suelo con las dos piernas, y no doblarse."
+
+[[objetivo]]
+nombre = "pasos"
+leccion = "pasos"
+necesita = ["de_pie"]
+ensena = "Alternar las piernas, con el ritmo de la médula. Casi sin peso, y con el tronco sujeto."
+
+# ---------------------------------------------------------------------- el día y la noche
+[[objetivo]]
+nombre = "dormir"
+leccion = "dormir"
+ensena = "Dormirse cuando tiene sueño y está oscuro, y despertar con la luz. En el sueño se asienta lo aprendido."
+
+# ---------------------------------------------------------------------- tareas enteras
+[[objetivo]]
+nombre = "comer-fijo"
+leccion = "comer"
+dificultad = { desvio = 0.015 }
+depende = false
+necesita = ["agarrar", "boca"]
+titulo = "Comer de la mesa, siempre del mismo sitio"
+ensena = "Encadenar lo que sabía por separado, sin que nadie le ponga nada en la mano. La comida casi no cambia de sitio."
+
+[[objetivo]]
+nombre = "comer"
+leccion = "comer"
+necesita = ["comer-fijo", "tocar"]
+ensena = "Lo mismo, mirando dónde está la comida: de memoria ya no sale."
+
+[[objetivo]]
+nombre = "mover-fijo"
+leccion = "mover"
+dificultad = { desvio = 0.015 }
+depende = false
+necesita = ["agarrar"]
+titulo = "Mover un cubo que está siempre en el mismo sitio"
+ensena = "Llevar una cosa a un sitio y soltarla allí: abrir la mano a tiempo es tan importante como cerrarla."
+
+[[objetivo]]
+nombre = "mover"
+leccion = "mover"
+necesita = ["mover-fijo", "tocar"]
+ensena = "Lo mismo, mirando dónde está el cubo."
+
+[[objetivo]]
+nombre = "andar"
+leccion = "andar"
+necesita = ["pasos", "tronco"]
+ensena = "Avanzar, con más peso en las piernas y el tronco suelto."
+
+[[objetivo]]
+nombre = "seguir"
+leccion = "seguir"
+necesita = ["tocar"]
+ensena = "Corregir sobre la marcha: ya no vale lanzar la mano a un sitio y esperar."
+
+[[objetivo]]
+nombre = "ir"
+leccion = "ir"
+necesita = ["andar", "mirar"]
+ensena = "Caminar hacia lo que ve: mirar decide el rumbo."
+
+[[objetivo]]
+nombre = "elegir"
+leccion = "elegir"
+necesita = ["boca"]
+ensena = "Hacer algo o no hacerlo según lo que huele: no todo es para comer."
+
+[[objetivo]]
+nombre = "buscar"
+leccion = "buscar"
+necesita = ["ir"]
+ensena = "Moverse para encontrar algo que huele pero no ve."
+
+[[objetivo]]
+nombre = "recordar"
+leccion = "recordar"
+necesita = ["tocar"]
+ensena = "Guardar durante unos segundos dónde estaba una cosa que ya no se ve."

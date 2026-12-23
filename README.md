@@ -190,6 +190,8 @@ Minecraft pone la física, la vida y el hambre. Cada bot es un individuo (otra s
 
 **El entrenamiento por imitación** (`entrenamiento/`, un experimento) intenta enseñar a un cerebro, sin pasar por el crecimiento natural, a mirar la comida, comer, andar, ir a por comida y buscarla, volver a casa, descansar y dormir. Es un proceso aparte, sin el servidor y sin tocar a sus bots. El cerebro vive en un mundo ligero que copia las reglas del mod y va más deprisa que el tiempo real. Un maestro, un piloto automático, hace cada cosa con el mismo cuerpo y al principio lo lleva. Cuando lo que manda el cerebro se acerca a lo que hace el maestro, le llega una gota dulce a la lengua, y el maestro va soltando el cuerpo a medida que el cerebro lo hace solo. Cada alumno es una copia de la plantilla de cerebro nuevo; el maestro no aprende. Hasta ahora no se ha conseguido nada medible: 20 minutos simulados de `mirar` y `comer` no cambiaron lo que el cerebro hace solo. El maestro, sin red, también puede mover un bot propio del servidor, el `Maestro`, para ver sus patrones en el cuerpo del mod. Cómo funciona, cómo se usa y lo que se ha medido está en [docs/ENTRENAMIENTO.md](docs/ENTRENAMIENTO.md).
 
+**El entrenamiento en un simulador de física** (`entrenamiento/fisica/`) es el que se usa desde el 23 de diciembre de 2026. El cuerpo tiene peso, músculos y manos que agarran de verdad, y los exámenes se comparan con un cuerpo inerte, con un experto y con hacerlo de memoria. Los objetivos forman una escalera que no se acaba, de sostener la cabeza a buscar comida que no ve. Cómo se usa, y cómo se piensa un objetivo nuevo, está en [docs/ENTRENAMIENTO_FISICO.md](docs/ENTRENAMIENTO_FISICO.md).
+
 ## Qué se ha medido en la red de 8 millones
 
 Estas mediciones proceden de experimentos a escala 1. Los informes están en `resultados/`. Para los ensayos de aprendizaje motor con el cuerpo y las distintas versiones del genoma, ver el [diagnóstico de aprendizaje](docs/coordinacion/DIAGNOSTICO.md).
@@ -392,7 +394,8 @@ Esto es una prueba, no un modelo validado del cerebro.
 | [docs/ENTRADAS_Y_SALIDAS.md](docs/ENTRADAS_Y_SALIDAS.md) | todas las neuronas receptoras y efectoras |
 | [docs/INTERFAZ.md](docs/INTERFAZ.md) | el cuerpo, los sentidos, el medio interno y el protocolo para conectarla a un simulador o un juego |
 | [docs/MINECRAFT.md](docs/MINECRAFT.md) | el servidor de Minecraft donde cada cerebro tiene un cuerpo: sentidos, cuerpo articulado, comandos y cuántas neuronas por bot |
-| [docs/ENTRENAMIENTO.md](docs/ENTRENAMIENTO.md) | el entrenamiento por imitación (experimento): el mundo de entrenamiento, el maestro, el premio, las lecciones y lo medido |
+| [docs/ENTRENAMIENTO_FISICO.md](docs/ENTRENAMIENTO_FISICO.md) | el entrenamiento en el simulador de física: las lecciones, los exámenes, la escalera de objetivos y cómo definir uno nuevo |
+| [docs/ENTRENAMIENTO.md](docs/ENTRENAMIENTO.md) | el entrenamiento por imitación en el mundo de Minecraft (experimento, en pausa): el mundo, el maestro, el premio, las lecciones y lo medido |
 | [docs/ESTUDIO_APRENDIZAJE.md](docs/ESTUDIO_APRENDIZAJE.md) | por qué el cerebro adulto no aprendía (siete causas medidas una por una), los ensayos y el arreglo adoptado: la consigna aprendida y la variante nueva del genoma |
 | [docs/POBLACIONES.md](docs/POBLACIONES.md) | las 1.079 poblaciones y los tipos celulares |
 | [docs/CONEXIONES.md](docs/CONEXIONES.md) | quién puede conectarse con quién (y `docs/proyecciones.csv`, las 9.565 proyecciones) |

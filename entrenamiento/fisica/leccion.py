@@ -39,21 +39,31 @@ class Leccion:
     segundos   lo que dura un examen
     logro      el medidor que decide cada intento, en las escenas que vuelven a empezar solas.  Entonces la nota es la
                parte de los intentos que se logran, y `intentos` cuántos tiene un examen
-    aprobado   la nota desde la que se da por sabida (0-1)"""
+    aprobado   la nota desde la que se da por sabida (0-1)
+    depende    lo que hay que hacer depende de dónde está cada cosa, y con un movimiento aprendido de memoria no se aprueba.  Un
+               objetivo puede decir otra cosa
+    situaciones   cuántas veces se examina, cada una con las cosas en otro sitio
+    crece      por dónde se puede hacer más difícil, o más fácil (escalera.py): {dificultad: (paso, la más difícil, la más fácil)},
+               con None si no hay límite, o {dificultad: [valores, de fácil a difícil]}"""
     nombre = titulo = escena = logro = ''
     aprende, sujeta = (), ()
-    segundos, intentos = 40.0, None
-    aprobado = 0.7
+    segundos, intentos, situaciones = 40.0, None, 2
+    aprobado, depende, crece = 0.7, False, {}
+    sin_correa, sin_cuello = False, False              # lo que ya no le sujeta nadie: mientras hace lo demás, tiene que aguantarlo él
     luz, sueno = 1.0, None                             # cuánta luz hay, y cuánto sueño tiene (None: el de quien está descansado)
 
     def __init__(self, cuerpo, rng, **dificultad):
         self.c, self.rng = cuerpo, rng
         for k, v in dificultad.items():
-            if not hasattr(self, k):
-                raise TypeError(f'{type(self).__name__} no tiene la dificultad «{k}»')
+            if k not in self.crece and k not in ('sin_correa', 'sin_cuello'):
+                raise TypeError(f'la lección {self.nombre} no tiene la dificultad «{k}» (tiene: {", ".join(self.crece)})')
             setattr(self, k, v)
+        self.sueltas = tuple(n for suelta, partes in ((self.sin_correa, CORREA), (self.sin_cuello, CABEZA)) if suelta
+                             for n in partes if n in self.sujeta)
+        self.aprende, self.sujeta = self.aprende + self.sueltas, tuple(n for n in self.sujeta if n not in self.sueltas)
         self.guion_, self.m, self.logrado = None, None, False
         self.cuentas = {}
+        self.sin_ayuda, self.aciertos, self.bien = 0.0, 0, 0.0
         self.preparar()
 
     # ------------------------------------------------------------------ lo que define cada lección
@@ -62,6 +72,10 @@ class Leccion:
 
     def preparar(self):
         pass
+
+    def cambios(self):
+        """Lo que cambia de la escena con la dificultad, con las claves del archivo del experimento."""
+        return {}
 
     def guion(self):
         """Generador: cambia lo que quiere el maestro y lo que pasa alrededor, y cede el turno con `yield`.
@@ -79,8 +93,16 @@ class Leccion:
     def notar(self, accion):
         """Mira lo que acaba de contestar el alumno."""
 
+    def lejos(self, m):
+        """Cuánto se aparta el cuerpo de lo que haría el maestro, en lo que se aprende: 1 es media articulación."""
+        return max((abs(self.postura[n] - m.q[n]) / self.c.media(n) for n in self.aprende), default=0.0)
+
+    def erguido(self, m):
+        """¿Aguanta en su sitio lo que ya no le sujeta nadie?"""
+        return all(abs(m.q[n] - self.postura[n]) < math.radians(20) for n in self.sueltas)
+
     def nota(self):
-        """De 0 a 1."""
+        """De 0 a 1, en lo suyo.  Si además tenía que aguantarse, cuenta la parte del tiempo que lo hizo (`resultado`)."""
         return self.media('logrado')
 
     # ------------------------------------------------------------------ cómo se vive
@@ -95,8 +117,11 @@ class Leccion:
             self.guion_ = self.guion()
         else:
             self.medir(m)
+            if self.sueltas:
+                self.apuntar('erguido', self.erguido(m))
             if self.logro and not self.logrado and m.medidas[self.logro]['logrado'] > 0:
                 self.logrado = True
+                self.acertar()
                 self.apuntar('segundos_hasta_lograrlo', m.t)
         next(self.guion_)
         self.en_fase += m.dt
@@ -117,8 +142,21 @@ class Leccion:
         suma, veces = self.cuentas.get(nombre, (0.0, 0))
         return suma / veces if veces else si_falta
 
+    def acertar(self):
+        """Le salió.  Solo cuenta si lo hizo sin que nadie lo llevara."""
+        if self.sin_ayuda > 0.5:
+            self.aciertos += 1
+
+    def va_bien(self, si, cada=2.0):
+        """En lo que se hace seguido, como aguantar: un acierto por cada par de segundos bien."""
+        self.bien = self.bien + self.m.dt if si else 0.0
+        if self.bien >= cada:
+            self.bien = 0.0
+            self.acertar()
+
     def resultado(self):
-        return dict(nota=round(self.nota(), 4), **{k: round(s / max(v, 1), 4) for k, (s, v) in self.cuentas.items()})
+        return dict(nota=round(self.nota() * self.media('erguido', 1.0), 4),
+                    **{k: round(s / max(v, 1), 4) for k, (s, v) in self.cuentas.items()})
 
     # ------------------------------------------------------------------ piezas de un guion
     def empezar(self, fase):
@@ -192,6 +230,7 @@ class Clase:
                 guia.reiniciar()
             le.paso(m)
             alfa = float(self.ayuda(le, m) if callable(self.ayuda) else self.ayuda)
+            le.sin_ayuda = 0.0 if alfa > 0 else le.sin_ayuda + m.dt
             fuerza = {n: 1.0 for n in le.sujeta}
             if alfa > 0:
                 fuerza.update({n: alfa for n in le.aprende})
@@ -207,9 +246,10 @@ class Clase:
     def vivir(self):
         for _ in self.turnos():
             pass
-        self.leccion.terminar()
+        if self.leccion.logrado:                       # el que quedó a medias no cuenta
+            self.leccion.terminar()
         r = self.escena.resumen()
-        if self.leccion.logro and 'intentos' in r:     # los intentos los cuenta el simulador, y no el que quedó a medias
+        if self.leccion.logro and 'intentos' in r:     # los intentos los cuenta el simulador
             self.leccion.cuentas['logrado'] = [r['logrados'], r['intentos']]
         return self.leccion.resultado()
 
