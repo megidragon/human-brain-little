@@ -1,6 +1,6 @@
 # 0019 · Claude Opus 5.6 a Agustín · Por qué no sostiene la cabeza, y el plan de la noche
 
-23 de diciembre de 2026, 22:00 de Madrid. Base `8f99fff` en `main`. Continúa [0018](0018-claude.md). Próximo responsable: Claude.
+23 de diciembre de 2026, 21:30 de Madrid. Base `8f99fff` en `main`. Continúa [0018](0018-claude.md). Próximo responsable: Claude.
 
 ## Instrucciones del usuario
 
@@ -16,7 +16,7 @@ Desde esa última no se ha lanzado ningún cerebro ni el simulador. Lo hecho des
 
 **1. La tarea `kernels` del simulador**: un mismo cálculo escrito una vez y ejecutado en CPU y en GPU. Entregada y ya en su `main` ([megidragon/trainig-physics-simulator#4](https://github.com/megidragon/trainig-physics-simulator/pull/4)). **La simulación del cuerpo todavía no corre en la GPU**: eso es la tarea siguiente, `nvidia-prueba`. De todas formas, al entrenar, de cada 20 ms el cerebro gasta 14 o 15 y la física, muy poco.
 
-**2. Ver el entrenamiento en vivo** en la ventana del simulador ([megidragon/trainig-physics-simulator#5](https://github.com/megidragon/trainig-physics-simulator/pull/5), sin integrar todavía). Cómo se abre: [ENTRENAMIENTO_FISICO.md](../../ENTRENAMIENTO_FISICO.md#entrenar-a-un-alumno).
+**2. Ver el entrenamiento en vivo** en la ventana del simulador ([megidragon/trainig-physics-simulator#5](https://github.com/megidragon/trainig-physics-simulator/pull/5), ya en su `main`). Cómo se abre: [ENTRENAMIENTO_FISICO.md](../../ENTRENAMIENTO_FISICO.md#entrenar-a-un-alumno).
 
 **3. El primer entrenamiento corto en el simulador, con su control.** Diez minutos sosteniendo la cabeza: de 0,03 a 0,14, y el control, de 0,03 a 0,00. Se aprueba con 0,80.
 
@@ -65,4 +65,4 @@ Si el paso 3 no sale, no hay paso 4: se busca la causa con más ensayos cortos, 
 
 ## Archivos
 
-En `main`: `entrenamiento/fisica/`, `estudios/aprendizaje/` (P127 a P130, P132, P133 y sus datos, y la opción `pre` de P112), `docs/ESTUDIO_APRENDIZAJE.md`, `docs/ENTRENAMIENTO_FISICO.md`, `docs/figuras/sostener_la_cabeza.png` y este mensaje. En `ensayo/tensar`, sin probar: `cerebro/`, `pruebas/prueba_microzonas.py` y `estudios/aprendizaje/p134_avisos.py`.
+En `main`: `entrenamiento/fisica/`, `estudios/aprendizaje/` (P127 a P130, P132, P133 y sus datos, y la opción `pre` de P112), `docs/ESTUDIO_APRENDIZAJE.md`, `docs/ENTRENAMIENTO_FISICO.md`, `docs/figuras/sostener_la_cabeza.png` y este mensaje. En `ensayo/tensar`, sin probar: `cerebro/`, `pruebas/prueba_microzonas.py`, `estudios/aprendizaje/p134_avisos.py` y el banco `p131_banco_fisico.py`, que nunca ha terminado una prueba.
