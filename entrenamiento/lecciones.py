@@ -505,6 +505,7 @@ class Recoger(Leccion):
     # Alguien lo sujeta de pie ante la mesa, como el cuidador en Minecraft al enseñarle a construir.  Suelto, las piernas lo iban
     # apartando de ella (uno a tres metros en medio minuto) y al rato no había nada al alcance de la mano, supiera cogerlo o no
     SUJETO = True
+    CERCA_Q = 0.0                           # ENSAYO: > 0, sin guion (_segun_la_mano); cuánto pueden faltarle al hombro y al codo para dar por llegada la mano
 
     def _delante_de_una_mesa(self):
         """De pie ante una mesa del prado, con ella al alcance del brazo derecho.  Devuelve la mesa (centro)."""
@@ -535,8 +536,16 @@ class Recoger(Leccion):
         self.tenia, self.desde, self.ultimo = False, None, np.array(self.objeto.pos)
         self.medidas.update(agarres=0, movidos=0, sostenido_s=0.0, movido_m=0.0)
 
+    def _al_otro_lado(self):
+        """El sitio de la mesa, de los dos, en el que no lo cogió."""
+        a, b = self._sitio(self.CERCA), self._sitio(self.LEJOS)
+        d = self.desde if self.desde is not None else self.ultimo
+        return b if np.linalg.norm(d - a) < np.linalg.norm(d - b) else a
+
     def guion(self):
         m, mae = self.m, self.maestro
+        if self.CERCA_Q:
+            yield from self._segun_la_mano(self._al_otro_lado)
         while True:
             o = self.objeto
             mae.mirada = lambda: m.pos_objeto(o)
@@ -554,6 +563,29 @@ class Recoger(Leccion):
             elif m.mano[DER] is None and np.linalg.norm(m.pos_objeto(o) - m.en_mundo(m.cin.mano[DER])) > 1.2:
                 p = self._sitio(self.LEJOS if self.lejos else self.CERCA)      # se cayó lejos: otra vez en la mesa
                 o.pos = p
+
+    def _segun_la_mano(self, destino):
+        """Lo que pide el maestro depende solo de lo que el alumno puede notar: si lleva algo, y si la mano ya ha llegado.
+        `destino`: a dónde hay que llevar lo que tiene en la mano."""
+        m, mae, abre = self.m, self.maestro, False
+        while True:
+            lleva = m.mano[DER] is self.objeto
+            punto = destino() if lleva else m.pos_objeto(self.objeto)
+            mae.mirada = lambda p=punto: p
+            p = punto - m.ref()
+            (qt, qh, qc, qm), _ = alcance(float(p @ m.cin.adelante), float(p[1]) + (0.12 if lleva else 0.0), m.cin.altura_cadera)
+            llega = max(abs(m.cin.q[DER, HOMBRO] - qh), abs(m.cin.q[DER, CODO] - qc)) < self.CERCA_Q
+            c = m.cin.cierre(DER)
+            abre = not lleva and (c > 0.45 if abre else c > 0.62)     # cerrada y sin nada: se abre y se vuelve a cerrar
+            if lleva:
+                fase, dedos = ('soltar', DEDOS_SOLTAR) if llega else ('acercar', DEDOS_CERRADOS)
+            else:
+                fase, dedos = ('coger' if llega else 'alcanzar'), DEDOS_CERRADOS if llega and not abre else DEDOS_ABIERTOS
+            g = mae.guia(fase)
+            mae._postura(g)
+            mae.tronco(g, qt)
+            mae.brazo(g, DER, qh, qc, qm, dedos)
+            yield g
 
     def _tic(self, accion, andado):
         m, me = self.m, self.medidas
@@ -585,7 +617,6 @@ class Pasar(Recoger):
     nombre = 'pasar'
     descripcion = 'coger lo que aparece siempre en el mismo sitio de la mesa y dejarlo un poco más allá'
     IR_S, ESPERA_S = 0.4, 0.5                                 # va deprisa a cada postura y se queda en ella: lo que se aprende es a dónde ir, no el camino
-    CERCA_Q = 0.0                                             # ENSAYO: > 0, sin guion (_segun_la_mano); cuánto pueden faltarle al hombro y al codo para dar por llegada la mano
 
     def _preparar(self):
         self._delante_de_una_mesa()
@@ -596,32 +627,10 @@ class Pasar(Recoger):
         p = self._sitio(self.CERCA)
         self.objeto = self.m.poner_comida(self.comida_al_azar(), p[0], p[2])
 
-    def _segun_la_mano(self):
-        """Lo que pide el maestro depende solo de lo que el alumno puede notar: si lleva algo, y si la mano ya ha llegado."""
-        m, mae, abre = self.m, self.maestro, False
-        while True:
-            lleva = m.mano[DER] is self.objeto
-            punto = self._sitio(self.LEJOS) if lleva else m.pos_objeto(self.objeto)
-            mae.mirada = lambda p=punto: p
-            p = punto - m.ref()
-            (qt, qh, qc, qm), _ = alcance(float(p @ m.cin.adelante), float(p[1]) + (0.12 if lleva else 0.0), m.cin.altura_cadera)
-            llega = max(abs(m.cin.q[DER, HOMBRO] - qh), abs(m.cin.q[DER, CODO] - qc)) < self.CERCA_Q
-            c = m.cin.cierre(DER)
-            abre = not lleva and (c > 0.45 if abre else c > 0.62)     # cerrada y sin nada: se abre y se vuelve a cerrar
-            if lleva:
-                fase, dedos = ('soltar', DEDOS_SOLTAR) if llega else ('acercar', DEDOS_CERRADOS)
-            else:
-                fase, dedos = ('coger' if llega else 'alcanzar'), DEDOS_CERRADOS if llega and not abre else DEDOS_ABIERTOS
-            g = mae.guia(fase)
-            mae._postura(g)
-            mae.tronco(g, qt)
-            mae.brazo(g, DER, qh, qc, qm, dedos)
-            yield g
-
     def guion(self):
         m, mae = self.m, self.maestro
         if self.CERCA_Q:
-            yield from self._segun_la_mano()
+            yield from self._segun_la_mano(lambda: self._sitio(self.LEJOS))
         while True:
             o = self.objeto
             mae.mirada = lambda o=o: m.pos_objeto(o)

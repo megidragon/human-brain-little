@@ -1,0 +1,190 @@
+# P124, 23 de diciembre de 2026: cuánto tarda en volver al cerebelo el efecto de su orden.  Escala 0,1 en la tarjeta.  Recetas completas en guia_gy1.txt, guia_gz1.txt y guia_gz2.txt.  Músculos CEREBRO_CUERPO="ganancia=7,largo=0.6".
+V  = vias=bul.oliva.I.zonas>cbl.zonas.D.purkinje:0.1,bul.oliva.D.zonas>cbl.zonas.I.purkinje:0.1,med.asta.D.inhibidora>sal.medular.D.moto:0,med.asta.I.inhibidora>sal.medular.I.moto:0
+Vz = vias=bul.oliva.I.zonas>cbl.zonas.D.purkinje:0.1,bul.oliva.D.zonas>cbl.zonas.I.purkinje:0.1,med.asta.D.inhibidora>sal.medular.D.moto:0,med.asta.I.inhibidora>sal.medular.I.moto:0,pon.np.I.motor>cbl.ant.D.golgi:0,pon.np.I.motor>cbl.VIII.D.golgi:0,pon.np.D.motor>cbl.ant.I.golgi:0,pon.np.D.motor>cbl.VIII.I.golgi:0
+Brazo o pierna sujetos; golpes de corriente a las Purkinje de una articulación.  La regla asocia cada entrada con la trepadora que llega unos (plazo - 48) ms después.
+
+#### gz2 · seg=120
+== hombro: 40 empujones; Hz de la Purkinje 45, el empujón los cambia +30.1
+  eslabón              pico   0.6 Hz: retraso ganancia   1.2 Hz: retraso ganancia   2.4 Hz: retraso ganancia
+  oliva         +7.91  280 ms        1246 ms    1.119          67 ms    0.492          92 ms    0.290
+  Purkinje     +31.84   20 ms           0 ms    1.000           0 ms    1.000           0 ms    1.000
+  núcleo       -35.42  100 ms         146 ms    2.778         118 ms    1.714          80 ms    0.990
+  rojo         -40.93  100 ms         144 ms    3.108         131 ms    1.995          94 ms    1.147
+  M1           -10.47  110 ms         -30 ms    0.399          97 ms    0.456          86 ms    0.312
+  tendón       -10.56  580 ms         410 ms    1.624         499 ms    0.624         303 ms    0.373
+  husos         -4.01  340 ms         420 ms    0.515         458 ms    0.242         295 ms    0.216
+  premotora    -11.46  120 ms         164 ms    0.859         156 ms    0.524         108 ms    0.278
+  Ia           -17.99  120 ms         133 ms    1.214         142 ms    0.857         106 ms    0.506
+  motoneurona   -7.79  110 ms         206 ms    0.684         153 ms    0.325          87 ms    0.168
+  intención     -0.78  410 ms         379 ms    0.128         454 ms    0.036         303 ms    0.016
+  plazo  80:    0.6 Hz   +80°   1.2 Hz  -169°   2.4 Hz  -113°
+  plazo 150:    0.6 Hz   +64°   1.2 Hz  +161°   2.4 Hz  -174°
+  plazo 200:    0.6 Hz   +54°   1.2 Hz  +139°   2.4 Hz  +143°
+  plazo 250:    0.6 Hz   +43°   1.2 Hz  +118°   2.4 Hz  +100°
+  plazo 300:    0.6 Hz   +32°   1.2 Hz   +96°   2.4 Hz   +57°
+  plazo 350:    0.6 Hz   +21°   1.2 Hz   +74°   2.4 Hz   +14°
+  plazo 400:    0.6 Hz   +10°   1.2 Hz   +53°   2.4 Hz   -30°
+== codo: 40 empujones; Hz de la Purkinje 45, el empujón los cambia +30.7
+  eslabón              pico   0.6 Hz: retraso ganancia   1.2 Hz: retraso ganancia   2.4 Hz: retraso ganancia
+  oliva        +11.16  370 ms        1167 ms    1.546         -14 ms    0.356          60 ms    0.235
+  Purkinje     +31.22   20 ms           0 ms    1.000           0 ms    1.000           0 ms    1.000
+  núcleo       -35.38  100 ms         139 ms    2.786         112 ms    1.543          75 ms    0.891
+  rojo         -40.15  100 ms         140 ms    3.034         122 ms    1.730          88 ms    0.987
+  M1           -12.57  110 ms         -38 ms    0.426          82 ms    0.476          83 ms    0.362
+  tendón       -17.56  360 ms         331 ms    2.384         410 ms    0.619         280 ms    0.302
+  husos         -4.45  250 ms         337 ms    0.692         433 ms    0.130         265 ms    0.111
+  premotora    -11.51  120 ms         158 ms    0.834         145 ms    0.448         105 ms    0.240
+  Ia           -18.03  110 ms         121 ms    1.121         130 ms    0.746         100 ms    0.430
+  motoneurona   -9.00   80 ms         194 ms    0.767         141 ms    0.285          92 ms    0.159
+  intención     -0.84  310 ms         313 ms    0.117         380 ms    0.039         277 ms    0.019
+  plazo  80:    0.6 Hz   +65°   1.2 Hz  +159°   2.4 Hz  -135°
+  plazo 150:    0.6 Hz   +50°   1.2 Hz  +129°   2.4 Hz  +164°
+  plazo 200:    0.6 Hz   +39°   1.2 Hz  +107°   2.4 Hz  +121°
+  plazo 250:    0.6 Hz   +29°   1.2 Hz   +85°   2.4 Hz   +78°
+  plazo 300:    0.6 Hz   +18°   1.2 Hz   +64°   2.4 Hz   +35°
+  plazo 350:    0.6 Hz    +7°   1.2 Hz   +42°   2.4 Hz    -9°
+  plazo 400:    0.6 Hz    -4°   1.2 Hz   +21°   2.4 Hz   -52°
+== dedos_mano: 40 empujones; Hz de la Purkinje 41, el empujón los cambia +30.5
+  eslabón              pico   0.6 Hz: retraso ganancia   1.2 Hz: retraso ganancia   2.4 Hz: retraso ganancia
+  oliva        +11.02  220 ms        1117 ms    1.153        -138 ms    0.499          26 ms    0.223
+  Purkinje     +30.99   20 ms           0 ms    1.000           0 ms    1.000           0 ms    1.000
+  núcleo       -36.35   90 ms         153 ms    2.749         114 ms    1.575          73 ms    1.015
+  rojo         -41.93  100 ms         159 ms    3.016         121 ms    1.773          85 ms    1.155
+  M1           -12.54  110 ms         -10 ms    0.465          87 ms    0.478          85 ms    0.399
+  tendón       -15.59  210 ms         283 ms    1.745         279 ms    0.740         241 ms    0.326
+  husos         -4.39  300 ms         285 ms    0.511         287 ms    0.207         222 ms    0.073
+  premotora    -13.14  120 ms         170 ms    0.842         141 ms    0.490         103 ms    0.312
+  Ia           -18.24  120 ms         141 ms    1.059         122 ms    0.736          99 ms    0.476
+  motoneurona   -9.82  110 ms         207 ms    0.791         152 ms    0.325          91 ms    0.201
+  intención     -1.05  210 ms         305 ms    0.134         300 ms    0.041         221 ms    0.020
+  plazo  80:    0.6 Hz   +64°   1.2 Hz  +124°   2.4 Hz  +176°
+  plazo 150:    0.6 Hz   +49°   1.2 Hz   +94°   2.4 Hz  +115°
+  plazo 200:    0.6 Hz   +38°   1.2 Hz   +72°   2.4 Hz   +72°
+  plazo 250:    0.6 Hz   +27°   1.2 Hz   +51°   2.4 Hz   +29°
+  plazo 300:    0.6 Hz   +16°   1.2 Hz   +29°   2.4 Hz   -14°
+  plazo 350:    0.6 Hz    +5°   1.2 Hz    +8°   2.4 Hz   -57°
+  plazo 400:    0.6 Hz    -5°   1.2 Hz   -14°   2.4 Hz  -101°
+
+#### gy1 · seg=120
+== hombro: 40 empujones; Hz de la Purkinje 45, el empujón los cambia +29.7
+  eslabón              pico   0.6 Hz: retraso ganancia   1.2 Hz: retraso ganancia   2.4 Hz: retraso ganancia
+  oliva         +7.91  230 ms        1124 ms    0.767        -101 ms    0.539          15 ms    0.185
+  Purkinje     +30.63   20 ms           0 ms    1.000           0 ms    1.000           0 ms    1.000
+  núcleo       -44.45   30 ms         -34 ms    1.399           7 ms    1.425           8 ms    1.392
+  rojo         -47.12   50 ms         -14 ms    1.506          20 ms    1.534          20 ms    1.493
+  M1            -9.45   70 ms        -138 ms    0.195         -10 ms    0.309          29 ms    0.322
+  tendón       -10.97  240 ms         288 ms    1.081         307 ms    0.663         218 ms    0.229
+  husos         -3.96  340 ms         328 ms    0.353         338 ms    0.318         268 ms    0.176
+  premotora    -47.29   80 ms          34 ms    1.242          68 ms    1.265          48 ms    0.943
+  Ia           -22.09   70 ms          26 ms    0.571          47 ms    0.611          39 ms    0.535
+  motoneurona  -31.73   80 ms          47 ms    0.806          71 ms    0.782          42 ms    0.573
+  intención     -0.83  260 ms         280 ms    0.096         297 ms    0.061         206 ms    0.020
+  plazo  80:    0.6 Hz   +58°   1.2 Hz  +123°   2.4 Hz  +163°
+  plazo 150:    0.6 Hz   +43°   1.2 Hz   +93°   2.4 Hz  +103°
+  plazo 200:    0.6 Hz   +32°   1.2 Hz   +71°   2.4 Hz   +59°
+  plazo 250:    0.6 Hz   +21°   1.2 Hz   +49°   2.4 Hz   +16°
+  plazo 300:    0.6 Hz   +11°   1.2 Hz   +28°   2.4 Hz   -27°
+  plazo 350:    0.6 Hz    -0°   1.2 Hz    +6°   2.4 Hz   -70°
+  plazo 400:    0.6 Hz   -11°   1.2 Hz   -15°   2.4 Hz  -113°
+== codo: 40 empujones; Hz de la Purkinje 45, el empujón los cambia +30.7
+  eslabón              pico   0.6 Hz: retraso ganancia   1.2 Hz: retraso ganancia   2.4 Hz: retraso ganancia
+  oliva        +10.37  210 ms        1052 ms    0.984        -163 ms    0.834         -29 ms    0.228
+  Purkinje     +31.26   20 ms           0 ms    1.000           0 ms    1.000           0 ms    1.000
+  núcleo       -43.18   30 ms           8 ms    1.350           6 ms    1.415           8 ms    1.399
+  rojo         -45.66   50 ms          25 ms    1.455          20 ms    1.488          20 ms    1.474
+  M1            -8.70   70 ms        -100 ms    0.206          21 ms    0.300          15 ms    0.258
+  tendón       -15.31  290 ms         228 ms    1.520         265 ms    1.205         180 ms    0.275
+  husos         -4.37  250 ms         236 ms    0.429         251 ms    0.308         189 ms    0.080
+  premotora    -38.70   70 ms          42 ms    0.979          49 ms    1.027          46 ms    0.779
+  Ia           -18.77   70 ms          42 ms    0.481          32 ms    0.536          35 ms    0.451
+  motoneurona  -26.24   70 ms          54 ms    0.650          50 ms    0.650          41 ms    0.477
+  intención     -0.82  210 ms         205 ms    0.069         229 ms    0.058         191 ms    0.021
+  plazo  80:    0.6 Hz   +42°   1.2 Hz   +94°   2.4 Hz  +150°
+  plazo 150:    0.6 Hz   +27°   1.2 Hz   +63°   2.4 Hz   +90°
+  plazo 200:    0.6 Hz   +16°   1.2 Hz   +42°   2.4 Hz   +46°
+  plazo 250:    0.6 Hz    +5°   1.2 Hz   +20°   2.4 Hz    +3°
+  plazo 300:    0.6 Hz    -6°   1.2 Hz    -2°   2.4 Hz   -40°
+  plazo 350:    0.6 Hz   -16°   1.2 Hz   -23°   2.4 Hz   -83°
+  plazo 400:    0.6 Hz   -27°   1.2 Hz   -45°   2.4 Hz  -126°
+== dedos_mano: 40 empujones; Hz de la Purkinje 41, el empujón los cambia +31.1
+  eslabón              pico   0.6 Hz: retraso ganancia   1.2 Hz: retraso ganancia   2.4 Hz: retraso ganancia
+  oliva         +9.77  170 ms         995 ms    0.726         589 ms    0.656         -31 ms    0.265
+  Purkinje     +31.74   20 ms           0 ms    1.000           0 ms    1.000           0 ms    1.000
+  núcleo       -43.89   30 ms          11 ms    1.295           0 ms    1.344           8 ms    1.451
+  rojo         -45.65   40 ms          30 ms    1.386          11 ms    1.401          19 ms    1.524
+  M1           -15.15   60 ms         -34 ms    0.305          -9 ms    0.404          27 ms    0.461
+  tendón       -15.00  200 ms         161 ms    1.119         174 ms    0.997         173 ms    0.364
+  husos         -3.77  180 ms         170 ms    0.309         186 ms    0.265         164 ms    0.114
+  premotora    -47.34   80 ms          42 ms    1.167          46 ms    1.143          48 ms    1.118
+  Ia           -20.37   70 ms          40 ms    0.540          32 ms    0.524          45 ms    0.598
+  motoneurona  -31.02   70 ms          55 ms    0.761          53 ms    0.689          46 ms    0.666
+  intención     -0.97  160 ms         187 ms    0.076         195 ms    0.062         166 ms    0.032
+  plazo  80:    0.6 Hz   +38°   1.2 Hz   +79°   2.4 Hz  +128°
+  plazo 150:    0.6 Hz   +23°   1.2 Hz   +49°   2.4 Hz   +68°
+  plazo 200:    0.6 Hz   +12°   1.2 Hz   +27°   2.4 Hz   +25°
+  plazo 250:    0.6 Hz    +1°   1.2 Hz    +5°   2.4 Hz   -18°
+  plazo 300:    0.6 Hz    -9°   1.2 Hz   -16°   2.4 Hz   -62°
+  plazo 350:    0.6 Hz   -20°   1.2 Hz   -38°   2.4 Hz  -105°
+  plazo 400:    0.6 Hz   -31°   1.2 Hz   -59°   2.4 Hz  -148°
+
+#### gy1 · seg=120 segs=cadera,rodilla,tobillo
+== cadera: 40 empujones; Hz de la Purkinje 40, el empujón los cambia +29.1
+  eslabón              pico   0.6 Hz: retraso ganancia   1.2 Hz: retraso ganancia   2.4 Hz: retraso ganancia
+  oliva         +5.48  240 ms        1132 ms    0.420        -186 ms    0.276           8 ms    0.192
+  Purkinje     +30.40   20 ms           0 ms    1.000           0 ms    1.000           0 ms    1.000
+  núcleo       -32.83   40 ms          -4 ms    1.082           6 ms    1.125          11 ms    1.167
+  rojo         -33.41   50 ms          15 ms    1.095          16 ms    1.146          23 ms    1.172
+  M1            -8.49   70 ms        -131 ms    0.205          -9 ms    0.261          40 ms    0.286
+  tendón        -7.84  260 ms         285 ms    0.675         248 ms    0.440         198 ms    0.239
+  husos         -2.34  170 ms         280 ms    0.226         221 ms    0.118         194 ms    0.056
+  premotora     -6.78   60 ms          -0 ms    0.172          20 ms    0.169          28 ms    0.209
+  Ia            -7.88   70 ms          42 ms    0.214          28 ms    0.199          35 ms    0.241
+  motoneurona   -5.77   70 ms        -216 ms    0.181          29 ms    0.115          22 ms    0.160
+  intención     -0.26  210 ms         276 ms    0.026         245 ms    0.015         200 ms    0.007
+  plazo  80:    0.6 Hz   +57°   1.2 Hz  +100°   2.4 Hz  +158°
+  plazo 150:    0.6 Hz   +42°   1.2 Hz   +70°   2.4 Hz   +97°
+  plazo 200:    0.6 Hz   +31°   1.2 Hz   +49°   2.4 Hz   +54°
+  plazo 250:    0.6 Hz   +21°   1.2 Hz   +27°   2.4 Hz   +11°
+  plazo 300:    0.6 Hz   +10°   1.2 Hz    +5°   2.4 Hz   -32°
+  plazo 350:    0.6 Hz    -1°   1.2 Hz   -16°   2.4 Hz   -76°
+  plazo 400:    0.6 Hz   -12°   1.2 Hz   -38°   2.4 Hz  -119°
+== rodilla: 40 empujones; Hz de la Purkinje 43, el empujón los cambia +28.3
+  eslabón              pico   0.6 Hz: retraso ganancia   1.2 Hz: retraso ganancia   2.4 Hz: retraso ganancia
+  oliva         +8.61  220 ms        1106 ms    0.525         599 ms    0.348         -24 ms    0.428
+  Purkinje     +28.91   30 ms           0 ms    1.000           0 ms    1.000           0 ms    1.000
+  núcleo       -33.38   40 ms           5 ms    1.087           2 ms    1.088          10 ms    1.225
+  rojo         -34.18   50 ms          22 ms    1.093          14 ms    1.070          21 ms    1.249
+  M1            -8.04   70 ms         -96 ms    0.237           7 ms    0.283          33 ms    0.330
+  tendón       -12.34  210 ms         290 ms    0.786         187 ms    0.462         189 ms    0.613
+  husos         -3.25  180 ms         254 ms    0.203         144 ms    0.134         166 ms    0.128
+  premotora     -7.15   60 ms          40 ms    0.171           6 ms    0.165          25 ms    0.231
+  Ia            -7.06   70 ms          51 ms    0.191           6 ms    0.168          38 ms    0.255
+  motoneurona   -7.37   70 ms         107 ms    0.151         -33 ms    0.129          18 ms    0.231
+  intención     -0.33  210 ms         256 ms    0.022         165 ms    0.015         179 ms    0.013
+  plazo  80:    0.6 Hz   +53°   1.2 Hz   +66°   2.4 Hz  +140°
+  plazo 150:    0.6 Hz   +38°   1.2 Hz   +36°   2.4 Hz   +79°
+  plazo 200:    0.6 Hz   +27°   1.2 Hz   +14°   2.4 Hz   +36°
+  plazo 250:    0.6 Hz   +16°   1.2 Hz    -7°   2.4 Hz    -7°
+  plazo 300:    0.6 Hz    +5°   1.2 Hz   -29°   2.4 Hz   -50°
+  plazo 350:    0.6 Hz    -5°   1.2 Hz   -50°   2.4 Hz   -94°
+  plazo 400:    0.6 Hz   -16°   1.2 Hz   -72°   2.4 Hz  -137°
+== tobillo: 40 empujones; Hz de la Purkinje 40, el empujón los cambia +29.1
+  eslabón              pico   0.6 Hz: retraso ganancia   1.2 Hz: retraso ganancia   2.4 Hz: retraso ganancia
+  oliva         +3.29  200 ms        1125 ms    0.194         548 ms    0.133          -2 ms    0.039
+  Purkinje     +29.12   70 ms           0 ms    1.000           0 ms    1.000           0 ms    1.000
+  núcleo       -30.51   80 ms           5 ms    1.082           8 ms    1.050          10 ms    1.079
+  rojo         -31.27   50 ms          15 ms    1.112          22 ms    1.084          23 ms    1.089
+  M1           -10.06   80 ms        -130 ms    0.257          -3 ms    0.332          23 ms    0.324
+  tendón        -5.69  240 ms         319 ms    0.446         124 ms    0.255         275 ms    0.066
+  husos         -1.24  150 ms          69 ms    0.041          86 ms    0.056         121 ms    0.024
+  premotora     -6.77   60 ms          66 ms    0.181          14 ms    0.214          24 ms    0.183
+  Ia            -7.20   70 ms          87 ms    0.212          27 ms    0.248          27 ms    0.199
+  motoneurona   -6.99   60 ms         109 ms    0.144          -1 ms    0.185          15 ms    0.149
+  intención     -0.46  160 ms         223 ms    0.022         117 ms    0.022         130 ms    0.012
+  plazo  80:    0.6 Hz   +46°   1.2 Hz   +45°   2.4 Hz   +98°
+  plazo 150:    0.6 Hz   +31°   1.2 Hz   +15°   2.4 Hz   +37°
+  plazo 200:    0.6 Hz   +20°   1.2 Hz    -7°   2.4 Hz    -6°
+  plazo 250:    0.6 Hz    +9°   1.2 Hz   -28°   2.4 Hz   -49°
+  plazo 300:    0.6 Hz    -2°   1.2 Hz   -50°   2.4 Hz   -92°
+  plazo 350:    0.6 Hz   -12°   1.2 Hz   -71°   2.4 Hz  -136°
+  plazo 400:    0.6 Hz   -23°   1.2 Hz   -93°   2.4 Hz  -179°

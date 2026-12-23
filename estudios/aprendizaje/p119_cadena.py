@@ -9,6 +9,12 @@ esa orden llega a la articulación y cuánto temblor la acompaña, sin esperar a
 
     python p119_cadena.py p118_gp5 "pcn=0.5,nuc=5" "pcn=0.12,nuc=25,rojo=12" ...      (cada cadena, una variante sobre BASE)
 
+npre, nmn: neuronas premotoras y motoneuronas por músculo (0: como los demás eslabones, `nz`).
+curva=1: en vez del paso, la postura: con lo aprendido cada vez más lejos de su sitio (las fibras de un músculo a 0,5 - d y las del
+otro a 0,5 + d), dónde se queda el codo y cuánto tiembla, con los músculos de `gan` y `largo` (cuerpo.Esqueleto).  «posturas»: cuántas
+sabe distinguir, contando una por cada dos desviaciones del temblor.  Entre corchetes, eslabón a eslabón, la señal de una postura (lo que
+cambia el flexor menos el extensor al pasar de d = 0 a 0,08) en veces su temblor, con el filtro del músculo.
+
 Columnas: tasa media (Hz), «golpes» (variación en 10 ms, en veces la del azar), vaivén con el paso (Hz) y limpieza de cada
 eslabón, y de la articulación la amplitud del vaivén aprendido y el temblor (desviación de lo que no sigue al paso).  La limpieza
 es la que tendría una cadera movida en línea recta por ese eslabón: desviación de lo que sigue al paso entre la de lo demás.
@@ -31,6 +37,10 @@ BASE = dict(pfw=0.1, eta=0.04, amp=6.0, plazo=80.0, momento=0.25,          # lo 
             pmw=0.15, pmk=20, mn=3.0, mru=0.1, otras=0.036, otrask=30, otrashz=5.0,
             tono=0.0, tonomn=0.0, nmda=1.0, dpre=8.0, dmn=8.0, bpre=0.2, bmn=0.2, apre=0.02, amn=0.02, nmmn=1.0,
             pfl=1.0, nmr=1.0, iare=1.0,                                # «pfl»: parte de las fibras de VI y Crus I que se queda; «nmr»: NMDA del rojo
+            lento=0.0, tlento=100.0, elento=-70.0,                     # parte de la inhibición de las Purkinje sobre el núcleo que es lenta, y en cuánto decae
+            jit=0,                                                     # las espigas de cada Purkinje llegan al núcleo repartidas en `jit` ms
+            nmpc=1.0, nmml=1.0,                                        # NMDA (parte lenta de la entrada) de las Purkinje y las interneuronas
+            npre=0, nmn=0, gan=5.0, largo=0.0, curva=0,
             nfs=0, rfs=0, dn=2.0, dr=2.0, nru=1.0)                         # núcleo y rojo de disparo gradual (FS) en vez de talámico (TCP)
 
 
@@ -81,7 +91,7 @@ def _paso(v, u, ga, gn, gi, esc, bias, a, b, c, d, kn, rw, ini, fin, azar):
 
 
 @njit(fastmath=True, cache=True)
-def simula(T, Gpc, Gml, pops, par, conex, pesos, retardos, objetivo, modo, v, u, ga, gn, gi, esc, bias, tasa, eta, semilla, poisson, sal, tono):
+def simula(T, Gpc, Gml, pops, par, conex, pesos, retardos, objetivo, modo, v, u, ga, gn, gi, esc, bias, tasa, eta, semilla, poisson, sal, jitter, lento=0.0, tlento=100.0, elento=-70.0):
     """pops: [ini, fin) de cada población; conex[q] = (origen, destino, inhibidora); la lista de destinos de cada neurona de
     origen va en `pesos` como matriz dispersa (indptr, indices).  sal[t // 10, población y mitad]: espigas."""
     np.random.seed(semilla)
@@ -91,20 +101,33 @@ def simula(T, Gpc, Gml, pops, par, conex, pesos, retardos, objetivo, modo, v, u,
     cuenta = np.zeros(v.shape[0])
     anillo_n = np.zeros((8, P), np.int64)
     anillo = np.zeros((8, P, 4000), np.int64)
+    J = int(jitter)                                               # las espigas de las Purkinje llegan al núcleo repartidas en J ms
+    gb, kb = np.zeros(v.shape[0]), math.exp(-1.0 / tlento)        # la parte «lento» de la inhibición de las Purkinje, por un canal que decae en tlento ms
+    jn, js = np.zeros(128, np.int64), np.zeros((128, 20000), np.int64)
     for t in range(T):
         # entrega (retardo 2 ms)
         s = (t - 2) % 8
         if t >= 2:
             for q in range(conex.shape[0]):
-                o, dst = conex[q, 0], conex[q, 1]
+                o = conex[q, 0]
                 w = wq[q]
+                if J > 0 and o == 1:
+                    for k in range(jn[t % 128]):
+                        j = js[t % 128, k]
+                        for z in range(indptr[q, j], indptr[q, j + 1]):
+                            gi[indices[z]] += w
+                    continue
                 for k in range(anillo_n[s, o]):
                     j = anillo[s, o, k] - pops[o, 0]
                     for z in range(indptr[q, j], indptr[q, j + 1]):
-                        if inh[q]:
+                        if inh[q] and o == 1 and lento > 0:
+                            gi[indices[z]] += w * (1.0 - lento)
+                            gb[indices[z]] += w * lento * 6.0 / tlento
+                        elif inh[q]:
                             gi[indices[z]] += w
                         else:
                             ga[indices[z]] += w
+        jn[t % 128] = 0
         sl = t % 8
         for i in range(Gml.shape[1]):
             ga[pops[0, 0] + i] += Gml[t, i]
@@ -118,15 +141,26 @@ def simula(T, Gpc, Gml, pops, par, conex, pesos, retardos, objetivo, modo, v, u,
                     n = np.random.poisson(lam)
                     if n:
                         ga[i] += w * n
+            if p == 2 and lento > 0:                              # el canal lento entra como el rápido (misma inversión), sin gastarse en _paso
+                for i in range(pops[p, 0], pops[p, 1]):
+                    gi[i] += gb[i]
+                    bias[i] += gb[i] * (elento + 70.0)
             n = _paso(v, u, ga, gn, gi, esc, bias, par[p, 0], par[p, 1], par[p, 2], par[p, 3], par[p, 4], par[p, 5], pops[p, 0], pops[p, 1], disp)
+            if p == 2 and lento > 0:
+                for i in range(pops[p, 0], pops[p, 1]):
+                    gi[i] -= gb[i] * 0.8464817249
+                    bias[i] -= gb[i] * (elento + 70.0)
+                    gb[i] *= kb
             anillo_n[sl, p] = n
             mitad = (pops[p, 0] + pops[p, 1]) // 2
             for k in range(n):
                 anillo[sl, p, k] = disp[k]
+                if J > 0 and p == 1:
+                    d = (t + 2 + np.random.randint(0, J)) % 128
+                    js[d, jn[d]] = disp[k] - pops[1, 0]
+                    jn[d] += 1
                 cuenta[disp[k]] += 1
                 sal[t // 10, p, 0 if disp[k] < mitad else 1] += 1
-        if tono > 0:
-            pass
         if eta > 0 and t % 250 == 249:
             for p in range(P):
                 for i in range(pops[p, 0], pops[p, 1]):
@@ -214,12 +248,13 @@ FS, TCP, RS = (0.1, 0.2, -65.0, 2.0), (0.02, 0.25, -65.0, 0.05), (0.02, 0.2, -65
 NOMBRES = ('MLI', 'Purkinje', 'núcleo', 'rojo', 'premotora', 'Ia', 'motoneurona')
 
 
-def esqueleto(fuerza, hz, zeta=0.8, dt=0.01):
+def esqueleto(fuerza, hz, zeta=0.8, dt=0.01, gan=5.0, largo=0.0, q0=0.0):
     """El ángulo de una articulación con el par de sus dos músculos (cuerpo.Esqueleto), cada 10 ms."""
-    om, q, w, out = 2 * math.pi * hz, 0.0, 0.0, np.empty(len(fuerza))
+    om, q, w, out = 2 * math.pi * hz, q0, 0.0, np.empty(len(fuerza))
     for i, (f, e) in enumerate(fuerza):
         p, k = f - e, 1.0 + (f + e - abs(f - e))
-        w += dt * (om * om * (5.0 * p - k * q) - 2 * zeta * om * math.sqrt(k) * w)
+        kl = gan * largo * (f + e)
+        w += dt * (om * om * (gan * p - k * (q - q0) - kl * q) - 2 * zeta * om * math.sqrt(k + kl) * w)
         q = min(1.0, max(-1.0, q + dt * w))
         if abs(q) >= 1.0:
             w = 0.0
@@ -230,13 +265,14 @@ def esqueleto(fuerza, hz, zeta=0.8, dt=0.01):
 def corre(E, op, semilla=1, mira=None):
     rng = np.random.default_rng(semilla)
     nz = int(op['nz'])
-    tam = [int(op['nmli']), 2 * nz, 2 * nz, 2 * nz, 2 * nz, 2 * nz, 2 * nz]
+    npre, nmn = int(op['npre']) or nz, int(op['nmn']) or nz
+    tam = [int(op['nmli']), 2 * nz, 2 * nz, 2 * nz, 2 * npre, 2 * npre, 2 * nmn]
     ini = np.concatenate([[0], np.cumsum(tam)])
     pops = np.stack([ini[:-1], ini[1:]], 1).astype(np.int64)
     N = int(ini[-1])
     kn = op['nmda'] / 100.0
     PR, MN = (op['apre'], op['bpre'], -65.0, op['dpre']), (op['amn'], op['bmn'], -65.0, op['dmn'])
-    par = np.array([(*FS, 0.01, 0.03), (*FS, 0.01, 0.03), (*((0.1, 0.2, -65.0, op['dn']) if op['nfs'] else TCP), 0.01, 0.03 * op['nru']), (*((0.1, 0.2, -65.0, op['dr']) if op['rfs'] else TCP), 0.01 * op['nmr'], 0.03 * op['pred']), (*PR, kn, 0.03 * op['pru']), (*FS, 0.01, 0.03), (*MN, op['nmmn'] / 100.0, 0.03 * op['mru'])])
+    par = np.array([(*FS, 0.01 * op['nmml'], 0.03), (*FS, 0.01 * op['nmpc'], 0.03), (*((0.1, 0.2, -65.0, op['dn']) if op['nfs'] else TCP), 0.01, 0.03 * op['nru']), (*((0.1, 0.2, -65.0, op['dr']) if op['rfs'] else TCP), 0.01 * op['nmr'], 0.03 * op['pred']), (*PR, kn, 0.03 * op['pru']), (*FS, 0.01, 0.03), (*MN, op['nmmn'] / 100.0, 0.03 * op['mru'])])
     lat = op['pfl']
     lob = np.array((1000 + 430 * (1 - lat), 400 + 170 * (1 - lat), 300 * lat, 300 * lat))
     fml = [E.fibras(lob * op['mlg'] / 2000.0) for _ in range(tam[0])]
@@ -283,14 +319,32 @@ def corre(E, op, semilla=1, mira=None):
     T = E.T
     for e in (3.0, 1.0, 0.3):                                    # el desarrollo: cada neurona busca su tasa con los pesos de nacer
         sal = np.zeros((T // 10 + 1, 7, 2))
-        simula(T, G0, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, e, semilla, poisson, sal, 0.0)
+        simula(T, G0, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, e, semilla, poisson, sal, op['jit'], op['lento'], op['tlento'], op['elento'])
     nacer = sal[200:T // 10].copy()
+    if op['curva']:
+        k, umbral, puntos = math.exp(-10.0 / 80.0), 3.0 + 0.5 * math.sqrt(3.0 / (2 * 0.08 * nmn)), []
+        pares = []
+        for d in (0.0, 0.04, 0.08, 0.12, 0.17):
+            G2 = E.suma(fpc, [op['pfw'] * G_EXC * (0.5 - d)] * nz + [op['pfw'] * G_EXC * (0.5 + d)] * nz)
+            sal2 = np.zeros((T // 10 + 1, 7, 2))
+            simula(T, G2, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 2, poisson, sal2, op['jit'], op['lento'], op['tlento'], op['elento'])
+            y, x = np.array([op['mn'], op['mn']], float), sal2[:T // 10, 6] / nmn * 100.0
+            f2 = np.empty((len(x), 2))
+            for i in range(len(x)):
+                y = y * k + x[i] * (1 - k)
+                s = np.maximum(y - umbral, 0.0) ** 2
+                f2[i] = s / (s + 100.0)
+            q = esqueleto(f2, 1.8, gan=op['gan'], largo=op['largo'], q0=-35.0 / 60.0)[200:]
+            puntos.append((d, q.mean(), q.std(), sal2[200:T // 10, 6, 0].mean() / nmn * 100.0))
+            z = lfilter([1 - k], [1, -k], (sal2[:T // 10, 1:, 0] - sal2[:T // 10, 1:, 1]) / (np.array(tam[1:]) / 2) * 100.0, axis=0)[200:]
+            pares.append((z.mean(0), z.std(0), sal2[200:T // 10, 1:, 0].std(0) / np.sqrt(np.maximum(sal2[200:T // 10, 1:, 0].mean(0), 1e-9))))
+        return dict(curva=puntos, eslabones=(pares[2][0] - pares[0][0], pares[0][1], pares[2][1], pares[2][2]))
     if op['tono'] > 0:                                           # impulso tónico del generador sobre las premotoras (mV/ms)
         bias[pops[4, 0]:pops[4, 1]] += op['tono']
     if op['tonomn']:
         bias[pops[6, 0]:pops[6, 1]] += op['tonomn']
     sal = np.zeros((T // 10 + 1, 7, 2))
-    simula(T, G1, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 1, poisson, sal, 0.0)
+    simula(T, G1, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 1, poisson, sal, op['jit'], op['lento'], op['tlento'], op['elento'])
     sal = sal[:T // 10]
     fase = E.f[::10][:len(sal)]
     ok = np.isfinite(fase) & (np.arange(len(fase)) > 200)
@@ -310,9 +364,9 @@ def corre(E, op, semilla=1, mira=None):
         r = y - y.mean() - (a * np.conj(e)).real
         out[nom] = (x[ok].mean(), golpes, abs(h), abs(a) / math.sqrt(2) / r.std())
     # músculo: filtro de 80 ms, umbral de reclutamiento y fuerza (efectores.Musculos)
-    x = sal[:, 6] / nz * 100.0
+    x = sal[:, 6] / nmn * 100.0
     k = math.exp(-10.0 / 80.0)
-    umbral = 3.0 + 0.5 * math.sqrt(3.0 / (2 * 0.08 * nz))
+    umbral = 3.0 + 0.5 * math.sqrt(3.0 / (2 * 0.08 * nmn))
     y, fz = np.array([op['mn'], op['mn']], float), np.empty((len(x), 2))
     for i in range(len(x)):
         y = y * k + x[i] * (1 - k)
@@ -330,8 +384,8 @@ def corre(E, op, semilla=1, mira=None):
         for clave, d in (('reposo', 0.0), ('mando', op['est'])):
             G2 = E.suma(fpc, [op['pfw'] * G_EXC * (0.5 - d)] * nz + [op['pfw'] * G_EXC * (0.5 + d)] * nz)
             sal2 = np.zeros((T // 10 + 1, 7, 2))
-            simula(T, G2, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 2, poisson, sal2, 0.0)
-            y, x = np.array([op['mn'], op['mn']], float), sal2[:T // 10, 6] / nz * 100.0
+            simula(T, G2, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 2, poisson, sal2, op['jit'], op['lento'], op['tlento'], op['elento'])
+            y, x = np.array([op['mn'], op['mn']], float), sal2[:T // 10, 6] / nmn * 100.0
             f2 = np.empty((len(x), 2))
             for i in range(len(x)):
                 y = y * k + x[i] * (1 - k)
@@ -346,8 +400,8 @@ def corre(E, op, semilla=1, mira=None):
                     g = 0.5 * (lo + hi)
                     G3 = E.suma(fpc, [op['pfw'] * G_EXC * (0.5 + g * (w - 0.5)) for w in W])
                     sal3 = np.zeros((T // 10 + 1, 7, 2))
-                    simula(T, G3, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 3, poisson, sal3, 0.0)
-                    y, x = np.array([op['mn'], op['mn']], float), sal3[:T // 10, 6] / nz * 100.0
+                    simula(T, G3, Gml, pops, par, conex, pesos, None, objetivo, modo, *est, 0.0, semilla + 3, poisson, sal3, op['jit'], op['lento'], op['tlento'], op['elento'])
+                    y, x = np.array([op['mn'], op['mn']], float), sal3[:T // 10, 6] / nmn * 100.0
                     f3 = np.empty((len(x), 2))
                     for i in range(len(x)):
                         y = y * k + x[i] * (1 - k)
@@ -372,6 +426,12 @@ def main(nombre, variantes):
         op = dict(BASE)
         op.update({k: float(x) for k, x in (y.split('=') for y in v.split(',') if '=' in y)})
         r = corre(E, op, int(op.get('semilla', 1)))
+        if 'curva' in r:
+            c = r['curva']
+            n = sum(abs(b[1] - a[1]) / (a[2] + b[2]) for a, b in zip(c[:-1], c[1:]))
+            print(f"{v:<58}" + '  '.join(f'{q:+.2f}±{s:.2f}' for _, q, s, _ in c) + f"   mando {' '.join(f'{x:.1f}' for *_, x in c)} Hz   posturas {n:.1f}"
+                  + '   [' + ' '.join(f'{nom[:4]} {abs(a):.1f}/{b:.1f}={abs(a) / b:.1f} g{g:.1f}' for nom, a, b, g in zip(NOMBRES[1:], r['eslabones'][0], r['eslabones'][2], r['eslabones'][3])) + ']', flush=True)
+            continue
         print(f"{v or '(como G5)':<58}" + ''.join(f'{r[n][0]:5.1f}{r[n][1]:5.1f}{r[n][2]:5.1f}{r[n][3]:5.1f}' for n in NOMBRES[1:]) +
               f"  {r['cadera'][0]:.2f} ({r['cadera'][1]:+.0f}°) ±{r['cadera'][2]:.2f}  {r['tobillo'][0]:.2f} ±{r['tobillo'][2]:.2f}   fuerza {r['fuerza']:.3f}" +
               (f"   mando {r['mando'][0]:.2f} ±{r['mando'][1]:.2f} ({' '.join(f'{x:.0f}' for x in r['mando'][2])} Hz)  en reposo tiembla {r['reposo'][3]:.3f}"

@@ -90,6 +90,40 @@ class Compas:
         self.antes = n
 
 
+class Ayuda:
+    """Cuánto lleva el maestro el cuerpo en cada momento (α), cuando deja que el alumno lo intente y solo ayuda si se equivoca.
+
+    El alumno va solo.  Cuando lleva `espera` segundos con alguna articulación de la lección a más de `umbral` de donde se la pediría el
+    maestro, este coge el cuerpo tal como está, lo lleva a su sitio y lo suelta al cabo de `lleva` segundos.
+
+    Con el cuerpo llevado siempre del todo, la postura del alumno es en todo momento la que pide el maestro (correlación 1,00:
+    estudios/aprendizaje/p123_lectura.py), y lo primero que se aprende es a querer la postura en la que ya se está: al soltarlo, se queda
+    donde está o agranda lo que tiembla.  Aquí se practica desde las posturas a las que el alumno llega por su cuenta, que son desde las que
+    tendrá que saber volver."""
+
+    def __init__(self, umbral=0.25, espera=0.3, lleva=0.5):
+        self.umbral, self.espera, self.lleva = umbral, espera, lleva
+        self.reiniciar()
+
+    def reiniciar(self):
+        self.mal, self.queda, self.veces, self.ayudado, self.tics = 0.0, 0.0, 0, 0, 0
+
+    def paso(self, lejos):
+        """`lejos`: lo que más se aparta la intención del alumno de lo que pide el maestro.  Devuelve (α, si acaba de cogerlo)."""
+        self.tics += 1
+        if self.queda > 0:
+            self.queda -= TIC_S
+            self.ayudado += 1
+            return 1.0, False
+        self.mal = self.mal + TIC_S if lejos > self.umbral else 0.0
+        if self.mal < self.espera:
+            return 0.0, False
+        self.mal, self.queda = 0.0, self.lleva
+        self.veces += 1
+        self.ayudado += 1
+        return 1.0, True
+
+
 class Sesion:
     SIGUE = 0.6              # cuánto sigue el maestro el compás del alumno (solo con el genoma que tiene generador de pasos)
 
@@ -135,6 +169,14 @@ class Sesion:
             b0 = self.cu.boca.apertura if math.isnan(self._g_boca) else self._g_boca
             self._g_boca = b0 + K_GUIA * (g.boca - b0)
 
+    def _lejos(self, rel, g):
+        """Lo que más se aparta la intención del alumno de lo que pide el maestro, en lo que cuenta en la lección (0-2)."""
+        x = [np.abs(self.qc - g.q)[rel.q & ~np.isnan(g.q)], np.abs(self.cab_c - g.cabeza)[rel.cabeza & ~np.isnan(g.cabeza)]]
+        if rel.boca and not math.isnan(g.boca):
+            x.append(np.array([2.0 * abs(self.mand - g.boca)]))
+        x = np.concatenate(x)
+        return float(x.max()) if x.size else 0.0
+
     def _carga(self, canal, x):
         """La carga que nota el alumno en un canal que le llevan, entre -1 y 1."""
         if self.adapta:
@@ -161,13 +203,14 @@ class Sesion:
             e_costumbre.append(abs(cm - self._g_boca))
         return np.array(e_cerebro, float), np.array(e_costumbre, float)
 
-    def episodio(self, leccion, alfa, entrenar=True, registro_tics=None, foco=None, premiar=True, medir=None):
+    def episodio(self, leccion, alfa, entrenar=True, registro_tics=None, foco=None, premiar=True, medir=None, ayuda=None):
         """Vive una lección durante su duración.  Devuelve el resumen del episodio.
 
         foco      (nombre, Relevantes): la parte del cuerpo que mira el premio en este episodio (None: todos los
                   canales de la lección).  El acierto se mide siempre con todos.
         premiar   False: sin premio en este episodio (una demostración del maestro).
-        medir     [(nombre, Relevantes)]: da además el acierto de cada una de esas partes del cuerpo."""
+        medir     [(nombre, Relevantes)]: da además el acierto de cada una de esas partes del cuerpo.
+        ayuda     una Ayuda: el maestro solo lleva el cuerpo cuando el alumno se equivoca (`alfa` no cuenta)."""
         cu, m, c = self.cu, self.m, self.cu.c
         flags = (c.aprendizaje, c.estructural)
         if not entrenar:
@@ -195,9 +238,15 @@ class Sesion:
         self._g_cab[:] = np.nan
         self._g_boca = np.nan
         self.compas.reiniciar()
+        if ayuda is not None:
+            ayuda.reiniciar()
         try:
             for k in range(n):
                 g = next(guion)
+                if ayuda is not None:
+                    alfa, coge = ayuda.paso(self._lejos(rel, g))
+                    if coge:                                    # parte de donde está el cuerpo
+                        self._g_q[:] = self._g_cab[:] = self._g_boca = np.nan
                 self._suavizar(g)
                 obs = m.observar()
                 guiadas = ~np.isnan(self._g_q)
@@ -273,6 +322,8 @@ class Sesion:
                                               yaw=round(float(m.yaw), 1), postura=m.postura))
         finally:
             c.aprendizaje, c.estructural = flags
+        if ayuda is not None:
+            alfa = ayuda.ayudado / max(ayuda.tics, 1)
         r = dict(leccion=leccion.nombre, alfa=round(alfa, 3), entrenar=entrenar,
                  acierto=round(suma_acierto / n_acierto, 4) if n_acierto else None,
                  ganancia=round(suma_ganancia / n_acierto, 5) if n_acierto else None,

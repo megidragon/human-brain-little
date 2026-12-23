@@ -21,15 +21,20 @@ tiempo; 0: nada; «a destiempo»: cuántos grados va adelantada o atrasada.  El 
 
 alfa=        cuánto lleva el maestro el cuerpo mientras se practica (1: del todo; 0,3: acompaña).
 alfas= sigues= etas=   lo mismo que alfa, sigue y eta, con un valor por etapa (el último se repite): «alfas=1,0.5,0.3» retira la guía.
+ayuda=U:E:L  el maestro deja intentar y solo lleva el cuerpo, L segundos, cuando el alumno pasa E segundos a más de U de lo que le pide
+             (sesion.Ayuda); los primeros `empieza` minutos (1), según «alfas».
 sigue=K      el maestro acompasa su paso al del generador del cerebro: en cada relevo corrige K veces lo que se han separado.
 vias=O>D:F,...  multiplica por F, antes de empezar, las sinapsis de las vías que van de O a D (por el principio de sus nombres).
+golgi=F      multiplica por F la ganancia del control de cada capa de granulosas (la opción «golgi» del genoma; simulador._golgi_paso).
+plazo=MS     cuánto antes del error estaba lo que hay que corregir (cambia_plazo; por omisión, el del genoma: 80).  Lo que tarda, en p124.
 control=1    las fibras paralelas de las microzonas no cambian: lo que gane es costumbre, reflejo u otra vía.
 leccion2     otra lección que se practica después: ¿se lleva por delante la primera?
 pausa=       lo que hace después por su cuenta (α = 0), aprendiendo: «mirar:5», cinco minutos sin practicar; «pasos:5», practicando solo.
 reposo=S     tras cada etapa, S segundos de descanso (mira a su alrededor, con el aprendizaje en marcha) y otro examen: lo que queda de
              lo practicado cuando la memoria rápida se ha apagado.
 media=M      examina además con la media de los pesos en los últimos M minutos de práctica: lo que guardaría una memoria más lenta.
-cerca=Q      en «pasar», el maestro sin guion (lecciones.Pasar.CERCA_Q).
+kguia=K      lo deprisa que lleva el cuerpo el maestro: la parte de lo que falta que recorre en cada tic (sesion.K_GUIA, 0,39).
+cerca=Q      en «recoger» y «pasar», el maestro sin guion (lecciones.Recoger.CERCA_Q).
 CEREBRO_CUERPO="ganancia=7,largo=0.6"   músculos cuya fuerza depende de su longitud (cuerpo.Esqueleto.LARGO).
 compas=1     el compás del maestro lo lleva la sesión (Compas, como en la escuela) y no Zancada; hacen lo mismo.
 CEREBRO_MEMORIA="tau_cons_cb_s=120,tau_vuelta_cb_s=60"   la memoria de dos velocidades del cerebelo, la del motor (simulador.activar_memoria).
@@ -49,7 +54,8 @@ from cerebro import nucleo as nk                                # noqa: E402
 from cerebro.genoma.aprendizaje import CABEZA, ORDEN            # noqa: E402
 from entrenamiento.cinematica import CADERA, RODILLA, TOBILLO   # noqa: E402
 from entrenamiento.lecciones import LECCIONES                   # noqa: E402
-from entrenamiento.sesion import Sesion                         # noqa: E402
+from entrenamiento import sesion                               # noqa: E402
+from entrenamiento.sesion import Ayuda, Sesion                  # noqa: E402
 
 CLAVE = dict(andar='adelante_por_minuto', pasos='adelante_por_minuto', comer='bocados_por_minuto', ir_a_comida='bocados', buscar='bocados', descansar='sentado_s',
              mirar='mirando', dormir='tumbado_s', volver_a_casa='distancia_final', recoger='movidos_por_minuto', pasar='movidos_por_minuto', llevar='movidos_por_minuto')
@@ -74,6 +80,29 @@ def escala_vias(c, texto):
                 n += 1
         print(f'   {via} x {f} ({n} proyecciones)')
     c.a_la_tarjeta('syn_w')
+
+
+def cambia_plazo(c, texto):
+    """«plazo=250»: lo que espera cada espiga de la fibra paralela antes de mirar si llegó la trepadora (ms), en las
+    microzonas de un cerebro ya desarrollado (la opción «plz» del genoma)."""
+    if not texto:
+        return
+    r, L = c.red, c.red.PRO[9]
+    for q, pr in enumerate(r.proys):
+        if pr.regla.startswith('cerebelo') and ('.zonas.' in pr.destino or 'cbl.cabeza.' in pr.destino):
+            L[q] = int(texto)
+    if int((c.red.PRO[7] + L).max()) >= r.r_anillo:
+        raise SystemExit(f'el anillo de espigas solo guarda {r.r_anillo} ms')
+    if c.gpu is not None:                                       # la tarjeta tiene su copia: en la lista de tareas y en la de proyecciones
+        g = c.gpu
+        T, P = g.d_TAREA.copy_to_host(stream=g.flujo), g.d_PROI.copy_to_host(stream=g.flujo)
+        g.flujo.synchronize()
+        T[7] = np.where(T[1] == 1, c.red.PRO[7][T[0]] + L[T[0]], T[7])
+        P[9, :len(L)] = L
+        g.d_TAREA.copy_to_device(T, stream=g.flujo)             # encima de la suya: el motor guarda la referencia
+        g.d_PROI.copy_to_device(P, stream=g.flujo)
+        g.flujo.synchronize()
+    print(f'   plazo de las microzonas: {texto} ms')
 
 
 class Zonas:
@@ -235,10 +264,14 @@ def main(salida, op):
     cu, s = preparar('')
     c = cu.c
     escala_vias(c, op.get('vias'))
+    c._golgi = c._golgi * float(op.get('golgi', 1))
+    cambia_plazo(c, op.get('plazo'))
+    if op.get('kguia'):
+        sesion.K_GUIA = float(op['kguia'])
     s.rng = np.random.default_rng(int(op.get('semilla', 1)) * 101)
     nombre, minutos, alfa = op.get('leccion', 'andar'), float(op.get('minutos', 4)), float(op.get('alfa', 1))
     evals, seg = int(op.get('evals', 2)), float(op.get('seg', 30))
-    LECCIONES['pasar'].CERCA_Q = float(op.get('cerca', LECCIONES['pasar'].CERCA_Q))
+    LECCIONES['recoger'].CERCA_Q = float(op.get('cerca', LECCIONES['recoger'].CERCA_Q))        # y «pasar», que lo hereda
     etapas = [float(x) for x in op.get('etapas', '1,2,4').split(',')]
     z = Zonas(c)
     control = op.get('control') == '1'
@@ -301,6 +334,9 @@ def main(salida, op):
     # muestra cada 10 s).  Se examina aparte: si lleva mejor el paso, a lo aprendido le falta una memoria más lenta
     lenta = dict(w=0.0, n=0.0, tau=60.0 * float(op.get('media', 0)))
 
+    ayuda = Ayuda(*(float(x) for x in op['ayuda'].split(':'))) if op.get('ayuda') else None
+    empieza = [60.0 * float(op.get('empieza', 1))]
+
     def practica(otra, mins, a, premio, trozo=10.0 if op.get('media') else 30.0):
         hecho = 0.0
         while hecho < mins * 60.0 - 1e-6:
@@ -309,7 +345,8 @@ def main(salida, op):
             zan.lec, zan.sigue = lec, float(op.get('sigue', 0))
             if op.get('compas') == '1':                        # que lo tome la sesión, como en la escuela
                 zan.sigue, s.sigue = 0.0, zan.sigue
-            r = s.episodio(lec, a, entrenar=True, premiar=premio)
+            r = s.episodio(lec, a, entrenar=True, premiar=premio, ayuda=ayuda if a > 0 and empieza[0] <= 0 else None)
+            empieza[0] -= r['segundos']
             zan.lec = None
             hecho += r['segundos']
             if lenta['tau']:
@@ -328,7 +365,7 @@ def main(salida, op):
             c.red.pr_eta0[z.proy] = etas[min(i, len(etas) - 1)]
         r = practica(nombre, e - hecho, alfas[min(i, len(alfas) - 1)], premiar)
         hecho = e
-        print(f"   guiado: acierto {r['acierto']:.3f}, {clave} {r.get(clave)}", flush=True)
+        print(f"   guiado: acierto {r['acierto']:.3f}, {clave} {r.get(clave)}, llevado el {r['alfa']:.0%}", flush=True)
         mide(f'tras {e:g} min', e)
         if lenta['tau']:
             w = z.lee()
@@ -359,8 +396,8 @@ def main(salida, op):
         cu2.cargar(carpeta, cerebro=False)
         cu2.c.q.plast = 2.0
         s2 = Sesion(cu2, Mundo(1), np.random.default_rng(38), premio='dulce')
-        z2 = Zonas(cu2.c)
-        z2.w0, z2.antes = w0, antes
+        z2 = Zonas(cu2.c)                                       # las mismas sinapsis que se miraban: la poda puede haber quitado alguna
+        z2.sin, z2.zona, z2.tope, z2.n, z2.w0, z2.antes = z.sin, z.zona, z.tope, z.n, w0, antes
         mide('guardado y vuelto a cargar', hecho, s2, z2)
 
 

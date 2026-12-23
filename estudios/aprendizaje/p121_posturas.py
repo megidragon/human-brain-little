@@ -11,8 +11,10 @@ maestro y la intención del cerebro:
 De cada articulación que cuenta en la lección: maestro -> llevado / suelto.  Debajo, la correlación en el tiempo entre lo que pide
 el maestro y la intención («llevado»), que es lo que se puede aprender con el cuerpo en su sitio.
 
+ayuda=U:E:L empieza=M   el maestro solo ayuda cuando el alumno se equivoca (sesion.Ayuda), tras M minutos llevado según «alfas»
 alfas=1:2,0.5:1      en vez de alfa y minutos: tramos de α:minutos, o de α:minutos:eta
 adapta=0.9:10        la oliva se acostumbra al error que no cambia: descuenta 0,9 de su media de los últimos 10 s (Sesion.adapta)
+cerca=Q              en «recoger» y «pasar», el maestro sin guion (lecciones.Recoger.CERCA_Q)
 cadena=codo,hombro   además, fase a fase, los Hz de cada eslabón (flexor/extensor) de esas articulaciones del lado derecho (lado=I: izquierdo)
 """
 import sys
@@ -20,7 +22,7 @@ import sys
 import numpy as np
 
 from p38_imitacion import preparar
-from p113_aprende import CLAVE, Zonas, escala_vias
+from p113_aprende import CLAVE, Zonas, escala_vias, cambia_plazo
 from p117_eslabones import CADENA
 
 from cerebro.genoma.aprendizaje import ORDEN                   # noqa: E402
@@ -28,6 +30,8 @@ from cerebro.genoma.aprendizaje import ORDEN                   # noqa: E402
 from cerebro.genoma.salidas import SEGMENTOS                   # noqa: E402
 from cerebro.genoma.tronco import musculo                      # noqa: E402
 from entrenamiento.lecciones import LECCIONES                  # noqa: E402
+from entrenamiento import sesion                               # noqa: E402
+from entrenamiento.sesion import Ayuda                         # noqa: E402
 
 
 def eslabones(r, segs, h):
@@ -87,8 +91,13 @@ def nombres_zona(z, i):
 def main(op):
     cu, s = preparar('')
     escala_vias(cu.c, op.get('vias'))
+    cu.c._golgi = cu.c._golgi * float(op.get('golgi', 1))
+    cambia_plazo(cu.c, op.get('plazo'))
+    if op.get('kguia'):                                         # lo deprisa que lleva el cuerpo el maestro (parte de lo que falta, por tic)
+        sesion.K_GUIA = float(op['kguia'])
     s.rng = np.random.default_rng(int(op.get('semilla', 1)) * 101)
     ids = eslabones(cu.c.red, op['cadena'].split(','), op.get('lado', 'D')) if op.get('cadena') else {}
+    LECCIONES['recoger'].CERCA_Q = float(op.get('cerca', LECCIONES['recoger'].CERCA_Q))        # y «pasar», que lo hereda
     z, m = Zonas(cu.c), Mira(s, ids)
     nombre, minutos, seg, trozo = op['leccion'], float(op.get('minutos', 3)), float(op.get('seg', 40)), float(op.get('trozo', 30))
     if op.get('control') == '1':
@@ -99,6 +108,7 @@ def main(op):
         s.adapta = tuple(map(float, op['adapta'].split(':')))
     plan = [tuple(map(float, x.split(':'))) for x in op.get('alfas', f"{op.get('alfa', 1)}:{minutos}").split(',')]     # α:minutos[:eta], por orden
     minutos = sum(x[1] for x in plan)
+    ayuda, total = Ayuda(*(float(x) for x in op['ayuda'].split(':'))) if op.get('ayuda') else None, 0.0
     for alfa, mins, *eta in plan:
         if eta:
             cu.c.red.pr_eta0[z.proy] = eta[0]
@@ -106,8 +116,9 @@ def main(op):
         while hecho < mins * 60.0 - 1e-6:
             lec = LECCIONES[nombre](s.m, s.rng)
             lec.duracion_s = min(trozo, mins * 60.0 - hecho)
-            s.episodio(lec, alfa, entrenar=True, premiar=False)
+            s.episodio(lec, alfa, entrenar=True, premiar=False, ayuda=ayuda if total >= 60.0 * float(op.get('empieza', 1)) - 1e-6 else None)
             hecho += lec.duracion_s
+            total += lec.duracion_s
     res = {}
     for modo, alfa in (('llevado', 1.0), ('suelto', 0.0)):
         lec = LECCIONES[nombre](s.m, np.random.default_rng(1000))
@@ -116,10 +127,12 @@ def main(op):
         r = res[modo][0]
         print(f"{nombre}, {minutos:g} min; {modo}: acierto {r['acierto']}, {CLAVE[nombre]} {r.get(CLAVE[nombre])}  "
               + ' '.join(f'{k} {v}' for k, v in r.items() if k in lec.medidas and k not in ('segundos', CLAVE[nombre])), flush=True)
+    if op.get('traza'):                                        # tic a tic: fase, lo que pide el maestro, lo que quiere el cerebro, los Hz de «cadena»
+        np.savez_compressed(op['traza'], claves=np.array(['.'.join(map(str, k)) for k in ids]), **{f'{m_}_{x}': np.array(res[m_][i]) for m_ in res for i, x in ((1, 'fase'), (2, 'maestro'), (3, 'cerebro'), (4, 'hz'))})
     rel = lec.relevantes
     canales = [i for i in range(20) if rel.q.ravel()[i]] + [20 + i for i in range(3) if rel.cabeza[i]] + ([23] if rel.boca else [])
     noms = [f'{SEGMENTOS[i % 10][:7]}.{"id"[i // 10]}' for i in range(20)] + ['giro', 'cabeceo', 'ladeo', 'boca']
-    print(' ' * 24 + ''.join(f'{noms[i]:>21}' for i in canales))
+    print(' ' * 24 + ''.join(f'{noms[i]:>26}' for i in canales))
     fases = [f for i, f in enumerate(res['llevado'][1]) if f not in res['llevado'][1][:i]]
     for f in fases + ['(todo)']:
         fila = ''
@@ -129,7 +142,7 @@ def main(op):
                 sel = np.array([f == '(todo)' or x == f for x in res[modo][1]], bool)
                 y = res[modo][2 + col][sel, i] if sel.any() else np.array([np.nan])
                 v.append(np.nanmean(y) if np.isfinite(y).any() else np.nan)
-            fila += f'   {v[0]:+.2f} -> {v[1]:+.2f}/{v[2]:+.2f}'
+            fila += f'   {v[0]:+.2f} -> {v[1]:+.2f}/{v[2]:+.2f}±{np.nanstd(y) if np.isfinite(y).any() else np.nan:.2f}'
         n = [np.mean([f == '(todo)' or x == f for x in res[k][1]]) for k in ('llevado', 'suelto')]
         print(f'{f[:14]:<14}{n[0]:4.0%}{n[1]:5.0%} ' + fila)
     g, q = res['llevado'][2], res['llevado'][3]
@@ -137,7 +150,7 @@ def main(op):
     for i in canales:
         ok = np.isfinite(g[:, i])
         r = np.corrcoef(g[ok, i], q[ok, i])[0, 1] if ok.sum() > 10 and g[ok, i].std() > 1e-6 and q[ok, i].std() > 1e-6 else np.nan
-        fila += f'{r:+.2f} ({g[ok, i].std():.2f}, {q[ok, i].std():.2f})'.rjust(21)
+        fila += f'{r:+.2f} ({g[ok, i].std():.2f}, {q[ok, i].std():.2f})'.rjust(26)
     print('correlación (desviac.)  ' + fila)
     if ids:
         claves = list(ids)

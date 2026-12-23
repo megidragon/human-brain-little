@@ -30,13 +30,16 @@ Para coger y mover cosas (leccion=recoger | pasar), lo que se le puede añadir:
               cuánto (0, 0,3, 0,8 y 2 s); 5, además, el objeto suelto que le roza la palma (a menos de `roce` m).  `pctx`: a qué
               parte de las dendritas de las granulosas llega
   alfa=auto   la guía se retira poco a poco: de 1 a `alfa_min` en la parte `retira` de la práctica.  Un número: siempre esa
+  lento=T     la orden pasa además por un filtro de T ms: lo que tarda en el cerebro (el canal lento del núcleo y el NMDA de las premotoras)
+  ayuda=U:E:L el maestro deja intentar y solo lleva el cuerpo, L segundos, cuando el alumno pasa E segundos a más de U de lo que le pide
+              (sesion.Ayuda); los primeros `empieza` minutos lo lleva del todo
   ligero=1    el maestro señala el error entero aunque apenas mueva el cuerpo;  meta=1 kg=K  el error es la distancia a la
               postura que pide, y el brazo se acerca a ella en la parte K del camino por tic
   prension=H  reflejo de prensión del recién nacido: H Hz al flexor de los dedos al rozar algo la palma, que se cansa en `adapta_p` s
   lenta=M     memoria lenta: se examina con la media de los pesos en los últimos M minutos (con_rapida=1: con los de ahora);
               `vuelta`: en cuántos minutos la rápida vuelve a ella
   mapa=1      las granulosas de cada lado solo reciben del brazo y del cuello de ese lado (como «sep» en el genoma)
-  cerca=Q     en «pasar», el maestro sin guion: cierra o abre la mano cuando al hombro y al codo les falta menos de Q
+  cerca=Q     en «recoger» y «pasar», el maestro sin guion: cierra o abre la mano cuando al hombro y al codo les falta menos de Q
   fases=1     al acabar, la postura del brazo en cada fase del guion frente a la que pide el maestro
 """
 import math
@@ -51,7 +54,7 @@ from cerebro.interfaz.cuerpo import Esqueleto                    # noqa: E402
 from entrenamiento.cinematica import CADERA                      # noqa: E402
 from entrenamiento.lecciones import LECCIONES                    # noqa: E402
 from entrenamiento.mundo import TIC_S, Mundo                     # noqa: E402
-from entrenamiento.sesion import K_GUIA, LADOS                   # noqa: E402
+from entrenamiento.sesion import K_GUIA, LADOS, Ayuda            # noqa: E402
 
 DT = TIC_S
 NZ = 40                                                          # lado * 20 + segmento * 2 + (0 flexor, 1 extensor)
@@ -100,11 +103,17 @@ class Banco:
         self.husos, self.hzg, self.N = g('husos', 10), g('hzg', 3.0), g('n', 3000)
         self.eta, self.base_cf, self.topeP = g('eta', 0.02), g('base_cf', 0.5), g('tope', 1.0)
         self.retraso, self.ruido = g('retraso', 2), g('ruido', 1.0)
+        self.lento_ms, self.sal_f = g('lento', 0.0), np.zeros(NZ)  # lo que tarda de más la orden en llegar al músculo (un filtro de tantos ms)
         self.copia, self.contexto, self.memoria = g('copia', 1), g('contexto', 0), g('memoria', 0.4)
         self.ligero = g('ligero', 0)                              # 1: el maestro señala el error entero aunque apenas mueva el cuerpo
         # meta=1: el maestro tira hacia donde quiere llegar y lleva el brazo poco a poco («kg», parte del camino por tic); la carga es la
         # distancia entre lo que quiere el alumno y esa meta, no entre lo que quiere y por dónde va el brazo
         self.meta, self.kg = g('meta', 0), g('kg', K_GUIA)
+        # desvio=F:S  la regla con signo aprende lo que el error se aparta de su media de los últimos S segundos; de esa media, solo la
+        # parte 1 - F.  Sin él, el peso medio persigue a cada fase del gesto y no queda guardado qué toca en cada una
+        f_, _, t_ = op.get('desvio', '0:5').partition(':')
+        self.desvio, self.t_desvio, self.media_e = float(f_), float(t_ or 5), np.zeros((2, 20))
+        self.piso = g('piso', 0.0)                                # con «ayuda»: lo que guía el maestro mientras no lleva el cuerpo
         self.umbral = g('umbral', 0.5)                           # parte del tiempo que cada granulosa calla
         self.reflejo = g('reflejo', 1.5)                         # Hz del reflejo del tendón con carga plena
         self.reciproca, self.fase_viva = g('reciproca', 0.5), g('fase_viva', 0)
@@ -224,6 +233,9 @@ class Banco:
         pc = y.reshape(NZ)
         self.y = 0.6 * self.y + 0.4 * pc
         sal = np.clip(-2.0 * self.y, -1, 1) * self.mando          # con todos los pesos en 0 o en 1, el mando entero
+        if self.lento_ms:
+            self.sal_f += (sal - self.sal_f) * (1.0 - math.exp(-DT * 1000.0 / self.lento_ms))
+            sal = self.sal_f.copy()
         if aprende:
             n0 = self.hist[self.retraso]
             tr = (cf * 0.05).reshape(2, 20)
@@ -233,8 +245,11 @@ class Banco:
             elif self.regla == 'suma':
                 self.W += self.eta * (alfa - tr)[:, :, None] * n0[:, None, :]
             elif self.regla == 'signo':
-                ant = tr.reshape(2, 10, 2)[:, :, ::-1].reshape(2, 20)
-                self.W -= self.eta * (tr - ant)[:, :, None] * n0[:, None, :]
+                e_ = tr - tr.reshape(2, 10, 2)[:, :, ::-1].reshape(2, 20)
+                if self.desvio:
+                    self.media_e += (e_ - self.media_e) * (1.0 - math.exp(-DT / self.t_desvio))
+                    e_ = e_ - self.desvio * self.media_e
+                self.W -= self.eta * e_[:, :, None] * n0[:, None, :]
             elif self.regla == 'blanda':
                 self.W += self.eta * (alfa * (1 - self.W) ** self.mu_w - tr[:, :, None] * self.W ** self.mu_w) * n0[:, None, :]
             else:
@@ -247,7 +262,7 @@ class Banco:
             np.clip(self.W, 0.0, 1.0, out=self.W)
         return sal
 
-    def episodio(self, nombre, alfa, semilla, aprende, segundos=None):
+    def episodio(self, nombre, alfa, semilla, aprende, segundos=None, ayuda=None):
         m = self.m
         lec = LECCIONES[nombre](m, np.random.default_rng(semilla))
         lec.preparar()
@@ -270,6 +285,12 @@ class Banco:
         for k in range(int(dur / DT)):
             g = next(guion)
             nuevo = ~np.isnan(g.q)
+            if ayuda is not None:
+                rel_ = sel & nuevo
+                alfa, coge = ayuda.paso(np.abs(qc - np.nan_to_num(g.q))[rel_].max() if rel_.any() else 0.0)
+                if coge:
+                    gq[:] = np.nan                                # parte de donde está el cuerpo
+                alfa = max(alfa, self.piso)
             emp = nuevo & np.isnan(gq)
             gq[emp] = q_ejec[emp]
             gq = np.where(nuevo, gq + self.kg * (np.nan_to_num(g.q) - np.nan_to_num(gq)), np.nan)
@@ -373,6 +394,8 @@ class Banco:
         r = lec.resultado()
         r['acierto'] = 1 - float(np.mean(err)) if err else float('nan')
         r['hz'] = float(np.abs(self.orden).mean())
+        if ayuda is not None:
+            r['ayudado'], r['ayudas'] = ayuda.ayudado / max(ayuda.tics, 1), ayuda.veces
         r['acerca'] = 60.0 * acerca / dur
         return r
 
@@ -386,7 +409,7 @@ def main():
     nombre, minutos = op.get('leccion', 'andar'), float(op.get('minutos', 10))
     b = Banco(op)
     clave = CLAVE.get(nombre)
-    LECCIONES['pasar'].CERCA_Q = float(op.get('cerca', 0.0))
+    LECCIONES['recoger'].CERCA_Q = float(op.get('cerca', 0.0))        # y «pasar», que lo hereda
 
     agarres = lambda rr: f"  agarres {np.mean([r['agarres'] * 60 / r['segundos'] for r in rr]):.1f}" if 'agarres' in rr[0] else ''
 
@@ -409,13 +432,14 @@ def main():
     prox = 1.0
     while hecho < minutos:
         a = alfa if op.get('alfa', 'auto') == 'auto' else float(op['alfa'])
-        r = b.episodio(nombre, a, 5000 + k, True, segundos=30)
+        ay = Ayuda(*(float(x) for x in op['ayuda'].split(':'))) if 'ayuda' in op and hecho >= float(op.get('empieza', 1)) - 1e-9 else None
+        r = b.episodio(nombre, a if ay is None and 'ayuda' not in op else 1.0, 5000 + k, True, segundos=30, ayuda=ay)
         hecho += 0.5
         k += 1
         if op.get('alfa', 'auto') == 'auto':
             alfa = max(float(op.get('alfa_min', 0.2)), 1.0 - hecho / (float(op.get('retira', 0.7)) * minutos))
         if hecho >= prox:
-            evalua(f'{hecho:.0f} min (alfa {a:.2f})')
+            evalua(f'{hecho:.0f} min (alfa {a:.2f})' if ay is None else f"{hecho:.0f} min ({r['ayudas']:.0f} ayudas, {r['ayudado']:.0%})")
             prox *= 2 if prox < 4 else 1.5
     evalua('al acabar')
     if op.get('fases'):

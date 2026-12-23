@@ -212,6 +212,18 @@ for _kv in filter(None, os.environ.get('CEREBRO_MEMORIA', '').split(',')):
     MEMORIA[_kv.split('=')[0].strip()] = float(_kv.split('=')[1])
 
 
+def _corticonuclear():
+    """Los canales por los que una Purkinje frena al núcleo de su microzona, y su peso: el rápido («pcn») y el lento («pcl», ENSAYO).
+
+    A cada neurona del núcleo le llegan 20 Purkinje, y las de una microzona, que comparten las fibras paralelas, disparan algo
+    sincronizadas (correlación de 0,1 entre 5 y 40 Hz).  Al sumar 20, esa sincronía se multiplica hasta 0,7: con la inhibición rápida
+    todo el núcleo latía a la vez y la orden de una postura, que en las Purkinje era 9 veces su ruido, salía del núcleo en 3,6 y llegaba
+    a las motoneuronas en 1,5.  Con la lenta el núcleo sigue la media de las Purkinje y no sus golpes: 16 en el núcleo y 7 en las
+    motoneuronas; el codo distingue 9 posturas en vez de 2 o 3 (p119_cadena.py, curva=1; p122_ritmo.py).  En el núcleo de verdad, con
+    las Purkinje disparando a decenas de Hz, el GABA que rebosa de sus botones deja también una inhibición sostenida (Telgkamp y cols. 2004)."""
+    return [(c, GUIA.get(k, v)) for c, k, v in (('inh', 'pcn', 0.15), ('inh_lenta', 'pcl', 0.0)) if GUIA.get(k, v) > 0]
+
+
 def _separa_brazo(G):
     """Las proyecciones de y hacia las premotoras se escriben para una sola capa de 20 grupos (ORDEN); aquí se reparten entre las dos
     poblaciones de «prb».  En ORDEN, por cuartos: flexores de piernas y tronco, flexores del brazo, extensores de lo primero y del brazo."""
@@ -546,7 +558,8 @@ def conexiones(G):
                       sobre=0.6, vigor=0.6, via='trepadora del músculo contrario, por las interneuronas moleculares', **F)
             G.con('bul.oliva.{c}.zonas', NUC_Z, 3, o=oj, d=oj, sigma=1.0, w=GUIA.get('col', 0.05),
                   via='colaterales trepadoras de la microzona', **F)
-            G.con(PURK_Z, NUC_Z, 20, o=oj, d=oj, sigma=1.0, w=GUIA.get('pcn', 0.15), via='corticonuclear de la microzona', **F)
+            for canal, w in _corticonuclear():
+                G.con(PURK_Z, NUC_Z, 20, canal=canal, o=oj, d=oj, sigma=1.0, w=w, via='corticonuclear de la microzona', **F)
             G.con(NUC_Z, ROJO_Z, 10, o=oj, d=oj, sigma=1.0, w=GUIA.get('nr', 0.30), via='interpósito-rúbrica (cruzada)', **F)
             # «salk»: sinapsis rubroespinales por neurona (muchas y pequeñas en vez de pocas y grandes);
             # «salia»: peso sobre las Ia (por omisión el mismo que sobre las premotoras)
@@ -602,7 +615,8 @@ def conexiones(G):
                 G.con('bul.oliva.{c}.cabeza', PURK_C, 1, canal=canal, o=o, d=oj, sigma=1.0, w=w, unico=True, sobre=0.6, vigor=0.6,
                       via='fibra trepadora de la microzona (cruzada)' if canal == 'trepadora' else 'trepadora del músculo contrario, por las interneuronas moleculares', **F)
             G.con('bul.oliva.{c}.cabeza', NUC_C, 3, o=oj, d=oj, sigma=1.0, w=GUIA.get('col', 0.05), via='colaterales trepadoras de la microzona', **F)
-            G.con(PURK_C, NUC_C, 20, o=oj, d=oj, sigma=1.0, w=GUIA.get('pcn', 0.15), via='corticonuclear de la microzona', **F)
+            for canal, w in _corticonuclear():
+                G.con(PURK_C, NUC_C, 20, canal=canal, o=oj, d=oj, sigma=1.0, w=w, via='corticonuclear de la microzona', **F)
             G.con(NUC_C, 'pon.reticular.{c}.cabeza', 10, o=oj, d=oj, sigma=1.0, w=GUIA.get('nr', 0.30), via='cerebelorreticular (cruzada)', **F)
             G.con('pon.reticular.{c}.cabeza', PREM_C, GUIA.get('salk', 8), o=oj, d=oj, sigma=1.0, w=sal * GUIA.get('bsal', 1.0), via='reticulobulbar (cruzada)', **F)
             G.con('pon.reticular.{c}.cabeza', FRENO_C, GUIA.get('salk', 8), o=oj, d=oj, sigma=1.0, w=GUIA.get('salia', sal), via='reticulobulbar (cruzada)', **F)

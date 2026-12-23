@@ -1,0 +1,26 @@
+# P123, 23 de diciembre de 2026: qué se puede leer del brazo en las granulosas mientras el maestro lo lleva.  Escala 0,1 en la tarjeta.  Recetas completas en guia_gy1.txt, guia_gz1.txt y guia_gz2.txt.  Músculos CEREBRO_CUERPO="ganancia=7,largo=0.6".
+V  = vias=bul.oliva.I.zonas>cbl.zonas.D.purkinje:0.1,bul.oliva.D.zonas>cbl.zonas.I.purkinje:0.1,med.asta.D.inhibidora>sal.medular.D.moto:0,med.asta.I.inhibidora>sal.medular.I.moto:0
+Vz = vias=bul.oliva.I.zonas>cbl.zonas.D.purkinje:0.1,bul.oliva.D.zonas>cbl.zonas.I.purkinje:0.1,med.asta.D.inhibidora>sal.medular.D.moto:0,med.asta.I.inhibidora>sal.medular.I.moto:0,pon.np.I.motor>cbl.ant.D.golgi:0,pon.np.I.motor>cbl.VIII.D.golgi:0,pon.np.D.motor>cbl.ant.I.golgi:0,pon.np.D.motor>cbl.VIII.I.golgi:0
+
+#### gz2 · seg=90 leccion=pasar cerca=0.25
+gz2: 90 s, 1766 tics; lleva algo el 42% del tiempo; cbl.VIII.D.granulo 0.30 Hz, ent.propio.D.cuerpo 17.59 Hz, ent.tacto.D.cuerpo 3.39 Hz, cbl.zonas.D.purkinje 41.26 Hz, cbl.zonas.D.nucleo 16.41 Hz
+   correlación en lo no visto                     lleva  tronco  hombro    codo  muneca   dedos
+   la postura (sin más)                            0.94    1.00    1.00    1.00    1.00    1.00
+   la postura y si lleva algo                      1.00    1.00    1.00    1.00    1.00    1.00
+     y sus productos                               1.00    1.00    1.00    1.00    1.00    1.00
+   husos, 50 ms                                    0.81    0.97    0.95    0.98    0.96    0.96
+   tacto, 50 ms                                    0.59    0.67    0.64    0.68    0.63   -0.03
+   granulosas, 50 ms                               0.91    0.97    0.95    0.97    0.96    0.97
+      la capa entera: 0.30 Hz ± 13% (al azar sería ± 3%)
+     2000 al azar                                  0.79    0.90    0.88    0.90    0.88    0.88
+      lleva algo: con los pesos en sus topes la entrada cambia de 0.170 a 0.117 Hz (+37%); temblor 16%
+      codo por encima de su mitad: con los pesos en sus topes la entrada cambia de 0.190 a 0.112 Hz (+52%); temblor 17%
+      dedos por encima de su mitad: con los pesos en sus topes la entrada cambia de 0.177 a 0.118 Hz (+40%); temblor 18%
+   husos, 150 ms                                   0.83    1.00    0.98    1.00    0.99    0.99
+   tacto, 150 ms                                   0.35    0.87    0.84    0.88    0.83   -0.01
+   granulosas, 150 ms                              0.91    0.98    0.97    0.98    0.97    0.96
+      la capa entera: 0.30 Hz ± 5% (al azar sería ± 2%)
+     2000 al azar                                  0.80    0.93    0.91    0.93    0.91    0.88
+      lleva algo: con los pesos en sus topes la entrada cambia de 0.156 a 0.120 Hz (+26%); temblor 9%
+      codo por encima de su mitad: con los pesos en sus topes la entrada cambia de 0.183 a 0.130 Hz (+34%); temblor 9%
+      dedos por encima de su mitad: con los pesos en sus topes la entrada cambia de 0.167 a 0.122 Hz (+31%); temblor 13%
