@@ -17,7 +17,7 @@ Es un proceso aparte para enseñar a un cerebro de la red lo que en Minecraft ap
 
 No usa el servidor de Minecraft ni toca a los bots que viven en él. Cada alumno es un cerebro propio: empieza como una copia de la plantilla de cerebro nuevo de su escala y su semilla, que no se toca, y se guarda en `entrenamiento/alumnos/NOMBRE/`.
 
-**Quién aprende.** El que aprende es el alumno, un cerebro de la red. El maestro no aprende nada: es un programa fijo, sin red, que ya sabe hacer las ocho lecciones. Tampoco aprende el bot `Maestro` del servidor de Minecraft: es el mismo maestro moviendo un cuerpo del mod, sin alumno (ver [El maestro en Minecraft](#el-maestro-en-minecraft)).
+**Quién aprende.** El que aprende es el alumno, un cerebro de la red. El maestro no aprende nada: es un programa fijo, sin red, que ya sabe hacer las diez lecciones. Tampoco aprende el bot `Maestro` del servidor de Minecraft: es el mismo maestro moviendo un cuerpo del mod, sin alumno (ver [El maestro en Minecraft](#el-maestro-en-minecraft)).
 
 **Lo conseguido hasta ahora (16 de diciembre de 2026, por la noche).** El alumno todavía no aprende las lecciones. El cerebro aprende del premio y lo conserva (par operante: de 25 a 57–62 respuestas por minuto; con las mismas gotas sin relación con la mano baja a 9), y el premio puesto en una sola parte del cuerpo enseña en una lección tranquila (`descansar`, brazo derecho, 20 min: +0,05 de acierto frente a +0,005 con gotas al azar). Una lección entera con el entrenador «partes» todavía no mejora de forma que se distinga del azar. Las causas encontradas, lo arreglado y los siguientes pasos están en [ESTUDIO_APRENDIZAJE.md](ESTUDIO_APRENDIZAJE.md), apartado 22. El entrenamiento largo de Claudio sigue parado hasta que la prueba corta salga bien.
 
@@ -36,7 +36,7 @@ Los archivos están en `entrenamiento/`:
 | `cinematica.py` | el cuerpo articulado del mod (`Cinematica.java`), traducido a Python |
 | `vision.py` | la imagen de luminancia del mod (`Vision.java`), con numba |
 | `maestro.py` | el piloto automático: mirar, girar, andar por un camino, alcanzar, llevar a la boca, sentarse, tumbarse |
-| `lecciones.py` | las ocho lecciones |
+| `lecciones.py` | las diez lecciones |
 | `premio.py` | el premio y sus controles |
 | `sesion.py` | un episodio: el control compartido, la intención del cerebro y lo que se mide |
 | `minecraft.py` | el maestro, sin red, moviendo un bot del servidor de Minecraft (ver [El maestro en Minecraft](#el-maestro-en-minecraft)) |
@@ -87,7 +87,7 @@ Cada alumno tiene:
 
 La carpeta `entrenamiento/alumnos/` no se versiona.
 
-**Prueba.** `python pruebas/prueba_entrenamiento.py` comprueba en unos 40 s, sin cerebro, que el maestro sigue sabiendo hacer las ocho lecciones. También prueba su rutina de Minecraft, con el mundo de entrenamiento haciendo de mod. Con `--cerebro` vive además 20 s de `comer` con la plantilla de 0,02, para comprobar la sesión entera.
+**Prueba.** `python pruebas/prueba_entrenamiento.py` comprueba en alrededor de un minuto, sin cerebro, que el maestro sigue sabiendo hacer las diez lecciones. También prueba su rutina de Minecraft, con el mundo de entrenamiento haciendo de mod. Con `--cerebro` vive además 20 s de `comer` con la plantilla de 0,02, para comprobar la sesión entera.
 
 **Velocidad.** A escala 0,02 en la GPU (RTX 3060), un episodio de 60 s simulados tarda unos 15 s, cuatro veces más deprisa que el tiempo real. Con tres alumnos a la vez tarda unos 22-24 s cada uno. El mundo cuesta en la CPU alrededor de 1,5 ms por tic; casi todo el tiempo es del cerebro.
 
@@ -204,12 +204,14 @@ Van de la más fácil a la más difícil. «Cuenta» es lo que decide el premio;
 |---|---:|---|---|---|---|
 | `mirar` | 60 s | de día | en el patio aparece comida en el suelo, a 1,5-3 m y hasta 80° a un lado, durante 3-5 s; gira la cabeza hacia ella | giro y cabeceo de la cabeza | ángulo medio entre la cabeza y la comida; tiempo a menos de 20° |
 | `comer` | 60 s | de día | le aparece comida en la mano derecha; cierra los dedos, lleva la mano a la boca, gira un poco la cabeza y abre la boca cuando la palma está a menos de 25 cm; baja el brazo y mastica 1 s | hombro, codo, muñeca y dedos derechos; cabeza; boca | bocados por minuto; tiempo con la mano a menos de 25 cm de la boca |
-| `andar` | 60 s | de día | anda hasta sitios al azar a 5-11 m por el prado, y gira en el sitio si el siguiente punto queda a más de 50° | caderas, rodillas y tobillos | metros por minuto |
+| `andar` | 60 s | de día | anda hasta sitios al azar a 5-11 m por el prado, y gira en el sitio si el siguiente punto queda a más de 50° | caderas, rodillas y tobillos | metros por minuto; metros por minuto que se acerca a donde iba (dar vueltas en redondo no cuenta) |
 | `ir_a_comida` | 45 s | de día | hay comida en una mesa a 3-7 m, a menos de 60° del frente: se gira hacia ella, anda hasta tenerla al alcance, se orienta, la coge y se la come | piernas, tronco, brazo derecho, cabeza y boca | bocados; segundos hasta el primero |
 | `buscar` | 55 s | de día | como la anterior, pero con la comida a la espalda: primero gira en el sitio hacia un lado al azar hasta tenerla delante | lo mismo | lo mismo |
 | `volver_a_casa` | 70 s | de 15 a 18 h | desde un sitio del prado a 2-12 m del patio, anda hasta la puerta mirándola, entra, va junto a la cama mirándola y se sienta en ella | piernas, tronco y cabeza | segundos hasta entrar en casa y hasta sentarse en la cama |
 | `descansar` | 40 s | de día | de pie 2 s, se sienta en el suelo, descansa 10-18 s y se levanta, una y otra vez | piernas y tronco | segundos sentado; veces que se sienta y se levanta |
 | `dormir` | 90 s | de 19 a 20 h | desde la puerta, por dentro, va a la cama, se sienta, se tumba y se queda quieto | todas las articulaciones (quedarse quieto) | segundos tumbado; segundos con los ojos cerrados; cuándo se tumbó |
+| `recoger` | 60 s | de día | de pie ante una mesa del prado, con un objeto a 0,55 o 0,85 m: alarga el brazo, cierra la mano, lo levanta, lo deja en el otro sitio abriendo la mano, y vuelta a empezar | brazo derecho, tronco y cabeza | veces que lo coge; veces que lo deja a 15 cm o más de donde estaba; metros que lo mueve; segundos que lo sostiene |
+| `llevar` | 60 s | de día | lo coge de la mesa, lo lleva andando en la mano 2,5-4,5 m y lo deja en el suelo; después, otra cosa de otra mesa | piernas, tronco, brazo derecho y cabeza | lo mismo, pero solo cuenta si queda a 1,5 m o más de la mesa |
 
 **El sueño no se enseña.** El maestro lleva el cuerpo a la cama, lo tumba y lo deja quieto, y eso es lo único que se imita. Cerrar los ojos y dormirse lo decide el interruptor de sueño y vigilia del propio cerebro, que el genoma ya trae. Por eso `dormir` mide también el tiempo con los párpados cerrados (los dos por debajo de 0,35, como los pinta el mod), que el maestro no guía nunca.
 

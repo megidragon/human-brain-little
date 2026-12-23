@@ -40,6 +40,7 @@ X_PASO = 0.15                  # medio paso: el tobillo va de +X a -X bajo la ca
 X_GIRO = 0.08                  # medio barrido del giro en el sitio: unos 32°/s
 ALTO_PIE = 0.08                # lo que se levanta el pie en el aire
 DEDOS_ABIERTOS, DEDOS_CERRADOS, DEDOS_SUELTOS = -0.4, 0.5, 0.0   # cierre 0,3 / 0,75 / 0,5
+DEDOS_SOLTAR = -0.7                               # cierre 0,15: por debajo de 0,25 la mano suelta lo que lleva (Bot.manos)
 BOCA_ABIERTA = 0.7
 
 
@@ -477,6 +478,23 @@ class Maestro:
             if m.mano[l] is objeto:
                 break
         for g in self.mover_brazo(l, BRAZO_REPOSO, 0.8, 'recoger', dedos=DEDOS_CERRADOS, tronco=0.0):
+            yield g
+
+    def dejar(self, punto, l=DER, limite_s=3.0):
+        """Lleva lo que tiene en la mano l hasta `punto` (donde se apoyará), abre la mano para soltarlo y la retira."""
+        m = self.m
+        p = np.asarray(punto, np.float64) - m.ref()
+        (qt, qh, qc, qm), _ = alcance(float(p @ m.cin.adelante), float(p[1]) + 0.12, m.cin.altura_cadera)
+        yield from self.mover_brazo(l, (qh, qc, qm), 1.0, 'acercar', dedos=DEDOS_CERRADOS, tronco=qt)
+        for _ in range(int(limite_s / TIC_S)):
+            g = self.guia('soltar')
+            self._postura(g)
+            self.tronco(g, qt)
+            self.brazo(g, l, qh, qc, qm, DEDOS_SOLTAR)
+            yield g
+            if m.mano[l] is None:
+                break
+        for g in self.mover_brazo(l, BRAZO_REPOSO, 0.8, 'retirar', dedos=DEDOS_ABIERTOS, tronco=0.0):
             yield g
 
     def a_la_boca(self, l=DER, limite_s=4.0):

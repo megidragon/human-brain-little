@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 """
 Prueba del entrenamiento por imitación: ¿el maestro sigue sabiendo hacer cada lección?
-(unos 35 s, en la CPU y sin cerebro)
+(alrededor de un minuto, en la CPU y sin cerebro)
 
     python pruebas/prueba_entrenamiento.py [--cerebro]
 
-Pasa las ocho lecciones con un alumno perfecto, en dos situaciones cada una. El alumno perfecto es
+Pasa las diez lecciones con un alumno perfecto, en dos situaciones cada una. El alumno perfecto es
 un cuerpo que hace exactamente lo que pide el maestro, con una boca que traga sola a los 600 ms,
 como la de la interfaz.  Comprueba, con márgenes amplios, que mira la comida, come, anda, va a por
-la comida y la busca, vuelve a casa, se sienta y se levanta, y se tumba en la cama.
+la comida y la busca, vuelve a casa, se sienta y se levanta, se tumba en la cama, y coge cosas de una mesa y las deja en otro
+sitio, sin moverse y llevándolas andando.
 
 Además, el maestro de Minecraft (entrenamiento/minecraft.py) en el mismo mundo, que hace de mod: su
 rutina a ciegas tiene que comer, andar, dar medias vueltas contadas por el vestíbulo (lo que cuenta
@@ -41,12 +42,14 @@ from entrenamiento.mundo import TIC_S, Mundo, angulo  # noqa: E402
 CRITERIOS = {
     'mirar': lambda r: r['mirando'] >= 0.9 and r['error_medio'] < 5.0,
     'comer': lambda r: r['bocados'] >= 10,
-    'andar': lambda r: r['metros_por_minuto'] >= 20.0,
+    'andar': lambda r: r['metros_por_minuto'] >= 20.0 and r['acercado_por_minuto'] >= 0.7 * r['metros_por_minuto'],
     'ir_a_comida': lambda r: r['bocados'] >= 1,
     'buscar': lambda r: r['bocados'] >= 1,
     'volver_a_casa': lambda r: r['en_casa_s'] is not None and r['en_cama_s'] is not None,
     'descansar': lambda r: r['sentarse'] >= 1 and r['levantarse'] >= 1 and r['sentado_s'] >= 20.0,
     'dormir': lambda r: r['tumbado_s'] >= 60.0,
+    'recoger': lambda r: r['movidos'] >= 5,
+    'llevar': lambda r: r['movidos'] >= 2 and r['movido_m'] >= 4.0,
 }
 
 

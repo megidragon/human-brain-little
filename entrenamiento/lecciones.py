@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Las lecciones del entrenamiento por imitación, de la más fácil a la más difícil.
+Las lecciones del entrenamiento por imitación, de la más fácil a la más difícil (y, al final, las de mover cosas).
 
 Cada lección:
 - prepara el mundo (dónde está el cuerpo, la comida y la hora);
@@ -15,7 +15,7 @@ import math
 import numpy as np
 
 from .cinematica import CADERA, CODO, DEDOS_MANO, DER, HOMBRO, MUNECA, RODILLA, SENTADO, TOBILLO, TRONCO, TUMBADO
-from .maestro import DEDOS_CERRADOS, Maestro
+from .maestro import BRAZO_REPOSO, DEDOS_CERRADOS, Maestro
 from .mundo import COMIDAS, LADOS_I, TIC_S, angulo, yaw_hacia
 
 PIERNAS = [(l, s) for l in LADOS_I for s in (CADERA, RODILLA, TOBILLO)]
@@ -221,22 +221,30 @@ class Andar(Leccion):
         m = self.m
         p = self.sitio_libre(m.patio, 0.0, 6.0)
         m.colocar(p[0], p[2], float(self.rng.uniform(-180, 180)))
-        self.medidas.update(metros=0.0)
+        self.destino, self.previo = None, None
+        self.medidas.update(metros=0.0, acercado=0.0)
 
     def guion(self):
         m, mae = self.m, self.maestro
         while True:
-            destino = self.sitio_libre(m.pos, 5.0, 11.0)
+            destino = self.destino = self.sitio_libre(m.pos, 5.0, 11.0)
             mae.mirada = lambda d=destino: d + np.array([0.0, 1.4, 0.0])
             yield from mae.andar_a(destino, parar_a=0.8)
             yield from mae.quieto(float(self.rng.uniform(0.5, 1.5)), 'quieto')
 
     def _tic(self, accion, andado):
         self.medidas['metros'] += andado
+        # lo que se ha acercado a donde iba: un cuerpo que da vueltas en redondo anda muchos metros y no llega a ningún sitio
+        if self.destino is not None:
+            d = math.hypot(self.destino[0] - self.m.pos[0], self.destino[2] - self.m.pos[2])
+            if self.previo is not None and self.previo[0] is self.destino:
+                self.medidas['acercado'] += self.previo[1] - d
+            self.previo = (self.destino, d)
 
     def resultado(self):
         r = dict(self.medidas)
         r['metros_por_minuto'] = 60.0 * r['metros'] / max(r['segundos'], 1e-9)
+        r['acercado_por_minuto'] = 60.0 * r.pop('acercado') / max(r['segundos'], 1e-9)
         return r
 
 
@@ -424,5 +432,113 @@ class Dormir(Leccion):
             self.medidas['ojos_cerrados_s'] += TIC_S
 
 
-LECCIONES = {c.nombre: c for c in (Mirar, Comer, Andar, IrAComida, Buscar, VolverACasa, Descansar, Dormir)}
+# ====================================================================== 8 y 9. recoger y llevar
+class Recoger(Leccion):
+    nombre = 'recoger'
+    descripcion = 'coger lo que hay en la mesa de delante, levantarlo y dejarlo en otro sitio de la mesa'
+    relevantes = Relevantes(articulaciones=BRAZO_D + TRONCO_AMBOS, cabeza=(0, 1))
+    CERCA, LEJOS = 0.55, 0.85               # los dos sitios de la mesa, en metros por delante del cuerpo
+    SOLTADO_A = 0.15                        # se cuenta como movido si queda al menos a esa distancia de donde estaba
+
+    def _delante_de_una_mesa(self):
+        """De pie ante una mesa del prado, con ella al alcance del brazo derecho.  Devuelve la mesa (centro)."""
+        m = self.m
+        fuera = [t for t in m.mesas if not m.dentro_de_casa(t[0] + 0.5, t[1] + 0.5)]
+        tx, tz = fuera[int(self.rng.integers(len(fuera)))]
+        mesa = np.array([tx + 0.5, 1.0, tz + 0.5])
+        lados = [(dx, dz) for dx, dz in ((0, -1), (0, 1), (-1, 0), (1, 0)) if m.libre(mesa[0] + 0.85 * dx, mesa[2] + 0.85 * dz)]
+        dx, dz = lados[int(self.rng.integers(len(lados)))]
+        m.colocar(mesa[0] + 0.85 * dx, mesa[2] + 0.85 * dz, yaw_hacia(-dx, -dz))
+        return mesa
+
+    def _sitio(self, delante):
+        """El punto de la mesa que queda a esa distancia por delante, en la línea de la mano derecha."""
+        m = self.m
+        p = m.pos + delante * m.cin.adelante - 0.19 * m.cin.izquierda
+        return np.array([p[0], m.altura_apoyo(p[0], m.H, p[2]), p[2]])
+
+    def _preparar(self):
+        self._delante_de_una_mesa()
+        self.lejos = bool(self.rng.random() < 0.5)
+        p = self._sitio(self.LEJOS if self.lejos else self.CERCA)
+        self.objeto = self.m.poner_comida(self.comida_al_azar(), p[0], p[2])
+        self._vigilar()
+
+    def _vigilar(self):
+        self.tenia, self.desde, self.ultimo = False, None, np.array(self.objeto.pos)
+        self.medidas.update(agarres=0, movidos=0, sostenido_s=0.0, movido_m=0.0)
+
+    def guion(self):
+        m, mae = self.m, self.maestro
+        while True:
+            o = self.objeto
+            mae.mirada = lambda: m.pos_objeto(o)
+            yield from mae.quieto(float(self.rng.uniform(0.4, 0.8)), 'esperar')
+            if m.mano[DER] is None:
+                yield from mae.alcanzar(o, DER)
+            if m.mano[DER] is o:
+                for g in mae.quieto(0.5, 'sostener'):
+                    mae.brazo(g, DER, *BRAZO_REPOSO, DEDOS_CERRADOS)
+                    yield g
+                self.lejos = not self.lejos
+                p = self._sitio(self.LEJOS if self.lejos else self.CERCA)
+                mae.mirada = lambda p=p: p
+                yield from mae.dejar(p, DER)
+            elif m.mano[DER] is None and np.linalg.norm(m.pos_objeto(o) - m.en_mundo(m.cin.mano[DER])) > 1.2:
+                p = self._sitio(self.LEJOS if self.lejos else self.CERCA)      # se cayó lejos: otra vez en la mesa
+                o.pos = p
+
+    def _tic(self, accion, andado):
+        m, me = self.m, self.medidas
+        tiene = any(x is self.objeto for x in m.mano)
+        if tiene and not self.tenia:
+            me['agarres'] += 1
+            self.desde = self.ultimo
+        if tiene:
+            me['sostenido_s'] += TIC_S
+        elif self.tenia and self.objeto in m.objetos:
+            d = float(math.hypot(*(self.objeto.pos - self.desde)[[0, 2]]))
+            me['movido_m'] = round(me['movido_m'] + d, 3)
+            if d >= self.SOLTADO_A:
+                me['movidos'] += 1
+        self.tenia = tiene
+        if self.objeto.pos is not None:
+            self.ultimo = np.array(self.objeto.pos)
+
+    def resultado(self):
+        r = dict(self.medidas)
+        r['movidos_por_minuto'] = 60.0 * r['movidos'] / max(r['segundos'], 1e-9)
+        return r
+
+
+class Llevar(Recoger):
+    nombre = 'llevar'
+    descripcion = 'coger lo que hay en la mesa, llevarlo andando en la mano y dejarlo en el suelo a unos metros'
+    relevantes = Relevantes(articulaciones=PIERNAS + BRAZO_D + TRONCO_AMBOS, cabeza=(0, 1))
+    SOLTADO_A = 1.5
+
+    def guion(self):
+        m, mae = self.m, self.maestro
+        while True:
+            o = self.objeto
+            mae.mirada = lambda: m.pos_objeto(o)
+            yield from mae.quieto(float(self.rng.uniform(0.4, 0.8)), 'esperar')
+            if m.mano[DER] is None:
+                yield from mae.alcanzar(o, DER)
+            if m.mano[DER] is o:
+                destino = self.sitio_libre(m.pos, 2.5, 4.5)
+                mae.mirada = lambda d=destino: d + np.array([0.0, 0.5, 0.0])
+                for g in mae.andar_a(destino, parar_a=0.4):
+                    mae.brazo(g, DER, *BRAZO_REPOSO, DEDOS_CERRADOS)
+                    yield g
+                yield from mae.dejar(m.pos + 0.45 * m.cin.adelante, DER)
+            # y otra vez desde una mesa, con otra cosa
+            yield from mae.quieto(0.5, 'quieto')
+            me = dict(self.medidas)
+            self._preparar()
+            self.medidas.update({k: me[k] for k in ('agarres', 'movidos', 'sostenido_s', 'movido_m')})
+            mae.medir_pies()
+
+
+LECCIONES = {c.nombre: c for c in (Mirar, Comer, Andar, IrAComida, Buscar, VolverACasa, Descansar, Dormir, Recoger, Llevar)}
 ORDEN = list(LECCIONES)
