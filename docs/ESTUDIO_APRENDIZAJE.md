@@ -8,6 +8,8 @@
 
 *El mismo día se entrenó a Claudio por imitación con ese cerebro: seis rondas de las ocho lecciones, 296 minutos simulados, sin ningún cambio en lo que hace solo. El entrenamiento se paró y se midió por qué: está en el apartado 15.*
 
+*23 de diciembre de 2026: con el maestro llevándole el cuerpo ya aprende a andar y a llevarse la comida a la boca, en minutos, y lo conserva un rato. Coger cosas y dejarlas en otro sitio, todavía no. Está en el apartado 25. El entrenamiento está parado a petición del usuario.*
+
 ## Conclusión
 
 El cerebro adulto no aprende por diseño. No es un fallo del entrenamiento de Claudio ni un parámetro mal ajustado: son siete causas, medidas una por una, y varias bastan por sí solas.
@@ -1324,6 +1326,8 @@ bash datos/reg/partes5.sh ; bash datos/reg/partes6.sh         # 22.6 y 22.7: rep
 
 ## 23. Por qué no aprende una acción integral: andar, de punta a punta (16 de diciembre de 2026)
 
+> **Nota del 23 de diciembre de 2026.** Los metros por minuto de P91, P92, P95 y P96 suman los pasos en cualquier dirección: también cuentan mecerse sin salir del sitio y dar vueltas. No distinguen andar de temblar (25.1).
+
 El apartado 22 dejó un límite de fondo sin medir: el premio enseña un ajuste fijo, no una acción. Aquí se estudia una acción integral en la simulación del cuerpo (`entrenamiento/mundo.py`, con las mismas reglas de marcha que el mod de Minecraft). Se eligió **andar**: pide cadera, rodilla y tobillo de las dos piernas, cada uno en su momento, y se mide en metros. Gatear no existe en el mod ni en el mundo simulado.
 
 **Resultado.** Andar falla por tres causas encadenadas. Arreglar solo la primera no lo resuelve (comprobado en 23.4).
@@ -1449,6 +1453,8 @@ python p96_credito.py minutos=5
 
 ## 24. Enseñar a andar: qué funciona y qué falta (17 de diciembre de 2026, provisional)
 
+> **Nota del 23 de diciembre de 2026.** Los metros por minuto de P99 y P102 suman los pasos en cualquier dirección: también cuentan mecerse sin salir del sitio y dar vueltas. No distinguen andar de temblar (25.1).
+
 Todo está como opción de ensayo, apagado por defecto: el genoma adoptado y las plantillas no han cambiado.
 
 **24.1 Circuitos nuevos** (opciones de `CEREBRO_GUIA`: `mmin=16,etmin=480,paso=0.08,pses=4,pimp=0.2,mus=0.6,mtasa=35,mop=0.4,msin=0.15`; cerebro de ensayo `w1`).
@@ -1487,3 +1493,176 @@ La semilla 2 gana a su control y lo conserva; la 1 no se distingue del suyo. No 
 **24.7 Parado el 17 de diciembre a petición del usuario.** Nada de este apartado está adoptado. Para seguir: terminar `mano2.sh` con su control y después andar con las dos reglas juntas (`datos/reg/mapa7.sh`, dos semillas y sus controles). Si ganan y se retiene, adoptar, validar y regenerar.
 
 **24.8 Ana y Beto, regenerados con el genoma adoptado** (el de los apartados 20 a 22, sin nada del 24): escala 0,1, semillas 2 y 3, en la GPU. Sigue pendiente de antes el par operante del diseño final (`validar4.sh`, apartado 22): la última prueba completa con su control es `validar3.sh`, anterior a los últimos ajustes.
+
+## 25. Aprender haciendo lo que hace el maestro: andar, comer y mover cosas (23 de diciembre de 2026)
+
+El encargo era que el cerebro aprenda de verdad tareas como andar, comer o coger cosas y moverlas, que lo conserve, y que quede registrado cómo cambian los pesos. Hasta ahora ninguna lección con guía se notaba al soltar el cuerpo (apartados 15, 16 y 21).
+
+**Lo que hay ahora.** Con una receta nueva del genoma y del cerebelo, en minutos de práctica y a escala 0,1, un cerebro que no sabía hacerlo **anda solo** y **se lleva la comida a la boca solo**. Los controles, con el mismo entrenamiento y sin que cambien las sinapsis del cerebelo, no lo hacen. Lo aprendido sigue ahí después de otra actividad y después de guardar y volver a cargar el cerebro. **Coger cosas y dejarlas en otro sitio no está resuelto**: mueve como mucho 8 o 10 por minuto, de las 70 del maestro, y no lo sostiene (25.5). La receta todavía no es la del genoma adoptado: es la opción de ensayo `gy1` (25.9).
+
+![Lo que hace solo cada cerebro según practica, y cómo cambian sus pesos](figuras/progreso_23_diciembre.png)
+
+*Figura: `estudios/aprendizaje/p126_progreso.py`, con los datos de los ensayos ap13 y ap15 a ap23.*
+
+Todo se examina igual: cuerpo suelto (α = 0), sin premio, con el aprendizaje parado y siempre en las mismas situaciones.
+
+### 25.1 Los metros engañaban
+
+La cifra que juzgaba la marcha (`andado`, `metros_por_minuto`) sumaba los metros **en cualquier dirección**. Unas piernas que tiemblan mecen el cuerpo adelante y atrás y suman 40 metros por minuto sin salir del sitio, y dar vueltas también puntúa. El premio por andar (P95) y los exámenes de la marcha de los apartados 23 y 24 usaban esa cifra. Ahora se cuentan los metros **hacia delante** (`adelante_por_minuto`) y hacia la meta, y además se compara la zancada con la del maestro: la amplitud, si va a tiempo y qué parte del movimiento no se parece a la suya («resto», 0 es lo ideal).
+
+Conviene leer con esa reserva los resultados de P91, P92, P95, P96, P99 y P102 (apartados 23.4 y 24.1 a 24.5): sus m/min no distinguen andar de mecerse. `p90.metros` sí lleva signo.
+
+### 25.2 Qué fallaba en el cerebelo
+
+El maestro lleva el cuerpo, los músculos notan cuánto se les resiste, y ese error llega por la fibra trepadora a la microzona de cada músculo, que debería aprender a mandar lo que toca en cada momento (apartado 16). Se siguió el error eslabón a eslabón, con bancos sin cerebro (P112) y midiendo dentro del cerebro (P111 y P113 a P125).
+
+| Causa | Cómo se vio | Arreglo (opción) |
+|---|---|---|
+| La regla solo sabía quitar. Sin error, los pesos volvían solos a su sitio y se perdía lo aprendido | Banco, metros por minuto hacia delante tras 3 min (semillas 1 y 2): la regla de antes, 12,0 y 11,0; la nueva, 34,1 y 28,5 | Cada microzona aprende también del error del músculo contrario, con signo opuesto (`signo`) |
+| El cerebelo no sabía en qué momento del paso estaba | Banco, sin la copia del generador de pasos: 0,7 y 0,9 | Copia del generador de la médula hacia el cerebelo, con distintos retardos (`pcop`, `ubc`; Arshavsky y cols. 1978) |
+| Las neuronas de cada microzona disparaban todas a la vez | Correlación entre neuronas del núcleo, 0,61; del núcleo rojo, cerca de 1. Una orden así es todo o nada | Más husos y neuronas por músculo, interneuronas en la capa molecular y núcleos de disparo gradual (`husos`, `zmin`, `mli`, `nfs`): 0,24 y 0,30 |
+| La orden se perdía en la médula | La homeostasis de las premotoras y las motoneuronas dejaba sus entradas en 0,12 y 0,27: la orden entera de una microzona movía el músculo 1 o 2 Hz | Que ajusten su umbral en vez de sus sinapsis (`pint`, `mint`; Wilhelm, Rich y Wenner 2009) y entradas más lentas (`pnm`, `mnm`) |
+| El reflejo del tendón tapaba el error | Al corregir la médula por su cuenta, el cerebelo no veía nada que corregir | Sin ese reflejo en la receta (`ib=0`) |
+| La boca y el giro de la cabeza no podían aprender | No tenían ni microzona ni señal de error | Una microzona para cada uno (`cabz`) y la carga de esos músculos en los sentidos |
+| Todo el cuerpo compartía las mismas fibras | Lo que hacía una parte del cuerpo movía las órdenes de las demás | Un mapa por parte del cuerpo y el tacto de la mano (`sep`, `tacmin`) |
+| El brazo no tenía fuerza para llegar a la boca | La microzona del codo estaba al máximo y la motoneurona no pasaba de 8 Hz | Premotoras propias para el cuello y el brazo, que sostienen la orden (`prb`): 2,3 veces la fuerza y la mitad de temblor (P119). Puestas también en las piernas les estropeaban el paso |
+
+El marcapasos innato de la marcha se dejó casi en silencio (`paso=0.0005`): con el del apartado 24 el cerebro ya andaba al nacer, y no quedaba claro qué había aprendido.
+
+### 25.3 Andar
+
+Lección nueva, `pasos`: pasos seguidos hacia delante, con el maestro al compás del generador del alumno. Metros por minuto hacia delante; el maestro va a 32.
+
+| Cerebro | Antes | 1 min | 2 min | Tras 5 min haciendo otra cosa | Guardado y cargado |
+|---|---|---|---|---|---|
+| receta gs3, semilla 1 | −9,9 | 22,9 | 21,7 | 34,9 | 32,1 |
+| su control | −9,9 | −8,9 | −8,9 | −6,6 | |
+| receta gs3, semilla 2 | 3,9 | 12,5 | 14,8 | 5,7 | 10,0 |
+| su control | 3,9 | 2,7 | 2,7 | 2,7 | |
+
+**El paso cambiaba de un minuto a otro.** Con más práctica la velocidad subía y bajaba (por ejemplo, 47,5 → 3,1 → 20,8 → −1,1). Los pesos no se asientan: cada error los mueve y el examen depende del último. Al examinar el mismo cerebro con la **media de sus pesos en los dos últimos minutos**, el paso salía firme en casi todas las medidas:
+
+| Receta gh3, α = 1, m/min («resto») | 1 min | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| con los pesos del momento | 21,8 (0,51) | 13,0 (0,41) | 10,2 (0,46) | 18,9 (0,40) | 9,9 (0,58) | 17,7 (0,41) |
+| con la media de los dos últimos minutos | 26,6 (0,71) | 13,1 (0,46) | 17,2 (0,32) | 22,0 (0,27) | 17,5 (0,30) | 23,3 (0,14) |
+
+**Faltaba una memoria lenta.** El motor ya la tenía, apagada: cada sinapsis del cerebelo guarda un peso rápido, que aprende, y otro lento, que lo sigue (Smith, Ghazizadeh y Shadmehr 2006). Se probaron tres ajustes con el mismo cerebro, examinando justo después de practicar, tras un minuto de descanso y tras cinco minutos caminando por su cuenta con el aprendizaje en marcha:
+
+| Receta gy1, semilla 1, m/min («resto») | 2 min | tras 1 min de reposo | 4 min | reposo | 6 min | reposo | 5 min solo |
+|---|---|---|---|---|---|---|---|
+| sin memoria lenta | 7,9 (1,42) | 23,6 (1,96) | 23,4 (0,84) | 26,1 (0,95) | 27,7 (0,95) | 39,0 (1,12) | 16,1 (1,21) |
+| lenta en 120 s, vuelta en 60 s | 19,7 (0,80) | 31,9 (0,81) | 26,9 (0,85) | 24,4 (0,74) | 20,4 (0,70) | 31,0 (0,92) | 24,4 (0,79) |
+| lenta en 120 s, vuelta en 15 s | 9,8 (0,65) | 28,7 (0,80) | 21,4 (0,84) | 27,9 (0,55) | 14,0 (0,67) | 30,6 (0,69) | 23,8 (0,78) |
+
+No anda más deprisa: anda más parecido al maestro, y cinco minutos a solas ya no se lo estropean. Con la vuelta en 15 s, además, los pesos se mueven la mitad y lo que queda tras el reposo apenas cambia (28 a 31 m/min). Es el ajuste elegido. Con él, las otras dos semillas:
+
+| Receta gy1, lenta en 120 s, vuelta en 15 s | Antes | 2 min | reposo | 4 min | reposo | 6 min | reposo | 5 min mirando | Guardado y cargado |
+|---|---|---|---|---|---|---|---|---|---|
+| semilla 2 | 2,3 | 11,6 (0,72) | 29,7 (0,67) | 5,6 (0,60) | 17,6 (0,63) | 19,5 (0,56) | 17,3 (0,62) | 17,0 (0,51) | |
+| semilla 3 | −2,0 | 30,5 (0,39) | 18,3 (0,63) | 25,2 (0,23) | 31,4 (0,44) | 24,2 (0,44) | 37,9 (0,39) | 27,6 (0,55) | 24,1 |
+
+Estas dos pasan los cinco minutos mirando a su alrededor, en vez de andando solas. Con esta receta solo tiene control la semilla 1 (de 2,2 a 1,9 en 2 min de práctica); el de la semilla 2 se cortó y no se ha repetido.
+
+**Dos pruebas más, una semilla cada una.** Con músculos cuya fuerza depende de su longitud (`CEREBRO_CUERPO="ganancia=7,largo=0.6"`), la receta gz1 y un maestro que solo ayuda cuando el alumno se equivoca, anda más deprisa que el maestro (de 2,6 a 51, 57 y 54 m/min) porque da la zancada 2,2 veces más grande que la suya. Con esos músculos y la receta gy1, contar con que el error de las piernas tarda más en volver (25.5) empeora lo que hace solo: 3,5, 0,6 y 0 m/min, frente a 15,2, 9,0 y 19,5.
+
+### 25.4 Comer
+
+Lección `comer`: la comida ya está en la mano; hay que llevarla a la boca, abrirla y morder. Bocados por minuto; el maestro da 12.
+
+| Cerebro | Antes | 2 min | 4 min | Tras 3 min haciendo otra cosa | Guardado y cargado |
+|---|---|---|---|---|---|
+| receta gu2, semilla 1 | 0 | 7 | 11 | 10 | 10 |
+| receta gu2, semilla 2 | 0 | 9 | 12 | | |
+| sus controles | 0 | 0 | 0 | | |
+| receta gy1 con memoria lenta, semilla 1 | 0 | 9 | 12 | 10 | |
+| receta gy1 con memoria lenta, semilla 2 | 0 | 8 | 11 | 11 | |
+| receta gy1 con memoria lenta, semilla 3 | 0 | 12 | 12 | 12 | |
+| control de la gy1, semilla 2 | 0 | 0 | | | |
+
+Lo que aprende es sobre todo **una postura que mantiene**: la mano en la boca y la boca abierta. No es todavía la secuencia de coger, llevar, morder y volver.
+
+### 25.5 Coger cosas y moverlas
+
+**Sin resolver.** Lección nueva, `pasar`: coger lo que aparece siempre en el mismo sitio de la mesa y dejarlo un poco más allá. Cosas movidas por minuto, con el cuerpo suelto; el maestro mueve 70:
+
+| Receta y manera de guiar | Antes | 1 min | 2 min | 4 min |
+|---|---|---|---|---|
+| gy1, el maestro sigue un guion (31 por minuto) | 1,3 | 2,0 | 0,7 | 0,7 |
+| gy1, el maestro responde a lo que hace la mano del alumno | 1,3 | 0 | 0 | 0 |
+| gz2, así y llevando el cuerpo del todo | 1,3 | 8,0 | 4,0 | 8,0 |
+| gz2, retirando la guía de 0,9 a 0,4 | 1,0 | 6,0 | 3,0 | 2,0 |
+| gz2, el maestro solo ayuda cuando se equivoca | 2,0 | 3,0 | 1,0 | 8,0 |
+| gz2, contando con que el error tarda 300 ms | 2,0 | 5,0 | 4,0 | 1,0 |
+| lo mismo, con cambios diez veces más pequeños y sin memoria lenta | 2,0 | 7,0 | 2,0 | 1,0 |
+
+Son 7 de 18 ensayos; en los otros 11 no pasa de 8. Cada examen son 2 o 3 episodios de medio minuto, así que una diferencia de 2 o 3 no significa nada, y no hay control de esta lección. El dibujo se repite: lo mejor llega al minuto o a los dos, y practicar más lo estropea.
+
+La receta gz2 es la gy1 con una inhibición lenta de las Purkinje sobre el núcleo del cerebelo. Los músculos son los que dependen de su longitud.
+
+Antes hubo que arreglar la propia lección (`173d94a`). Una de las tres mesas está bajo un árbol y las cosas caían en la copa, a 5 m, donde ni el maestro las alcanzaba; y nadie sujetaba al alumno, que se iba apartando de la mesa. Las cifras de `recoger` e `ir_a_comida` anteriores al 23 de diciembre tienen ese defecto.
+
+**Lo que se ha medido que falla:**
+
+| Qué pasa | Cómo se vio | En qué está |
+|---|---|---|
+| **La corrección llega a destiempo.** El efecto de una orden del cerebelo tarda en volver como error entre 300 y 450 ms en el brazo con la receta gz2, entre 200 y 300 con la gy1 y entre 120 y 245 en la pierna. La regla cuenta con unos 30 | P124: empujones a las Purkinje con el miembro sujeto. A 1,2 Hz, el ritmo de estos gestos, la corrección va de 124° a 191° tarde con la gz2; a más de 90°, agranda el error en vez de quitarlo | Se puede cambiar (`plz` en el genoma, `plazo` en los ensayos). Con 350 ms el temblor baja a la mitad, pero la lección no mejora: no es la única causa |
+| **La orden media se rehace en segundos** | P125: sujeto en una postura, en menos de 4 s ya quiere esa, también con cambios cuatro veces más pequeños. Lo que queda depende de en qué momento se deja de practicar | Sin arreglar |
+| **Lo aprendido no depende de dónde está la mano** | P125, receta gz2: tras 3 min de `pasar`, se le ponga donde se le ponga el brazo, quiere casi lo mismo: hombro entre +0,3 y +0,5, codo entre −0,4 y −0,55. Es la postura media de la lección (+0,31 y −0,33). El maestro pide, según la fase, el hombro entre +0,17 y +0,52 y el codo entre −0,04 y −0,74 | Sin arreglar. Hipótesis: a 70 cosas por minuto, la mano cruza cada postura en los dos sentidos antes de que vuelva el error, y lo que se aprende al ir se borra al volver |
+| **Llevado del todo, aprende a querer la postura en la que ya está** | P123: mientras lo llevan, su postura y la que pide el maestro son la misma en todo momento (correlación 1,00) | `Ayuda`: el maestro deja intentar y solo lo lleva cuando se equivoca. En el banco es lo mejor que hay; en el cerebro no basta |
+| **El brazo tiembla** | P119 y P122: las Purkinje de una microzona comparten fibras y disparan algo sincronizadas, y al sumarse veinte en cada neurona del núcleo todo el núcleo late a la vez | Con la inhibición lenta (`pcl`), en el banco de la cadena el codo distingue 9 posturas en vez de 2 o 3. En el cerebro entero, el brazo suelto sigue temblando ±0,2 |
+| **La fibra trepadora empujaba al revés** | P120, sin practicar: con ella a su fuerza el hombro suelto se va a −0,59 ± 0,32; con la décima parte se queda en su reposo, −0,29 ± 0,16 | Rebajada en los ensayos (`vias=`); falta llevarlo al genoma (`cfw`) |
+| **Ocho neuronas frenan a la vez a todos los extensores de un miembro** | P120: `med.asta.{lado}.inhibidora` | Cortada en los ensayos; falta un arreglo en el genoma |
+
+**Lo que no era:**
+
+- **Falta de información.** De las granulosas se puede leer, en datos que no se usaron para ajustar, si lleva algo en la mano (0,91) y lo que el maestro pide a cada articulación (0,95 a 0,98) (P123).
+- **El ruido de las granulosas.** Con más freno de las células de Golgi, la suma de la capa del brazo pasa de variar ±13,4 % a ±4,4 % (el azar daría ±3,4 %), y no aprende mejor (P122).
+- **Solo el retraso.** En el banco sin cerebro, con la orden pasada por un filtro de 100 a 300 ms, mueve entre 3 y 27,5 al acabar 4 minutos; sin él, 9,5 y 31 al acabar 6.
+
+En ese banco (P112), el maestro que solo ayuda cuando hace falta llega a 34 y 41 cosas por minuto (semillas 1 y 2), y al acabar quedan 9,5 y 31: también ahí practicar de más lo estropea. **El último ensayo quedó a medias al parar el entrenamiento**: un maestro lento, que enseña a dónde hay que llegar en vez de por dónde va el brazo. Mueve menos (a los 1, 2 y 4 minutos, 6, 10 y 10 con una semilla y 11,5, 10,5 y 9,5 con la otra), pero en esos cuatro minutos no empeora con la práctica. Es por donde merece la pena seguir.
+
+### 25.6 La escuela: lecciones por etapas, con registro
+
+`python -m entrenamiento.escuela entrenar NOMBRE --plan pasos:2,comer:4,vivir:3,pasar:6` da varias lecciones seguidas, con repasos de las anteriores, y tras cada una examina todas. Guarda por alumno las etapas, la nota de cada examen, las tasas de disparo y **cómo han cambiado los pesos de cada vía y de cada músculo** (`cerebro/registro.py`), y dibuja un informe con el progreso y los pesos. `vivir` es tiempo sin maestro, con el aprendizaje en marcha: lo aprendido tiene que seguir ahí. `--control` repite el mismo plan sin que aprenda el cerebelo y `--recarga` vuelve a examinar el cerebro guardado.
+
+Solo se ha probado con tres alumnos de dos minutos y una receta que se descartó, la gw1: 4,5 → 3,7 m/min, su control 4,5 → 6,9, y otra semilla −2,7 → 0,6; no aprendieron. **Ningún cerebro con la receta gy1 ha pasado todavía por una escuela entera.** La escuela guarda la receta del genoma de cada alumno, pero no la memoria lenta ni los músculos (`CEREBRO_MEMORIA`, `CEREBRO_CUERPO`): al reanudar hay que volver a ponerlos.
+
+### 25.7 Otros fallos que cambian la lectura de lo anterior
+
+- **En la tarjeta, la misma semilla no daba el mismo cerebro.** Las sinapsis nuevas competían por los últimos huecos de cada neurona según qué hilo llegara antes, y dos desarrollos iguales se separaban a los 0,2 s. Ya está corregido (`cerebro/gpu.py`): dos cerebros con la misma receta y semilla son idénticos. Las comparaciones anteriores entre una rama y su control hechas en la tarjeta partían de cerebros que se separaban por azar.
+- **Un cerebro guardado y vuelto a cargar no era el mismo** (cinco diferencias, corregidas en `ba83088`).
+- **El tobillo del cuerpo doblaba al revés** (`d45de86`). El genoma contrae a la vez los flexores de cadera, rodilla y tobillo para levantar el pie, y el flexor del tobillo bajaba la punta. El maestro tenía el mismo error, así que en sus lecciones no se notaba. En `comer` y `pasar` pedía de pie el tobillo a −0,58, y los pesos que más cambian en la figura son los de los tobillos. Corregido en el mundo de entrenamiento y en el mod. **Todas las cifras de este apartado son de antes**; en `pasos` el maestro deja el tobillo quieto.
+- **En Minecraft, el cerebro no notaba la mano que lo llevaba** ni podía levantarse solo de un asiento: el mod tomaba por voluntad del cerebro el ángulo que él mismo le había puesto. En los registros, Ana y Beto se sentaron 46 veces y no se levantaron ninguna; el Maestro, que va por programa, 253. Corregido en `0a150f1`; falta instalar el mod nuevo y verlo en el servidor.
+
+### 25.8 Qué falta, por orden
+
+El entrenamiento está parado desde el 23 de diciembre a las 14:11, a petición del usuario. Se reanudará en su simulador físico, [trainig-physics-simulator](https://github.com/megidragon/trainig-physics-simulator), y no en Minecraft, cuando estén terminados el cuerpo, la interfaz y las lecciones. Entonces:
+
+1. **Repetir andar y comer** con el cuerpo nuevo y el tobillo corregido (25.7), con control en las tres semillas. Aquí el cuerpo no podía caerse: nada de lo medido dice si el cerebro sabe guardar el equilibrio.
+2. **Mover cosas.** Un plazo distinto para cada miembro, el maestro lento que enseña la meta, y que lo aprendido en una postura no se lleve por delante lo de las demás. Primero en el banco y después en el cerebro.
+3. **Que la palma note lo que va a coger.** Hoy el cerebro no siente el objeto hasta que ya lo tiene. Depende del simulador.
+4. **Que dure.** Está medido hasta 5 minutos haciendo otra cosa y al recargar. Falta después de dormir, y ver si una lección se lleva por delante a otra.
+5. **Una escuela entera** con la receta elegida, su control y dos semillas.
+6. **Aprender sin maestro.** Todo lo de este apartado se aprende porque alguien lleva el cuerpo. Buscar comida o descansar por necesidad pide que enseñe el premio, y eso sigue sin ser concluyente en una acción completa (24.5). Con la receta gy1, además, la corteza motora casi no manda sobre el brazo.
+7. **Adoptar la receta**: cambia la firma del genoma, así que hay que guardar a Ana y Beto y regenerar plantillas e informes.
+8. **Minecraft, aparcado** por decisión del usuario. Si se vuelve, hay que instalar antes el mod nuevo y ver allí si notan la mano que los lleva.
+
+### 25.9 Cómo repetirlo
+
+La receta `gy1` está completa en `estudios/aprendizaje/datos/guia_gy1.txt`. Desde `estudios/aprendizaje`:
+
+```sh
+export ESCALA=0.1 DISPOSITIVO=gpu GENOMA=nuevo HILOS=2 PYTHONIOENCODING=utf-8
+export CEREBRO_GUIA="$(cat datos/guia_gy1.txt)"
+export CEREBRO_MEMORIA="tau_cons_cb_s=120,tau_vuelta_cb_s=15"
+NOMBRE=gy1 python p40_desarrollar.py                                        # un minuto y pico
+PLANTILLA=datos/estado_p40_gy1_e0.1 python p113_aprende.py SALIDA leccion=pasos sigues=0.6 minutos=6 etapas=2,4,6 etas=0.05 evals=3 seg=12 reposo=60 pausa=mirar:5 recarga=1
+PLANTILLA=datos/estado_p40_gy1_e0.1 python p113_aprende.py SALIDA leccion=comer minutos=4 etapas=2,4 alfas=1,0.5 etas=0.05 evals=2 seg=30
+# mover cosas: otra receta (gz2) y otros músculos
+export CEREBRO_GUIA="$(cat datos/guia_gz2.txt)" CEREBRO_CUERPO="ganancia=7,largo=0.6"
+NOMBRE=gz2 python p40_desarrollar.py
+PLANTILLA=datos/estado_p40_gz2_e0.1 python p113_aprende.py SALIDA leccion=pasar cerca=0.25 minutos=4 etapas=1,2,4 alfas=1 etas=0.02 evals=3 seg=30
+```
+
+`control=1` repite cada ensayo sin que aprenda el cerebelo. Los datos de cada ensayo están en `datos/ap*.json`: una entrada por etapa, con los pesos de cada microzona y de cada vía. Los del banco están en `datos/p112_banco.txt`, y los de P120 a P125, en `datos/p12*.txt`, con sus opciones.

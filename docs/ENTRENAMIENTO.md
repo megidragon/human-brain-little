@@ -88,7 +88,7 @@ Cada alumno tiene:
 
 La carpeta `entrenamiento/alumnos/` no se versiona.
 
-**Prueba.** `python pruebas/prueba_entrenamiento.py` comprueba en alrededor de un minuto, sin cerebro, que el maestro sigue sabiendo hacer las once lecciones. También prueba su rutina de Minecraft, con el mundo de entrenamiento haciendo de mod. Con `--cerebro` vive además 20 s de `comer` con la plantilla de 0,02, para comprobar la sesión entera.
+**Prueba.** `python pruebas/prueba_entrenamiento.py` comprueba en alrededor de un minuto, sin cerebro, que el maestro sigue sabiendo hacer las doce lecciones. También prueba su rutina de Minecraft, con el mundo de entrenamiento haciendo de mod. Con `--cerebro` vive además 20 s de `comer` con la plantilla de 0,02, para comprobar la sesión entera.
 
 **Velocidad.** A escala 0,02 en la GPU (RTX 3060), un episodio de 60 s simulados tarda unos 15 s, cuatro veces más deprisa que el tiempo real. Con tres alumnos a la vez tarda unos 22-24 s cada uno. El mundo cuesta en la CPU alrededor de 1,5 ms por tic; casi todo el tiempo es del cerebro.
 
