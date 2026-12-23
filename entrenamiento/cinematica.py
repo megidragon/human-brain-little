@@ -13,6 +13,9 @@ músculos en equilibrio, es la postura neutra de un cuerpo relajado (caderas, ro
 doblados).  Las medidas, los rangos y la regla de la marcha son PARÁMETROS ELEGIDOS en el mod (un
 cuerpo de 1,8 m, el alto del jugador de Minecraft), no datos de la base de conocimiento.
 
+El flexor del tobillo sube la punta del pie, como el tibial anterior: es el que contraen con los flexores de la cadera
+y de la rodilla la retirada y el generador de pasos del genoma.  Hasta el 23 de diciembre de 2026 la bajaba.
+
 Ejes: los de Minecraft.  y hacia arriba; el yaw en grados, 0 = +z, 90 = -x; adelante =
 (-sen ψ, 0, cos ψ) e izquierda = (cos ψ, 0, sen ψ).  Las posiciones son relativas al punto de los
 pies (de pie), del asiento (sentado) o del centro del colchón (tumbado).
@@ -34,7 +37,7 @@ POSTURAS = ('de_pie', 'sentado', 'tumbado')
 # rango de cada articulación en grados: (q = -1 extensión, q = 0 reposo, q = +1 flexión)
 RANGO = {
     DEDOS_PIE: (-30.0, 0.0, 30.0),
-    TOBILLO: (-40.0, 0.0, 25.0),
+    TOBILLO: (-25.0, 0.0, 40.0),                              # - baja la punta del pie, + la sube
     RODILLA: (0.0, 40.0, 140.0),
     CADERA: (-20.0, 30.0, 120.0),
     TRONCO: (-25.0, 0.0, 80.0),
@@ -81,7 +84,7 @@ def extension_de(q_cadera, q_rodilla, q_tobillo):
     rod_h = -MUSLO * math.cos(th)
     a2 = th - tk
     tob_h = rod_h - PIERNA * math.cos(a2)
-    pun_h = tob_h - PIE * math.cos(a2 + math.pi / 2 - ta)
+    pun_h = tob_h - PIE * math.cos(a2 + math.pi / 2 + ta)
     return -min(tob_h - TALON, pun_h - 0.02)
 
 
@@ -165,7 +168,7 @@ class Cinematica:
             a2 = th - tk
             tob_s[l] = rod_s[l] + PIERNA * math.sin(a2)
             tob_h[l] = rod_h[l] - PIERNA * math.cos(a2)
-            a3 = a2 + math.pi / 2 - ta
+            a3 = a2 + math.pi / 2 + ta
             pun_s[l] = tob_s[l] + PIE * math.sin(a3)
             pun_h[l] = tob_h[l] - PIE * math.cos(a3)
             suela = min(tob_h[l] - TALON, pun_h[l] - 0.02)

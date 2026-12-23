@@ -41,7 +41,7 @@ X_GIRO = 0.08                  # medio barrido del giro en el sitio: unos 32°/s
 ALTO_PIE = 0.08                # lo que se levanta el pie en el aire
 # El paso sencillo, para aprender a andar: caderas y rodillas van y vienen alrededor de la postura de reposo (centro, amplitud,
 # grados de adelanto) y el tobillo se queda en la suya.  El paso de arriba, con el pie plano y las rodillas dobladas, pide el
-# tobillo a -0,65 todo el rato, y hecho a medias apenas anda (sin mover el tobillo, a tres cuartos y con temblor: de 2 a 14
+# tobillo a 0,65 todo el rato, y hecho a medias apenas anda (sin mover el tobillo, a tres cuartos y con temblor: de 2 a 14
 # metros por minuto; este, 15).  Los primeros pasos de un niño también van con caderas y rodillas dobladas y sin juego de tobillo
 PASITO_CADERA, PASITO_RODILLA = (-0.08, 0.19, 0.0), (0.21, 0.18, 102.0)
 DEDOS_ABIERTOS, DEDOS_CERRADOS, DEDOS_SUELTOS = -0.4, 0.5, 0.0   # cierre 0,3 / 0,75 / 0,5
@@ -59,7 +59,7 @@ def pierna(s, h):
     beta = math.acos(acota((MUSLO ** 2 + d * d - PIERNA ** 2) / (2 * MUSLO * d), -1.0, 1.0))
     th = math.degrees(math.atan2(s, h) + beta)
     tk = 180.0 - math.degrees(gamma)
-    return q_de(CADERA, th), q_de(RODILLA, tk), q_de(TOBILLO, th - tk)
+    return q_de(CADERA, th), q_de(RODILLA, tk), q_de(TOBILLO, tk - th)
 
 
 PIE_Q = pierna(0.0, E_PIE - TALON)                 # de pie

@@ -12,6 +12,7 @@ la comida y la busca, vuelve a casa, se sienta y se levanta, se tumba en la cama
 sitio, sin moverse y llevándolas andando.
 
 Además, en todas las mesas del prado se alcanza lo que hay encima, y al que está sujeto ante una las piernas no lo apartan.
+Y cada flexor dobla su articulación hacia el lado que supone el genoma.
 
 Y el maestro de Minecraft (entrenamiento/minecraft.py) en el mismo mundo, que hace de mod: su
 rutina a ciegas tiene que comer, andar, dar medias vueltas contadas por el vestíbulo (lo que cuenta
@@ -35,7 +36,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from entrenamiento.cinematica import DER, POSTURAS, SENTADO  # noqa: E402
+from entrenamiento.cinematica import DER, POSTURAS, SEGMENTOS, SENTADO, Cinematica  # noqa: E402
 from entrenamiento.lecciones import LECCIONES, ORDEN  # noqa: E402
 from entrenamiento.minecraft import NOMBRES, Piloto, descansar  # noqa: E402
 from entrenamiento.mundo import TIC_S, Mundo, angulo  # noqa: E402
@@ -130,6 +131,37 @@ def maestro_en_minecraft():
     return bien and en_cama
 
 
+def cada_flexor_dobla():
+    """El genoma da por sabido hacia dónde mueve cada músculo (la retirada y el generador de pasos contraen a la vez los flexores
+    de cadera, rodilla y tobillo para levantar el pie): el cuerpo tiene que doblarse así."""
+    def cuerpo(**q):
+        c = Cinematica()
+        c.q[:] = 0.0
+        for nombre, v in q.items():
+            c.q[:, SEGMENTOS.index(nombre)] = v
+        c.calcular()
+        return c
+    def altura(p, c, desde):                                     # respecto de otra parte del cuerpo, en m
+        return float((getattr(c, p)[DER] - getattr(c, desde)[DER])[1])
+    def delante(p, c, desde):
+        return float((getattr(c, p)[DER] - getattr(c, desde)[DER]) @ c.adelante)
+    lejos = lambda p, c, desde: float(np.linalg.norm(getattr(c, p)[DER] - getattr(c, desde)[DER]))
+    mide = {
+        'cadera': ('lleva la rodilla hacia delante', lambda c: delante('rodilla', c, 'cadera')),
+        'rodilla': ('acerca el tobillo a la cadera', lambda c: -lejos('tobillo', c, 'cadera')),
+        'tobillo': ('sube la punta del pie', lambda c: altura('punta', c, 'tobillo')),
+        'tronco': ('inclina el cuerpo hacia delante', lambda c: float((c.cuello - c.pelvis) @ c.adelante)),
+        'hombro': ('lleva el codo hacia delante', lambda c: delante('codo', c, 'hombro')),
+        'codo': ('acerca la muñeca al hombro', lambda c: -lejos('muneca', c, 'hombro')),
+        'muneca': ('sube la palma', lambda c: altura('mano', c, 'muneca')),
+        'dedos_mano': ('cierra la mano', lambda c: c.cierre(DER)),
+    }
+    mal = [f'{seg} no {que}' for seg, (que, f) in mide.items()
+           if not f(cuerpo(**{seg: -0.6})) < f(cuerpo()) < f(cuerpo(**{seg: 0.6}))]
+    print(f"  {'FALLA' if mal else 'bien '} cada flexor dobla su articulación: {', '.join(mal) or ', '.join(mide)}", flush=True)
+    return not mal
+
+
 def liston_alcanzable():
     """Un alumno que mantuviera la mano arriba del todo aún tiene que poder ganar una gota al volver a levantarla."""
     from entrenamiento.operante import MINIMO, TOPE, liston
@@ -196,6 +228,8 @@ def main():
         fallos.append('el maestro en Minecraft')
     if not cada_mesa():
         fallos.append('las mesas del prado')
+    if not cada_flexor_dobla():
+        fallos.append('hacia dónde se dobla cada articulación')
     if not liston_alcanzable():
         fallos.append('el listón del aprendizaje operante')
     if '--cerebro' in sys.argv[1:]:

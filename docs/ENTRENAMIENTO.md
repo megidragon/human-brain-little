@@ -173,6 +173,7 @@ Sabe dónde está todo sin tener que percibirlo, pero lo que busca está al alca
 Los patrones de movimiento son de diseño: no salen de la base de conocimiento, sino que se eligieron para que funcionen con la regla de la marcha del mod.
 
 - La marcha y el giro se definen por la posición de los tobillos bajo la cadera, con una cinemática inversa de la pierna.
+- Los flexores doblan cada articulación hacia el lado que supone el genoma. El del tobillo sube la punta del pie, hasta 40°; el extensor la baja, hasta 25°. Hasta el 23 de diciembre de 2026 estaban cambiados: la retirada y el generador de pasos, que contraen a la vez los flexores de cadera, rodilla y tobillo para levantar el pie, bajaban la punta. Las posturas que pide el maestro son las mismas, con el signo del tobillo contrario.
 - Para pasar de un patrón a otro, los pies se recolocan por el aire, uno cada vez. Si no, el mod contaría como empuje cualquier desplazamiento de un pie apoyado.
 - El brazo se coloca con una búsqueda inversa de ángulos.
 

@@ -40,7 +40,7 @@ final class Cinematica {
 
 	static {
 		RANGO[DEDOS_PIE] = new double[]{-30, 0, 30};
-		RANGO[TOBILLO] = new double[]{-40, 0, 25};
+		RANGO[TOBILLO] = new double[]{-25, 0, 40};   // - baja la punta del pie, + la sube (el flexor del genoma es el tibial anterior)
 		RANGO[RODILLA] = new double[]{0, 40, 140};
 		RANGO[CADERA] = new double[]{-20, 30, 120};
 		RANGO[TRONCO] = new double[]{-25, 0, 80};
@@ -126,7 +126,7 @@ final class Cinematica {
 		double rodH = -MUSLO * Math.cos(th);
 		double a2 = th - tk;
 		double tobH = rodH - PIERNA * Math.cos(a2);
-		double punH = tobH - PIE * Math.cos(a2 + Math.PI / 2 - ta);
+		double punH = tobH - PIE * Math.cos(a2 + Math.PI / 2 + ta);
 		return -Math.min(tobH - TALON, punH - 0.02);
 	}
 
@@ -155,7 +155,7 @@ final class Cinematica {
 			double a2 = th - tk;
 			this.tobS[l] = this.rodS[l] + PIERNA * Math.sin(a2);
 			this.tobH[l] = this.rodH[l] - PIERNA * Math.cos(a2);
-			double a3 = a2 + Math.PI / 2 - ta;
+			double a3 = a2 + Math.PI / 2 + ta;
 			this.punS[l] = this.tobS[l] + PIE * Math.sin(a3);
 			this.punH[l] = this.tobH[l] - PIE * Math.cos(a3);
 			double suela = Math.min(this.tobH[l] - TALON, this.punH[l] - 0.02);
