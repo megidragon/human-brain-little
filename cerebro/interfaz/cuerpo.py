@@ -201,6 +201,10 @@ class Esqueleto:
     # con la rigidez contando la fuerza de un músculo solo: ni con toda la fuerza del bíceps llegaba la mano a la boca
     # desde el brazo colgando (1,56), cosa que un recién nacido hace.  Con 5, un tercio de la fuerza basta
     GANANCIA, C_RIGIDEZ = 5.0, 1.0
+    # LARGO (ENSAYO; 0, apagado): un músculo tira menos cuanto más acortado está, y más si está estirado: su fuerza es la que recluta por
+    # (1 - LARGO·q), con q hacia donde él tira.  Con órdenes bajas esa dependencia es fuerte en todo el recorrido (Rack y Westbury 1969).
+    # Sostiene la postura sin que intervenga el cerebro: con LARGO, a más fuerza, menos se nota en el ángulo cada golpe de la orden
+    LARGO = 0.0
     # frecuencia propia (Hz) de cada segmento, en el orden de SEGMENTOS
     HZ = dict(dedos_pie=4.0, tobillo=3.0, rodilla=1.5, cadera=1.2, tronco=1.0, cuello=2.0,
               hombro=1.2, codo=1.8, muneca=3.0, dedos_mano=4.0)
@@ -234,11 +238,12 @@ class Esqueleto:
             p = np.asarray(par[lado])
             co = np.zeros(len(SEGMENTOS)) if rigidez is None else np.maximum(np.asarray(rigidez[lado]) - np.abs(p), 0.0)
             k = 1.0 + self.C_RIGIDEZ * co
-            amort = 2.0 * zeta * om * np.sqrt(k)
+            largo = 0.0 if rigidez is None else self.GANANCIA * self.LARGO * np.asarray(rigidez[lado])
+            amort = 2.0 * zeta * om * np.sqrt(k + largo)
             empuje = self.GANANCIA * p
             q, w = np.stack([self.q[lado], self.libre[lado]]), np.stack([self.w[lado], self.w_libre[lado]])
             for _ in range(n):                                # Euler semiimplícito
-                w = w + h * (om * om * (empuje - k * (q - q0)) - amort * w)
+                w = w + h * (om * om * (empuje - k * (q - q0) - largo * q) - amort * w)
                 q = q + h * w
                 tope = np.abs(q) > 1.0                        # el final del recorrido de la articulación
                 q = np.clip(q, -1.0, 1.0)
@@ -247,6 +252,13 @@ class Esqueleto:
             self.q[lado] = np.where(ext, self.q[lado], q[0])
             self.w[lado] = np.where(ext, self.w[lado], w[0])
             self.libre[lado], self.w_libre[lado] = q[1], w[1]
+
+    @classmethod
+    def ensayo(cls, texto):
+        """«ganancia=7,largo=0.6»: otros músculos, para los ensayos (variable de entorno CEREBRO_CUERPO)."""
+        for kv in filter(None, texto.split(',')):
+            k, v = kv.split('=')
+            setattr(cls, {'ganancia': 'GANANCIA', 'rigidez': 'C_RIGIDEZ', 'largo': 'LARGO'}[k.strip()], float(v))
 
     def movimiento(self):
         """Velocidad media de las articulaciones del cuerpo (1/s; recorrido completo = 2)."""
@@ -268,6 +280,9 @@ class Esqueleto:
                 self.carga[lado][s] = float(v.get('carga', 0.0))
             else:
                 self.q[lado][s], self.w[lado][s] = float(v), 0.0
+
+
+Esqueleto.ensayo(os.environ.get('CEREBRO_CUERPO', ''))
 
 
 class Cuerpo:

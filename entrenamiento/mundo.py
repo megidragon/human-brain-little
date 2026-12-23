@@ -58,6 +58,7 @@ COMIDAS = {
 }
 LUM_OBJETO = 0.6                 # Tablas.lumObjeto de lo que no es un bloque
 LADO_OBJETO = 0.25               # la caja de un objeto suelto en Minecraft
+ALTO_MANO = 1.9                  # m; desde donde se dejan las cosas en su sitio (altura_apoyo)
 # luminancia del propio cuerpo que ve el bot (las piezas de la marioneta; la cabeza no se ve a sí misma)
 LUM_CAMISA, LUM_PIEL, LUM_PANTALON, LUM_ZAPATO = 0.6, 0.62, 0.3, 0.3
 
@@ -311,7 +312,8 @@ class Mundo:
         return True
 
     def altura_apoyo(self, x, y, z):
-        """La altura de la superficie sobre la que cae algo soltado en (x, y, z)."""
+        """La altura de la superficie sobre la que cae algo soltado en (x, y, z).  Con y=ALTO_MANO, lo que alguien deja con la mano: desde
+        más arriba acabaría en el tejado o en la copa del árbol que hay sobre una de las mesas."""
         xi, zi = int(math.floor(x)), int(math.floor(z))
         if not (0 <= xi < self.W and 0 <= zi < self.L):
             return 0.0
@@ -336,6 +338,7 @@ class Mundo:
         self.yaw = float(yaw)
         self.v = 0.0
         self.zza = 0.0
+        self.sujeto = False                # alguien lo sujeta de pie y quieto en su sitio (Bot.sujetar): lo pone la lección
         self.asiento = None
         for o in self.objetos:
             if o.mano is not None:
@@ -470,6 +473,9 @@ class Mundo:
 
     def _decidir_postura(self):
         """Bot.decidirPostura con los ángulos que ejecuta el cuerpo."""
+        if self.sujeto:
+            self.cambio = None
+            return
         q = self.cin.q
         ext = max(extension_de(q[IZQ, CADERA], q[IZQ, RODILLA], q[IZQ, TOBILLO]),
                   extension_de(q[DER, CADERA], q[DER, RODILLA], q[DER, TOBILLO]))
@@ -502,7 +508,7 @@ class Mundo:
     def _mover(self):
         """Bot.moverCuerpo: el avance de los pies en el suelo es la tecla de andar; la diferencia, el giro."""
         c = self.cin
-        if self.asiento is not None:
+        if self.asiento is not None or self.sujeto:
             return 0.0
         v_pies = c.avance / TIC_S
         zza = acota(v_pies / VEL_ANDAR, -1.0, 1.0)
@@ -522,7 +528,7 @@ class Mundo:
 
     # ================================================================== objetos
     def poner_comida(self, tipo, x, z, y=None):
-        y = self.altura_apoyo(x, self.H, z) if y is None else y
+        y = self.altura_apoyo(x, ALTO_MANO, z) if y is None else y
         o = Objeto(tipo, (x, y, z))
         self.objetos.append(o)
         return o

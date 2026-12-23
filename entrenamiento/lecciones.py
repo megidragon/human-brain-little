@@ -15,8 +15,8 @@ import math
 import numpy as np
 
 from .cinematica import CADERA, CODO, DEDOS_MANO, DER, HOMBRO, MUNECA, RODILLA, SENTADO, TOBILLO, TRONCO, TUMBADO
-from .maestro import BRAZO_REPOSO, DEDOS_CERRADOS, Maestro, acota
-from .mundo import COMIDAS, LADOS_I, TIC_S, angulo, yaw_hacia
+from .maestro import BRAZO_REPOSO, DEDOS_ABIERTOS, DEDOS_CERRADOS, DEDOS_SOLTAR, Maestro, acota, alcance
+from .mundo import ALTO_MANO, COMIDAS, LADOS_I, TIC_S, angulo, yaw_hacia
 
 PIERNAS = [(l, s) for l in LADOS_I for s in (CADERA, RODILLA, TOBILLO)]
 BRAZO_D = [(DER, s) for s in (HOMBRO, CODO, MUNECA, DEDOS_MANO)]
@@ -502,6 +502,9 @@ class Recoger(Leccion):
     relevantes = Relevantes(articulaciones=BRAZO_D + TRONCO_AMBOS, cabeza=(0, 1))
     CERCA, LEJOS = 0.55, 0.85               # los dos sitios de la mesa, en metros por delante del cuerpo
     SOLTADO_A = 0.15                        # se cuenta como movido si queda al menos a esa distancia de donde estaba
+    # Alguien lo sujeta de pie ante la mesa, como el cuidador en Minecraft al enseñarle a construir.  Suelto, las piernas lo iban
+    # apartando de ella (uno a tres metros en medio minuto) y al rato no había nada al alcance de la mano, supiera cogerlo o no
+    SUJETO = True
 
     def _delante_de_una_mesa(self):
         """De pie ante una mesa del prado, con ella al alcance del brazo derecho.  Devuelve la mesa (centro)."""
@@ -512,13 +515,14 @@ class Recoger(Leccion):
         lados = [(dx, dz) for dx, dz in ((0, -1), (0, 1), (-1, 0), (1, 0)) if m.libre(mesa[0] + 0.85 * dx, mesa[2] + 0.85 * dz)]
         dx, dz = lados[int(self.rng.integers(len(lados)))]
         m.colocar(mesa[0] + 0.85 * dx, mesa[2] + 0.85 * dz, yaw_hacia(-dx, -dz))
+        m.sujeto = self.SUJETO
         return mesa
 
     def _sitio(self, delante):
         """El punto de la mesa que queda a esa distancia por delante, en la línea de la mano derecha."""
         m = self.m
         p = m.pos + delante * m.cin.adelante - 0.19 * m.cin.izquierda
-        return np.array([p[0], m.altura_apoyo(p[0], m.H, p[2]), p[2]])
+        return np.array([p[0], m.altura_apoyo(p[0], ALTO_MANO, p[2]), p[2]])
 
     def _preparar(self):
         self._delante_de_una_mesa()
@@ -581,6 +585,7 @@ class Pasar(Recoger):
     nombre = 'pasar'
     descripcion = 'coger lo que aparece siempre en el mismo sitio de la mesa y dejarlo un poco más allá'
     IR_S, ESPERA_S = 0.4, 0.5                                 # va deprisa a cada postura y se queda en ella: lo que se aprende es a dónde ir, no el camino
+    CERCA_Q = 0.0                                             # ENSAYO: > 0, sin guion (_segun_la_mano); cuánto pueden faltarle al hombro y al codo para dar por llegada la mano
 
     def _preparar(self):
         self._delante_de_una_mesa()
@@ -591,8 +596,32 @@ class Pasar(Recoger):
         p = self._sitio(self.CERCA)
         self.objeto = self.m.poner_comida(self.comida_al_azar(), p[0], p[2])
 
+    def _segun_la_mano(self):
+        """Lo que pide el maestro depende solo de lo que el alumno puede notar: si lleva algo, y si la mano ya ha llegado."""
+        m, mae, abre = self.m, self.maestro, False
+        while True:
+            lleva = m.mano[DER] is self.objeto
+            punto = self._sitio(self.LEJOS) if lleva else m.pos_objeto(self.objeto)
+            mae.mirada = lambda p=punto: p
+            p = punto - m.ref()
+            (qt, qh, qc, qm), _ = alcance(float(p @ m.cin.adelante), float(p[1]) + (0.12 if lleva else 0.0), m.cin.altura_cadera)
+            llega = max(abs(m.cin.q[DER, HOMBRO] - qh), abs(m.cin.q[DER, CODO] - qc)) < self.CERCA_Q
+            c = m.cin.cierre(DER)
+            abre = not lleva and (c > 0.45 if abre else c > 0.62)     # cerrada y sin nada: se abre y se vuelve a cerrar
+            if lleva:
+                fase, dedos = ('soltar', DEDOS_SOLTAR) if llega else ('acercar', DEDOS_CERRADOS)
+            else:
+                fase, dedos = ('coger' if llega else 'alcanzar'), DEDOS_CERRADOS if llega and not abre else DEDOS_ABIERTOS
+            g = mae.guia(fase)
+            mae._postura(g)
+            mae.tronco(g, qt)
+            mae.brazo(g, DER, qh, qc, qm, dedos)
+            yield g
+
     def guion(self):
         m, mae = self.m, self.maestro
+        if self.CERCA_Q:
+            yield from self._segun_la_mano()
         while True:
             o = self.objeto
             mae.mirada = lambda o=o: m.pos_objeto(o)
@@ -616,6 +645,7 @@ class Pasar(Recoger):
 class Llevar(Recoger):
     nombre = 'llevar'
     descripcion = 'coger lo que hay en la mesa, llevarlo andando en la mano y dejarlo en el suelo a unos metros'
+    SUJETO = False
     relevantes = Relevantes(articulaciones=PIERNAS + BRAZO_D + TRONCO_AMBOS, cabeza=(0, 1))
     SOLTADO_A = 1.5
 

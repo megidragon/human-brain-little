@@ -36,6 +36,7 @@ Para coger y mover cosas (leccion=recoger | pasar), lo que se le puede añadir:
   lenta=M     memoria lenta: se examina con la media de los pesos en los últimos M minutos (con_rapida=1: con los de ahora);
               `vuelta`: en cuántos minutos la rápida vuelve a ella
   mapa=1      las granulosas de cada lado solo reciben del brazo y del cuello de ese lado (como «sep» en el genoma)
+  cerca=Q     en «pasar», el maestro sin guion: cierra o abre la mano cuando al hombro y al codo les falta menos de Q
   fases=1     al acabar, la postura del brazo en cada fase del guion frente a la que pide el maestro
 """
 import math
@@ -323,9 +324,11 @@ class Banco:
                     ctx = [toca[-1][0], antes[0], toca[-1][1], antes[1]]
             u = self.cerebelo(q_imp, v_ejec, ctx, aprende, cf)
             if aprende and self.regla == 'optima':
-                meta_q = np.clip(np.nan_to_num(g.q), -0.95, 0.95)       # la orden que lleva a esa postura (fuerza x²/(x²+100), por 5 en el esqueleto)
-                fz_ = np.abs(meta_q) / 5.0
-                reg.append((self.hist[0].copy(), np.sign(meta_q) * (self.ruido + 10.0 * np.sqrt(fz_ / (1 - fz_))) * (fz_ > 0.004), gui))
+                # la orden que lleva a esa postura desde la de reposo: la fuerza que hace falta (Esqueleto) y los Hz que la reclutan, x²/(x²+100)
+                meta_q = np.clip(np.nan_to_num(g.q), -0.95, 0.95)
+                d_ = meta_q - self.esq.reposo(m.postura)
+                fz_ = np.clip(np.abs(d_) / (self.esq.GANANCIA * (1.0 - self.esq.LARGO * np.sign(d_) * meta_q)), 0.0, 0.95)
+                reg.append((self.hist[0].copy(), np.sign(d_) * (self.ruido + 10.0 * np.sqrt(fz_ / (1 - fz_))) * (fz_ > 0.004), gui))
             tot = u + self.reflejo * falta
             if self.prension:                                     # el flexor de los dedos de la mano derecha, con su adaptación
                 habit += (1 - math.exp(-DT / self.adapta_p)) * (float(en_palma) - habit)
@@ -383,6 +386,7 @@ def main():
     nombre, minutos = op.get('leccion', 'andar'), float(op.get('minutos', 10))
     b = Banco(op)
     clave = CLAVE.get(nombre)
+    LECCIONES['pasar'].CERCA_Q = float(op.get('cerca', 0.0))
 
     agarres = lambda rr: f"  agarres {np.mean([r['agarres'] * 60 / r['segundos'] for r in rr]):.1f}" if 'agarres' in rr[0] else ''
 
@@ -398,7 +402,7 @@ def main():
         print(f"  {et:<18} suelto: acierto {np.mean([r['acierto'] for r in rr]):.3f}  {clave} {np.mean([r[clave] for r in rr]):6.2f} ({' '.join(f'{r[clave]:.0f}' for r in rr)}){agarres(rr)}  hacia la meta {np.mean([r['acerca'] for r in rr]):+6.2f}"
               f"   llevado: acierto {g1['acierto']:.3f}   W {b.W.mean():.3f} ({(b.W < 0.02).mean():.2f} en 0, {(b.W > 0.98).mean():.2f} en 1)", flush=True)
         return rr
-    print(' '.join(sys.argv[1:]), flush=True)
+    print(' '.join(sys.argv[1:] + [f'CEREBRO_CUERPO={x}' for x in [os.environ.get('CEREBRO_CUERPO')] if x]), flush=True)
     t0 = time.time()
     evalua('antes')
     hecho, k, alfa = 0.0, 0, 1.0

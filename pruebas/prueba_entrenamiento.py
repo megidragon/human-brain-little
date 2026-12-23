@@ -11,7 +11,9 @@ como la de la interfaz.  Comprueba, con márgenes amplios, que mira la comida, c
 la comida y la busca, vuelve a casa, se sienta y se levanta, se tumba en la cama, y coge cosas de una mesa y las deja en otro
 sitio, sin moverse y llevándolas andando.
 
-Además, el maestro de Minecraft (entrenamiento/minecraft.py) en el mismo mundo, que hace de mod: su
+Además, en todas las mesas del prado se alcanza lo que hay encima, y al que está sujeto ante una las piernas no lo apartan.
+
+Y el maestro de Minecraft (entrenamiento/minecraft.py) en el mismo mundo, que hace de mod: su
 rutina a ciegas tiene que comer, andar, dar medias vueltas contadas por el vestíbulo (lo que cuenta
 tiene que coincidir con lo que gira el cuerpo), sentarse y, en la cama, tumbarse y levantarse.
 
@@ -55,9 +57,10 @@ CRITERIOS = {
 }
 
 
-def alumno_perfecto(m, nombre, semilla):
+def alumno_perfecto(m, nombre, semilla, segundos=None):
     """Una lección entera con un cuerpo que hace lo que pide el maestro."""
     lec = LECCIONES[nombre](m, np.random.default_rng(semilla))
+    lec.duracion_s = segundos or lec.duracion_s
     lec.preparar()
     guion = lec.inicio()
     q, cab, apertura = m.cin.q.copy(), np.zeros(3), 0.15
@@ -140,6 +143,29 @@ def liston_alcanzable():
     return bien
 
 
+def cada_mesa():
+    """En todas las mesas del prado se puede coger lo que hay encima (sobre una hay un árbol: las cosas acababan en la copa, a 5 m, y
+    ni el maestro las alcanzaba), y al que está sujeto ante ella las piernas no lo apartan."""
+    m, vistas, bien = Mundo(1), {}, True
+    for x, z in m.mesas:
+        o = m.poner_comida('manzana', x + 0.5, z + 0.5)
+        bien &= abs(o.pos[1] - 1.0) < 0.01
+    fuera = sum(not m.dentro_de_casa(x + 0.5, z + 0.5) for x, z in m.mesas)
+    for semilla in range(40):
+        if len(vistas) == fuera:
+            break
+        r = alumno_perfecto(m, 'pasar', semilla, 10.0)
+        mesa = min(m.mesas, key=lambda t: math.hypot(t[0] + 0.5 - m.pos[0], t[1] + 0.5 - m.pos[2]))
+        vistas.setdefault(mesa, r['movidos'])
+    bien &= len(vistas) == fuera and min(vistas.values()) >= 3
+    antes = m.pos.copy()
+    for k in range(100):
+        m.paso(np.random.default_rng(k).uniform(-1, 1, (2, 10)), np.zeros(3))
+    bien &= m.sujeto and np.array_equal(antes, m.pos) and m.asiento is None
+    print(f"  {'bien ' if bien else 'FALLA'} cada mesa del prado: cosas movidas en 10 s, {vistas}", flush=True)
+    return bien
+
+
 def con_cerebro():
     """20 s de comer con la plantilla de 0,02: la sesión entera con un cerebro de verdad."""
     from entrenamiento.__main__ import cargar
@@ -168,6 +194,8 @@ def main():
                 fallos.append(f'{nombre} (situación {semilla})')
     if not maestro_en_minecraft():
         fallos.append('el maestro en Minecraft')
+    if not cada_mesa():
+        fallos.append('las mesas del prado')
     if not liston_alcanzable():
         fallos.append('el listón del aprendizaje operante')
     if '--cerebro' in sys.argv[1:]:

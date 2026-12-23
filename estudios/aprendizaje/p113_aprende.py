@@ -29,6 +29,8 @@ pausa=       lo que hace después por su cuenta (α = 0), aprendiendo: «mirar:5
 reposo=S     tras cada etapa, S segundos de descanso (mira a su alrededor, con el aprendizaje en marcha) y otro examen: lo que queda de
              lo practicado cuando la memoria rápida se ha apagado.
 media=M      examina además con la media de los pesos en los últimos M minutos de práctica: lo que guardaría una memoria más lenta.
+cerca=Q      en «pasar», el maestro sin guion (lecciones.Pasar.CERCA_Q).
+CEREBRO_CUERPO="ganancia=7,largo=0.6"   músculos cuya fuerza depende de su longitud (cuerpo.Esqueleto.LARGO).
 compas=1     el compás del maestro lo lleva la sesión (Compas, como en la escuela) y no Zancada; hacen lo mismo.
 CEREBRO_MEMORIA="tau_cons_cb_s=120,tau_vuelta_cb_s=60"   la memoria de dos velocidades del cerebelo, la del motor (simulador.activar_memoria).
 recarga=1    al final guarda el cerebro, lo carga de nuevo y vuelve a medir.
@@ -50,7 +52,7 @@ from entrenamiento.lecciones import LECCIONES                   # noqa: E402
 from entrenamiento.sesion import Sesion                         # noqa: E402
 
 CLAVE = dict(andar='adelante_por_minuto', pasos='adelante_por_minuto', comer='bocados_por_minuto', ir_a_comida='bocados', buscar='bocados', descansar='sentado_s',
-             mirar='mirando', dormir='tumbado_s', volver_a_casa='distancia_final', recoger='movidos_por_minuto', llevar='movidos_por_minuto')
+             mirar='mirando', dormir='tumbado_s', volver_a_casa='distancia_final', recoger='movidos_por_minuto', pasar='movidos_por_minuto', llevar='movidos_por_minuto')
 HZ = {'M1': 'ctx.m1.*.L5_ET', 'oliva': 'bul.oliva.*.zonas', 'Purkinje': 'cbl.zonas.*.purkinje', 'núcleo': 'cbl.zonas.*.nucleo',
       'rojo': 'mes.rojo.*.zonas', 'premotoras': 'med.premotora.*.glu', 'motoneuronas': 'sal.medular.*.motoneuronas'}
 
@@ -236,6 +238,7 @@ def main(salida, op):
     s.rng = np.random.default_rng(int(op.get('semilla', 1)) * 101)
     nombre, minutos, alfa = op.get('leccion', 'andar'), float(op.get('minutos', 4)), float(op.get('alfa', 1))
     evals, seg = int(op.get('evals', 2)), float(op.get('seg', 30))
+    LECCIONES['pasar'].CERCA_Q = float(op.get('cerca', LECCIONES['pasar'].CERCA_Q))
     etapas = [float(x) for x in op.get('etapas', '1,2,4').split(',')]
     z = Zonas(c)
     control = op.get('control') == '1'
@@ -253,7 +256,7 @@ def main(salida, op):
     s.episodio(lec, 1.0, entrenar=False)                       # la zancada del maestro, según la fase del generador
     zan.cierra('maestro', llevado=True)
     registro = dict(opciones=op, plantilla=os.environ.get('PLANTILLA', ''), guia=os.environ.get('CEREBRO_GUIA', ''),
-                    memoria=os.environ.get('CEREBRO_MEMORIA', ''), zonas=z.nombres, etapas=[])
+                    memoria=os.environ.get('CEREBRO_MEMORIA', ''), cuerpo=os.environ.get('CEREBRO_CUERPO', ''), zonas=z.nombres, etapas=[])
     t0 = time.time()
     clave = CLAVE[nombre]
 
@@ -272,7 +275,8 @@ def main(salida, op):
             for k, p in HZ.items():
                 ids = np.concatenate([np.arange(*cc.red.rango(cc.red.nombres[i])) for i in cc.ids(p)])
                 hz0.setdefault(k, []).append(float((cc.red.cuenta[ids] - c0[ids]).mean() / ((cc.t - t) * 1e-3)))
-            rr.append(dict(acierto=r['acierto'], parte=r['parte'], hecho=r.get(clave), hacia_la_meta=60.0 * e['gana'] / max(e['n'] * 0.05, 1e-9)))
+            rr.append(dict(acierto=r['acierto'], parte=r['parte'], hecho=r.get(clave), hacia_la_meta=60.0 * e['gana'] / max(e['n'] * 0.05, 1e-9),
+                           **{k: r[k] for k in ('agarres', 'sostenido_s') if k in r}))
         fila['episodios'] = rr
         if s is zan.s:
             fila['zancada'] = zan.cierra(etapa)
@@ -284,7 +288,7 @@ def main(salida, op):
         registro['etapas'].append(fila)
         m = lambda k: np.mean([x[k] for x in rr if x[k] is not None])
         mz = fila['microzonas']
-        print(f"{etapa:<26} {clave} {m('hecho'):7.2f} ({' '.join(f'{x['hecho']:.1f}' for x in rr)})  hacia la meta {m('hacia_la_meta'):+6.2f}  acierto {m('acierto'):.3f}"
+        print(f"{etapa:<26} {clave} {m('hecho'):7.2f} ({' '.join(f'{x['hecho']:.1f}' for x in rr)})" + (f"  agarres {m('agarres') * 60 / seg:.1f}" if 'agarres' in rr[0] else '') + f"  hacia la meta {m('hacia_la_meta'):+6.2f}  acierto {m('acierto'):.3f}"
               f"  parte {m('parte'):+.3f}"
               + (f"  zancada {fila['zancada']['zancada']:+.2f} (a destiempo {fila['zancada']['destiempo']:+d}°, amplitud {fila['zancada']['amplitud']:.2f}, resto {fila['zancada']['resto']:.2f})"
                  if fila.get('zancada') else '') +

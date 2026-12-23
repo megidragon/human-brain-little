@@ -136,7 +136,7 @@ Es un prado de hierba de 40 × 40 m, de día o de noche según la lección, con 
 
 - nueve árboles;
 - un patio de tierra con un camino hasta la puerta de la casa;
-- tres mesas fuera;
+- tres mesas fuera, una de ellas bajo un árbol. Las cosas se dejan desde la altura de una mano: hasta el 23 de diciembre de 2026 caían desde lo alto del mundo, y las de esa mesa acababan en la copa del árbol, a 5 m. Ni el maestro las alcanzaba, y una de cada tres lecciones ante una mesa enseñaba una postura absurda;
 - una casa de tablas de 7 × 6 m con puerta, ventanas, cama, un banco (una losa), una hoguera y una mesa.
 
 Reproduce lo que el mod da a un bot, con sus cifras (`Bot.java`, `Vision.java`, `Tablas.java`):
@@ -231,8 +231,8 @@ Van de la más fácil a la más difícil. «Cuenta» es lo que decide el premio;
 | `volver_a_casa` | 70 s | de 15 a 18 h | desde un sitio del prado a 2-12 m del patio, anda hasta la puerta mirándola, entra, va junto a la cama mirándola y se sienta en ella | piernas, tronco y cabeza | segundos hasta entrar en casa y hasta sentarse en la cama |
 | `descansar` | 40 s | de día | de pie 2 s, se sienta en el suelo, descansa 10-18 s y se levanta, una y otra vez | piernas y tronco | segundos sentado; veces que se sienta y se levanta |
 | `dormir` | 90 s | de 19 a 20 h | desde la puerta, por dentro, va a la cama, se sienta, se tumba y se queda quieto | todas las articulaciones (quedarse quieto) | segundos tumbado; segundos con los ojos cerrados; cuándo se tumbó |
-| `pasar` | 60 s | de día | el primer escalón de `recoger`: lo que hay que coger sale siempre en el mismo sitio de la mesa y se deja siempre en otro, sin volver a la postura de descanso entre medias. Va deprisa a cada postura (0,4 s) y se queda en ella medio segundo; si la mano se cierra sin nada, la abre y vuelve a probar | brazo derecho, tronco y cabeza | como en `recoger` |
-| `recoger` | 60 s | de día | de pie ante una mesa del prado, con un objeto a 0,55 o 0,85 m: alarga el brazo, cierra la mano, lo levanta, lo deja en el otro sitio abriendo la mano, y vuelta a empezar | brazo derecho, tronco y cabeza | veces que lo coge; veces que lo deja a 15 cm o más de donde estaba; metros que lo mueve; segundos que lo sostiene |
+| `pasar` | 60 s | de día | el primer escalón de `recoger`, también sujeto ante la mesa: lo que hay que coger sale siempre en el mismo sitio de la mesa y se deja siempre en otro, sin volver a la postura de descanso entre medias. Va deprisa a cada postura (0,4 s) y se queda en ella medio segundo; si la mano se cierra sin nada, la abre y vuelve a probar | brazo derecho, tronco y cabeza | como en `recoger` |
+| `recoger` | 60 s | de día | de pie ante una mesa del prado, con alguien que lo sujeta en el sitio (como el cuidador de Minecraft; suelto, las piernas lo apartaban de la mesa de uno a tres metros en medio minuto) y un objeto a 0,55 o 0,85 m: alarga el brazo, cierra la mano, lo levanta, lo deja en el otro sitio abriendo la mano, y vuelta a empezar | brazo derecho, tronco y cabeza | veces que lo coge; veces que lo deja a 15 cm o más de donde estaba; metros que lo mueve; segundos que lo sostiene |
 | `llevar` | 60 s | de día | lo coge de la mesa, lo lleva andando en la mano 2,5-4,5 m y lo deja en el suelo; después, otra cosa de otra mesa | piernas, tronco, brazo derecho y cabeza | lo mismo, pero solo cuenta si queda a 1,5 m o más de la mesa |
 
 **El sueño no se enseña.** El maestro lleva el cuerpo a la cama, lo tumba y lo deja quieto, y eso es lo único que se imita. Cerrar los ojos y dormirse lo decide el interruptor de sueño y vigilia del propio cerebro, que el genoma ya trae. Por eso `dormir` mide también el tiempo con los párpados cerrados (los dos por debajo de 0,35, como los pinta el mod), que el maestro no guía nunca.
