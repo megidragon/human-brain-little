@@ -148,6 +148,10 @@ if GUIA.get('mint'):
     TIPOS_NUEVOS += ('MOTO_I',)
     TIPOS['MOTO_I'] = dataclasses.replace(TIPOS['MOTO_S'], nombre='MOTO_I', homeo='intrinseca', ruido=GUIA.get('mru', 0.2),
                                           nmda=GUIA.get('mnm', TIPOS['MOTO_S'].nmda))
+if GUIA.get('resp'):
+    # las motoneuronas del diafragma: su orden crece con lo que les llega, en vez de repartirse siempre las mismas espigas
+    TIPOS_NUEVOS += ('MOTO_F',)
+    TIPOS['MOTO_F'] = dataclasses.replace(TIPOS['MOTO_S'], nombre='MOTO_F', homeo='intrinseca')
 if GUIA.get('zonas'):
     # el relevo del núcleo rojo: poca adaptación (como las neuronas de los núcleos del cerebelo) y reposo bajo
     TIPOS_NUEVOS += ('GLU_Z',)
@@ -272,6 +276,11 @@ def poblaciones(G):
         G.pobs[f'med.asta.{h}.flexora'].tasa = TASA_ASTA
         G.pobs[f'bul.deglucion.{h}.glu'].tasa = TASA_DEGLUCION
         G.pobs[f'med.asta.{h}.flexora'].tipo = 'GLU_S'
+        if GUIA.get('resp'):
+            # el centro respiratorio no se acostumbra a la falta de aire: sin homeostasis en el adulto, como el termostato
+            fren = G.pobs[f'sal.respiracion.{h}.frenico']
+            fren.tipo = 'MOTO_F'
+            G.pobs[f'bul.prebotzinger.{h}.ritmo'].homeostasis = fren.homeostasis = 0.0
     if GUIA.get('prb'):
         for nom, tipo, mio, doc in ((PREMOTORA, 'GLU_P' if GUIA.get('pint') else 'GLU', False, 'de las piernas y el tronco'), (PREMOTORA_B, 'GLU_B', True, 'del cuello y del brazo')):
             G.pob(nom, tipo, 500, 'medula_espinal', grupos=[x for x in ORDEN if (x.rpartition('_')[0] in BRAZO) == mio], forma='columna', n_min=4,
@@ -468,6 +477,19 @@ def conexiones(G):
         G.con(o, PREMOTORA, k, o=(0.35, 0.7), d=(0.5, 1.0), sigma=0.03, w=0.10,
               via='cst sobre las premotoras de los extensores', **F)
     G.con('mes.rojo.{c}.magno', PREMOTORA, 4, d=(7 / 20.0, 10 / 20.0), sigma=1.0, w=0.10, via='rubroespinal (cruzado)', **F)
+    if GUIA.get('resp'):
+        # Respirar según el esfuerzo.  Al frénico solo le llegaba el compás del centro respiratorio: una espiga por respiración, pidiera lo que
+        # pidiera, y su homeostasis borraba lo demás en medio minuto.  Con las piernas tensas el cuerpo gastaba cuatro veces lo que en reposo, seguía
+        # respirando como en reposo y al minuto le quedaba a cada músculo la quinta parte de su fuerza (p144_respirar.py).  Ahora le llegan también,
+        # por las neuronas premotoras del grupo respiratorio ventral (en una proyección), cuánto CO2 hay y cuánto se mueve el cuerpo:
+        #   resp, respk  peso y sinapsis de las premotoras de la médula: resumen el mando central y los receptores de los músculos que trabajan
+        #   quim         peso de los quimiorreceptores centrales;  comp  peso del compás del centro respiratorio
+        G.con('ent.humoral.M.sensores', 'sal.respiracion.{h}.frenico', 8, o=(7 / 8.0, 1.0), sigma=1.0, w=GUIA.get('quim', 0.1), via='quimiorreceptores centrales: cuánto respirar', **F)
+        for lado in ('{h}', '{c}'):
+            G.con(PREMOTORA, 'sal.respiracion.' + lado + '.frenico', int(GUIA.get('respk', 5)), sigma=1.0, w=GUIA['resp'], via='el esfuerzo empuja la respiración', **F)
+        for pr in G.proys:
+            if pr.via == 'bulboespinal respiratoria':
+                pr.w = GUIA.get('comp', 0.01)
     # dentro de la capa: recurrencia del grupo, y freno del antagonista por las Ia
     G.con(PREMOTORA, PREMOTORA, 6, sigma=0.012, w=0.10, via='recurrencia del grupo', **F)
     G.con(PREMOTORA, IA, 6, sigma=0.012, w=0.15, via='local', **F)

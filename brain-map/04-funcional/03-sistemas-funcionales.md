@@ -84,6 +84,14 @@ Al apretarle la palma a un recién nacido, cierra los dedos sobre lo que le toca
 - **Está desde el primer día y gana fuerza.** En 219 recién nacidos a término apretaban más entre las 49 y las 72 horas de vida que antes (Dionísio y cols. 2015).
 - **Sostener bien algo se aprende después.** Antes de los dos años, el niño tarda más en asentar el agarre y todavía no sube a la vez la fuerza de apretar y la de levantar (Forssberg y cols. 1991). Si lo que sostiene pesa más de repente, aprieta más tarde y menos que un adulto, y no lo iguala hasta los 6 a 10 años (Eliasson y cols. 1995).
 
+### 2.4 Respirar según el esfuerzo
+
+Al hacer ejercicio, un mamífero sano respira más en la misma proporción en que gasta más, y el CO₂ y el oxígeno de la sangre apenas cambian. Ningún sensor conocido mide directamente ese gasto. La respiración sube por varias señales a la vez, y todavía se discute cuánto pone cada una (Forster y cols. 2012):
+
+- **La orden de moverse mueve también la respiración.** En el gato decorticado que anda, la respiración suele subir antes que el paso y en proporción a él, aunque se le quiten las señales de vuelta. También sube con el animal paralizado, cuando la orden sale y los músculos no se mueven (Eldridge y cols. 1981).
+- **Los músculos que trabajan avisan.** Con las fibras finas de las piernas bloqueadas (grupos III y IV), cinco hombres que pedaleaban respiraban entre un 8 y un 17 % menos para el CO₂ que producían (Amann y cols. 2010).
+- **El CO₂ corrige lo que falte.** Lo detectan neuronas del bulbo, sobre todo las del **núcleo retrotrapezoide**, que además reciben la señal de los quimiorreceptores de las arterias (Guyenet y Bayliss 2015).
+
 ## 3. Lenguaje
 
 **Modelo clásico (Wernicke-Lichtheim-Geschwind)**: área de Broca (giro frontal inferior, BA44/45) para producción, área de Wernicke (temporal superior posterior) para comprensión, unidas por el fascículo arqueado. Útil clínicamente pero insuficiente.
@@ -217,3 +225,7 @@ La regulación, las fases, las funciones y el sueño del recién nacido, con má
 - Dionísio J., de Moraes M.V., Tudella E. et al. (2015). Palmar grasp behavior in full-term newborns in the first 72 hours of life. *Physiology & Behavior* 139:21–25. https://doi.org/10.1016/j.physbeh.2014.11.009
 - Forssberg H., Eliasson A.C., Kinoshita H. et al. (1991). Development of human precision grip. I: Basic coordination of force. *Experimental Brain Research* 85(2):451–457. https://doi.org/10.1007/bf00229422
 - Eliasson A.C., Forssberg H., Ikuta K. et al. (1995). Development of human precision grip. V. Anticipatory and triggered grip actions during sudden loading. *Experimental Brain Research* 106(3):425–433. https://doi.org/10.1007/bf00231065
+- Forster H.V., Haouzi P., Dempsey J.A. (2012). Control of breathing during exercise. *Comprehensive Physiology* 2(1):743–777. https://doi.org/10.1002/cphy.c100045
+- Eldridge F.L., Millhorn D.E., Waldrop T.G. (1981). Exercise hyperpnea and locomotion: parallel activation from the hypothalamus. *Science* 211(4484):844–846. https://doi.org/10.1126/science.7466362
+- Amann M., Blain G.M., Proctor L.T. et al. (2010). Group III and IV muscle afferents contribute to ventilatory and cardiovascular response to rhythmic exercise in humans. *Journal of Applied Physiology* 109(4):966–976. https://doi.org/10.1152/japplphysiol.00462.2010
+- Guyenet P.G., Bayliss D.A. (2015). Neural control of breathing and CO₂ homeostasis. *Neuron* 87(5):946–961. https://doi.org/10.1016/j.neuron.2015.08.001

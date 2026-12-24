@@ -1,0 +1,122 @@
+[
+ {
+  "fase": "reposo",
+  "gasto": 3.05,
+  "ventila": 1.98,
+  "co2": 1.27,
+  "o2": 0.946,
+  "fuerza": 1.0,
+  "centro_hz": 15.9,
+  "frenico_hz": 6.6
+ },
+ {
+  "fase": "reposo",
+  "gasto": 3.1,
+  "ventila": 1.95,
+  "co2": 1.4,
+  "o2": 0.918,
+  "fuerza": 1.0,
+  "centro_hz": 15.1,
+  "frenico_hz": 5.5
+ },
+ {
+  "fase": "reposo",
+  "gasto": 2.76,
+  "ventila": 1.45,
+  "co2": 1.68,
+  "o2": 0.879,
+  "fuerza": 0.95,
+  "centro_hz": 13.1,
+  "frenico_hz": 4.0
+ },
+ {
+  "fase": "esfuerzo",
+  "gasto": 3.85,
+  "ventila": 1.21,
+  "co2": 2.21,
+  "o2": 0.818,
+  "fuerza": 0.8,
+  "centro_hz": 12.1,
+  "frenico_hz": 3.8
+ },
+ {
+  "fase": "esfuerzo",
+  "gasto": 4.24,
+  "ventila": 1.03,
+  "co2": 2.87,
+  "o2": 0.74,
+  "fuerza": 0.6,
+  "centro_hz": 8.9,
+  "frenico_hz": 3.0
+ },
+ {
+  "fase": "esfuerzo",
+  "gasto": 4.39,
+  "ventila": 1.14,
+  "co2": 3.0,
+  "o2": 0.68,
+  "fuerza": 0.45,
+  "centro_hz": 11.5,
+  "frenico_hz": 3.4
+ },
+ {
+  "fase": "esfuerzo",
+  "gasto": 4.02,
+  "ventila": 0.96,
+  "co2": 3.0,
+  "o2": 0.654,
+  "fuerza": 0.38,
+  "centro_hz": 9.0,
+  "frenico_hz": 2.7
+ },
+ {
+  "fase": "esfuerzo",
+  "gasto": 3.86,
+  "ventila": 0.71,
+  "co2": 3.0,
+  "o2": 0.619,
+  "fuerza": 0.3,
+  "centro_hz": 7.9,
+  "frenico_hz": 2.2
+ },
+ {
+  "fase": "esfuerzo",
+  "gasto": 3.59,
+  "ventila": 0.73,
+  "co2": 3.0,
+  "o2": 0.594,
+  "fuerza": 0.23,
+  "centro_hz": 6.8,
+  "frenico_hz": 2.1
+ },
+ {
+  "fase": "descanso",
+  "gasto": 3.54,
+  "ventila": 0.72,
+  "co2": 3.0,
+  "o2": 0.577,
+  "fuerza": 0.2,
+  "centro_hz": 9.2,
+  "frenico_hz": 2.3
+ },
+ {
+  "fase": "descanso",
+  "gasto": 2.95,
+  "ventila": 0.73,
+  "co2": 3.0,
+  "o2": 0.581,
+  "fuerza": 0.2,
+  "centro_hz": 8.2,
+  "frenico_hz": 2.2
+ },
+ {
+  "fase": "descanso",
+  "gasto": 3.44,
+  "ventila": 0.71,
+  "co2": 3.0,
+  "o2": 0.59,
+  "fuerza": 0.22,
+  "centro_hz": 8.0,
+  "frenico_hz": 1.9
+ }
+]

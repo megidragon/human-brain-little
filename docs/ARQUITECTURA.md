@@ -152,6 +152,7 @@ Del genoma (variable `CEREBRO_GUIA`; piden un cerebro nuevo). La receta entera e
 | `pft` | Da al cuello y al tronco sus propias fibras paralelas. Son las mismas sinapsis, repartidas en más grupos, para que `postura_cb` pueda tratarlas aparte |
 | `pren`, `prenk` | El reflejo de prensión: lo que toca la palma cierra los dedos |
 | `paso` | Cuánto mueve las piernas el generador de pasos de la médula. Con muy poco, un recién nacido ya da pasos si lo sostienen de pie |
+| `resp`, `quim` | Respirar según el esfuerzo. Al nervio del diafragma le llegan la orden que mueve el cuerpo (`resp`) y el CO₂ que hay en la sangre (`quim`). Sin esto respira siempre como en reposo, y un minuto de esfuerzo lo deja con la quinta parte de la fuerza |
 | `miop` | El reflejo de estiramiento también en las piernas. Probado y sin usar: no ayuda a tenerse de pie |
 | `brec` | 0 quita la recurrencia del grupo premotor del cuello y el brazo, que a media fuerza lo encendía y lo apagaba |
 | `mli` | Cuánto frenan las interneuronas a las Purkinje. Con menos, la orden tiembla menos |

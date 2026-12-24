@@ -1,7 +1,7 @@
 # Sostenerse: la cabeza, el tronco y las piernas.  Cómo se llegó a ella y qué aprende está en docs/ESTUDIO_APRENDIZAJE.md, apartado 27; qué
 # hace cada opción, en docs/ARQUITECTURA.md («Aprender a tensar»).  Es de ensayo: el genoma adoptado no cambia.
 
-guia = "ib=0,zonas=1,nr=0.1,pfw=0.1,sal=0.1,pcn=0.25,nuc=20,cfw=0.1,col=0.05,trig=0.08,pre=1,ib_base=0.2,zmin=128,nsim=12,vlm=0.04,vlk=8,cstk=24,pmk=20,mmin=128,etmin=960,signo=1,pint=1,mint=1,pesc=0.35,mesc=0.18,pru=1,mru=1,golgi=0.05,iam=0.35,cstw=0.5,rec=0.3,mli=0.005,paso=0.01,pses=4,pimp=0.2,pcad=0.3,pcw=0.08,husos=400,npm=1500,tgr=40,ubc=300,pcop=2,rojo=20,pnm=6,mnm=6,pfl=0,nfs=1,prt=4,sep=1,tacmin=200,cabz=1,prb=1,pnmb=20,dprb=2,pescb=0.12,bsal=2.2,brec=0,tsal=5,mio=0.4,gam=0.3,pren=0.9,prenk=40,pft=1,psal=5"
+guia = "ib=0,zonas=1,nr=0.1,pfw=0.1,sal=0.1,pcn=0.25,nuc=20,cfw=0.1,col=0.05,trig=0.08,pre=1,ib_base=0.2,zmin=128,nsim=12,vlm=0.04,vlk=8,cstk=24,pmk=20,mmin=128,etmin=960,signo=1,pint=1,mint=1,pesc=0.35,mesc=0.18,pru=1,mru=1,golgi=0.05,iam=0.35,cstw=0.5,rec=0.3,mli=0.005,paso=0.01,pses=4,pimp=0.2,pcad=0.3,pcw=0.08,husos=400,npm=1500,tgr=40,ubc=300,pcop=2,rojo=20,pnm=6,mnm=6,pfl=0,nfs=1,prt=4,sep=1,tacmin=200,cabz=1,prb=1,pnmb=20,dprb=2,pescb=0.12,bsal=2.2,brec=0,tsal=5,mio=0.4,gam=0.3,pren=0.9,prenk=40,pft=1,psal=5,resp=0.01,quim=0.2"
 memoria = "tau_cons_cb_s=120,tau_vuelta_cb_s=15,homeo_oliva=0,coac_cb=0,afloja_cb=0.02,postura_cb=1"
 eta = 0.05
 correa_callada = true
