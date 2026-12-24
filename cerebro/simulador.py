@@ -474,8 +474,9 @@ class Cerebro:
           afloja_cb      lo que sube cada fibra paralela en cada espiga suya, haya error o no, en espigas de trepadora: con
                          más de 0, el músculo que no se corrige se va aflojando.
           postura_cb     1: coac_cb y afloja_cb valen solo para lo que sostiene el cuerpo, que son el cuello y el tronco.  Las piernas y
-                         los brazos siguen con la regla de siempre: para andar o alcanzar algo, los contrarios se turnan.  Pide un
-                         genoma con «pft», que da a cada uno sus fibras paralelas; sin él, nada se afloja.
+                         los brazos siguen con la regla de siempre: para andar o alcanzar algo, los contrarios se turnan.  2: valen
+                         también para las piernas, que cargan con el peso.  Pide un genoma con «pft», que da a cada uno sus fibras
+                         paralelas; sin él, nada se afloja.
           homeo_oliva    por cuánto se multiplica en el adulto la homeostasis de las olivas de las microzonas.  Con 1, como
                          siempre, la oliva se acostumbra al error en un par de minutos, y cuando desaparece se queda
                          muda otro minuto y medio en el que se borra casi la mitad de lo aprendido (p132_oliva.py).  Con 0
@@ -783,10 +784,12 @@ class Cerebro:
         contra = [q for q, pr in enumerate(r.proys) if pr.canal == 'contraria']
         if not contra:
             return
+        sostienen = ('cuello_', 'tronco_') + (('cadera_', 'rodilla_', 'tobillo_', 'dedos_pie_') if m['postura_cb'] == 2 else ())
+
         def tensa(q):
             """¿A todos los músculos de esta proyección les vale la regla que tensa?"""
             suyos, (a, b) = r.pobs[int(r.pr_dst[q])].grupos, r.proys[q].d
-            return not m['postura_cb'] or all(x.startswith(('cuello_', 'tronco_')) for x in suyos[round(a * len(suyos)):round(b * len(suyos))])
+            return not m['postura_cb'] or all(x.startswith(sostienen) for x in suyos[round(a * len(suyos)):round(b * len(suyos))])
         alfa = r.PRO[13]
         alfa[contra] = -1.0
         for q in (q for q, pr in enumerate(r.proys) if pr.regla == 'cerebelo_signo'):

@@ -575,16 +575,26 @@ class ConAndador(Leccion):
 
 
 class DePie(ConAndador):
-    """Aguantar de pie: las piernas empujan el suelo y el tronco no se dobla."""
+    """Aguantar de pie: las piernas empujan el suelo y el tronco no se dobla.
+
+    El maestro pide las piernas rectas, que es como empieza un bebé.  Así ceder es siempre doblarse, y el error enseña siempre lo mismo: a
+    empujar.  Pidiéndolas dobladas entre 27 y 51 grados, y subiendo y bajando, el error de cada músculo venía unas veces a un lado y otras al
+    otro, y en cinco minutos los pesos no se movían (docs/ESTUDIO_APRENDIZAJE.md, apartado 27.9).  Doblarlas es lo siguiente.
+
+    baja    cuántos metros baja y sube la cadera"""
     nombre, titulo = 'de_pie', 'Sostenerse de pie'
     aprende, sujeta = PIERNAS + CORREA, CABEZA
     segundos, aprobado = 60.0, 0.8
-    peso, baja = 0.3, 0.06
-    crece = dict(peso=(-0.1, 0.0, 0.8))
+    peso, baja, recta = 0.3, 0.0, 0.86
+    crece = dict(peso=(-0.1, 0.0, 0.8), baja=(0.02, 0.08, 0.0))
+
+    def preparar(self):
+        super().preparar()
+        self.marcha.abajo = self.recta
+        self.reposo = {**self.reposo, **self.marcha.quieto()}
 
     def guion(self):
         while True:
-            # sube y baja un poco, para que las piernas no aprendan una sola postura
             abajo = self.marcha.abajo - self.baja * float(self.rng.uniform(0.0, 1.0))
             self.empezar('aguantar')
             desde, n = dict(self.postura), round(1.5 / self.m.dt)

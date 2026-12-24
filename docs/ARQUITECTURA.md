@@ -137,11 +137,11 @@ De la regla, en `Cerebro.activar_memoria` (variable `CEREBRO_MEMORIA`); se puede
 
 | Opción | De fábrica | En la receta | Qué hace |
 |---|---:|---:|---|
-| `coac_cb` | −1 | 0 | Cuánto le enseña a cada músculo el error de su contrario. Con −1, lo mismo que el suyo y al revés; con 0, nada |
+| `coac_cb` | −1 | −0,5 | Cuánto le enseña a cada músculo el error de su contrario. Con −1, lo mismo que el suyo y al revés: tensar los dos a la vez no se puede aprender. Con 0, nada: los dos se tensan hasta el límite y manda el más fuerte. En medio se tensan los dos, y el que se pasa cede |
 | `afloja_cb` | 0 | 0,02 | Lo que afloja cada espiga de una fibra paralela, haya error o no. Sin esto acaba tenso todo el cuerpo, también lo que no se practica |
 | `homeo_oliva` | 1 | 0 | Cuánto se acostumbra la oliva al error. Con 1 deja de avisar en un par de minutos aunque el error siga |
 | `bloque_cb` | 5 | 5 | Cuántas veces su descarga de fondo tiene que alcanzar una oliva para que cuente como aviso |
-| `postura_cb` | 0 | 1 | Con 1, `coac_cb` y `afloja_cb` valen solo para el cuello y el tronco. Las piernas y los brazos siguen con la regla de siempre, porque para andar o alcanzar algo los músculos contrarios se turnan. Pide un genoma con `pft` |
+| `postura_cb` | 0 | 2 | Con 1, `coac_cb` y `afloja_cb` valen solo para el cuello y el tronco; con 2, también para las piernas, que cargan con el peso. Los brazos siguen con la regla de siempre. Pide un genoma con `pft` |
 
 Del genoma (variable `CEREBRO_GUIA`; piden un cerebro nuevo). La receta entera es [sostenerse.toml](../entrenamiento/fisica/recetas/sostenerse.toml):
 

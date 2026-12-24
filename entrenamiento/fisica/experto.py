@@ -21,6 +21,7 @@ class Experto:
     Nota lo mismo que un cuerpo (ángulos, velocidades, cuánto aprieta el suelo cada pie), pero conoce los pesos."""
     nombre = 'experto'
     RAPIDEZ = 12.0                                     # con qué rapidez corrige, en 1/s: el turno dura 20 ms, y más deprisa oscila
+    SUELTA = math.radians(8.0)                         # lo menos que dobla las rodillas
 
     def __init__(self, cuerpo):
         self.c = c = cuerpo
@@ -65,8 +66,18 @@ class Experto:
                                   + i * (w * w * (quiere - m.q[nombre]) - 1.6 * w * m.v[nombre]))
         return pares
 
+    def sin_trabar(self, postura):
+        """La misma postura, con las rodillas un poco sueltas: con ellas del todo rectas la pierna no tiene con qué corregir, y se le va el pie."""
+        postura = dict(postura)
+        for lado in LADOS:
+            falta = self.SUELTA - postura.get(f'rodilla_{lado}', self.SUELTA)
+            if falta > 0:
+                for n, parte in (('rodilla', 1.0), ('cadera', 0.5), ('tobillo', 0.5)):
+                    postura[f'{n}_{lado}'] = postura.get(f'{n}_{lado}', 0.0) + parte * falta
+        return postura
+
     def paso(self, obs, m, leccion):
-        c, postura = self.c, leccion.postura
+        c, postura = self.c, self.sin_trabar(leccion.postura)
         pares = self.pares(obs, m, postura)
         a = copy.deepcopy(RELAJADO)
         art = a['articulaciones']
