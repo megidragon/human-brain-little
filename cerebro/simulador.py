@@ -423,7 +423,7 @@ class Cerebro:
     def activar_memoria(self, n_rafaga=3, banda_da=0.5, banda_na=0.5, tau_vuelta_s=600.0, tau_cons_s=60.0,
                         sueno=0.2, tau_permiso_s=0.0, k_permiso=1.0, banda_global=0.0, media_da_s=0.0, marca_s=0.0, coincidencia=False,
                         consigna=0.0, consigna_pobs='', consigna_marca_s=0.15, consigna_traza_s=0.6,
-                        tau_cons_cb_s=0.0, tau_vuelta_cb_s=0.0, coac_cb=-1.0, bloque_cb=2.5, afloja_cb=0.0, homeo_oliva=1.0,
+                        tau_cons_cb_s=0.0, tau_vuelta_cb_s=0.0, coac_cb=-1.0, bloque_cb=5.0, afloja_cb=0.0, homeo_oliva=1.0,
                         sube_da=0.0, consigna_zona_ancho=0.0, consigna_zona_n=0,
                         explora=0.0, explora_s=5.0, explora_media_s=4.0, explora_paso=0.025, explora_espejo=0.9,
                         explora_mapa=0.0, explora_mapa_paso=0.025, explora_mapa_espejo=0.9):
@@ -468,7 +468,8 @@ class Cerebro:
                          la vez la mayoría de las Purkinje baja y casi todas las neuronas del núcleo suben (Frysinger y
                          cols. 1984; Wetts y cols. 1985).
           bloque_cb      solo es un error lo que la oliva de un músculo avisa en bloque: cuando pasa de tantas veces la
-                         descarga de fondo.  Con la de fondo la contraria resta entera, como siempre, y no enseña nada.
+                         descarga de fondo.  Con la de fondo la contraria resta entera, como siempre, y no enseña nada.  Con 5,
+                         mientras el maestro corrige avisa casi el 90 % del tiempo, y suelta, un 3 % (p134_avisos.py).
           afloja_cb      lo que sube cada fibra paralela en cada espiga suya, haya error o no, en espigas de trepadora: con
                          más de 0, el músculo que no se corrige se va aflojando.
           homeo_oliva    por cuánto se multiplica en el adulto la homeostasis de las olivas de las microzonas.  Con 1, como

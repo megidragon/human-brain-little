@@ -316,8 +316,10 @@ if cuda is not None:
                         w = SW[base + k]
                         if alfa > F0:
                             w += eta * (alfa * (wmax - w) - tr * w)
-                        else:                                  # con signo ('cerebelo_signo'): sin error, quieta; con alfa < 0, sube
+                        elif alfa < F0:                        # con signo ('cerebelo_signo') y afloja_cb: sin error, sube
                             w -= eta * wmax * (tr + alfa)
+                        else:                                  # con signo: sin error, quieta
+                            w -= eta * wmax * tr
                         if w < F0:
                             w = F0
                         elif w > wmax:

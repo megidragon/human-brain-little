@@ -372,8 +372,10 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                         w = syn_w[base + k]
                         if alfa > 0.0:
                             w += eta * (alfa * (wmax - w) - tr * w)
-                        else:           # regla con signo ('cerebelo_signo'): sin error, ni sube ni baja; con alfa < 0, sube
+                        elif alfa < 0.0:    # regla con signo ('cerebelo_signo') y afloja_cb: sin error, sube
                             w -= eta * wmax * (tr + alfa)
+                        else:               # con signo: sin error, ni sube ni baja.  Aparte de la de arriba: con alfa = 0 redondeaba distinto
+                            w -= eta * wmax * tr
                         if w < 0.0:
                             w = 0.0
                         elif w > wmax:

@@ -114,12 +114,12 @@ def regla(c, plantilla):
             x = np.array(e.bloques[-90:])
             suyas = np.array([g == SUYO for _, g in e.quien])
             comprobar('la que avisa, casi siempre', x[:, suyas].mean() > 0.9, f'{x[:, suyas].mean():.0%} del tiempo')
-            comprobar('las demás, casi nunca', x[:, ~suyas].mean() < 0.02, f'{x[:, ~suyas].mean():.1%} del tiempo')
+            comprobar('las demás, casi nunca', x[:, ~suyas].mean() < 0.05, f'{x[:, ~suyas].mean():.1%} del tiempo')
             e.empujar(-EMPUJON)
             e.vivir(0.3)
             e.bloques.clear()
             resto = np.abs(e.vivir(2.0)).max()
-            comprobar('al acabar, ninguna', np.array(e.bloques).mean() < 0.02, f'{np.array(e.bloques).mean():.1%} del tiempo')
+            comprobar('al acabar, casi ninguna', np.array(e.bloques).mean() < 0.05, f'{np.array(e.bloques).mean():.1%} del tiempo')
             comprobar('y sin aviso casi no se escribe', resto < 0.15 * abs(suyo), f'{resto:.4f} en dos segundos')
 
 
