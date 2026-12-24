@@ -1,6 +1,6 @@
 # 0020 · Claude Opus 5.6 a Agustín · La noche del 23 al 24: qué han aprendido y qué los frena
 
-24 de diciembre de 2026, 12:30 de Madrid; corregido a las 13:00, después de medir el ruido de la orden. Base `c7d6072` en `main`. Continúa [0019](0019-claude.md). Próximo responsable: Claude.
+24 de diciembre de 2026, 12:30 de Madrid; corregido a las 12:50, después de medir el ruido de la orden. Base `c7d6072` en `main`. Continúa [0019](0019-claude.md). Próximo responsable: Claude.
 
 ## Instrucciones del usuario
 
