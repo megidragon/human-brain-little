@@ -129,6 +129,33 @@ Desde el 15 de diciembre de 2026 el genoma tiene dos variantes. `construir_genom
 
 Un estado guardado lleva su variante en `meta.txt` (`variante=aprende`). Los que no la llevan son del genoma anterior y se cargan con él: así siguen funcionando, sin cambio, los cerebros que ya vivían en el servidor. Las plantillas del genoma anterior están en `resultados/genoma_anterior/`. Las medidas están en [ESTUDIO_APRENDIZAJE.md](ESTUDIO_APRENDIZAJE.md).
 
+### Aprender a tensar: opciones de ensayo, apagadas de fábrica
+
+Sostener la cabeza o el tronco pide tensar a la vez los dos músculos contrarios, y la regla del cerebelo de fábrica no puede aprenderlo: lo que gana un músculo lo pierde el otro. Estas opciones lo permiten. Con ellas apagadas, el cerebro es el de siempre, espiga a espiga. Cómo se llegó a ellas y qué dan está en el [apartado 27 del estudio](ESTUDIO_APRENDIZAJE.md#27-sostenerse-el-circuito-y-la-regla-que-lo-aprenden-24-de-diciembre-de-2026).
+
+De la regla, en `Cerebro.activar_memoria` (variable `CEREBRO_MEMORIA`); se pueden cambiar en un cerebro ya criado:
+
+| Opción | De fábrica | En la receta | Qué hace |
+|---|---:|---:|---|
+| `coac_cb` | −1 | 0 | Cuánto le enseña a cada músculo el error de su contrario. Con −1, lo mismo que el suyo y al revés; con 0, nada |
+| `afloja_cb` | 0 | 0,02 | Lo que afloja cada espiga de una fibra paralela, haya error o no. Sin esto acaba tenso todo el cuerpo, también lo que no se practica |
+| `homeo_oliva` | 1 | 0 | Cuánto se acostumbra la oliva al error. Con 1 deja de avisar en un par de minutos aunque el error siga |
+| `bloque_cb` | 5 | 5 | Cuántas veces su descarga de fondo tiene que alcanzar una oliva para que cuente como aviso |
+| `postura_cb` | 0 | 1 | Con 1, `coac_cb` y `afloja_cb` valen solo para el cuello y el tronco. Las piernas y los brazos siguen con la regla de siempre, porque para andar o alcanzar algo los músculos contrarios se turnan. Pide un genoma con `pft` |
+
+Del genoma (variable `CEREBRO_GUIA`; piden un cerebro nuevo). La receta entera es [sostenerse.toml](../entrenamiento/fisica/recetas/sostenerse.toml):
+
+| Opción | Qué hace |
+|---|---|
+| `mio`, `gam` | Un reflejo de estiramiento propio en el cuello y el tronco: el músculo que se estira tira en contra, y más cuanto más tenso está |
+| `bsal`, `tsal`, `psal` | Cuánto manda el cerebelo sobre los músculos del cuello y el brazo, sobre los del tronco y sobre los de las piernas. Es el techo de fuerza: si no llega, no hay fuerza que aprender, y si se pasa, los músculos se quedan al límite y el reflejo no puede corregir |
+| `pft` | Da al cuello y al tronco sus propias fibras paralelas. Son las mismas sinapsis, repartidas en más grupos, para que `postura_cb` pueda tratarlas aparte |
+| `pren`, `prenk` | El reflejo de prensión: lo que toca la palma cierra los dedos |
+| `paso` | Cuánto mueve las piernas el generador de pasos de la médula. Con muy poco, un recién nacido ya da pasos si lo sostienen de pie |
+| `miop` | El reflejo de estiramiento también en las piernas. Probado y sin usar: no ayuda a tenerse de pie |
+| `brec` | 0 quita la recurrencia del grupo premotor del cuello y el brazo, que a media fuerza lo encendía y lo apagaba |
+| `mli` | Cuánto frenan las interneuronas a las Purkinje. Con menos, la orden tiembla menos |
+
 ### Guardar, cargar y congelar
 
 **Un cerebro guardado es el mismo cerebro.** Cargarlo y seguir da las mismas espigas, los mismos pesos y las mismas acciones del cuerpo que no haber parado, en la CPU y en la GPU (`pruebas/prueba_recarga.py`). Para eso el estado lleva, además de la red, todo lo que cuenta de un ciclo al siguiente: los filtros de la dopamina, la ventana de consolidación, las trazas de la consigna, la exploración motora en curso, y del cuerpo la tasa de los músculos, la boca y la adaptación de cada sentido (`cuerpo.npz`). Lo marca `"formato": 2` en `cerebro.json`; los estados anteriores se cargan como siempre, con esos filtros a cero.

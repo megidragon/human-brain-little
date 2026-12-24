@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Prueba de lo que la memoria cambia en las microzonas del cerebelo (Cerebro.activar_memoria: coac_cb, bloque_cb, afloja_cb y homeo_oliva).
+Prueba de lo que la memoria cambia en las microzonas del cerebelo (Cerebro.activar_memoria: coac_cb, bloque_cb, afloja_cb, homeo_oliva
+y postura_cb).
 (un par de minutos; desarrolla su propia red pequeña con la receta gy1 y no toca ningún estado del proyecto)
 
     python pruebas/prueba_microzonas.py            # CEREBRO_DISPOSITIVO=gpu para el motor de la tarjeta
@@ -12,7 +13,8 @@ microzona y en las de la del músculo contrario:
   2. con 0 gana solo el suyo, y con 0,33 los dos, el suyo más;
   3. la oliva que avisa es la única que se toma por aviso, y sin aviso la descarga de fondo casi no escribe nada;
   4. con el empujón la oliva se va acostumbrando, y con homeo_oliva = 0, no;
-  5. guardado en mitad de un aviso y vuelto a cargar, sigue igual.
+  5. guardado en mitad de un aviso y vuelto a cargar, sigue igual;
+  6. con postura_cb, la regla que tensa y la que afloja son solo para el cuello y el tronco.
 
 Termina con código 0 si todo pasa y 1 si algo falla.
 """
@@ -27,7 +29,7 @@ import numpy as np
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 with open(os.path.join(RAIZ, 'estudios', 'aprendizaje', 'datos', 'guia_gy1.txt'), encoding='utf-8') as _f:
-    os.environ['CEREBRO_GUIA'] = _f.read().strip()                  # se lee al importar el genoma
+    os.environ['CEREBRO_GUIA'] = _f.read().strip() + ',pft=1'       # se lee al importar el genoma.  «pft» lo pide postura_cb
 os.environ['CEREBRO_MEMORIA'] = ''
 
 from cerebro import Cerebro  # noqa: E402
@@ -154,6 +156,22 @@ def guardado(c, plantilla, tmp):
     comprobar('y sigue igual que el que no paró', not d, ', '.join(d))
 
 
+def postura(c, plantilla):
+    print('6 · Solo lo que sostiene el cuerpo')
+    e = Ensayo(c, plantilla, coac_cb=0.0, afloja_cb=0.02, postura_cb=1, homeo_oliva=0.0)
+    e.empujar(EMPUJON)
+    suyo, contrario = e.vivir(1.0)
+    comprobar('en el brazo, lo que gana uno lo pierde el otro', suyo < -1e-3 and -1.4 < contrario / suyo < -0.6,
+              f'el peso del suyo {suyo:+.4f}, el del contrario {contrario:+.4f}')
+    r, afloja = c.red, set()
+    for q, pr in enumerate(r.proys):
+        if pr.regla == 'cerebelo_signo' and r.PRO[13][q] != 0:
+            suyos = r.pobs[int(r.pr_dst[q])].grupos
+            afloja.update(suyos[round(pr.d[0] * len(suyos)):round(pr.d[1] * len(suyos))])
+    comprobar('y solo se aflojan el cuello y el tronco', afloja == {f'{x}_{t}' for x in ('cuello', 'tronco') for t in ('flexor', 'extensor')},
+              ', '.join(sorted(afloja)))
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding='utf-8')
@@ -170,6 +188,7 @@ def main():
         regla(c, plantilla)
         costumbre(c, plantilla)
         guardado(c, plantilla, tmp)
+        postura(c, plantilla)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f'\n{"TODO CORRECTO" if not FALLOS else f"{len(FALLOS)} FALLO(S): " + "; ".join(FALLOS)}  ({time.time() - t0:.0f} s)')

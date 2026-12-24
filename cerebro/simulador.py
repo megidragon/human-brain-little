@@ -424,6 +424,7 @@ class Cerebro:
                         sueno=0.2, tau_permiso_s=0.0, k_permiso=1.0, banda_global=0.0, media_da_s=0.0, marca_s=0.0, coincidencia=False,
                         consigna=0.0, consigna_pobs='', consigna_marca_s=0.15, consigna_traza_s=0.6,
                         tau_cons_cb_s=0.0, tau_vuelta_cb_s=0.0, coac_cb=-1.0, bloque_cb=5.0, afloja_cb=0.0, homeo_oliva=1.0,
+                        postura_cb=0,
                         sube_da=0.0, consigna_zona_ancho=0.0, consigna_zona_n=0,
                         explora=0.0, explora_s=5.0, explora_media_s=4.0, explora_paso=0.025, explora_espejo=0.9,
                         explora_mapa=0.0, explora_mapa_paso=0.025, explora_mapa_espejo=0.9):
@@ -472,6 +473,9 @@ class Cerebro:
                          mientras el maestro corrige avisa casi el 90 % del tiempo, y suelta, un 3 % (p134_avisos.py).
           afloja_cb      lo que sube cada fibra paralela en cada espiga suya, haya error o no, en espigas de trepadora: con
                          más de 0, el músculo que no se corrige se va aflojando.
+          postura_cb     1: coac_cb y afloja_cb valen solo para lo que sostiene el cuerpo, que son el cuello y el tronco.  Las piernas y
+                         los brazos siguen con la regla de siempre: para andar o alcanzar algo, los contrarios se turnan.  Pide un
+                         genoma con «pft», que da a cada uno sus fibras paralelas; sin él, nada se afloja.
           homeo_oliva    por cuánto se multiplica en el adulto la homeostasis de las olivas de las microzonas.  Con 1, como
                          siempre, la oliva se acostumbra al error en un par de minutos, y cuando desaparece se queda
                          muda otro minuto y medio en el que se borra casi la mitad de lo aprendido (p132_oliva.py).  Con 0
@@ -517,7 +521,7 @@ class Cerebro:
                             consigna_pobs=str(consigna_pobs), consigna_marca_s=float(consigna_marca_s),
                             consigna_traza_s=float(consigna_traza_s), tau_cons_cb_s=float(tau_cons_cb_s),
                             tau_vuelta_cb_s=float(tau_vuelta_cb_s), coac_cb=float(coac_cb), bloque_cb=float(bloque_cb),
-                            afloja_cb=float(afloja_cb), homeo_oliva=float(homeo_oliva), sube_da=float(sube_da),
+                            afloja_cb=float(afloja_cb), homeo_oliva=float(homeo_oliva), postura_cb=int(postura_cb), sube_da=float(sube_da),
                             consigna_zona_ancho=float(consigna_zona_ancho), consigna_zona_n=int(consigna_zona_n),
                             explora=float(explora), explora_s=float(explora_s), explora_media_s=float(explora_media_s),
                             explora_paso=float(explora_paso), explora_espejo=float(explora_espejo),
@@ -779,8 +783,14 @@ class Cerebro:
         contra = [q for q, pr in enumerate(r.proys) if pr.canal == 'contraria']
         if not contra:
             return
+        def tensa(q):
+            """¿A todos los músculos de esta proyección les vale la regla que tensa?"""
+            suyos, (a, b) = r.pobs[int(r.pr_dst[q])].grupos, r.proys[q].d
+            return not m['postura_cb'] or all(x.startswith(('cuello_', 'tronco_')) for x in suyos[round(a * len(suyos)):round(b * len(suyos))])
         alfa = r.PRO[13]
-        alfa[contra], alfa[[q for q, pr in enumerate(r.proys) if pr.regla == 'cerebelo_signo']] = -1.0, -m['afloja_cb']
+        alfa[contra] = -1.0
+        for q in (q for q, pr in enumerate(r.proys) if pr.regla == 'cerebelo_signo'):
+            alfa[q] = -m['afloja_cb'] if tensa(q) else 0.0
         pobs = sorted({int(r.pr_src[q]) for q in contra})
         for p in pobs:
             r.pp_hf[p] = m['homeo_oliva'] * r.pobs[p].homeostasis
@@ -790,7 +800,7 @@ class Cerebro:
             tramos = [(int(r.pop_ini[p]), int(r.pop_ini[p + 1])) for p in pobs]
             self.al_dia('cuenta')
             o = self._olivas = dict(
-                contra=contra, tramos=tramos, grupos=grupos, b=round(m['coac_cb'] * nk.UNO_ENS) / nk.UNO_ENS,
+                contra=contra, tramos=tramos, grupos=grupos, b=np.where([tensa(q) for q in contra], round(m['coac_cb'] * nk.UNO_ENS) / nk.UNO_ENS, -1.0),
                 de=np.array([primero[int(r.pr_src[q])] + round(r.proys[q].o[0] * len(r.pobs[r.pr_src[q]].grupos)) for q in contra]),
                 hz_por=np.concatenate([np.full(g, 1000.0 / CICLO * g / (b - a)) for (a, b), g in zip(tramos, grupos)]))
             o.update(n=self._espigas_olivas(), hz=np.ones(sum(grupos)), fondo=1.0, bloque=np.zeros(sum(grupos), bool))

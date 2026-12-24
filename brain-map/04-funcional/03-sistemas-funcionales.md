@@ -66,6 +66,24 @@ Células receptoras de botones gustativos (dulce, salado, ácido, amargo, umami)
 
 La alternancia de flexores y extensores y la de las dos piernas no las construye la corteza: salen de circuitos de la **médula** (Kiehn 2016), con un sistema de neuronas **comisurales** que coordina los dos lados. La región locomotora del mesencéfalo los pone en marcha a través de las neuronas reticuloespinales. El **recién nacido** ya da pasos automáticos si se le sostiene de pie; la actividad de sus músculos se describe con dos patrones básicos, que se conservan durante el desarrollo (Dominici et al. 2011; Ivanenko et al. 2013). Andar solo, hacia el año de vida, exige además aprender a modular ese ritmo.
 
+### 2.2 El reflejo de estiramiento y la postura
+
+Cuando un músculo se estira, sus **husos** excitan a las motoneuronas de ese mismo músculo a través de las fibras **Ia**, y el músculo tira en contra. La conexión es directa y muy completa: en el gemelo interno del gato, una sola fibra Ia alcanza al 94 % de las motoneuronas del músculo que se probaron (Mendell y Henneman 1968).
+
+- **Crece con la tensión.** En el codo humano, la respuesta a un mismo estímulo aumenta con la actividad que el músculo ya tenía, y se mantiene más o menos proporcional a ella (Matthews 1986). La orden que tensa un músculo puede tensar también sus husos: en los extensores de la muñeca humana, la descarga de los husos va acoplada a la de su músculo, lo que apunta a una inervación compartida, llamada beta (Kakuda y cols. 1998).
+- **El cuello lo tiene.** Es el **reflejo cervicocólico**: girar el cuerpo con la cabeza quieta contrae los músculos dorsales del cuello en el gato (Peterson y cols. 1985). También se ha medido en el mono ardilla, despierto (Reynolds y cols. 2008).
+- **El tronco lo necesita.** En adultos, la rigidez que dan los músculos tensos no basta por sí sola para que la columna sea estable; hace falta la parte refleja, que pone el 42 % de la rigidez estabilizadora (Moorhouse y Granata 2007).
+- **Al nacer está, y es impreciso.** Entre el primer y el cuarto día de vida, un golpe en el tendón activa a la vez el músculo y su contrario (Myklebust y cols. 1986). Con un mes, un bebé sentado ya responde con los músculos del lado correcto cuando le mueven el asiento, aunque todavía no se sostenga (Hedberg y cols. 2004), y practicar a diario mejora esos ajustes (Hadders-Algra y cols. 1996).
+
+**El cerebelo regula ese tono.** Al estimular las Purkinje con luz se ha identificado, en la parte medial del vermis anterior, un módulo que ajusta la tensión de varios músculos para sostener el cuerpo contra la gravedad (Gouhier y cols. 2025). Sin los lóbulos IV a VIII del vermis, la rata aprende más despacio a amortiguar los movimientos del suelo (Konosu y cols. 2024).
+
+### 2.3 El reflejo de prensión
+
+Al apretarle la palma a un recién nacido, cierra los dedos sobre lo que le toca y no lo suelta. Es un reflejo de la **médula**, que las áreas motoras no primarias regulan a través de interneuronas medulares (Futagi y cols. 2012). El del pie funciona igual, y en el lactante aparece porque su cerebro, todavía inmaduro, no controla del todo a la médula (Futagi y Suzuki 2010).
+
+- **Está desde el primer día y gana fuerza.** En 219 recién nacidos a término apretaban más entre las 49 y las 72 horas de vida que antes (Dionísio y cols. 2015).
+- **Sostener bien algo se aprende después.** Antes de los dos años, el niño tarda más en asentar el agarre y todavía no sube a la vez la fuerza de apretar y la de levantar (Forssberg y cols. 1991). Si lo que sostiene pesa más de repente, aprieta más tarde y menos que un adulto, y no lo iguala hasta los 6 a 10 años (Eliasson y cols. 1995).
+
 ## 3. Lenguaje
 
 **Modelo clásico (Wernicke-Lichtheim-Geschwind)**: área de Broca (giro frontal inferior, BA44/45) para producción, área de Wernicke (temporal superior posterior) para comprensión, unidas por el fascículo arqueado. Útil clínicamente pero insuficiente.
@@ -183,3 +201,19 @@ La regulación, las fases, las funciones y el sueño del recién nacido, con má
 - Ivanenko Y.P., Dominici N., Cappellini G. et al. (2013). Changes in the spinal segmental motor output for stepping during development from infant to adult. *Journal of Neuroscience*. https://infoscience.epfl.ch/record/185357/files/Ivanenko%20et%20al%202013.pdf
 - Kiehn O. (2016). Decoding the organization of spinal circuits that control locomotion. *Nature Reviews Neuroscience* 17(4):224–238. https://doi.org/10.1038/nrn.2016.9
 - Huffman K.J., Krubitzer L. (2001). Thalamo-cortical connections of areas 3a and M1 in marmoset monkeys. *Journal of Comparative Neurology*. https://enpubs.faculty.ucdavis.edu/wp-content/uploads/sites/209/2015/03/Huffman_Krubitzer_2001-Thalamo-cortical-connections-of-areas-3a-and-M1.pdf
+- Mendell L.M., Henneman E. (1968). Terminals of single Ia fibers: distribution within a pool of 300 homonymous motor neurons. *Science* 160(3823):96–98. https://doi.org/10.1126/science.160.3823.96
+- Matthews P.B.C. (1986). Observations on the automatic compensation of reflex gain on varying the pre-existing level of motor discharge in man. *Journal of Physiology* 374:73–90. https://doi.org/10.1113/jphysiol.1986.sp016066
+- Kakuda N., Miwa T., Nagaoka M. (1998). Coupling between single muscle spindle afferent and EMG in human wrist extensor muscles: physiological evidence of skeletofusimotor (beta) innervation. *Electroencephalography and Clinical Neurophysiology*. https://doi.org/10.1016/s0924-980x(98)00030-7
+- Peterson B.W., Goldberg J., Bilotto G., Fuller J.H. (1985). Cervicocollic reflex: its dynamic properties and interaction with vestibular reflexes. *Journal of Neurophysiology* 54(1):90–109. https://doi.org/10.1152/jn.1985.54.1.90
+- Reynolds J.S., Blum D., Gdowski G.T. (2008). Reweighting sensory signals to maintain head stability: adaptive properties of the cervicocollic reflex. *Journal of Neurophysiology* 99(6):3123–3135. https://doi.org/10.1152/jn.00793.2007
+- Moorhouse K.M., Granata K.P. (2007). Role of reflex dynamics in spinal stability: intrinsic muscle stiffness alone is insufficient for stability. *Journal of Biomechanics* 40(5):1058–1065. https://doi.org/10.1016/j.jbiomech.2006.04.018
+- Myklebust B.M., Gottlieb G.L., Agarwal G.C. (1986). Stretch reflexes of the normal infant. *Developmental Medicine and Child Neurology* 28(4):440–449. https://doi.org/10.1111/j.1469-8749.1986.tb14281.x
+- Hedberg Å., Forssberg H., Hadders-Algra M. (2004). Postural adjustments due to external perturbations during sitting in 1-month-old infants: evidence for the innate origin of direction specificity. *Experimental Brain Research* 157(1):10–17. https://doi.org/10.1007/s00221-003-1811-z
+- Hadders-Algra M., Brogren E., Forssberg H. (1996). Training affects the development of postural adjustments in sitting infants. *Journal of Physiology* 493(1):289–298. https://doi.org/10.1113/jphysiol.1996.sp021383
+- Gouhier A., Villette V., Mathieu B. et al. (2025). Identification and organization of a postural anti-gravity module in the cerebellar vermis. *Neuroscience* 578:33–45. https://doi.org/10.1016/j.neuroscience.2024.06.006
+- Konosu A., Matsuki Y., Fukuhara K. et al. (2024). Roles of the cerebellar vermis in predictive postural controls against external disturbances. *Scientific Reports* 14:3162. https://doi.org/10.1038/s41598-024-53186-x
+- Futagi Y., Toribe Y., Suzuki Y. (2012). The grasp reflex and Moro reflex in infants: hierarchy of primitive reflex responses. *International Journal of Pediatrics* 2012:191562. https://doi.org/10.1155/2012/191562
+- Futagi Y., Suzuki Y. (2010). Neural mechanism and clinical significance of the plantar grasp reflex in infants. *Pediatric Neurology* 43(2):81–86. https://doi.org/10.1016/j.pediatrneurol.2010.04.002
+- Dionísio J., de Moraes M.V., Tudella E. et al. (2015). Palmar grasp behavior in full-term newborns in the first 72 hours of life. *Physiology & Behavior* 139:21–25. https://doi.org/10.1016/j.physbeh.2014.11.009
+- Forssberg H., Eliasson A.C., Kinoshita H. et al. (1991). Development of human precision grip. I: Basic coordination of force. *Experimental Brain Research* 85(2):451–457. https://doi.org/10.1007/bf00229422
+- Eliasson A.C., Forssberg H., Ikuta K. et al. (1995). Development of human precision grip. V. Anticipatory and triggered grip actions during sudden loading. *Experimental Brain Research* 106(3):425–433. https://doi.org/10.1007/bf00231065

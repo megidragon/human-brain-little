@@ -542,8 +542,8 @@ def conexiones(G):
         # (peso final; «breck» sinapsis).  Un grupo que se sostiene a sí mismo da 2,7 veces más fuerza a una orden sostenida y un tercio
         # menos de temblor en reposo; a cambio responde más despacio, y por eso no se pone en las piernas (p119_cadena.py)
         # «tsal»: lo mismo en el tronco.  Con el peso de las piernas, la microzona del tronco al máximo no pasaba de un 10 % de la
-        # fuerza (p130_tensar.py), y para sentarse erguido hace falta bastante más
-        bs = GUIA.get('bsal', 1.0) if seg in BRAZO else GUIA.get('tsal', 1.0) if seg == 'tronco' else 1.0
+        # fuerza (p130_tensar.py), y para sentarse erguido hace falta bastante más.  «psal»: en las piernas (p138_techo.py)
+        bs = GUIA.get('bsal', 1.0) if seg in BRAZO else GUIA.get('tsal' if seg == 'tronco' else 'psal', 1.0)
         if GUIA.get('brec') and seg in BRAZO:
             G.con(PREMOTORA, PREMOTORA, GUIA.get('breck', 12), o=oj, d=oj, sigma=1.0, w=GUIA['brec'], via=VIA_BRAZO, **F)
         # «brz»: cuánto más manda la médula en los brazos que en las piernas.  De pie, el brazo cuelga y hay que levantarlo; con
@@ -551,8 +551,16 @@ def conexiones(G):
         fb = GUIA.get('brz', 1.0) if seg in ('hombro', 'codo', 'muneca', 'dedos_mano') else 1.0
         G.con(PREMOTORA, mot, int(GUIA.get('pmk', 10)), o=oj, d=musculo(seg, ext), sigma=1.0, w=0.25 * fb, via='premotora -> su músculo', **F)
         G.con(IA, mot, 6, o=oj, d=musculo(seg, not ext), sigma=1.0, w=0.20, via='inhibición recíproca', **F)
-        if GUIA.get('mio') and seg in POSTURA:
-            G.con(HUSO, mot, int(GUIA.get('miok', 10)), o=musculo(seg, ext), d=musculo(seg, ext), sigma=1.0, w=GUIA['mio'], via='reflejo de estiramiento: el músculo que se estira', **F)
+        # «miop»: el mismo reflejo en la cadera, la rodilla y el tobillo.  Con 0.4 no cambia nada de pie, y con 0.8 estorba, porque también
+        # tensa los flexores (p138_techo.py): lo que faltaba era fuerza, «psal»
+        mio = GUIA.get('mio' if seg in POSTURA else 'miop' if seg in ('cadera', 'rodilla', 'tobillo') else '')
+        if GUIA.get('mio') and mio:
+            G.con(HUSO, mot, int(GUIA.get('miok', 10)), o=musculo(seg, ext), d=musculo(seg, ext), sigma=1.0, w=mio, via='reflejo de estiramiento: el músculo que se estira', **F)
+        # «pren»: el reflejo de prensión del recién nacido.  Lo que toca la palma cierra los dedos, por interneuronas de la médula
+        # (Futagi y cols. 2012).  Sin él la mano solo podía estar siempre abierta o siempre cerrada: cerrada no le cabe nada
+        if GUIA.get('pren') and seg == 'dedos_mano' and not ext:
+            for d in (PREMOTORA, IA):
+                G.con('ent.tacto.{h}.cuerpo', d, int(GUIA.get('prenk', 10)), o=(0.8, 1.0), d=oj, sigma=1.0, w=GUIA['pren'], via='reflejo de prensión: el tacto de la mano', **F)
         if GUIA.get('ib'):
             # la carga del antagonista: excita a las premotoras de este músculo y a sus Ia, que frenan al cargado
             ant = musculo(seg, not ext)
@@ -603,6 +611,11 @@ def conexiones(G):
         # tapaba lo que siente la mano y el brazo aprendía una postura media, la misma en todas las fases (p121_posturas.py)
         if GUIA.get('sep'):
             reparto = [('ant', 2000, ((0.0, 0.25), (0.5, 0.75)), (0.0, 0.5)), ('VIII', 2000, ((0.25, 0.5), (0.75, 1.0)), (0.5, 1.0))]
+            # «pft»: las del tronco y las del cuello, cada una en su proyección, para que la memoria pueda tratarlas de otra manera que a
+            # las de las piernas y los brazos (Cerebro.activar_memoria, postura_cb).  Las mismas sinapsis, repartidas en más grupos
+            if GUIA.get('pft'):
+                corte = {(0.0, 0.25): 0.2, (0.5, 0.75): 0.7, (0.25, 0.5): 0.3, (0.75, 1.0): 0.8}
+                reparto = [(b_, k_, tuple(x for a, b in tramos for x in ((a, corte[a, b]), (corte[a, b], b))), dm) for b_, k_, tramos, dm in reparto]
         else:
             reparto = [(b_, k_, ((0.0, 1.0),), (0.0, 1.0)) for b_, k_ in (('ant', 1000 + 430 * (1.0 - lat)), ('VIII', 400 + 170 * (1.0 - lat)), ('VI', 300 * lat), ('crusI', 300 * lat))]
         for bloque, k, tramos, dm in reparto:
