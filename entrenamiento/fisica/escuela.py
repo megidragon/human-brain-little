@@ -39,6 +39,8 @@ EPISODIO_S = 60.0
 DESCANSO = Objetivo('descanso', 'dormir', titulo='Noches y días, sin maestro')
 PACIENCIA, MEJORA = 6, 0.05                            # etapas sin mejorar al menos esto antes de darlo por atascado
 REPASA = 2                                             # superados que se examinan en cada etapa
+METABOLISMO, DE_ANTES = 1.0, 72.0                       # segundos del cuerpo por segundo de lección: aquí el tiempo es el de verdad, y con el
+                                                       # de Minecraft (un día en veinte minutos) tensar el cuello un minuto gasta como más de una hora
 CAMPOS = ('fecha', 'objetivo', 'leccion', 'repaso', 'minutos', 'segundos', 'ayuda', 'veces', 'fuerza_del_maestro', 'nota', 'premios',
           'reloj_s', 'medidas')
 
@@ -51,7 +53,9 @@ class Escuela(Alumno):
     ARCHIVO, DT_MS = 'fisica.json', 20
 
     def __init__(self, nombre, ayuda='a_demanda', premio='ninguno', repaso=0.25, avisa=print, correa_callada=False, en_vivo=False, **opciones):
-        super().__init__(nombre, dict(desde={}, correa_callada=bool(correa_callada)), **opciones)
+        super().__init__(nombre, dict(desde={}, correa_callada=bool(correa_callada), metabolismo=METABOLISMO), **opciones)
+        if self.cu.medio is not None:                  # el sueño y el recambio de sinapsis siguen en el reloj lento
+            self.cu.medio.K = float(self.reg.get('metabolismo', DE_ANTES))
         self.ayuda, self.premio, self.repaso, self.avisa, self.en_vivo = ayuda, premio, repaso, avisa, nombre if en_vivo else None
         self.alumno = Cerebro(self.cu, self.reg.get('correa_callada', False))
         self.escalera = Escalera(self.reg)
