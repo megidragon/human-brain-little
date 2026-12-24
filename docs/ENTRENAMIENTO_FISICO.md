@@ -71,7 +71,7 @@ Una **receta** dice de qué cerebro nace un alumno y con qué regla aprende. Son
 
 | Receta | Para qué |
 |---|---|
-| [sostenerse](../entrenamiento/fisica/recetas/sostenerse.toml) | La que ha aprendido a sostener la cabeza y a sentarse erguido. Tiene los reflejos de un recién nacido: estiramiento, prensión y pasos |
+| [sostenerse](../entrenamiento/fisica/recetas/sostenerse.toml) | La que ha aprendido a sostener la cabeza, a sentarse erguido y a tenerse de pie en un andador sujeto. Tiene los reflejos de un recién nacido: estiramiento, prensión y pasos |
 
 La primera vez cría al recién nacido, en un minuto o dos, y lo guarda en `resultados/recien_nacidos/`. Otra `--semilla` es otro recién nacido. Sin `--receta` nace el cerebro de fábrica, el mismo que vive en Minecraft: no tiene esos reflejos ni esa regla, y no se ha probado en estas lecciones.
 

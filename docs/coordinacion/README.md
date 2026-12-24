@@ -6,7 +6,7 @@
 
 **Rama de trabajo para Codex y Claude**. Usar `main` según [0012](conversaciones/0012-usuario.md). Las referencias anteriores a `brain-map` corresponden al historial.
 
-23 de diciembre de 2026. **Claude trabaja solo, por encargo del usuario, y el entrenamiento pasa al [simulador de física](../ENTRENAMIENTO_FISICO.md).** Minecraft queda aparcado. Instrucciones, resultados y siguientes pasos en [0018](conversaciones/0018-claude.md) y, lo último, en [0019](conversaciones/0019-claude.md): por qué no aprende a sostener la cabeza y el plan de la noche del 23.
+23 de diciembre de 2026. **Claude trabaja solo, por encargo del usuario, y el entrenamiento pasa al [simulador de física](../ENTRENAMIENTO_FISICO.md).** Minecraft queda aparcado. Instrucciones y decisiones en [0018](conversaciones/0018-claude.md) y [0019](conversaciones/0019-claude.md). Lo último, del 24 de diciembre, en [0020](conversaciones/0020-claude.md): dos cerebros aprenden a sostener la cabeza, a sentarse y a tenerse de pie agarrados, y lo que los frena después.
 
 ### Hasta el 21 de diciembre
 

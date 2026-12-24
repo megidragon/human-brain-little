@@ -12,10 +12,14 @@ comprueba fuera del cerebro cuánto tarda una Purkinje en aprender la orden de c
 
 Todas van a la misma velocidad: la que en la regla directa aprende en `comun` segundos la parte común, la que vale para todos los momentos.  Se
 practica con la primera mitad de la grabación y se examina en la segunda.  Ojo: en la grabación el cuerpo lo lleva el maestro, así que la postura
-ya dice lo que toca hacer (la trampa de P123).  Sirve para comparar reglas, no para saber cuánto tardará un alumno.
+ya dice lo que toca hacer (la trampa de P123).  Sirve para comparar reglas, no para saber cuánto tardará un alumno.  La «mejor lectura» no es una
+regla: es lo más que se puede sacar de esas fibras sumándolas con un peso cada una (regresión con freno).
+
+Con `memoria`, en vez de las reglas se comparan velocidades de olvido, con la directa: como en el cerebro, cada sinapsis tiene un peso rápido, que
+es el que transmite y vuelve al lento en `vuelve` segundos, y uno lento, que sigue al rápido en `sigue` segundos.  Con 0:0 no se olvida nada.
 
     CEREBRO_GUIA=... python p142_distinguir.py graba PLANTILLA LECCION[,LECCION…] prefijo=RUTA [seg=160] [n=10000] [semilla=1]
-    python p142_distinguir.py aprende prefijo=RUTA lecciones=agarrar,boca [comun=30] [salida=NOMBRE]
+    python p142_distinguir.py aprende prefijo=RUTA lecciones=agarrar,boca [comun=30] [memoria=0:0,15:120,60:30] [salida=NOMBRE]
 """
 import json
 import math
@@ -95,6 +99,31 @@ def practica(P, y, Pe, ye, regla, comun, minutos, ruido=0.0, semilla=0):
     return out
 
 
+def practica_y_olvida(P, y, Pe, ye, comun, minutos, vuelve, sigue, cada=25):
+    """Lo mismo que `practica` con la regla directa, y además lo que se olvida: ver `memoria`, arriba."""
+    w, lento, m = np.zeros(P.shape[1]), np.zeros(P.shape[1]), P.mean(0)
+    kv, kc = (1.0 - math.exp(-DT * cada / x) if x > 0 else 0.0 for x in (vuelve, sigue))
+    eta, var, out, k = DT / (comun * float(m @ m)), float(((ye - ye.mean()) ** 2).mean()), [], 0
+    for _ in range(minutos):
+        for _ in range(int(60 / DT)):
+            p = P[k % len(P)]
+            w += eta * (y[k % len(P)] - float(w @ p)) * p
+            k += 1
+            if kv and k % cada == 0:
+                falta = w - lento
+                lento += kc * falta
+                w -= kv * falta
+        out.append(1.0 - float(((ye - Pe @ w) ** 2).mean()) / var)
+    return out
+
+
+def mejor_lectura(P, y, Pe, ye, freno=1000.0):
+    m, ym = P.mean(0), y.mean()
+    A = P - m
+    w = A.T @ np.linalg.solve(A @ A.T + freno * np.eye(len(A)), y - ym)
+    return 1.0 - float(((ye - ym - (Pe - m) @ w) ** 2).mean()) / float(ye.var())
+
+
 def aprende(op):
     comun, minutos = float(op.get('comun', 30)), int(op.get('minutos', 40))
     todo = {}
@@ -112,8 +141,16 @@ def aprende(op):
             y = meta[:, j]
             if y.std() < 0.02:
                 continue
-            for nombre, regla in reglas().items():
-                r = practica(P[:mitad], y[:mitad], P[mitad:], y[mitad:], regla, comun, minutos)
+            partes = P[:mitad], y[:mitad], P[mitad:], y[mitad:]
+            tope = mejor_lectura(*partes)
+            print(f'   {str(junta):<16} mejor lectura    {tope:6.2f}', flush=True)
+            todo.setdefault(leccion, {}).setdefault(str(junta), {})['mejor lectura'] = round(tope, 4)
+            if op.get('memoria'):
+                variantes = {x: (lambda x=x: practica_y_olvida(*partes, comun, minutos, *map(float, x.split(':')))) for x in op['memoria'].split(',')}
+            else:
+                variantes = {n: (lambda regla=regla: practica(*partes, regla, comun, minutos)) for n, regla in reglas().items()}
+            for nombre, hazlo in variantes.items():
+                r = hazlo()
                 print(f'   {str(junta):<16} {nombre:<16} ' + ' '.join(f'{r[k - 1]:6.2f}' for k in (1, 2, 5, 10, 20, 40) if k <= minutos), flush=True)
                 todo.setdefault(leccion, {}).setdefault(str(junta), {})[nombre] = [round(x, 4) for x in r]
     if op.get('salida'):

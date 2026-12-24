@@ -1,0 +1,682 @@
+{
+ "boca": {
+  "recién nacido": {
+   "segundos": 45.6,
+   "articulaciones": {
+    "hombro_D": {
+     "media": [
+      7.7,
+      -1.37
+     ],
+     "a_tiempo": 0.139,
+     "falta": 1.251,
+     "tiembla": 0.647,
+     "fases": {
+      "tiene": [
+       6.61,
+       -2.06
+      ],
+      "subir": [
+       6.96,
+       -1.69
+      ],
+      "comer": [
+       8.64,
+       -0.67
+      ],
+      "bajar": [
+       7.36,
+       -1.91
+      ]
+     }
+    },
+    "codo_D": {
+     "media": [
+      3.87,
+      -0.36
+     ],
+     "a_tiempo": 0.143,
+     "falta": 1.276,
+     "tiembla": 0.929,
+     "fases": {
+      "tiene": [
+       3.2,
+       -0.79
+      ],
+      "subir": [
+       3.46,
+       -1.37
+      ],
+      "comer": [
+       4.28,
+       0.5
+      ],
+      "bajar": [
+       3.86,
+       -0.5
+      ]
+     }
+    },
+    "muneca_D": {
+     "media": [
+      -0.09,
+      0.09
+     ],
+     "a_tiempo": 0.1,
+     "falta": 1.989,
+     "tiembla": 2.188,
+     "fases": {
+      "tiene": [
+       0.21,
+       -0.07
+      ],
+      "subir": [
+       0.0,
+       0.21
+      ],
+      "comer": [
+       -0.37,
+       -0.0
+      ],
+      "bajar": [
+       0.15,
+       0.16
+      ]
+     }
+    },
+    "mandibula": {
+     "media": [
+      0.47,
+      0.13
+     ],
+     "a_tiempo": -0.065,
+     "falta": 0.941,
+     "tiembla": 0.141,
+     "fases": {
+      "tiene": [
+       -0.06,
+       0.18
+      ],
+      "subir": [
+       -0.08,
+       0.21
+      ],
+      "comer": [
+       0.95,
+       0.12
+      ],
+      "bajar": [
+       0.45,
+       0.06
+      ]
+     }
+    }
+   }
+  },
+  "15 min": {
+   "segundos": 41.8,
+   "articulaciones": {
+    "hombro_D": {
+     "media": [
+      7.7,
+      7.0
+     ],
+     "a_tiempo": 0.045,
+     "falta": 0.762,
+     "tiembla": 1.131,
+     "fases": {
+      "tiene": [
+       6.61,
+       8.71
+      ],
+      "subir": [
+       6.96,
+       7.16
+      ],
+      "comer": [
+       8.64,
+       6.78
+      ],
+      "bajar": [
+       7.36,
+       6.65
+      ]
+     }
+    },
+    "codo_D": {
+     "media": [
+      3.87,
+      3.57
+     ],
+     "a_tiempo": 0.006,
+     "falta": 0.882,
+     "tiembla": 1.196,
+     "fases": {
+      "tiene": [
+       3.2,
+       5.1
+      ],
+      "subir": [
+       3.45,
+       3.72
+      ],
+      "comer": [
+       4.28,
+       2.63
+      ],
+      "bajar": [
+       3.86,
+       4.38
+      ]
+     }
+    },
+    "muneca_D": {
+     "media": [
+      -0.09,
+      0.99
+     ],
+     "a_tiempo": -0.154,
+     "falta": 4.282,
+     "tiembla": 3.838,
+     "fases": {
+      "tiene": [
+       0.21,
+       1.0
+      ],
+      "subir": [
+       0.0,
+       1.14
+      ],
+      "comer": [
+       -0.36,
+       1.13
+      ],
+      "bajar": [
+       0.15,
+       0.64
+      ]
+     }
+    },
+    "mandibula": {
+     "media": [
+      0.47,
+      0.11
+     ],
+     "a_tiempo": -0.173,
+     "falta": 0.967,
+     "tiembla": 0.127,
+     "fases": {
+      "tiene": [
+       -0.06,
+       0.11
+      ],
+      "subir": [
+       -0.08,
+       0.17
+      ],
+      "comer": [
+       0.95,
+       0.1
+      ],
+      "bajar": [
+       0.45,
+       0.07
+      ]
+     }
+    }
+   }
+  },
+  "21 min": {
+   "segundos": 45.6,
+   "articulaciones": {
+    "hombro_D": {
+     "media": [
+      7.7,
+      5.86
+     ],
+     "a_tiempo": -0.151,
+     "falta": 0.735,
+     "tiembla": 1.057,
+     "fases": {
+      "tiene": [
+       6.61,
+       6.82
+      ],
+      "subir": [
+       6.96,
+       6.27
+      ],
+      "comer": [
+       8.64,
+       4.79
+      ],
+      "bajar": [
+       7.36,
+       6.76
+      ]
+     }
+    },
+    "codo_D": {
+     "media": [
+      3.87,
+      3.25
+     ],
+     "a_tiempo": -0.099,
+     "falta": 0.816,
+     "tiembla": 1.085,
+     "fases": {
+      "tiene": [
+       3.2,
+       3.63
+      ],
+      "subir": [
+       3.46,
+       3.41
+      ],
+      "comer": [
+       4.28,
+       2.37
+      ],
+      "bajar": [
+       3.86,
+       4.28
+      ]
+     }
+    },
+    "muneca_D": {
+     "media": [
+      -0.09,
+      0.55
+     ],
+     "a_tiempo": -0.243,
+     "falta": 2.913,
+     "tiembla": 2.845,
+     "fases": {
+      "tiene": [
+       0.21,
+       0.54
+      ],
+      "subir": [
+       0.0,
+       0.55
+      ],
+      "comer": [
+       -0.37,
+       0.73
+      ],
+      "bajar": [
+       0.15,
+       0.29
+      ]
+     }
+    },
+    "mandibula": {
+     "media": [
+      0.47,
+      0.07
+     ],
+     "a_tiempo": -0.248,
+     "falta": 1.015,
+     "tiembla": 0.111,
+     "fases": {
+      "tiene": [
+       -0.06,
+       0.09
+      ],
+      "subir": [
+       -0.08,
+       0.12
+      ],
+      "comer": [
+       0.95,
+       0.02
+      ],
+      "bajar": [
+       0.45,
+       0.07
+      ]
+     }
+    }
+   }
+  },
+  "21 min, olvida menos": {
+   "segundos": 45.6,
+   "articulaciones": {
+    "hombro_D": {
+     "media": [
+      7.7,
+      7.37
+     ],
+     "a_tiempo": -0.115,
+     "falta": 0.777,
+     "tiembla": 1.133,
+     "fases": {
+      "tiene": [
+       6.61,
+       7.97
+      ],
+      "subir": [
+       6.96,
+       8.8
+      ],
+      "comer": [
+       8.64,
+       6.03
+      ],
+      "bajar": [
+       7.36,
+       7.78
+      ]
+     }
+    },
+    "codo_D": {
+     "media": [
+      3.87,
+      2.54
+     ],
+     "a_tiempo": -0.142,
+     "falta": 0.851,
+     "tiembla": 1.074,
+     "fases": {
+      "tiene": [
+       3.2,
+       3.91
+      ],
+      "subir": [
+       3.46,
+       3.26
+      ],
+      "comer": [
+       4.28,
+       1.51
+      ],
+      "bajar": [
+       3.86,
+       2.93
+      ]
+     }
+    },
+    "muneca_D": {
+     "media": [
+      -0.09,
+      0.64
+     ],
+     "a_tiempo": -0.112,
+     "falta": 3.115,
+     "tiembla": 2.998,
+     "fases": {
+      "tiene": [
+       0.21,
+       0.83
+      ],
+      "subir": [
+       0.0,
+       0.78
+      ],
+      "comer": [
+       -0.37,
+       0.62
+      ],
+      "bajar": [
+       0.15,
+       0.47
+      ]
+     }
+    },
+    "mandibula": {
+     "media": [
+      0.47,
+      0.08
+     ],
+     "a_tiempo": -0.237,
+     "falta": 0.995,
+     "tiembla": 0.109,
+     "fases": {
+      "tiene": [
+       -0.06,
+       0.08
+      ],
+      "subir": [
+       -0.08,
+       0.13
+      ],
+      "comer": [
+       0.95,
+       0.05
+      ],
+      "bajar": [
+       0.45,
+       0.06
+      ]
+     }
+    }
+   }
+  },
+  "21 min, olvida menos y aprende 4 veces más deprisa": {
+   "segundos": 45.6,
+   "articulaciones": {
+    "hombro_D": {
+     "media": [
+      7.7,
+      5.43
+     ],
+     "a_tiempo": -0.304,
+     "falta": 0.911,
+     "tiembla": 1.118,
+     "fases": {
+      "tiene": [
+       6.61,
+       8.33
+      ],
+      "subir": [
+       6.96,
+       6.37
+      ],
+      "comer": [
+       8.64,
+       3.11
+      ],
+      "bajar": [
+       7.36,
+       7.11
+      ]
+     }
+    },
+    "codo_D": {
+     "media": [
+      3.87,
+      6.91
+     ],
+     "a_tiempo": -0.079,
+     "falta": 1.34,
+     "tiembla": 1.283,
+     "fases": {
+      "tiene": [
+       3.2,
+       9.2
+      ],
+      "subir": [
+       3.46,
+       6.56
+      ],
+      "comer": [
+       4.28,
+       5.56
+      ],
+      "bajar": [
+       3.86,
+       8.61
+      ]
+     }
+    },
+    "muneca_D": {
+     "media": [
+      -0.09,
+      0.08
+     ],
+     "a_tiempo": -0.358,
+     "falta": 3.2,
+     "tiembla": 2.604,
+     "fases": {
+      "tiene": [
+       0.21,
+       -0.27
+      ],
+      "subir": [
+       0.0,
+       0.05
+      ],
+      "comer": [
+       -0.37,
+       0.4
+      ],
+      "bajar": [
+       0.15,
+       -0.28
+      ]
+     }
+    },
+    "mandibula": {
+     "media": [
+      0.47,
+      0.08
+     ],
+     "a_tiempo": -0.499,
+     "falta": 1.133,
+     "tiembla": 0.156,
+     "fases": {
+      "tiene": [
+       -0.06,
+       0.2
+      ],
+      "subir": [
+       -0.08,
+       0.24
+      ],
+      "comer": [
+       0.95,
+       -0.03
+      ],
+      "bajar": [
+       0.45,
+       0.07
+      ]
+     }
+    }
+   }
+  },
+  "21 min, no olvida y aprende 4 veces más deprisa": {
+   "segundos": 30.4,
+   "articulaciones": {
+    "hombro_D": {
+     "media": [
+      7.7,
+      9.52
+     ],
+     "a_tiempo": -0.138,
+     "falta": 0.973,
+     "tiembla": 1.258,
+     "fases": {
+      "tiene": [
+       6.61,
+       11.07
+      ],
+      "subir": [
+       6.96,
+       8.86
+      ],
+      "comer": [
+       8.65,
+       7.7
+      ],
+      "bajar": [
+       7.36,
+       12.44
+      ]
+     }
+    },
+    "codo_D": {
+     "media": [
+      3.86,
+      4.57
+     ],
+     "a_tiempo": -0.158,
+     "falta": 1.068,
+     "tiembla": 1.276,
+     "fases": {
+      "tiene": [
+       3.2,
+       7.43
+      ],
+      "subir": [
+       3.44,
+       5.64
+      ],
+      "comer": [
+       4.27,
+       2.37
+      ],
+      "bajar": [
+       3.86,
+       5.94
+      ]
+     }
+    },
+    "muneca_D": {
+     "media": [
+      -0.08,
+      1.44
+     ],
+     "a_tiempo": -0.291,
+     "falta": 5.479,
+     "tiembla": 4.345,
+     "fases": {
+      "tiene": [
+       0.21,
+       1.43
+      ],
+      "subir": [
+       0.01,
+       1.58
+      ],
+      "comer": [
+       -0.36,
+       1.54
+      ],
+      "bajar": [
+       0.15,
+       1.16
+      ]
+     }
+    },
+    "mandibula": {
+     "media": [
+      0.47,
+      0.07
+     ],
+     "a_tiempo": -0.241,
+     "falta": 0.987,
+     "tiembla": 0.106,
+     "fases": {
+      "tiene": [
+       -0.06,
+       0.09
+      ],
+      "subir": [
+       -0.08,
+       0.11
+      ],
+      "comer": [
+       0.96,
+       0.05
+      ],
+      "bajar": [
+       0.45,
+       0.05
+      ]
+     }
+    }
+   }
+  }
+ }
+}

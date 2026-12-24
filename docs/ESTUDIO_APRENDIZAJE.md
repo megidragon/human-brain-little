@@ -1771,27 +1771,37 @@ python estudios/aprendizaje/p130_tensar.py entrenamiento/alumnos/fis_gy1/cerebro
 
 ## 27. Sostenerse: el circuito y la regla que lo aprenden (24 de diciembre de 2026)
 
-**Lo que hay ahora.** Un cerebro recién nacido aprende a sostener la cabeza en 5 o 15 minutos de práctica, según la semilla, y también la sostiene en situaciones que no había visto. Un gemelo que practica lo mismo sin que cambien las sinapsis de su cerebelo se queda como estaba. Después, con 5 minutos más, aprende a sentarse erguido sin correa y no pierde la cabeza; de esto hay todavía una sola semilla, y falta su gemelo.
+**Lo que hay ahora.** Dos cerebros recién nacidos, de dos semillas, han aprendido seguido a sostener la cabeza, a sentarse erguidos y a tenerse de pie en un andador sujeto. Les ha costado unos 35 minutos de práctica, y cada cosa la aprueban solos, también en situaciones que no habían visto. Con las ruedas sueltas todavía no se tienen. Y practicar de pie les estropea en parte lo de estar sentados.
 
-Es una receta de ensayo, `estudios/aprendizaje/datos/guia_hd3.txt`: el genoma adoptado no cambia.
+Falta examinar a los gemelos de estos dos, que practican lo mismo sin que cambien las sinapsis de su cerebelo. Los dos gemelos que hay son de recetas anteriores, y se quedaron como estaban.
+
+Es una receta de ensayo, [sostenerse.toml](../entrenamiento/fisica/recetas/sostenerse.toml): el genoma adoptado no cambia.
 
 ### 27.1 Qué aprende
 
-La nota va de 0 a 1, y se aprueba con 0,80. Se examina solo, sin nadie que lo sujete y sin aprender, en dos situaciones de 40 o 60 segundos; cuando aprueba, otra vez en dos que no ha visto nunca.
+La nota va de 0 a 1. Se aprueba con 0,80, y sentado, con 0,70. Se examina solo, sin nadie que lo sujete y sin aprender, en dos situaciones de 40 o 60 segundos; cuando aprueba, otra vez en dos que no ha visto nunca.
 
-| Sostener la cabeza | Antes | 5 min | 10 min | 15 min | En situaciones nuevas |
-|---|---:|---:|---:|---:|---:|
-| semilla 1 | 0,25 | 0,63 | 0,84 | 0,88 | 0,89 |
-| semilla 2 | 0,25 | 0,90 | | | 0,90 |
-| control de la semilla 2 | 0,25 | 0,24 | | | |
-| la receta de antes (gy1), semilla 1 | 0,03 | 0,11 | 0,14 | | |
+![Lo que sacan los dos alumnos en cada examen, según practican](figuras/aprender_a_sostenerse.png)
 
-A los 10 minutos, el de la semilla 1 aprobó el examen pero no en situaciones nuevas (0,79), y tuvo que seguir practicando. Después pasó al tronco, de dos maneras: es el mismo cerebro, copiado.
+Cada casilla lleva la semilla 1 y la semilla 2. Los minutos son de práctica, desde que nacen y contándolo todo:
 
-| Sentarse erguido, 5 min | Antes | Después | En situaciones nuevas | La cabeza, después |
+| Objetivo | Nota la primera vez | Aprueba a los | Con | En situaciones nuevas |
 |---|---:|---:|---:|---:|
-| sosteniendo él la cabeza | 0,00 | 0,95 | 0,87 | 0,97 |
-| con el maestro sujetándosela | 0,00 | 0,64 | | 0,21 |
+| Sostener la cabeza | 0,13 · 0,26 | 10 · 5 min | 0,83 · 0,96 | 0,87 · 0,93 |
+| Sentarse erguido | 0,00 · 0,30 | 16 · 17 min | 0,75 · 0,73 | 0,82 · 0,84 |
+| De pie, en un andador sujeto | 0,71 · 0,29 | 34 · 35 min | 0,96 · 0,95 | 0,87 · 0,96 |
+| De pie, en un andador que rueda | 0,00 · 0,00 | todavía no | 0,29 · 0,22 al final; lo mejor, 0,29 · 0,57 | |
+
+De pie en el andador sujeto no empiezan de cero porque antes habían practicado diez minutos con ruedas.
+
+Los dos gemelos sin aprendizaje, de cinco minutos cada uno:
+
+| | Antes | Después | El que sí aprende |
+|---|---:|---:|---:|
+| Sostener la cabeza, semilla 2, primera receta (hd3) | 0,25 | 0,24 | 0,90 |
+| Sostener lo que le ponen en la mano (27.7), semilla 1 | 0,00 | 0,00 | 0,86 |
+
+Con esa primera receta, los dos alumnos aprobaron la cabeza a los 15 y a los 5 minutos. Con la de ayer (gy1), el de la semilla 1 sacaba 0,14 a los diez.
 
 ### 27.2 Por qué no bastaba con dejarle tensar los dos lados
 
@@ -1821,7 +1831,9 @@ El recién nacido sigue sin sostenerse. El reflejo solo ayuda a un músculo que 
 
 ### 27.3 La regla
 
-Cada músculo aprende solo de su error, y no del de su contrario (`coac_cb=0`). Eso tensa los dos lados, porque la cabeza se va unas veces hacia uno y otras hacia el otro. Además, cada espiga de una fibra paralela afloja un poco (`afloja_cb=0.02`): sin eso acaba tenso todo el cuerpo, también lo que nadie corrige. Y la oliva no se acostumbra (`homeo_oliva=0`).
+Cada músculo aprende de su propio error, y el de su contrario le quita la mitad de lo que le daría el suyo (`coac_cb=-0.5`). Como la cabeza se va unas veces hacia un lado y otras hacia el otro, los dos se tensan, y el que se pasa cede. `postura_cb=2` aplica esta regla al cuello, al tronco y a las piernas; los brazos siguen con la de siempre. Además, cada espiga de una fibra paralela afloja un poco (`afloja_cb=0.02`): sin eso acaba tenso todo el cuerpo, también lo que nadie corrige. Y la oliva no se acostumbra (`homeo_oliva=0`).
+
+La primera versión no quitaba nada (`coac_cb=0`). Un alumno aprendía a sostener la cabeza y el otro la dejaba caer de lado o hacia atrás (27.9).
 
 En el banco sin cerebro (`p131_banco_fisico.py`, una semilla) se compararon varias reglas. La de siempre no pasa de 0,16 en diez minutos y las que tensan llegan a 0,97. Entre estas las diferencias son pequeñas y cambian de un minuto a otro. Con el temblor de la orden que tiene el cerebro bajan todas, y lo que más las sube es el reflejo: de 0,44 a 0,60 a los dos minutos.
 
@@ -1835,7 +1847,7 @@ El modelo repartía a cada costado 72 N·m. En hombres sanos se han medido 143 h
 
 En la lección del tronco, el maestro le sujetaba la cabeza. Con la cabeza quieta el cuello no tiene errores, y la regla que afloja lo que nadie corrige iba borrando lo aprendido: en cinco minutos de tronco, la cabeza baja de 0,89 a 0,21.
 
-Lo que lo arregla es lo que hace cualquiera con un bebé: **dejar de sujetarle lo que ya sabe sostener**. Así lo sigue practicando mientras aprende otra cosa. Con eso la cabeza se queda en 0,97, y el tronco sube además más deprisa. El entrenador lo hace ahora siempre; `--sujetar-siempre` vuelve a lo de antes, para comparar.
+Lo que lo arregla es lo que hace cualquiera con un bebé: **dejar de sujetarle lo que ya sabe sostener**. Así lo sigue practicando mientras aprende otra cosa. Con eso la cabeza se queda en 0,97, y el tronco sube además más deprisa: a 0,95 en cinco minutos, frente a 0,64. El entrenador lo hace ahora siempre; `--sujetar-siempre` vuelve a lo de antes, para comparar.
 
 ### 27.6 Estar de pie: hacía falta fuerza
 
@@ -1856,17 +1868,101 @@ El reflejo que sostiene el tronco no sirve en las piernas: también tensa los fl
 
 - **La mano.** Con el reflejo de prensión ([base de conocimiento](../brain-map/04-funcional/03-sistemas-funcionales.md), 2.3), el recién nacido tiene el palito en la mano la mitad del tiempo, pero lo suelta antes de los tres segundos que pide el examen: aguanta 2 veces de 14. Practicar no lo mejoraba, y las causas estaban en cómo se le enseñaba:
   - Notaba como una corrección que alguien le abriera la mano para dárselo, y aprendía a abrirla: 0,14 → 0,00 en cinco minutos.
-  - Sin ese aviso falso, 0,14 → 0,57 → 0,43 en diez minutos, pero no es aprendizaje: las notas de práctica no suben y los pesos de sus dedos no cambian. El palito se escapa porque la mano afloja poco a poco: aprieta menos, nota menos contacto, y el reflejo se apaga. El maestro solo ayudaba cuando ya se había caído, y así le enseñaba a cerrar una mano vacía. Ahora le aprieta la mano en cuanto afloja; está en prueba.
+  - Sin ese aviso falso, 0,14 → 0,57 → 0,43 en diez minutos, pero no es aprendizaje: las notas de práctica no suben y los pesos de sus dedos no cambian. El palito se escapa porque la mano afloja poco a poco: aprieta menos, nota menos contacto, y el reflejo se apaga. El maestro solo ayudaba cuando ya se había caído, y así le enseñaba a cerrar una mano vacía.
+  - **Ahora le aprieta la mano en cuanto afloja, y aprende a sostener**: de 0,00 a 0,86 en cinco minutos, y lo mismo en situaciones nuevas. Su gemelo sin aprendizaje se queda en 0,00.
+  - Falta la otra mitad: abrirla para coger lo siguiente (`agarrar`). En diez minutos más no pasa de 0,14, y sostener le baja a 0,43.
 - **Los pasos.** Ayer se silenció el generador de pasos de la médula para ver qué se aprendía de cero (25.2). Así, diez minutos de práctica llevan la nota de 0,13 a 0,19. Pero un recién nacido sí da pasos si lo sostienen de pie. Con una pizca de ese generador (`paso=0.02` en vez de 0,0005) da 60 por minuto sin haber practicado, y se aprueba con esos. La receta lleva la mitad, 0,01, para que quede algo que aprender.
 
-### 27.8 Qué falta
+### 27.8 Respirar según el esfuerzo
 
-1. **Todo seguido, en un solo cerebro**: cabeza, tronco, de pie y pasos, con control y dos semillas. Está en marcha.
-2. **Que lo aprendido dure**: medirlo después de dormir y de practicar otras cosas.
-3. **Mirar y alcanzar.** No se pueden aprender todavía: ni la vista ni el oído interno llegan al cerebelo (26.4).
-4. **Andar sin andador.** El experto que marca el techo de los exámenes tampoco guarda el equilibrio, así que hoy no se podría ni examinar.
+Con las piernas cinco veces más fuertes, el alumno se ahogaba. Al nervio del diafragma solo le llegaba el compás del centro respiratorio, una espiga por respiración, así que seguía respirando como en reposo mientras el cuerpo gastaba cuatro veces más. Sin aire pierden fuerza todos los músculos, y el descanso no se la devolvía.
 
-### 27.9 Cómo repetirlo
+Ahora le llegan también la orden que mueve el cuerpo y el CO₂ de la sangre (`resp` y `quim`; las fuentes están en la [base de conocimiento](../brain-map/04-funcional/03-sistemas-funcionales.md), 2.4). Tras un minuto empujando con las piernas y el tronco todo lo que pueden (`p144_respirar.py`):
+
+| | Lo que gasta | Lo que respira | CO₂ (normal: 1) | Fuerza que le queda |
+|---|---:|---:|---:|---:|
+| antes | 3,59 | 0,73 | 3,00 | 0,23 |
+| ahora, semilla 1 | 3,76 | 3,35 | 1,11 | 1,00 |
+| ahora, semilla 2 | 3,43 | 3,20 | 1,07 | 1,00 |
+
+De pie durante 40 segundos, con los pesos de las piernas puestos a mano, saca 0,78 o 0,52 con el aire de antes, según el peso, y 1,00 en los dos casos con el de ahora (`p138_techo.py`).
+
+### 27.9 Caerse de lado, y ponerse de pie
+
+Los primeros alumnos con esa receta se atascaron en cuatro sitios, y ninguno era falta de práctica:
+
+- **La cabeza se le caía de lado y nadie se lo decía.** El examen cuenta cuánto se inclina hacia cualquier parte, pero el maestro solo corregía el cabeceo. Un alumno la llevaba 16° ladeada y se quedó entre 0,40 y 0,65 durante media hora. Ahora el maestro corrige también el ladeo, y al cerebro le llega ese tirón.
+- **Los dos músculos contrarios acababan tensos hasta el límite.** Con `coac_cb=0` cada uno aprende solo de su error, así que los dos suben sin que nada los baje. Entonces manda el más fuerte: la cabeza se iba 12° hacia atrás y los tobillos empujaban el cuerpo hasta su tope. Con `coac_cb=-0.5`, el error de un músculo afloja a medias a su contrario: se tensan los dos, y el que se pasa cede. `postura_cb=2` lleva la regla también a las piernas.
+- **Le pedían las rodillas dobladas, y subir y bajar.** El error de cada músculo venía unas veces de un lado y otras del otro. Con las piernas rectas, doblarse es siempre el mismo error. Sobre una copia del mismo cerebro, de pie: 0,01 → 0,30 en diez minutos con la regla de antes, y 0,74 con tres minutos más de la nueva.
+- **El andador rodaba.** Un alumno que ya empujaba con las dos piernas rectas se iba con las ruedas. Los mismos dos cerebros, sin practicar más, pasan de 0,18 y 0,08 a 0,50 y 1,00 si alguien les sujeta el andador. Ahora se empieza así (`de_pie-fijo`), como un bebé que se agarra a un mueble, y las ruedas vienen después.
+
+### 27.10 Una postura estropea la otra
+
+Quitarle lo que ya sabe sostener basta para que no olvide la cabeza (27.5). Con el tronco no basta. Lo que sacan sentados mientras practican de pie, cada cinco o seis minutos:
+
+| | Al aprobarlo | Después |
+|---|---:|---|
+| semilla 1 | 0,75 | 0,56 · 0,84 · 0,67 · 0,31 |
+| semilla 2 | 0,73 | 0,80 · 0,77 · 0,85 · 0,60 · 0,67 |
+
+Cinco minutos de repaso le devuelven el tronco al de la semilla 1, a 0,84. Pero de pie en el andador sujeto ya no se tiene igual: de 0,96 baja a 0,38 tras practicar con ruedas y sentado. El de la semilla 2, solo con las ruedas, baja de 0,95 a 0,61.
+
+El tronco y las caderas trabajan en todas esas posturas, con fuerzas distintas, y lo que se aprende en una se aplica casi igual en las demás (26.4). Lo más probable es que sea el mismo problema que el siguiente.
+
+### 27.11 Acierta cuánta fuerza, y no cuándo
+
+Llevarse la mano a la boca pide fuerzas distintas en cada momento, y practicar no lo mejora: 0,00 · 0,57 · 0,13 · 0,21 en quince minutos, y eso empezando cerca de la boca. `p145_cuando.py` compara la fuerza que hace falta en cada momento con la que pone el alumno:
+
+| Minutos de práctica | Fuerza media en el hombro (hacen falta 7,7 N·m) | En el codo (hacen falta 3,9) | A tiempo: hombro · codo · muñeca · mandíbula | Sin poner: hombro · codo |
+|---|---:|---:|---:|---:|
+| recién nacido | −1,4 | −0,4 | 0,14 · 0,14 · 0,10 · −0,07 | 1,25 · 1,28 |
+| 15 min | 7,0 | 3,6 | 0,04 · 0,01 · −0,15 · −0,17 | 0,76 · 0,88 |
+| 21 min | 5,9 | 3,2 | −0,15 · −0,10 · −0,24 · −0,25 | 0,73 · 0,82 |
+| 21 min, olvida menos | 7,4 | 2,5 | −0,12 · −0,14 · −0,11 · −0,24 | 0,78 · 0,85 |
+| 21 min, olvida menos y aprende 4 veces más deprisa | 5,4 | 6,9 | −0,30 · −0,08 · −0,36 · −0,50 | 0,91 · 1,34 |
+| 21 min, no olvida y aprende 4 veces más deprisa | 9,5 | 4,6 | −0,14 · −0,16 · −0,29 · −0,24 | 0,97 · 1,07 |
+
+«A tiempo» es la correlación entre la fuerza que hace falta y la que pone: 1 si sube y baja cuando debe, y 0 si no depende del momento. «Sin poner» es lo que queda por poner, en partes de lo que hace falta: 0 si no falta nada, 1 como si no hiciera nada, y más de 1 si estorba. **A los quince minutos el brazo ya pone de media la fuerza que hace falta, pero no cuando hace falta.** Seis minutos más no lo cambian, se olvide más o menos, y aprender cuatro veces más deprisa lo empeora.
+
+**Lo que se sabe de la causa:**
+
+- **La información parece estar.** Se grabaron 120 segundos de las fibras paralelas de un recién nacido, en el lóbulo VIII, con el maestro llevándole el cuerpo. Un lector que las sume todas acierta entre el 88 y el 92 % de lo que varía la postura que toca.
+- **Puede que se borre justo eso.** El peso que transmite vuelve al consolidado en 15 segundos, y el consolidado tarda dos minutos en seguirlo. Con esas fibras y sin cerebro, esto es lo que se aprende en cinco minutos (`p142_distinguir.py`; 1 es acertar siempre, 0 es mandar siempre lo mismo, y negativo es peor que eso):
+
+| Vuelve en : se consolida en | Hombro | Codo | Muñeca | Mandíbula |
+|---|---:|---:|---:|---:|
+| no se olvida | 0,56 | −0,34 | 0,80 | 0,75 |
+| 60 s : 30 s | 0,37 | −0,77 | 0,73 | 0,65 |
+| 15 s : 120 s, la receta | −3,19 | −18,49 | 0,20 | 0,11 |
+
+- **Pero olvidar menos no lo arregla en el cerebro entero**, ni aprender cuatro veces más deprisa. Son las tres últimas filas de la primera tabla: «olvida menos» es 60 s : 30 s. Falta algo más.
+- **La oliva casi no distingue un error grande de uno pequeño.** Ya avisa todo lo que puede cuando el maestro tira con entre el 4 y el 7 % de la fuerza del músculo. En la boca eso hace daño: en reposo queda 3° abierta y el maestro la pide cerrada del todo. Ese tironcito de 0,07 N·m, que dura casi toda la lección, hace avisar a la oliva que la cierra hasta 8,5 veces por segundo. Abrirla de verdad pide 0,43 N·m y da 10,7, pero dura mucho menos. Está medido y sin arreglar.
+
+**De pie con ruedas pasa algo parecido.** Un cuerpo sin cerebro se tiene con órdenes constantes, pero tienen que ser más exactas (`p147_precision.py`, 20 segundos, 12 o 18 cuerpos):
+
+| Las órdenes se apartan de las buenas un… | Andador sujeto | Con ruedas |
+|---|---:|---:|
+| 15 % | | 0,89 |
+| 30 % | 1,00 | 0,67 |
+| 50 % | 0,95 | 0,57 |
+
+Ponerle a las ruedas más rozamiento no cambia nada (0,91 · 0,67 · 0,61).
+
+### 27.12 Mirar: los ojos todavía no van a lo que aparece
+
+Con la receta, dónde aparece un disco de 25° apenas se lee en ninguna parte del cerebro (correlación de 0,38 como mucho), y los ojos no van hacia él (`p143_ver.py`). Al 10 % de su tamaño, que es como se entrena, cada mitad de la retina son 10 × 6 puntos, y al músculo que lleva el ojo hacia fuera lo mueven tres neuronas.
+
+Con las opciones nuevas del genoma, apagadas de fábrica, mejora y no llega. `vis` da a la retina, al colículo y a los ojos más neuronas, las que tendrían a escala 1. Con ella se lee dónde está un disco de 12° en la retina, el tálamo y el colículo (correlación de 0,50 a 0,61), y los ojos lo siguen de lado a lado con 0,42. Lo que estorba es que los dos vagan unos 10° a un lado y a otro sin nada que mirar. Mientras no sigan un disco mucho mejor, con más de 0,8, no tiene sentido practicar ni `mirar` ni `tocar`.
+
+### 27.13 Qué falta, por orden
+
+1. **Los gemelos sin aprendizaje** de los dos alumnos de 27.1: dos o tres horas de reloj, los dos a la vez.
+2. **Aprender qué hacer en cada momento** (27.10 y 27.11). Es lo que frena a la vez la boca, la mano, las ruedas y no olvidar una postura con otra. Lo primero, que el maestro pida la boca como queda en reposo y que la oliva avise más de un error grande que de uno pequeño.
+3. **Que lo aprendido dure**: medirlo después de dormir.
+4. **Mirar y alcanzar**: ojos quietos, y que al cerebelo le llegue dónde están las cosas (26.4).
+5. **Andar sin andador.** El experto que marca el techo de los exámenes tampoco guarda el equilibrio, así que hoy no se podría ni examinar.
+
+### 27.14 Cómo repetirlo
 
 Con el simulador compilado al lado ([cómo se prepara](ENTRENAMIENTO_FISICO.md)) y la tarjeta gráfica:
 
@@ -1875,7 +1971,7 @@ python -m entrenamiento.fisica entrenar ana_fisica --receta sostenerse --minutos
 python -m entrenamiento.fisica entrenar ana_control --como ana_fisica --control --dispositivo gpu
 ```
 
-La receta `sostenerse` es la hd3 con lo de 27.6 y 27.7; las otras filas de la tabla de 27.6 son esa receta con `psal=2.5` y `paso=0.0005`, y con `miop` en las dos últimas. Los alumnos de la tabla de 27.1 se hicieron con la hd3, y sus notas están en `datos/p140_alumnos.json`.
+La receta `sostenerse` es la hd3 con lo de 27.6, 27.7 y 27.8 y la regla de 27.3; las otras filas de la tabla de 27.6 son la hd3 con lo de 27.6 y 27.7, `psal=2.5` y `paso=0.0005`, y con `miop` en las dos últimas. Las notas de todos los alumnos están en `datos/p140_alumnos.json`; los de 27.1 son `fis_b1` y `fis_b2`, los gemelos, `fis_noche2_c` y `fis_aire_mano_c`, y el de la boca, `fis_boca1`. Se entrenaron con el cuerpo de [megidragon/trainig-physics-simulator#6](https://github.com/megidragon/trainig-physics-simulator/pull/6). Mientras no esté en su `main`, hay que compilar esa rama y decir dónde está con la variable `SIMULADOR`.
 
 Las medidas sin alumno, desde la raíz:
 
@@ -1885,4 +1981,14 @@ python estudios/aprendizaje/p129_sostener.py tronco leccion=tronco              
 python estudios/aprendizaje/p141_de_pie.py K=0 c=0.05,0.1,0.2 mas=0.1,0.15,0.2,0.3,0.4    # sin cerebro
 python estudios/aprendizaje/p130_tensar.py CARPETA_DEL_CEREBRO parte=tronco pares=como:como,0.2:0.2,0:0 fresco=1
 python estudios/aprendizaje/p139_recien_nacido.py CARPETA_DEL_CEREBRO objetivos=pasos,de_pie seg=20
+python estudios/aprendizaje/p147_precision.py aparta=0.15,0.3,0.5 freno=0              # sin cerebro
+```
+
+Lo de 27.11 pide en `CEREBRO_GUIA` el genoma de `sostenerse.toml`. La primera orden, con un alumno que haya practicado `boca-cerca`; la segunda, con un recién nacido:
+
+```sh
+python estudios/aprendizaje/p145_cuando.py CARPETA_DEL_CEREBRO leccion=boca 'dif={"camino": 0.4}'
+python estudios/aprendizaje/p142_distinguir.py graba CARPETA_DEL_RECIEN_NACIDO boca prefijo=RUTA seg=120
+python estudios/aprendizaje/p142_distinguir.py aprende prefijo=RUTA lecciones=boca minutos=5 memoria=0:0,60:30,15:120
+python estudios/aprendizaje/p146_figura_alumnos.py                                     # la figura de 27.1
 ```
