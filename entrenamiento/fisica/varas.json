@@ -4,28 +4,28 @@
   "experto": 1.0,
   "maestro": 1.0,
   "a_ciegas": 0.0714,
-  "huella": "4bb08db8573b"
+  "huella": "c6c18c77e7c3"
  },
  "agarrar {}": {
   "nadie": 0.0,
   "experto": 1.0,
   "maestro": 1.0,
   "a_ciegas": 0.0,
-  "huella": "4bb08db8573b"
+  "huella": "c6c18c77e7c3"
  },
  "andar {}": {
   "nadie": 0.0,
-  "experto": 0.7181,
+  "experto": 0.7091,
   "maestro": 1.0,
-  "a_ciegas": 0.7181,
-  "huella": "3a1e3888d7e4"
+  "a_ciegas": 0.7091,
+  "huella": "bcd2a98f8af3"
  },
  "boca {\"camino\": 0.4}": {
   "nadie": 0.0,
   "experto": 1.0,
   "maestro": 1.0,
   "a_ciegas": 0.3333,
-  "huella": "0b69f237558e"
+  "huella": "c84f30fc0a93"
  },
  "boca {}": {
   "nadie": 0.0,
@@ -38,15 +38,22 @@
   "nadie": 0.0,
   "experto": 1.0,
   "maestro": 1.0,
-  "a_ciegas": 0.45,
-  "huella": "ddfce2b9c9e4"
+  "a_ciegas": 0.4,
+  "huella": "42bbba1f04bd"
+ },
+ "cabeza {\"vaiven\": 8.0}": {
+  "nadie": 0.0,
+  "experto": 1.0,
+  "maestro": 1.0,
+  "a_ciegas": 0.0,
+  "huella": "a5c6c8d30bf4"
  },
  "cabeza {}": {
   "nadie": 0.0,
   "experto": 1.0,
   "maestro": 1.0,
   "a_ciegas": 0.0,
-  "huella": "a5c6c8d30bf4"
+  "huella": "2a8c524fe50b"
  },
  "comer {\"desvio\": 0.015}": {
   "nadie": 0.0,
@@ -62,12 +69,19 @@
   "a_ciegas": 0.35,
   "huella": "62d5b52e1ab0"
  },
+ "de_pie {\"freno\": 1.0}": {
+  "nadie": 0.0,
+  "experto": 0.9221,
+  "maestro": 1.0,
+  "a_ciegas": 0.9221,
+  "huella": "d3b18e5db870"
+ },
  "de_pie {}": {
   "nadie": 0.0,
   "experto": 1.0,
   "maestro": 1.0,
   "a_ciegas": 1.0,
-  "huella": "b26d04fae773"
+  "huella": "bbf57ee4e262"
  },
  "dormir {}": {
   "nadie": 0.0,
@@ -85,8 +99,8 @@
   "nadie": 0.0,
   "experto": 1.0,
   "maestro": 1.0,
-  "a_ciegas": 0.45,
-  "huella": "75286bda2bdd"
+  "a_ciegas": 0.4,
+  "huella": "22c6e781c1e8"
  },
  "mirar {}": {
   "nadie": 0.0,
@@ -114,7 +128,7 @@
   "experto": 0.9864,
   "maestro": 0.9864,
   "a_ciegas": 0.9864,
-  "huella": "9e90f6fd235c"
+  "huella": "3ed6c8a7b978"
  },
  "recordar {}": {
   "nadie": 0.0,
@@ -148,7 +162,7 @@
   "nadie": 0.0,
   "experto": 1.0,
   "maestro": 1.0,
-  "a_ciegas": 0.1751,
-  "huella": "d488c91724e3"
+  "a_ciegas": 0.1392,
+  "huella": "35afe6e88d97"
  }
 }

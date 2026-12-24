@@ -78,9 +78,17 @@ ensena = "Dos cosas a la vez: mover el brazo tira del tronco, y hay que contarlo
 
 # ---------------------------------------------------------------------- de pie
 [[objetivo]]
+nombre = "de_pie-fijo"
+leccion = "de_pie"
+dificultad = { freno = 1.0 }
+titulo = "Sostenerse de pie, agarrado a algo que no rueda"
+ensena = "Empujar el suelo con las dos piernas, y no doblarse."
+
+[[objetivo]]
 nombre = "de_pie"
 leccion = "de_pie"
-ensena = "Empujar el suelo con las dos piernas, y no doblarse."
+necesita = ["de_pie-fijo"]
+ensena = "Lo mismo sobre ruedas: además de empujar, que los pies no se le vayan de debajo."
 
 # No necesita «de_pie»: un recién nacido ya da pasos si lo sostienen, meses antes de tenerse de pie
 [[objetivo]]

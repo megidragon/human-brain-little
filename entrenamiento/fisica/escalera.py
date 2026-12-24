@@ -18,6 +18,7 @@ Los escalones y los apoyos son de cada alumno, y se apuntan con él.  Ninguno en
 (`examen.vara`): si un experto con los mismos músculos no lo aprueba, o si lo aprueba un cuerpo inerte, no sirve.
 """
 import collections
+import functools
 import os
 import tomllib
 from dataclasses import asdict, dataclass, field
@@ -71,10 +72,16 @@ def paso(leccion, clave, valor, sentido):
     return limite if abs(limite - valor) > 1e-6 else None
 
 
+@functools.lru_cache(maxsize=None)
+def _texto(ruta):
+    """Se lee una sola vez: un entrenamiento dura horas, y sigue con la escalera con la que empezó aunque entretanto alguien la cambie."""
+    with open(ruta, encoding='utf-8') as f:
+        return f.read()
+
+
 def leer(ruta=RUTA):
     """Los objetivos pensados a mano, comprobados: que no se repitan, que existan sus lecciones, y que lo que necesitan vaya antes."""
-    with open(ruta, 'rb') as f:
-        todos = [Objetivo(**x) for x in tomllib.load(f)['objetivo']]
+    todos = [Objetivo(**x) for x in tomllib.loads(_texto(ruta))['objetivo']]
     vistos = set()
     for o in todos:
         if o.nombre in vistos:

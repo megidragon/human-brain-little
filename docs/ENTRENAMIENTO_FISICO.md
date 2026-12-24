@@ -159,7 +159,7 @@ Y tres falsos fracasos, en los que el cerebro no tenía la culpa:
 | `recordar` | Tocar donde estaba algo que ya se llevaron | Sentado, con correa |
 | `comer` | Coger pan de la mesa y comérselo | Ante una mesa |
 | `mover` | Llevar un cubo a la bandeja y soltarlo | Ante una mesa |
-| `de_pie` | Sostenerse | De pie, con un andador |
+| `de_pie` | Sostenerse. Primero le sujetan el andador para que no ruede (`freno`) | De pie, con un andador |
 | `pasos` | Dar pasos | De pie, casi sin peso |
 | `andar` | Avanzar | De pie, con más peso |
 | `ir` | Caminar hasta una meta que ve | De pie, con un andador |

@@ -520,9 +520,10 @@ class ConAndador(Leccion):
     donde estaba: caerse hacia delante no sirve para avanzar.
 
     peso     la parte de su peso que lleva el andador, de 0 a 1
-    derecho  cuánto le sostiene la cadera para que no se incline, de 0 a 1"""
+    derecho  cuánto le sostiene la cadera para que no se incline, de 0 a 1
+    freno    cuánto lo sujeta alguien para que no ruede, de 0 a 1"""
     escena = 'de-pie'
-    peso, derecho = 0.5, 1.0
+    peso, derecho, freno = 0.5, 1.0, 0.0
     cae_s, levanta_s = 2.0, 2.0                        # lo que se espera antes de levantarlo, y lo que se tarda
     reposo = {**SENTADO, **en_los_dos(hombro=5, codo=15), **rad(cuello=0)}
 
@@ -533,10 +534,11 @@ class ConAndador(Leccion):
                              arnes_cabeceo=self.derecho, arnes_giro=1.0, ruedas=1.0)
         self.caido, self.solo = 0.0, 0.0
         self.sitio = None                              # dónde estaba el andador al empezar, o al dar el último paso
+        self.faltaba = None                            # lo que le faltaba para volver ahí, hace un instante
 
     def paso(self, m):
         if m.empieza or self.sitio is None:
-            self.sitio = m.lugar['andador'][:2].copy()
+            self.sitio, self.faltaba = m.lugar['andador'][:2].copy(), None
         super().paso(m)
 
     def en_pie(self):
@@ -547,18 +549,22 @@ class ConAndador(Leccion):
         self.caido = 0.0 if self.en_pie() else self.caido + self.m.dt
         return self.caido > self.cae_s
 
+    def a_su_sitio(self, firme=10.0):
+        """Lo que hay que empujar el andador para que vuelva a su sitio y se quede en él, de -1 a 1."""
+        falta = float((self.sitio - self.m.lugar['andador'][:2]) @ rumbo_de(self.m.giro['andador']))
+        rapidez = 0.0 if self.faltaba is None else (self.faltaba - falta) / self.m.dt
+        self.faltaba = falta
+        return max(-1.0, min(1.0, firme * falta - 3.0 * rapidez))
+
     def levantar(self):
         """El andador tira de él hacia arriba, le ponen las piernas y el tronco derechos, y lo llevan de vuelta a su sitio."""
         self.empezar('levantar')
         self.postura.update(self.marcha.quieto(), **rad(tronco=0, tronco_lado=0))
         self.motores['arnes_alto'] = 1.0
         self.tomadas = {n: 1.0 for n in PIERNAS + CORREA}
-        antes = None
+        self.faltaba = None
         for _ in range(round(self.levanta_s / self.m.dt)):
-            falta = float((self.sitio - self.m.lugar['andador'][:2]) @ rumbo_de(self.m.giro['andador']))
-            rapidez = 0.0 if antes is None else (antes - falta) / self.m.dt
-            antes = falta
-            self.motores['empuje'] = max(-1.0, min(1.0, 5.0 * falta - 3.0 * rapidez))
+            self.motores['empuje'] = self.a_su_sitio(5.0)
             yield
         self.motores.update(empuje=0.0, arnes_alto=self.peso)
         yield from self.quieto(0.5)
@@ -581,12 +587,15 @@ class DePie(ConAndador):
     empujar.  Pidiéndolas dobladas entre 27 y 51 grados, y subiendo y bajando, el error de cada músculo venía unas veces a un lado y otras al
     otro, y en cinco minutos los pesos no se movían (docs/ESTUDIO_APRENDIZAJE.md, apartado 27.9).  Doblarlas es lo siguiente.
 
+    Lo primero es de pie con el andador sujeto (freno), como un bebé agarrado a un mueble.  Si rueda, además de empujar hay que guardar el
+    equilibrio: el alumno que ya empujaba con las dos piernas rectas se iba con las ruedas, y aguantaba el 8 % del tiempo en vez de todo.
+
     baja    cuántos metros baja y sube la cadera"""
     nombre, titulo = 'de_pie', 'Sostenerse de pie'
     aprende, sujeta = PIERNAS + CORREA, CABEZA
     segundos, aprobado = 60.0, 0.8
     peso, baja, recta = 0.3, 0.0, 0.86
-    crece = dict(peso=(-0.1, 0.0, 0.8), baja=(0.02, 0.08, 0.0))
+    crece = dict(peso=(-0.1, 0.0, 0.8), baja=(0.02, 0.08, 0.0), freno=(-0.25, 0.0, 1.0))
 
     def preparar(self):
         super().preparar()
@@ -601,6 +610,7 @@ class DePie(ConAndador):
             for k in range(1, n + 1 + round(1.0 / self.m.dt)):
                 u = suave(k / n)
                 self.postura.update({a: desde[a] + u * (v - desde[a]) for a, v in self.marcha.quieto(abajo).items()})
+                self.motores['empuje'] = self.freno * self.a_su_sitio() if self.freno else 0.0
                 yield
                 if self.lo_levantan():
                     yield from self.levantar()
