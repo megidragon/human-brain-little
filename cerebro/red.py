@@ -258,6 +258,8 @@ class Red:
             elif pr_regla[q] == nk.R_INH:
                 # punto de equilibrio: disparo asíncrono a la tasa objetivo del destino
                 pr_alfa[q] = self.pp_obj[T] * VENTANA_INH
+            elif pr.canal == 'contraria':
+                pr_alfa[q] = -1.0            # lo que la trepadora del músculo contrario pone en la traza de enseñanza
             if pr.regla in ('stdp', 'da'):
                 pr_wpoda[q] = 0.06 * pr_wmax[q]
                 pr_prec[q] = PREC_AZAR

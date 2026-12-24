@@ -1,0 +1,431 @@
+{
+ "leccion": "cabeza",
+ "segundos": 60.0,
+ "correa": "callada",
+ "memoria": {
+  "n_rafaga": 3,
+  "banda_da": 0.5,
+  "banda_na": 0.5,
+  "tau_vuelta_s": 600.0,
+  "tau_cons_s": 40.0,
+  "sueno": 0.2,
+  "tau_permiso_s": 10.0,
+  "k_permiso": 1.0,
+  "banda_global": 0.46,
+  "media_da_s": 60.0,
+  "marca_s": 0.0,
+  "coincidencia": false,
+  "consigna": 0.01,
+  "consigna_pobs": "ctx.m1.*.L5_ET",
+  "consigna_marca_s": 0.15,
+  "consigna_traza_s": 0.6,
+  "tau_cons_cb_s": 120.0,
+  "tau_vuelta_cb_s": 15.0,
+  "coac_cb": 0.33,
+  "bloque_cb": 2.5,
+  "afloja_cb": 0.0,
+  "homeo_oliva": 0.0,
+  "sube_da": 0.15,
+  "consigna_zona_ancho": 0.0,
+  "consigna_zona_n": 0,
+  "explora": 0.0,
+  "explora_s": 5.0,
+  "explora_media_s": 4.0,
+  "explora_paso": 0.025,
+  "explora_espejo": 0.9,
+  "explora_mapa": 0.0,
+  "explora_mapa_paso": 0.025,
+  "explora_mapa_espejo": 0.9
+ },
+ "veces": [
+  2.5,
+  4.0,
+  6.0
+ ],
+ "fondo": 0.781,
+ "ayuda": 0.503,
+ "musculos": [
+  {
+   "musculo": "cuello_flexor",
+   "oliva": "I",
+   "par > 0": {
+    "seg": 10.1,
+    "hz": 15.04,
+    "avisa": [
+     0.922,
+     0.903,
+     0.889
+    ]
+   },
+   "par < 0": {
+    "seg": 17.8,
+    "hz": 2.02,
+    "avisa": [
+     0.169,
+     0.145,
+     0.12
+    ]
+   },
+   "recién suelto": {
+    "seg": 11.6,
+    "hz": 2.43,
+    "avisa": [
+     0.247,
+     0.186,
+     0.14
+    ]
+   },
+   "suelto": {
+    "seg": 18.2,
+    "hz": 0.85,
+    "avisa": [
+     0.035,
+     0.024,
+     0.016
+    ]
+   }
+  },
+  {
+   "musculo": "cuello_flexor",
+   "oliva": "D",
+   "par > 0": {
+    "seg": 10.1,
+    "hz": 12.78,
+    "avisa": [
+     0.887,
+     0.883,
+     0.861
+    ]
+   },
+   "par < 0": {
+    "seg": 17.8,
+    "hz": 1.55,
+    "avisa": [
+     0.198,
+     0.156,
+     0.121
+    ]
+   },
+   "recién suelto": {
+    "seg": 11.6,
+    "hz": 1.84,
+    "avisa": [
+     0.226,
+     0.169,
+     0.126
+    ]
+   },
+   "suelto": {
+    "seg": 18.2,
+    "hz": 0.46,
+    "avisa": [
+     0.055,
+     0.044,
+     0.035
+    ]
+   }
+  },
+  {
+   "musculo": "cuello_extensor",
+   "oliva": "I",
+   "par > 0": {
+    "seg": 10.1,
+    "hz": 2.97,
+    "avisa": [
+     0.252,
+     0.215,
+     0.181
+    ]
+   },
+   "par < 0": {
+    "seg": 17.8,
+    "hz": 15.41,
+    "avisa": [
+     0.906,
+     0.895,
+     0.882
+    ]
+   },
+   "recién suelto": {
+    "seg": 11.6,
+    "hz": 3.91,
+    "avisa": [
+     0.478,
+     0.343,
+     0.259
+    ]
+   },
+   "suelto": {
+    "seg": 18.2,
+    "hz": 1.26,
+    "avisa": [
+     0.053,
+     0.038,
+     0.029
+    ]
+   }
+  },
+  {
+   "musculo": "cuello_extensor",
+   "oliva": "D",
+   "par > 0": {
+    "seg": 10.1,
+    "hz": 3.07,
+    "avisa": [
+     0.294,
+     0.249,
+     0.203
+    ]
+   },
+   "par < 0": {
+    "seg": 17.8,
+    "hz": 15.7,
+    "avisa": [
+     0.922,
+     0.908,
+     0.893
+    ]
+   },
+   "recién suelto": {
+    "seg": 11.6,
+    "hz": 3.31,
+    "avisa": [
+     0.402,
+     0.303,
+     0.226
+    ]
+   },
+   "suelto": {
+    "seg": 18.2,
+    "hz": 0.93,
+    "avisa": [
+     0.048,
+     0.037,
+     0.03
+    ]
+   }
+  }
+ ],
+ "demas": {
+  "boca_abre (D)": [
+   0.101,
+   0.073,
+   0.0493
+  ],
+  "rodilla_extensor (D)": [
+   0.0833,
+   0.054,
+   0.042
+  ],
+  "giro_ajeno (D)": [
+   0.0817,
+   0.06,
+   0.0417
+  ],
+  "boca_cierra (I)": [
+   0.08,
+   0.0577,
+   0.0397
+  ],
+  "giro_propio (D)": [
+   0.0797,
+   0.0567,
+   0.039
+  ],
+  "boca_cierra (D)": [
+   0.0793,
+   0.0593,
+   0.041
+  ],
+  "dedos_mano_extensor (D)": [
+   0.0783,
+   0.0167,
+   0.013
+  ],
+  "giro_propio (I)": [
+   0.0727,
+   0.0497,
+   0.0333
+  ],
+  "boca_abre (I)": [
+   0.0637,
+   0.047,
+   0.0323
+  ],
+  "hombro_extensor (I)": [
+   0.0623,
+   0.0443,
+   0.0343
+  ],
+  "giro_ajeno (I)": [
+   0.061,
+   0.0433,
+   0.0307
+  ],
+  "tobillo_flexor (D)": [
+   0.0607,
+   0.0483,
+   0.0373
+  ],
+  "tronco_flexor (D)": [
+   0.0607,
+   0.033,
+   0.026
+  ],
+  "hombro_flexor (I)": [
+   0.0603,
+   0.0473,
+   0.036
+  ],
+  "tobillo_flexor (I)": [
+   0.0587,
+   0.043,
+   0.033
+  ],
+  "dedos_mano_extensor (I)": [
+   0.0583,
+   0.043,
+   0.0333
+  ],
+  "tobillo_extensor (I)": [
+   0.0563,
+   0.041,
+   0.0313
+  ],
+  "dedos_mano_flexor (D)": [
+   0.0517,
+   0.0397,
+   0.0303
+  ],
+  "tobillo_extensor (D)": [
+   0.0513,
+   0.0403,
+   0.0317
+  ],
+  "tronco_flexor (I)": [
+   0.0513,
+   0.031,
+   0.024
+  ],
+  "codo_extensor (D)": [
+   0.0503,
+   0.0397,
+   0.0307
+  ],
+  "rodilla_flexor (I)": [
+   0.0497,
+   0.038,
+   0.029
+  ],
+  "hombro_flexor (D)": [
+   0.049,
+   0.0377,
+   0.029
+  ],
+  "dedos_pie_flexor (D)": [
+   0.0487,
+   0.0377,
+   0.0293
+  ],
+  "cadera_extensor (I)": [
+   0.0477,
+   0.0257,
+   0.0193
+  ],
+  "muneca_flexor (I)": [
+   0.0467,
+   0.0363,
+   0.028
+  ],
+  "dedos_pie_extensor (D)": [
+   0.0463,
+   0.0357,
+   0.027
+  ],
+  "codo_extensor (I)": [
+   0.046,
+   0.033,
+   0.0257
+  ],
+  "codo_flexor (I)": [
+   0.0453,
+   0.0353,
+   0.026
+  ],
+  "rodilla_flexor (D)": [
+   0.045,
+   0.0283,
+   0.0217
+  ],
+  "dedos_pie_flexor (I)": [
+   0.0433,
+   0.0343,
+   0.0267
+  ],
+  "tronco_extensor (I)": [
+   0.043,
+   0.033,
+   0.025
+  ],
+  "cadera_flexor (I)": [
+   0.0427,
+   0.033,
+   0.0253
+  ],
+  "cadera_extensor (D)": [
+   0.0427,
+   0.0323,
+   0.024
+  ],
+  "rodilla_extensor (I)": [
+   0.0413,
+   0.031,
+   0.0237
+  ],
+  "muneca_extensor (D)": [
+   0.04,
+   0.032,
+   0.0243
+  ],
+  "muneca_flexor (D)": [
+   0.04,
+   0.031,
+   0.0237
+  ],
+  "dedos_pie_extensor (I)": [
+   0.0397,
+   0.0297,
+   0.0213
+  ],
+  "cadera_flexor (D)": [
+   0.0357,
+   0.0287,
+   0.022
+  ],
+  "muneca_extensor (I)": [
+   0.0357,
+   0.028,
+   0.0213
+  ],
+  "dedos_mano_flexor (I)": [
+   0.034,
+   0.027,
+   0.02
+  ],
+  "tronco_extensor (D)": [
+   0.0307,
+   0.0243,
+   0.0187
+  ],
+  "codo_flexor (D)": [
+   0.0303,
+   0.023,
+   0.0177
+  ],
+  "hombro_extensor (D)": [
+   0.0297,
+   0.0227,
+   0.0177
+  ]
+ }
+}

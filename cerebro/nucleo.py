@@ -38,7 +38,8 @@ RET_MAX = 40              # retardo axonal máximo (ms)
 # C_CONTRARIA: la trepadora del músculo contrario.  No despolariza: resta de la traza de enseñanza lo que la propia suma.
 # Las trepadoras excitan a las interneuronas de la capa molecular, que frenan a las Purkinje vecinas (Coddington y cols.
 # 2013), y ese freno le da la vuelta a lo que enseña la trepadora (Rowan y cols. 2018).  Que la vecina sea la del músculo
-# contrario es una elección del modelo
+# contrario es una elección del modelo.  Cuánto resta es el pr_alfa de su proyección: -1, tanto como suma la propia; con más de
+# -1, el error de cualquiera de los dos músculos acaba tensando a los dos (Cerebro.activar_memoria, coac_cb)
 C_EXC, C_INH, C_INH_LENTA, C_NMDA, C_TREPADORA, C_CONTRARIA = 0, 1, 2, 3, 4, 5
 # reglas de plasticidad
 R_FIJA, R_STDP, R_DA_D1, R_DA_D2, R_CEREBELO, R_INH = 0, 1, 2, 3, 4, 5
@@ -59,6 +60,7 @@ E_MAX = 4.0               # tope de la traza de elegibilidad
 # mover (Evarts 1968).  Con el tope de abajo más ancho (1/8) la consigna de algunas neuronas se disparaba
 CONS_MIN, CONS_MAX = 0.25, 12.0
 TAU_ENS = 50.0            # traza de enseñanza de la fibra trepadora (ms)
+UNO_ENS = 256             # en cuántas partes cuenta la GPU una espiga de trepadora (suma enteros); la contraria pone un número entero de ellas
 TAU_GR = 8.0              # constante de membrana de la célula granulosa (ms)
 # Hora de las trazas (ens: enseñanza de la fibra trepadora; gr: potencial de las granulosas).  Se guarda
 # en float32 módulo RELOJ = 2^24 ms (≈ 4,66 h), que float32 representa sin redondeo, y la edad de una
@@ -246,7 +248,7 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                                 tr *= lut_ens[dte]
                             else:
                                 tr = 0.0
-                            ens[j, 0] = tr - 1.0
+                            ens[j, 0] = tr + pr_alfa[p]
                             ens[j, 1] = t & RELOJ_M
                 else:   # fibra trepadora: despolarización fuerte + traza de enseñanza
                     for kk in range(i0, i1):
@@ -370,7 +372,9 @@ def entregar(t, n_din, gr_theta, BIN, POB, PRO, SIN, EST, GRA, anillo, anillo_of
                         w = syn_w[base + k]
                         if alfa > 0.0:
                             w += eta * (alfa * (wmax - w) - tr * w)
-                        else:           # regla con signo ('cerebelo_signo'): sin error, ni sube ni baja
+                        elif alfa < 0.0:    # regla con signo ('cerebelo_signo') y afloja_cb: sin error, sube
+                            w -= eta * wmax * (tr + alfa)
+                        else:               # con signo: sin error, ni sube ni baja.  Aparte de la de arriba: con alfa = 0 redondeaba distinto
                             w -= eta * wmax * tr
                         if w < 0.0:
                             w = 0.0
