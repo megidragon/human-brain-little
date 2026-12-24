@@ -46,12 +46,13 @@ CAMPOS = ('fecha', 'objetivo', 'leccion', 'repaso', 'minutos', 'segundos', 'ayud
 class Escuela(Alumno):
     """ayuda    'a_demanda' (el alumno va solo, y el maestro le ayuda si se equivoca) o un número fijo, de 0 a 1
     premio     ver `alumnos.Premio`;  repaso   por cada minuto del objetivo, los que se repasa de lo superado
-    correa_callada   ver `alumnos.Cerebro`.  Se decide al crearlo, y va con él"""
+    correa_callada   ver `alumnos.Cerebro`.  Se decide al crearlo, y va con él
+    en_vivo          se puede mirar desde el panel del simulador mientras dura"""
     ARCHIVO, DT_MS = 'fisica.json', 20
 
-    def __init__(self, nombre, ayuda='a_demanda', premio='ninguno', repaso=0.25, avisa=print, correa_callada=False, **opciones):
+    def __init__(self, nombre, ayuda='a_demanda', premio='ninguno', repaso=0.25, avisa=print, correa_callada=False, en_vivo=False, **opciones):
         super().__init__(nombre, dict(desde={}, correa_callada=bool(correa_callada)), **opciones)
-        self.ayuda, self.premio, self.repaso, self.avisa = ayuda, premio, repaso, avisa
+        self.ayuda, self.premio, self.repaso, self.avisa, self.en_vivo = ayuda, premio, repaso, avisa, nombre if en_vivo else None
         self.alumno = Cerebro(self.cu, self.reg.get('correa_callada', False))
         self.escalera = Escalera(self.reg)
 
@@ -76,7 +77,7 @@ class Escuela(Alumno):
                 fuerza.append(np.mean([abs(m.par[a]) / le.c.fuerza(a, m.par[a]) for a in le.aprende]))
         self.alumno.empezar()
         premio = Premio(self.alumno, self.premio, rng)
-        r = vivir(o.leccion, premio, cuanta, 10 ** 6 + n, o.dificultad, segundos, apunta, en_vivo=self.nombre)
+        r = vivir(o.leccion, premio, cuanta, 10 ** 6 + n, o.dificultad, segundos, apunta, en_vivo=self.en_vivo)
         self.reg['episodios'] += 1
         self.reg['minutos'] += segundos / 60.0
         fila = dict(fecha=time.strftime('%Y-%m-%d %H:%M:%S'), objetivo=o.nombre, leccion=o.leccion, repaso=int(repaso),
@@ -129,7 +130,7 @@ class Escuela(Alumno):
         """Lo examina de unos objetivos, apunta cómo están los pesos y lo guarda todo."""
         t0 = time.time()
         with self.alumno.sin_aprender(), self.tasas() as hz:
-            esperas = [examinar(o.leccion, self.alumno, o.dificultad, otras=otras, en_vivo=self.nombre) for o in objetivos]
+            esperas = [examinar(o.leccion, self.alumno, o.dificultad, otras=otras, en_vivo=self.en_vivo) for o in objetivos]
         notas = {}
         for o, espera, v in zip(objetivos, esperas, varas([o.examen for o in objetivos])):
             r = espera()

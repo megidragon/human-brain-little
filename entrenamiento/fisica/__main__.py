@@ -72,6 +72,8 @@ def _partes(argv):
     i = sub.add_parser('informe', help='rehace informe.md e informe.png')
     i.add_argument('alumno')
     i.add_argument('--salida')
+    for s in (t, x, d):
+        s.add_argument('--en-vivo', action='store_true', help='se puede mirar desde el panel del simulador mientras dura')
     for s in (m, t, x, d):
         s.add_argument('--dispositivo', type=str.lower, choices=('cpu', 'gpu'))
         s.add_argument('--hilos', type=int)
@@ -208,7 +210,7 @@ def main(argv=None):
     if a.orden != 'entrenar' and not os.path.exists(_ruta(a.alumno)):
         raise SystemExit(f'no hay ningún alumno «{a.alumno}» en esta escuela')
     from .escuela import Escuela
-    opciones = dict(dispositivo=a.dispositivo, hilos=a.hilos)
+    opciones = dict(dispositivo=a.dispositivo, hilos=a.hilos, en_vivo=a.en_vivo)
     if a.orden == 'entrenar':
         s = Escuela(a.alumno, a.ayuda, a.premio, a.repaso, plantilla=a.plantilla, escala=a.escala, semilla=a.semilla, plasticidad=a.plasticidad,
                     control=a.control, eta=a.eta, correa_callada=a.correa_callada, **opciones)

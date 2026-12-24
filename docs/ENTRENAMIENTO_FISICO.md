@@ -70,7 +70,7 @@ Dos opciones de `entrenar` para ensayos, las dos apagadas si no se piden:
 
 Para parar sin perder nada, se crea un archivo vacío llamado `PARAR` en la carpeta del alumno: termina la etapa y lo guarda todo.
 
-**Se puede ver en vivo.** El entrenamiento usa el simulador sin ventana, pero el panel puede mirarlo mientras dura, sin frenarlo ni cambiar lo que pasa. Se abre desde la carpeta del simulador, con el nombre del alumno:
+**Se puede ver en vivo, si se pide.** El entrenamiento usa el simulador sin ventana y no enseña nada. Con `--en-vivo`, el panel puede mirarlo mientras dura, sin cambiar lo que pasa. Se abre desde la carpeta del simulador, con el nombre del alumno:
 
 ```bash
 cargo run --release --bin simulador -- --en-vivo ana_fisica
