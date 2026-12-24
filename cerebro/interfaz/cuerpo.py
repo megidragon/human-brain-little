@@ -93,8 +93,8 @@ OBSERVACION = {
     'temperatura_piel': "{región: °C} (p. ej. 'mano_D', 'cara_I'); lo que falte lo pone el medio interno",
     'articulaciones': "{'codo_D': {'angulo' -1..+1 (+ flexión), 'velocidad' 1/s, 'carga' -1..+1}} o {'codo_D': ángulo}",
     'cabeza': "{'giro': [guiñada, cabeceo, balanceo] rad/s, 'aceleracion': [adelante, izquierda, arriba] m/s² con gravedad}",
-    'cabeza_llevada': "{'giro', 'cabeceo', 'mandibula'}: carga -1..+1 de los músculos que giran la cabeza a la derecha, la levantan y "
-                      "abren la boca, cuando otro las lleva (negativa: la soportan sus contrarios); lo que falte, sin carga",
+    'cabeza_llevada': "{'giro', 'cabeceo', 'ladeo', 'mandibula'}: carga -1..+1 de los músculos que giran la cabeza a la derecha, la "
+                      "levantan, la ladean a la izquierda y abren la boca, cuando otro las lleva (negativa: la soportan sus contrarios); lo que falte, sin carga",
     'ambiente': "{'temperatura' °C, 'aire' 0-1, 'viento' factor de pérdida de calor (1 = aire quieto; más con viento o "
                 "mojado, menos bajo una manta), 'ropa' 0-0,9 abrigo sobre la ropa ligera que el cuerpo ya supone: "
                 "cuánto calor retiene en el tronco, las piernas y los pies (0 por omisión)}",
@@ -476,7 +476,7 @@ class Cuerpo:
     def _moverse(self, articulaciones, cabeza=None):
         e = self.esqueleto
         e.imponer(articulaciones)
-        cuello, cabeceo = 2 * SEGMENTOS.index('cuello'), (cabeza or {}).get('cabeceo', 0.0)
+        cuello, cabeceo, ladeo = 2 * SEGMENTOS.index('cuello'), (cabeza or {}).get('cabeceo', 0.0), (cabeza or {}).get('ladeo', 0.0)
         cap = self.medio.capacidad() if self.medio is not None else None
         fuerza, propia = {}, {}
         for lado in LADOS:
@@ -487,6 +487,9 @@ class Cuerpo:
             f[1::2] += np.maximum(-e.carga[lado], 0.0)
             f[cuello] += max(-cabeceo, 0.0)              # el cabeceo lo hacen los músculos del cuello: el flexor la baja
             f[cuello + 1] += max(cabeceo, 0.0)
+            # la ladean los dos músculos de un lado, y los contrarios son los del otro.  La oliva solo oye al contrario de su mismo lado: para que
+            # el error les llegue a los dos que faltan, la carga se cuenta en su lado
+            f[cuello:cuello + 2] += max(-ladeo if lado == 'I' else ladeo, 0.0)
             fuerza[lado] = f
         self.propio.sentir(e.q, e.w, fuerza, self.boca.apertura, self.boca.v_apertura, propias=propia, cabeza=cabeza)
 

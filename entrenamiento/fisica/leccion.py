@@ -194,16 +194,19 @@ def sentir(m, leccion, guia, llevadas):
             art[n]['carga'] = round(guia.carga(m, n), 4) if n in llevadas else 0.0
     if 'tronco' in llevadas:
         # los músculos de cada lado tiran en diagonal: adelante y hacia su lado
-        lados = dict(I=0.5 * m.par['tronco'] + m.par['tronco_lado'] / 0.7, D=0.5 * m.par['tronco'] - m.par['tronco_lado'] / 0.7)
+        de_lado = 0.5 * m.par['tronco_lado'] / guia.cuerpo.flanco
+        lados = dict(I=0.5 * m.par['tronco'] + de_lado, D=0.5 * m.par['tronco'] - de_lado)
         for lado, par in lados.items():
             f = guia.cuerpo.par_maximo[f'tronco_{lado}_{"flexor" if par >= 0 else "extensor"}']
             art[f'tronco_{lado}']['carga'] = round(max(-1.0, min(1.0, k * par / f)), 4)
-    # la cabeza y la boca tienen sus propios músculos: lo que falta para girar a la derecha, levantarla y abrir
+    # la cabeza y la boca tienen sus propios músculos: lo que falta para girar a la derecha, levantarla, ladearla a la izquierda y abrir
     llevada = {}
     if 'cuello_giro' in llevadas:
         llevada['giro'] = round(guia.carga(m, 'cuello_giro'), 4)
     if 'cuello' in llevadas:
         llevada['cabeceo'] = round(-guia.carga(m, 'cuello'), 4)
+    if 'cuello_lado' in llevadas:
+        llevada['ladeo'] = round(guia.carga(m, 'cuello_lado'), 4)
     if 'mandibula' in llevadas:
         llevada['mandibula'] = round(guia.carga(m, 'mandibula'), 4)
     if llevada:

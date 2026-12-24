@@ -159,8 +159,8 @@ def main():
         ok('y sin aprender, no supera nada', not b.reg['superados'] and not any(r['aprueba'] for e in b.reg['etapas'][3:] for r in e['examen'].values()))
 
         print('Lo que no nota quien tiene la correa callada')
-        obs = dict(articulaciones={n: dict(angulo=0.1, carga=0.5) for n in ('tronco_I', 'tronco_D', 'hombro_D')}, cabeza_llevada=dict(giro=0.3, cabeceo=0.4))
-        callar(obs, ('tronco', 'tronco_lado', 'cuello'))
+        obs = dict(articulaciones={n: dict(angulo=0.1, carga=0.5) for n in ('tronco_I', 'tronco_D', 'hombro_D')}, cabeza_llevada=dict(giro=0.3, cabeceo=0.4, ladeo=0.2))
+        callar(obs, ('tronco', 'tronco_lado', 'cuello', 'cuello_lado'))
         ok('lo que le sujetan', [obs['articulaciones'][n]['carga'] for n in ('tronco_I', 'tronco_D')] == [0.0, 0.0] and 'cabeceo' not in obs['cabeza_llevada'])
         ok('y solo eso', obs['articulaciones']['hombro_D'] == dict(angulo=0.1, carga=0.5) and obs['articulaciones']['tronco_I']['angulo'] == 0.1
            and obs['cabeza_llevada'] == dict(giro=0.3))

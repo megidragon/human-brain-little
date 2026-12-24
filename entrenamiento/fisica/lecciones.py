@@ -89,7 +89,7 @@ class Ofrecida(Leccion):
 class Cabeza(Ofrecida):
     """La silla se inclina despacio adelante y atrás, y la cabeza tiene que quedar derecha."""
     nombre, titulo = 'cabeza', 'Sostener la cabeza'
-    aprende, sujeta = ('cuello',), CORREA
+    aprende, sujeta = CABEZA, CORREA                   # también que no se le caiga de lado, que el examen lo cuenta
     segundos, aprobado, depende = 40.0, 0.8, True
     vaiven = 12.0                                      # cuántos grados se inclina la silla
     crece = dict(vaiven=(4.0, 24.0, 4.0))

@@ -80,8 +80,8 @@ class Experto:
                 tirar(nombre, par, m.q[nombre], m.v[nombre])
         for lado, s in (('I', 1.0), ('D', -1.0)):
             # el tronco lo doblan los músculos de los dos lados, en diagonal; el cuello, también los dos
-            tirar(f'tronco_{lado}', 0.5 * pares['tronco'] + s * pares['tronco_lado'] / 0.7,
-                  m.q['tronco'] + s * 0.35 * m.q['tronco_lado'], m.v['tronco'] + s * 0.35 * m.v['tronco_lado'])
+            tirar(f'tronco_{lado}', 0.5 * (pares['tronco'] + s * pares['tronco_lado'] / c.flanco),
+                  m.q['tronco'] + s * c.flanco * m.q['tronco_lado'], m.v['tronco'] + s * c.flanco * m.v['tronco_lado'])
             tirar(f'cuello_{lado}', 0.5 * pares['cuello'], m.q['cuello'], m.v['cuello'])
             mano = f'dedos_mano_{lado}'
             tirar(mano, 1.5 * (postura.get(mano, 0.0) - m.q[mano]), m.q[mano], m.v[mano])

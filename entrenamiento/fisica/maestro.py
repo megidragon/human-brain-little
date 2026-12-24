@@ -45,7 +45,10 @@ class Cuerpo(Modelo):
     def __init__(self, ruta):
         super().__init__(ruta)
         self.muelle, self.par_maximo, self.musculos = {}, {}, {}
-        for g in ET.parse(ruta).getroot().find('actuator'):
+        raiz = ET.parse(ruta).getroot()
+        # los músculos de cada costado del tronco tiran en diagonal: cuánto de lado, por cada parte hacia delante
+        self.flanco = next(float(x.get('coef')) for t in raiz.iter('fixed') if t.get('name') == 'tronco_I' for x in t if x.get('joint') == 'tronco_lado')
+        for g in raiz.find('actuator'):
             nombre, k = g.get('name'), [float(v) for v in (g.get('gainprm') or '1').split()]
             if nombre.startswith('freno_'):                    # (rigidez, freno)
                 self.muelle[nombre[6:]] = -k[1], -k[2]
@@ -75,7 +78,7 @@ class Cuerpo(Modelo):
         if f'{nombre}_{tipo}' in self.par_maximo:
             return self.par_maximo[f'{nombre}_{tipo}']
         if nombre == 'tronco_lado':
-            return 0.35 * 2 * self.par_maximo[f'tronco_I_{tipo}']
+            return self.flanco * 2 * self.par_maximo[f'tronco_I_{tipo}']
         return 2 * self.par_maximo[f'{nombre}_I_{tipo}']       # tronco y cuello: tiran los de los dos lados
 
 

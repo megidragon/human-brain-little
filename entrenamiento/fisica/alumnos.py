@@ -88,7 +88,7 @@ def callar(obs, articulaciones):
         for quien in ([f'tronco_{lado}' for lado in LADOS] if n.startswith('tronco') else [n]):
             if quien in art:
                 art[quien]['carga'] = 0.0
-        llevada.pop({'cuello': 'cabeceo', 'cuello_giro': 'giro'}.get(n, n), None)
+        llevada.pop({'cuello': 'cabeceo', 'cuello_giro': 'giro', 'cuello_lado': 'ladeo'}.get(n, n), None)
     obs['cabeza_llevada'] = llevada
 
 
