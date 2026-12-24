@@ -589,6 +589,7 @@ class Propiocepcion:
     con menos de cuatro filas no hay órganos tendinosos (no se siente la fuerza)."""
     K_VEL = 0.3          # s: peso de la velocidad de estiramiento
     TENDON = 0.75        # las filas con y >= TENDON son órganos tendinosos (fuerza), si hay al menos cuatro filas
+    GAMMA = 0.4          # fuerza del músculo (0-1) con la que sus husos sienten del todo, en los genomas con reflejo de estiramiento propio
 
     def __init__(self, nervios, segmentos):
         self.N = nervios
@@ -613,6 +614,8 @@ class Propiocepcion:
         self.mand = {lado: nervios.ent[f'ent.propio.{lado}.mandibula'] for lado in LADOS}
         # órganos tendinosos por músculo (fibras Ib), si el genoma los tiene: la fuerza que soporta cada uno
         self.ib = {lado: nervios.ent.get(f'ent.tendon.{lado}.cuerpo') for lado in LADOS}
+        # fibras Ia del reflejo de estiramiento, si el genoma las tiene: los husos, una columna por músculo y sin mezclar con los tendones
+        self.ia = {lado: nervios.ent.get(f'ent.huso.{lado}.cuerpo') for lado in LADOS}
         # lo mismo en la boca y el cuello: la carga de los músculos que la abren y la cierran y de los que giran la cabeza
         self.ibc = {lado: nervios.ent.get(f'ent.tendon.{lado}.cabeza') for lado in LADOS}
 
@@ -628,6 +631,13 @@ class Propiocepcion:
             huso = np.empty(2 * len(q))
             huso[0::2] = -q + self.K_VEL * np.maximum(-w, 0.0)          # flexores: se estiran al extender
             huso[1::2] = q + self.K_VEL * np.maximum(w, 0.0)            # extensores: se estiran al flexionar
+            if self.ia[lado] is not None:
+                ia, s = self.ia[lado], huso
+                if ia.gamma < 1.0 and propias is not None:
+                    # la orden que tensa un músculo tensa también sus husos (motoneuronas beta, y gamma a la vez que las alfa):
+                    # con el músculo flojo sienten poco, y el reflejo crece con la tensión (valor elegido: entero desde GAMMA)
+                    s = huso * (ia.gamma + (1.0 - ia.gamma) * np.minimum(np.asarray(propias[lado], np.float64) / self.GAMMA, 1.0))
+                self.N.fijar(ia.nombre, tasa(ia, s[ia.g]))
             f = np.asarray(fuerzas[lado], np.float64) / 0.6             # fuerza reclutada: 0 con el músculo relajado
             m = self.musculo[lado]
             carga = 0.5 * (f[m] + f[self.antagonista[lado]])            # el tendón de una columna compartida

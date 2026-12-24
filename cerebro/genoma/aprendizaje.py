@@ -195,6 +195,7 @@ TENDON_C, OLIVA_C, PURK_C, NUC_C = 'ent.tendon.{h}.cabeza', 'bul.oliva.{h}.cabez
 RELEVO_C, PREM_C, FRENO_C = 'pon.reticular.{h}.cabeza', 'bul.premotora.{h}.cabeza', 'bul.premotora.{h}.freno_cabeza'
 BRAZO = ('cuello', 'hombro', 'codo', 'muneca', 'dedos_mano')        # los que llevan «bsal» y «brec»
 VIA_BRAZO = 'recurrencia del grupo premotor (cuello y brazo)'
+HUSO, POSTURA = 'ent.huso.{h}.cuerpo', ('tronco', 'cuello')         # las fibras Ia del reflejo de estiramiento («mio»), y en qué músculos
 ORDEN = [f'{x}_flexor' for x in SEGMENTOS] + [f'{x}_extensor' for x in SEGMENTOS]
 
 # Valores de Cerebro.activar_memoria para este genoma (los de la sesión en la que aprendió frente a su
@@ -286,6 +287,13 @@ def poblaciones(G):
               via='columna dorsal / espinocerebeloso', extra={'tasa_base': GUIA.get('ib_base', 2.0), 'presinaptica': GUIA.get('pre', 0.0)},
               doc='órganos tendinosos de Golgi (fibras Ib): la fuerza que soporta cada músculo; la que produce su\n'
                   'propia contracción se filtra en la médula (inhibición presináptica)')
+    if GUIA.get('mio'):
+        # ENSAYO: el reflejo de estiramiento del cuello y del tronco.  El de siempre (genoma/tronco.py) llega borroso: la mitad de sus fibras son
+        # de los músculos de al lado, así que tensa a la vez al que se estira y a su contrario, y mezcla los husos con los órganos tendinosos
+        from .salidas import MUSCULOS
+        G.pob(HUSO, 'RECEPTOR', 400, 'periferia', grupos=MUSCULOS, forma='columna', n_min=4, via='raíces dorsales',
+              extra={'tasa_base': GUIA.get('iab', 10.0), 'm_min': int(GUIA.get('mion', 40)), 'gamma': GUIA.get('gam', 1.0)},
+              doc='husos musculares, terminación primaria (fibras Ia): cuánto se estira cada músculo y cómo de deprisa, para el reflejo de estiramiento')
     if GUIA.get('zonas'):
         hz = GUIA.get('hz', 0.0)          # homeostasis de las microzonas en el adulto: sin ella, lo aprendido se queda
         # neuronas mínimas por microzona: con tres o cuatro (lo que sale al 10 %) la descarga suelta de una sola
@@ -533,7 +541,9 @@ def conexiones(G):
         # «bsal», «brec»: en el cuello y el brazo, cuánto más pesa la microzona sobre las premotoras, y la recurrencia del grupo
         # (peso final; «breck» sinapsis).  Un grupo que se sostiene a sí mismo da 2,7 veces más fuerza a una orden sostenida y un tercio
         # menos de temblor en reposo; a cambio responde más despacio, y por eso no se pone en las piernas (p119_cadena.py)
-        bs = GUIA.get('bsal', 1.0) if seg in BRAZO else 1.0
+        # «tsal»: lo mismo en el tronco.  Con el peso de las piernas, la microzona del tronco al máximo no pasaba de un 10 % de la
+        # fuerza (p130_tensar.py), y para sentarse erguido hace falta bastante más
+        bs = GUIA.get('bsal', 1.0) if seg in BRAZO else GUIA.get('tsal', 1.0) if seg == 'tronco' else 1.0
         if GUIA.get('brec') and seg in BRAZO:
             G.con(PREMOTORA, PREMOTORA, GUIA.get('breck', 12), o=oj, d=oj, sigma=1.0, w=GUIA['brec'], via=VIA_BRAZO, **F)
         # «brz»: cuánto más manda la médula en los brazos que en las piernas.  De pie, el brazo cuelga y hay que levantarlo; con
@@ -541,6 +551,8 @@ def conexiones(G):
         fb = GUIA.get('brz', 1.0) if seg in ('hombro', 'codo', 'muneca', 'dedos_mano') else 1.0
         G.con(PREMOTORA, mot, int(GUIA.get('pmk', 10)), o=oj, d=musculo(seg, ext), sigma=1.0, w=0.25 * fb, via='premotora -> su músculo', **F)
         G.con(IA, mot, 6, o=oj, d=musculo(seg, not ext), sigma=1.0, w=0.20, via='inhibición recíproca', **F)
+        if GUIA.get('mio') and seg in POSTURA:
+            G.con(HUSO, mot, int(GUIA.get('miok', 10)), o=musculo(seg, ext), d=musculo(seg, ext), sigma=1.0, w=GUIA['mio'], via='reflejo de estiramiento: el músculo que se estira', **F)
         if GUIA.get('ib'):
             # la carga del antagonista: excita a las premotoras de este músculo y a sus Ia, que frenan al cargado
             ant = musculo(seg, not ext)
