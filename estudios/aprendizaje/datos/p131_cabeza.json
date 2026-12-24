@@ -1,0 +1,344 @@
+[
+ {
+  "leccion": "cabeza",
+  "variante": "b=-1",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 1,
+    "nota": 0.112,
+    "orden": [
+     0.03,
+     0.03
+    ],
+    "adelante_grados": 21.64,
+    "ayuda": 0.373
+   },
+   {
+    "min": 2,
+    "nota": 0.084,
+    "orden": [
+     0.02,
+     0.02
+    ],
+    "adelante_grados": 51.12,
+    "ayuda": 0.377
+   },
+   {
+    "min": 5,
+    "nota": 0.063,
+    "orden": [
+     0.02,
+     0.03
+    ],
+    "adelante_grados": 48.51,
+    "ayuda": 0.37
+   },
+   {
+    "min": 10,
+    "nota": 0.163,
+    "orden": [
+     0.03,
+     0.05
+    ],
+    "adelante_grados": 28.48,
+    "ayuda": 0.431
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 1,
+    "nota": 0.07,
+    "orden": [
+     0.03,
+     0.03
+    ],
+    "adelante_grados": 41.91,
+    "ayuda": 0.381
+   },
+   {
+    "min": 2,
+    "nota": 0.165,
+    "orden": [
+     0.07,
+     0.06
+    ],
+    "adelante_grados": 43.4,
+    "ayuda": 0.312
+   },
+   {
+    "min": 5,
+    "nota": 0.766,
+    "orden": [
+     0.36,
+     0.28
+    ],
+    "adelante_grados": 8.03,
+    "ayuda": 0.338
+   },
+   {
+    "min": 10,
+    "nota": 0.971,
+    "orden": [
+     0.55,
+     0.44
+    ],
+    "adelante_grados": -2.18,
+    "ayuda": 0.277
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0.33",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 1,
+    "nota": 0.277,
+    "orden": [
+     0.11,
+     0.09
+    ],
+    "adelante_grados": 31.4,
+    "ayuda": 0.338
+   },
+   {
+    "min": 2,
+    "nota": 0.659,
+    "orden": [
+     0.24,
+     0.2
+    ],
+    "adelante_grados": 11.73,
+    "ayuda": 0.347
+   },
+   {
+    "min": 5,
+    "nota": 0.962,
+    "orden": [
+     0.49,
+     0.4
+    ],
+    "adelante_grados": -3.64,
+    "ayuda": 0.251
+   },
+   {
+    "min": 10,
+    "nota": 0.512,
+    "orden": [
+     0.57,
+     0.53
+    ],
+    "adelante_grados": -15.57,
+    "ayuda": 0.321
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0.33,afloja=0.02",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 1,
+    "nota": 0.218,
+    "orden": [
+     0.08,
+     0.07
+    ],
+    "adelante_grados": -25.66,
+    "ayuda": 0.347
+   },
+   {
+    "min": 2,
+    "nota": 0.399,
+    "orden": [
+     0.14,
+     0.11
+    ],
+    "adelante_grados": 24.65,
+    "ayuda": 0.282
+   },
+   {
+    "min": 5,
+    "nota": 0.636,
+    "orden": [
+     0.32,
+     0.25
+    ],
+    "adelante_grados": 15.76,
+    "ayuda": 0.313
+   },
+   {
+    "min": 10,
+    "nota": 0.97,
+    "orden": [
+     0.55,
+     0.48
+    ],
+    "adelante_grados": -8.46,
+    "ayuda": 0.26
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0.33,afloja=0.05",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 1,
+    "nota": 0.054,
+    "orden": [
+     0.02,
+     0.02
+    ],
+    "adelante_grados": 10.08,
+    "ayuda": 0.355
+   },
+   {
+    "min": 2,
+    "nota": 0.025,
+    "orden": [
+     0.02,
+     0.01
+    ],
+    "adelante_grados": 48.66,
+    "ayuda": 0.316
+   },
+   {
+    "min": 5,
+    "nota": 0.409,
+    "orden": [
+     0.18,
+     0.14
+    ],
+    "adelante_grados": 31.08,
+    "ayuda": 0.321
+   },
+   {
+    "min": 10,
+    "nota": 0.068,
+    "orden": [
+     0.33,
+     0.1
+    ],
+    "adelante_grados": 52.5,
+    "ayuda": 0.267
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0.1,afloja=0.02",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 1,
+    "nota": 0.083,
+    "orden": [
+     0.03,
+     0.02
+    ],
+    "adelante_grados": 11.85,
+    "ayuda": 0.347
+   },
+   {
+    "min": 2,
+    "nota": 0.0,
+    "orden": [
+     0.01,
+     0.0
+    ],
+    "adelante_grados": 56.9,
+    "ayuda": 0.329
+   },
+   {
+    "min": 5,
+    "nota": 0.915,
+    "orden": [
+     0.4,
+     0.33
+    ],
+    "adelante_grados": -2.74,
+    "ayuda": 0.329
+   },
+   {
+    "min": 10,
+    "nota": 0.972,
+    "orden": [
+     0.53,
+     0.42
+    ],
+    "adelante_grados": -2.39,
+    "ayuda": 0.279
+   }
+  ]
+ }
+]

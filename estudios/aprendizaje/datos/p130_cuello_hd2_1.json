@@ -1,0 +1,29 @@
+[
+ {
+  "pesos": "0:0",
+  "nota": 0.9733,
+  "flexor": 0.679,
+  "extensor": 0.521,
+  "flexor_de": 0.059,
+  "extensor_de": 0.078,
+  "adelante": -0.7
+ },
+ {
+  "pesos": "0.2:0.2",
+  "nota": 0.6833,
+  "flexor": 0.551,
+  "extensor": 0.486,
+  "flexor_de": 0.145,
+  "extensor_de": 0.132,
+  "adelante": -11.3
+ },
+ {
+  "pesos": "0.2:0.35",
+  "nota": 0.035,
+  "flexor": 0.475,
+  "extensor": 0.255,
+  "flexor_de": 0.163,
+  "extensor_de": 0.213,
+  "adelante": 40.9
+ }
+]

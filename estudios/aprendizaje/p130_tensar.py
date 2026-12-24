@@ -6,11 +6,14 @@ corrigiendo.  Aquí se le ponen a mano los pesos de las fibras paralelas de las 
 aprendido a pedirlo, y se mira cuánto se tensa cada músculo y qué saca en el examen de «cabeza».  Con las fibras a 0 la Purkinje calla, el núcleo se
 suelta y la microzona manda todo lo que puede; a 1, lo contrario.
 
-    CEREBRO_GUIA=... python p130_tensar.py PLANTILLA [seg=20] [pares=como:como,0.5:0.5,0:0,…] [semilla=101] [salida=NOMBRE]
+    CEREBRO_GUIA=... python p130_tensar.py PLANTILLA [seg=20] [pares=como:como,0.5:0.5,0:0,…] [semilla=101] [salida=NOMBRE] [cambia=via*:0.5|via*:2] [fresco=1] [parte=cuello|tronco|dedos_mano|codo…] [leccion=agarrar]
 
-`pares`: flexor:extensor.  «como» es dejarlo como está.
+`pares`: flexor:extensor.  «como» es dejarlo como está.  `cambia`: por cuánto se multiplican los pesos de las proyecciones de una vía.
+`parte`: qué articulación.  `leccion`: la suya, si no es «cabeza» o «tronco».  `fresco`: el cuerpo no se cansa ni se queda sin aliento (p137_aliento.py): así se ve solo lo que manda el cerebro.
 """
+import fnmatch
 import json
+import math
 import os
 import sys
 
@@ -36,6 +39,29 @@ def fibras(c, musculo):
     return out
 
 
+def cambiar(c, que):
+    """Multiplica los pesos de unas vías: «recurrencia*:0|rubroespinal*:1.5», o por sus dos extremos: «pon.np.*>cbl.VIII.*:0»."""
+    from cerebro.registro import _ocupadas
+    r = c.red
+    c.al_dia('syn_tgt', 'syn_cnt', 'syn_w')
+    for via, _, f in (x.rpartition(':') for x in que.split('|')):
+        de, hay, a = via.partition('>')
+        suyas = [q for q, pr in enumerate(r.proys)
+                 if (fnmatch.fnmatchcase(pr.origen, de) and fnmatch.fnmatchcase(pr.destino, a) if hay else fnmatch.fnmatchcase(pr.via or '', via))]
+        for q in suyas:
+            r.syn_w[_ocupadas(r, q)] *= np.float32(float(f))
+        print(f'{via}: {len(suyas)} proyecciones por {f}', flush=True)
+    c.a_la_tarjeta('syn_w')
+
+
+def refrescar(cu):
+    """Ni cansancio, ni falta de azúcar, ni de aire."""
+    me = cu.medio
+    for h in 'ID':
+        me.fatiga[h][:] = 0.0
+    me.glucosa, me.o2, me.co2 = 0.9, 0.98, 1.0
+
+
 def main():
     plantilla, op = sys.argv[1], dict(a.split('=', 1) for a in sys.argv[2:])
     from cerebro.interfaz import Cuerpo
@@ -47,7 +73,11 @@ def main():
     c = cerebro_adulto(carpeta=plantilla, dispositivo=op.get('dispositivo', 'gpu'))
     cu = Cuerpo(c, dt_ms=20, fisiologia=True, compresion=72.0, deglucion='refleja', detalle='minimo')
     r, al = c.red, Cerebro(cu)
-    zonas = [fibras(c, 'cuello_flexor'), fibras(c, 'cuello_extensor')]
+    if op.get('cambia'):
+        cambiar(c, op['cambia'])
+    parte = op.get('parte', 'cuello')
+    leccion = op.get('leccion', 'tronco' if parte == 'tronco' else 'cabeza')
+    zonas = [fibras(c, f'{parte}_flexor'), fibras(c, f'{parte}_extensor')]
     c.al_dia('syn_w')
     antes = [[r.syn_w[k].copy() for k, _ in z] for z in zonas]
     print('peso medio de las fibras, en veces su tope:', [round(float(np.mean(np.concatenate([w / t for w, (_, t) in zip(a, z)]))), 3) for a, z in zip(antes, zonas)], flush=True)
@@ -61,14 +91,17 @@ def main():
         orden = []
 
         def apunta(m, le, accion, alfa):
+            if op.get('fresco'):
+                refrescar(cu)
             if m.t > 3.0:
-                orden.append([accion['articulaciones'][f'cuello_{h}'][k] for h in 'ID' for k in ('flexor', 'extensor')] + [m.medidas['cabeza']['adelante']])
+                orden.append([accion['articulaciones'][f'{parte}_{h}'][k] for h in 'ID' for k in ('flexor', 'extensor')] + [m.medidas['tronco' if leccion == 'tronco' else 'cabeza']['adelante'] if leccion in ('tronco', 'cabeza') else math.degrees(m.q[f'{parte}_D'])])
         al.empezar()
         with al.sin_aprender():
-            res = vivir('cabeza', al, 0.0, semilla, None, segundos=seg, apuntes=apunta)
+            res = vivir(leccion, al, 0.0, semilla, None, segundos=seg, apuntes=apunta)
         x = np.array(orden)
         fila = dict(pesos=':'.join(par), nota=res['nota'], flexor=round(float(x[:, [0, 2]].mean()), 3), extensor=round(float(x[:, [1, 3]].mean()), 3),
                     flexor_de=round(float(x[:, [0, 2]].std()), 3), extensor_de=round(float(x[:, [1, 3]].std()), 3), adelante=round(float(x[:, 4].mean()), 1))
+        fila.update({k: v for k, v in res.items() if k not in fila and k not in ('derecha', 'adelante_grados')})
         filas.append(fila)
         print('  '.join(f'{k}={v}' for k, v in fila.items()), flush=True)
     if op.get('salida'):

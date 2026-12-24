@@ -1,0 +1,146 @@
+[
+ {
+  "leccion": "tronco",
+  "variante": "b=0",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": null
+   },
+   {
+    "min": 1,
+    "nota": 0.0,
+    "orden": [
+     0.05,
+     0.06,
+     0.06,
+     0.06
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": 0.208
+   },
+   {
+    "min": 2,
+    "nota": 0.0,
+    "orden": [
+     0.09,
+     0.16,
+     0.2,
+     0.13
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": 0.299
+   },
+   {
+    "min": 5,
+    "nota": 0.0,
+    "orden": [
+     0.13,
+     0.38,
+     0.46,
+     0.29
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": 0.31
+   },
+   {
+    "min": 8,
+    "nota": 0.0,
+    "orden": [
+     0.29,
+     0.52,
+     0.54,
+     0.46
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": 0.208
+   }
+  ]
+ },
+ {
+  "leccion": "tronco",
+  "variante": "b=0.33,afloja=0.02",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": null
+   },
+   {
+    "min": 1,
+    "nota": 0.0,
+    "orden": [
+     0.06,
+     0.06,
+     0.07,
+     0.08
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": 0.208
+   },
+   {
+    "min": 2,
+    "nota": 0.0,
+    "orden": [
+     0.12,
+     0.17,
+     0.24,
+     0.19
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": 0.299
+   },
+   {
+    "min": 5,
+    "nota": 0.0,
+    "orden": [
+     0.24,
+     0.39,
+     0.51,
+     0.43
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": 0.31
+   },
+   {
+    "min": 8,
+    "nota": 0.0,
+    "orden": [
+     0.44,
+     0.53,
+     0.56,
+     0.54
+    ],
+    "derecho": 0.0,
+    "adelante_grados": 48.65,
+    "ayuda": 0.208
+   }
+  ]
+ }
+]

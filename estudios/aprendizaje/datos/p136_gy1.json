@@ -1,0 +1,338 @@
+[
+ {
+  "peso": 0.3,
+  "lado": "I",
+  "orden": [
+   0.8,
+   0.072
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 20.2,
+   "v20": 17.0,
+   "v200": 4.4,
+   "con_la_orden": -0.16,
+   "adelanto_ms": 60
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 67.8,
+   "v20": 55.5,
+   "v200": 18.5,
+   "con_la_orden": 0.21,
+   "adelanto_ms": 40
+  },
+  "rojo": {
+   "neuronas": 128,
+   "hz": 74.0,
+   "v20": 77.4,
+   "v200": 23.5,
+   "con_la_orden": 0.17,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 75.4,
+   "v20": 197.6,
+   "v200": 80.7,
+   "con_la_orden": 0.54,
+   "adelanto_ms": 20
+  },
+  "Ia que la frenan": {
+   "neuronas": 128,
+   "hz": 25.3,
+   "v20": 66.5,
+   "v200": 53.9,
+   "con_la_orden": 0.15,
+   "adelanto_ms": 140
+  },
+  "motoneuronas": {
+   "neuronas": 128,
+   "hz": 41.3,
+   "v20": 173.8,
+   "v200": 57.8,
+   "con_la_orden": 0.48,
+   "adelanto_ms": 20
+  }
+ },
+ {
+  "peso": 0.3,
+  "lado": "D",
+  "orden": [
+   0.706,
+   0.146
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 21.7,
+   "v20": 19.7,
+   "v200": 5.8,
+   "con_la_orden": -0.23,
+   "adelanto_ms": 60
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 63.9,
+   "v20": 57.0,
+   "v200": 23.5,
+   "con_la_orden": 0.27,
+   "adelanto_ms": 40
+  },
+  "rojo": {
+   "neuronas": 128,
+   "hz": 70.1,
+   "v20": 82.0,
+   "v200": 35.1,
+   "con_la_orden": 0.27,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 48.6,
+   "v20": 188.0,
+   "v200": 131.2,
+   "con_la_orden": 0.59,
+   "adelanto_ms": 20
+  },
+  "Ia que la frenan": {
+   "neuronas": 128,
+   "hz": 21.3,
+   "v20": 69.4,
+   "v200": 68.1,
+   "con_la_orden": 0.16,
+   "adelanto_ms": 20
+  },
+  "motoneuronas": {
+   "neuronas": 128,
+   "hz": 28.6,
+   "v20": 159.6,
+   "v200": 86.2,
+   "con_la_orden": 0.52,
+   "adelanto_ms": 20
+  }
+ },
+ {
+  "peso": 0.34,
+  "lado": "I",
+  "orden": [
+   0.736,
+   0.122
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 27.1,
+   "v20": 15.3,
+   "v200": 8.3,
+   "con_la_orden": -0.32,
+   "adelanto_ms": 60
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 50.8,
+   "v20": 67.4,
+   "v200": 36.2,
+   "con_la_orden": 0.37,
+   "adelanto_ms": 40
+  },
+  "rojo": {
+   "neuronas": 128,
+   "hz": 55.2,
+   "v20": 83.6,
+   "v200": 50.8,
+   "con_la_orden": 0.35,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 54.0,
+   "v20": 201.2,
+   "v200": 111.3,
+   "con_la_orden": 0.58,
+   "adelanto_ms": 20
+  },
+  "Ia que la frenan": {
+   "neuronas": 128,
+   "hz": 27.9,
+   "v20": 68.7,
+   "v200": 42.9,
+   "con_la_orden": -0.14,
+   "adelanto_ms": 100
+  },
+  "motoneuronas": {
+   "neuronas": 128,
+   "hz": 31.8,
+   "v20": 172.0,
+   "v200": 65.5,
+   "con_la_orden": 0.51,
+   "adelanto_ms": 20
+  }
+ },
+ {
+  "peso": 0.34,
+  "lado": "D",
+  "orden": [
+   0.217,
+   0.279
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 29.0,
+   "v20": 14.4,
+   "v200": 7.9,
+   "con_la_orden": -0.27,
+   "adelanto_ms": 60
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 45.2,
+   "v20": 73.2,
+   "v200": 42.0,
+   "con_la_orden": 0.29,
+   "adelanto_ms": 40
+  },
+  "rojo": {
+   "neuronas": 128,
+   "hz": 48.5,
+   "v20": 91.9,
+   "v200": 58.6,
+   "con_la_orden": 0.31,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 12.6,
+   "v20": 155.0,
+   "v200": 291.3,
+   "con_la_orden": 0.63,
+   "adelanto_ms": 20
+  },
+  "Ia que la frenan": {
+   "neuronas": 128,
+   "hz": 25.8,
+   "v20": 65.6,
+   "v200": 45.3,
+   "con_la_orden": 0.09,
+   "adelanto_ms": 120
+  },
+  "motoneuronas": {
+   "neuronas": 128,
+   "hz": 8.4,
+   "v20": 140.2,
+   "v200": 179.3,
+   "con_la_orden": 0.56,
+   "adelanto_ms": 0
+  }
+ },
+ {
+  "peso": 0.38,
+  "lado": "I",
+  "orden": [
+   0.407,
+   0.303
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 32.2,
+   "v20": 12.5,
+   "v200": 4.6,
+   "con_la_orden": -0.21,
+   "adelanto_ms": 60
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 38.2,
+   "v20": 62.3,
+   "v200": 32.8,
+   "con_la_orden": 0.24,
+   "adelanto_ms": 40
+  },
+  "rojo": {
+   "neuronas": 128,
+   "hz": 40.6,
+   "v20": 92.8,
+   "v200": 46.9,
+   "con_la_orden": 0.27,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 22.8,
+   "v20": 169.1,
+   "v200": 326.2,
+   "con_la_orden": 0.6,
+   "adelanto_ms": 20
+  },
+  "Ia que la frenan": {
+   "neuronas": 128,
+   "hz": 31.1,
+   "v20": 69.3,
+   "v200": 34.6,
+   "con_la_orden": 0.12,
+   "adelanto_ms": 100
+  },
+  "motoneuronas": {
+   "neuronas": 128,
+   "hz": 15.2,
+   "v20": 144.4,
+   "v200": 174.1,
+   "con_la_orden": 0.52,
+   "adelanto_ms": 20
+  }
+ },
+ {
+  "peso": 0.38,
+  "lado": "D",
+  "orden": [
+   0.017,
+   0.072
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 33.4,
+   "v20": 12.5,
+   "v200": 4.0,
+   "con_la_orden": -0.14,
+   "adelanto_ms": 60
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 34.6,
+   "v20": 71.9,
+   "v200": 32.0,
+   "con_la_orden": 0.17,
+   "adelanto_ms": 40
+  },
+  "rojo": {
+   "neuronas": 128,
+   "hz": 36.9,
+   "v20": 90.4,
+   "v200": 48.3,
+   "con_la_orden": 0.19,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 2.3,
+   "v20": 47.9,
+   "v200": 86.0,
+   "con_la_orden": 0.68,
+   "adelanto_ms": 20
+  },
+  "Ia que la frenan": {
+   "neuronas": 128,
+   "hz": 26.2,
+   "v20": 69.5,
+   "v200": 39.0,
+   "con_la_orden": 0.08,
+   "adelanto_ms": 100
+  },
+  "motoneuronas": {
+   "neuronas": 128,
+   "hz": 1.3,
+   "v20": 75.7,
+   "v200": 112.5,
+   "con_la_orden": 0.74,
+   "adelanto_ms": 0
+  }
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "pesos": "como:como",
+  "nota": 0.276,
+  "flexor": 0.075,
+  "extensor": 0.075,
+  "flexor_de": 0.108,
+  "extensor_de": 0.168,
+  "adelante": -24.1
+ },
+ {
+  "pesos": "0.3:0.35",
+  "nota": 0.0,
+  "flexor": 0.337,
+  "extensor": 0.859,
+  "flexor_de": 0.284,
+  "extensor_de": 0.12,
+  "adelante": -45.8
+ },
+ {
+  "pesos": "0.2:0.35",
+  "nota": 0.442,
+  "flexor": 0.791,
+  "extensor": 0.819,
+  "flexor_de": 0.173,
+  "extensor_de": 0.152,
+  "adelante": -22.8
+ },
+ {
+  "pesos": "0.1:0.35",
+  "nota": 0.53,
+  "flexor": 0.898,
+  "extensor": 0.827,
+  "flexor_de": 0.082,
+  "extensor_de": 0.151,
+  "adelante": -12.3
+ }
+]

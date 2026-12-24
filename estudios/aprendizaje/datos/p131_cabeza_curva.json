@@ -1,0 +1,284 @@
+[
+ {
+  "leccion": "cabeza",
+  "variante": "b=0,tiembla=0.15,curva=0.27,eta=0.007",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.149,
+    "orden": [
+     0.12,
+     0.11
+    ],
+    "adelante_grados": 35.72,
+    "ayuda": 0.407
+   },
+   {
+    "min": 5,
+    "nota": 0.235,
+    "orden": [
+     0.22,
+     0.18
+    ],
+    "adelante_grados": 27.12,
+    "ayuda": 0.364
+   },
+   {
+    "min": 10,
+    "nota": 0.405,
+    "orden": [
+     0.44,
+     0.33
+    ],
+    "adelante_grados": 20.68,
+    "ayuda": 0.385
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=-0.3,tiembla=0.15,curva=0.27,eta=0.007",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.175,
+    "orden": [
+     0.13,
+     0.12
+    ],
+    "adelante_grados": 26.86,
+    "ayuda": 0.442
+   },
+   {
+    "min": 5,
+    "nota": 0.138,
+    "orden": [
+     0.12,
+     0.1
+    ],
+    "adelante_grados": 39.2,
+    "ayuda": 0.35
+   },
+   {
+    "min": 10,
+    "nota": 0.557,
+    "orden": [
+     0.47,
+     0.39
+    ],
+    "adelante_grados": 7.86,
+    "ayuda": 0.398
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=-0.6,tiembla=0.15,curva=0.27,eta=0.007",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.096,
+    "orden": [
+     0.08,
+     0.07
+    ],
+    "adelante_grados": 44.79,
+    "ayuda": 0.433
+   },
+   {
+    "min": 5,
+    "nota": 0.245,
+    "orden": [
+     0.14,
+     0.14
+    ],
+    "adelante_grados": 19.86,
+    "ayuda": 0.407
+   },
+   {
+    "min": 10,
+    "nota": 0.318,
+    "orden": [
+     0.22,
+     0.18
+    ],
+    "adelante_grados": 19.56,
+    "ayuda": 0.364
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0,afloja=0.05,tiembla=0.15,curva=0.27,eta=0.007",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.16,
+    "orden": [
+     0.12,
+     0.11
+    ],
+    "adelante_grados": 37.89,
+    "ayuda": 0.433
+   },
+   {
+    "min": 5,
+    "nota": 0.095,
+    "orden": [
+     0.1,
+     0.08
+    ],
+    "adelante_grados": 45.37,
+    "ayuda": 0.435
+   },
+   {
+    "min": 10,
+    "nota": 0.402,
+    "orden": [
+     0.34,
+     0.28
+    ],
+    "adelante_grados": 12.82,
+    "ayuda": 0.412
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0,refl=0.3,tiembla=0.15,curva=0.27,eta=0.007",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.551,
+    "orden": [
+     0.31,
+     0.26
+    ],
+    "adelante_grados": 8.61,
+    "ayuda": 0.399
+   },
+   {
+    "min": 5,
+    "nota": 0.501,
+    "orden": [
+     0.3,
+     0.25
+    ],
+    "adelante_grados": 11.7,
+    "ayuda": 0.384
+   },
+   {
+    "min": 10,
+    "nota": 0.492,
+    "orden": [
+     0.33,
+     0.26
+    ],
+    "adelante_grados": 17.85,
+    "ayuda": 0.373
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=-0.5,refl=0.3,tiembla=0.15,curva=0.27,eta=0.007",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.269,
+    "orden": [
+     0.11,
+     0.1
+    ],
+    "adelante_grados": 26.33,
+    "ayuda": 0.373
+   },
+   {
+    "min": 5,
+    "nota": 0.027,
+    "orden": [
+     0.01,
+     0.02
+    ],
+    "adelante_grados": 52.77,
+    "ayuda": 0.331
+   },
+   {
+    "min": 10,
+    "nota": 0.581,
+    "orden": [
+     0.34,
+     0.29
+    ],
+    "adelante_grados": 6.73,
+    "ayuda": 0.355
+   }
+  ]
+ }
+]

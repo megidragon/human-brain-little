@@ -1,0 +1,284 @@
+[
+ {
+  "leccion": "cabeza",
+  "variante": "b=0,tiembla=0.15",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.439,
+    "orden": [
+     0.27,
+     0.23
+    ],
+    "adelante_grados": 5.63,
+    "ayuda": 0.448
+   },
+   {
+    "min": 5,
+    "nota": 0.649,
+    "orden": [
+     0.49,
+     0.41
+    ],
+    "adelante_grados": -3.56,
+    "ayuda": 0.416
+   },
+   {
+    "min": 8,
+    "nota": 0.557,
+    "orden": [
+     0.59,
+     0.48
+    ],
+    "adelante_grados": -4.23,
+    "ayuda": 0.407
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0,tiembla=0.15,siente=oido",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.488,
+    "orden": [
+     0.28,
+     0.23
+    ],
+    "adelante_grados": 5.87,
+    "ayuda": 0.468
+   },
+   {
+    "min": 5,
+    "nota": 0.531,
+    "orden": [
+     0.45,
+     0.35
+    ],
+    "adelante_grados": 3.38,
+    "ayuda": 0.364
+   },
+   {
+    "min": 8,
+    "nota": 0.653,
+    "orden": [
+     0.55,
+     0.46
+    ],
+    "adelante_grados": -5.18,
+    "ayuda": 0.399
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=-1,tiembla=0.15,siente=oido",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.074,
+    "orden": [
+     0.02,
+     0.03
+    ],
+    "adelante_grados": 40.36,
+    "ayuda": 0.416
+   },
+   {
+    "min": 5,
+    "nota": 0.143,
+    "orden": [
+     0.03,
+     0.04
+    ],
+    "adelante_grados": 25.63,
+    "ayuda": 0.442
+   },
+   {
+    "min": 8,
+    "nota": 0.282,
+    "orden": [
+     0.08,
+     0.09
+    ],
+    "adelante_grados": 7.68,
+    "ayuda": 0.452
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0,tiembla=0.15,afloja=0.02",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.096,
+    "orden": [
+     0.08,
+     0.08
+    ],
+    "adelante_grados": 35.52,
+    "ayuda": 0.442
+   },
+   {
+    "min": 5,
+    "nota": 0.546,
+    "orden": [
+     0.41,
+     0.34
+    ],
+    "adelante_grados": -0.56,
+    "ayuda": 0.436
+   },
+   {
+    "min": 8,
+    "nota": 0.555,
+    "orden": [
+     0.54,
+     0.45
+    ],
+    "adelante_grados": -4.54,
+    "ayuda": 0.477
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=0,tiembla=0.15,refl=0.4",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.597,
+    "orden": [
+     0.22,
+     0.19
+    ],
+    "adelante_grados": 2.33,
+    "ayuda": 0.389
+   },
+   {
+    "min": 5,
+    "nota": 0.678,
+    "orden": [
+     0.33,
+     0.26
+    ],
+    "adelante_grados": 5.6,
+    "ayuda": 0.335
+   },
+   {
+    "min": 8,
+    "nota": 0.77,
+    "orden": [
+     0.5,
+     0.39
+    ],
+    "adelante_grados": 2.38,
+    "ayuda": 0.297
+   }
+  ]
+ },
+ {
+  "leccion": "cabeza",
+  "variante": "b=-0.3,tiembla=0.15",
+  "semilla": 1,
+  "filas": [
+   {
+    "min": 0,
+    "nota": 0.0,
+    "orden": [
+     0.0,
+     0.0
+    ],
+    "adelante_grados": 57.24,
+    "ayuda": null
+   },
+   {
+    "min": 2,
+    "nota": 0.34,
+    "orden": [
+     0.15,
+     0.15
+    ],
+    "adelante_grados": 2.71,
+    "ayuda": 0.425
+   },
+   {
+    "min": 5,
+    "nota": 0.497,
+    "orden": [
+     0.32,
+     0.27
+    ],
+    "adelante_grados": 0.45,
+    "ayuda": 0.444
+   },
+   {
+    "min": 8,
+    "nota": 0.55,
+    "orden": [
+     0.44,
+     0.35
+    ],
+    "adelante_grados": 2.5,
+    "ayuda": 0.459
+   }
+  ]
+ }
+]

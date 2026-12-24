@@ -14,7 +14,11 @@ sigue a la inclinación de la cabeza con `retraso` ms de tardanza:
 
 `r` compensa que el flexor es más débil.  La inclinación es la de la cabeza en el espacio (el oído interno) o la del cuello (los husos).
 
-    python p129_sostener.py tensar | corregir | mapa [leccion=cabeza] [salida=NOMBRE]
+`reflejo`: lo mismo con lo que tarda el reflejo de estiramiento en este cuerpo: una vuelta del simulador (20 ms) y el filtro de los músculos del
+cerebro (80 ms), con la inclinación que sienten los husos del cuello.
+`tronco`: ese mismo reflejo en los músculos del tronco, con la lección «tronco» (leccion=tronco), y `r` lo que les falta a los de delante.
+
+    python p129_sostener.py tensar | corregir | reflejo | tronco | mapa [leccion=cabeza] [salida=NOMBRE]
 """
 import itertools
 import json
@@ -59,11 +63,35 @@ class Formula:
         return a
 
 
+class Tronco(Formula):
+    """Lo mismo con el tronco: cada costado siente cuánto se estira y manda en sus dos músculos."""
+    FLANCO = 0.35                                      # cuánto se estira un costado por cada grado de lado (cuerpo-humano/cuerpo.py)
+
+    def paso(self, obs, m, leccion):
+        from entrenamiento.fisica.escena import RELAJADO
+        import copy
+        if m.empieza:
+            self.cola, self.x = [], np.zeros(4)
+        ang = np.array([m.q['tronco'] + s * self.FLANCO * m.q['tronco_lado'] for s in (1, -1)])
+        self.cola.append(ang)
+        k = len(self.cola) - 1 - self.n
+        ang = self.cola[k] if k >= 0 else np.zeros(2)
+        v = (ang - self.cola[k - 1]) / m.dt if k >= 1 else np.zeros(2)
+        u = self.u0 + self.K * ang + self.D * v
+        quiere = np.clip(np.stack([self.c * self.r - u, self.c + u], 1).ravel(), 0.0, 1.0)      # flexor y extensor, el izquierdo y el derecho
+        self.x += (quiere - self.x) * self.a
+        self.ordenes.append(self.x.copy())
+        a = copy.deepcopy(RELAJADO)
+        for i, lado in enumerate('ID'):
+            a['articulaciones'][f'tronco_{lado}'] = dict(flexor=float(self.x[2 * i]), extensor=float(self.x[2 * i + 1]))
+        return a
+
+
 def prueba(kw, leccion='cabeza', dificultad=None):
     from entrenamiento.fisica.examen import vivir
     notas, grados, orden = [], [], []
     for s in SITUACIONES:
-        al = Formula(**kw)
+        al = (Tronco if leccion == 'tronco' else Formula)(**kw)
         r = vivir(leccion, al, 0.0, s, dificultad)
         notas.append(r['nota'])
         grados.append(r.get('adelante_grados', float('nan')))
@@ -78,6 +106,11 @@ def main():
         casos = [dict(c=c, u0=u0) for c in (0.0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.7) for u0 in (-0.02, 0.0, 0.02, 0.04, 0.07)]
     elif que == 'corregir':
         casos = [dict(c=c, K=K, D=0.1 * K, retraso=d) for c in (0.05, 0.3) for K in (0.5, 1.0, 2.0) for d in (20, 60, 100, 200, 300)]
+    elif que == 'tronco':
+        r = float(op.get('r', 1.73))
+        casos = [dict(c=c, K=K, D=0.15 * K, retraso=20, tau=80.0, de='cuello', r=r) for c in (0.05, 0.2, 0.4, 0.57) for K in (0.0, 0.25, 0.5, 1.0)]
+    elif que == 'reflejo':
+        casos = [dict(c=c, K=K, D=d * K, retraso=20, tau=80.0, de='cuello') for c in (0.1, 0.3, 0.5) for K in (0.2, 0.5, 1.0) for d in (0.0, 0.1, 0.2, 0.3)]
     else:
         casos = [dict(zip(('c', 'K', 'retraso', 'de'), x)) for x in itertools.product((0.1, 0.3, 0.6), (1.0,), (40, 200), ('cabeza', 'cuello'))]
     with ProcessPoolExecutor(int(op.get('procesos', 5))) as ex:

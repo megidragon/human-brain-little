@@ -1,0 +1,65 @@
+[
+ {
+  "pesos": "0.3:0.32",
+  "nota": 0.1467,
+  "flexor": 0.736,
+  "extensor": 0.603,
+  "flexor_de": 0.106,
+  "extensor_de": 0.254,
+  "adelante": -7.3
+ },
+ {
+  "pesos": "0.3:0.34",
+  "nota": 0.0478,
+  "flexor": 0.732,
+  "extensor": 0.48,
+  "flexor_de": 0.111,
+  "extensor_de": 0.322,
+  "adelante": 10.5
+ },
+ {
+  "pesos": "0.3:0.36",
+  "nota": 0.08,
+  "flexor": 0.728,
+  "extensor": 0.385,
+  "flexor_de": 0.11,
+  "extensor_de": 0.339,
+  "adelante": 24.3
+ },
+ {
+  "pesos": "0.2:0.32",
+  "nota": 0.1233,
+  "flexor": 0.782,
+  "extensor": 0.525,
+  "flexor_de": 0.071,
+  "extensor_de": 0.305,
+  "adelante": 11.0
+ },
+ {
+  "pesos": "0.2:0.34",
+  "nota": 0.0111,
+  "flexor": 0.783,
+  "extensor": 0.394,
+  "flexor_de": 0.067,
+  "extensor_de": 0.345,
+  "adelante": 35.4
+ },
+ {
+  "pesos": "0.35:0.36",
+  "nota": 0.1444,
+  "flexor": 0.619,
+  "extensor": 0.435,
+  "flexor_de": 0.202,
+  "extensor_de": 0.337,
+  "adelante": -1.5
+ },
+ {
+  "pesos": "0.35:0.38",
+  "nota": 0.2389,
+  "flexor": 0.616,
+  "extensor": 0.383,
+  "flexor_de": 0.204,
+  "extensor_de": 0.345,
+  "adelante": 6.6
+ }
+]

@@ -1,0 +1,266 @@
+[
+ {
+  "cambio": "ent.propio.*>cbl.VIII.*:0",
+  "peso": 0.25,
+  "lado": "I",
+  "orden": [
+   0.632,
+   0.123
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 21.9,
+   "v20": 27.5,
+   "v200": 5.4,
+   "con_la_orden": -0.35,
+   "adelanto_ms": 40
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 69.9,
+   "v20": 73.0,
+   "v200": 16.1,
+   "con_la_orden": 0.37,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 34.2,
+   "v20": 65.9,
+   "v200": 11.4,
+   "con_la_orden": 0.33,
+   "adelanto_ms": 0
+  }
+ },
+ {
+  "cambio": "ent.propio.*>cbl.VIII.*:0",
+  "peso": 0.25,
+  "lado": "D",
+  "orden": [
+   0.557,
+   0.141
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 22.8,
+   "v20": 26.0,
+   "v200": 12.1,
+   "con_la_orden": -0.4,
+   "adelanto_ms": 40
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 68.0,
+   "v20": 76.9,
+   "v200": 34.5,
+   "con_la_orden": 0.49,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 27.6,
+   "v20": 58.1,
+   "v200": 16.2,
+   "con_la_orden": 0.39,
+   "adelanto_ms": 0
+  }
+ },
+ {
+  "cambio": "cbl.zonas.*.mli>cbl.zonas.*:0",
+  "peso": 0.25,
+  "lado": "I",
+  "orden": [
+   0.007,
+   0.046
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 52.4,
+   "v20": 4.6,
+   "v200": 2.3,
+   "con_la_orden": -0.2,
+   "adelanto_ms": 40
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 2.0,
+   "v20": 60.4,
+   "v200": 67.5,
+   "con_la_orden": 0.73,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 0.3,
+   "v20": 55.7,
+   "v200": 85.6,
+   "con_la_orden": 0.76,
+   "adelanto_ms": 0
+  }
+ },
+ {
+  "cambio": "cbl.zonas.*.mli>cbl.zonas.*:0",
+  "peso": 0.25,
+  "lado": "D",
+  "orden": [
+   0.0,
+   0.0
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 54.1,
+   "v20": 4.7,
+   "v200": 2.8,
+   "con_la_orden": NaN,
+   "adelanto_ms": 0
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 1.1,
+   "v20": 34.8,
+   "v200": 34.5,
+   "con_la_orden": NaN,
+   "adelanto_ms": 0
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 0.0,
+   "v20": 1.7,
+   "v200": 2.0,
+   "con_la_orden": NaN,
+   "adelanto_ms": 0
+  }
+ },
+ {
+  "cambio": "cbl.zonas.*.mli>cbl.zonas.*:2",
+  "peso": 0.25,
+  "lado": "I",
+  "orden": [
+   0.555,
+   0.161
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 5.5,
+   "v20": 38.0,
+   "v200": 14.4,
+   "con_la_orden": -0.07,
+   "adelanto_ms": 40
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 119.7,
+   "v20": 21.5,
+   "v200": 6.6,
+   "con_la_orden": -0.08,
+   "adelanto_ms": 60
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 53.6,
+   "v20": 24.1,
+   "v200": 4.3,
+   "con_la_orden": 0.1,
+   "adelanto_ms": 0
+  }
+ },
+ {
+  "cambio": "cbl.zonas.*.mli>cbl.zonas.*:2",
+  "peso": 0.25,
+  "lado": "D",
+  "orden": [
+   0.511,
+   0.155
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 6.4,
+   "v20": 44.4,
+   "v200": 17.8,
+   "con_la_orden": -0.16,
+   "adelanto_ms": 40
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 114.6,
+   "v20": 27.1,
+   "v200": 10.0,
+   "con_la_orden": 0.15,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 44.5,
+   "v20": 28.5,
+   "v200": 3.6,
+   "con_la_orden": 0.17,
+   "adelanto_ms": 0
+  }
+ },
+ {
+  "cambio": "ent.propio.*>cbl.zonas.*.nucleo:0",
+  "peso": 0.25,
+  "lado": "I",
+  "orden": [
+   0.679,
+   0.1
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 16.4,
+   "v20": 18.2,
+   "v200": 3.9,
+   "con_la_orden": -0.39,
+   "adelanto_ms": 40
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 75.4,
+   "v20": 48.7,
+   "v200": 9.3,
+   "con_la_orden": 0.39,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 33.6,
+   "v20": 54.1,
+   "v200": 8.9,
+   "con_la_orden": 0.38,
+   "adelanto_ms": 0
+  }
+ },
+ {
+  "cambio": "ent.propio.*>cbl.zonas.*.nucleo:0",
+  "peso": 0.25,
+  "lado": "D",
+  "orden": [
+   0.584,
+   0.132
+  ],
+  "Purkinje": {
+   "neuronas": 128,
+   "hz": 17.9,
+   "v20": 20.8,
+   "v200": 6.1,
+   "con_la_orden": -0.4,
+   "adelanto_ms": 40
+  },
+  "núcleo": {
+   "neuronas": 128,
+   "hz": 70.7,
+   "v20": 57.0,
+   "v200": 18.0,
+   "con_la_orden": 0.46,
+   "adelanto_ms": 40
+  },
+  "premotoras": {
+   "neuronas": 128,
+   "hz": 25.8,
+   "v20": 51.3,
+   "v200": 8.3,
+   "con_la_orden": 0.45,
+   "adelanto_ms": 0
+  }
+ }
+]
