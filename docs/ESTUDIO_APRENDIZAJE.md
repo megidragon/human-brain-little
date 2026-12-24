@@ -1907,9 +1907,9 @@ Quitarle lo que ya sabe sostener basta para que no olvide la cabeza (27.5). Con 
 
 Cinco minutos de repaso le devuelven el tronco al de la semilla 1, a 0,84. Pero de pie en el andador sujeto ya no se tiene igual: de 0,96 baja a 0,38 tras practicar con ruedas y sentado. El de la semilla 2, solo con las ruedas, baja de 0,95 a 0,61.
 
-El tronco y las caderas trabajan en todas esas posturas, con fuerzas distintas, y lo que se aprende en una se aplica casi igual en las demás (26.4). Lo más probable es que sea el mismo problema que el siguiente.
+El tronco y las caderas trabajan en todas esas posturas, con fuerzas distintas, y lo que se aprende en una se aplica casi igual en las demás (26.4). Lo más probable es que ponga la fuerza media de todas, sin distinguir en cuál está.
 
-### 27.11 Acierta cuánta fuerza, y no cuándo
+### 27.11 Acierta cuánta fuerza de media, y el ruido tapa lo demás
 
 Llevarse la mano a la boca pide fuerzas distintas en cada momento, y practicar no lo mejora: 0,00 · 0,57 · 0,13 · 0,21 en quince minutos, y eso empezando cerca de la boca. `p145_cuando.py` compara la fuerza que hace falta en cada momento con la que pone el alumno:
 
@@ -1922,7 +1922,29 @@ Llevarse la mano a la boca pide fuerzas distintas en cada momento, y practicar n
 | 21 min, olvida menos y aprende 4 veces más deprisa | 5,4 | 6,9 | −0,30 · −0,08 · −0,36 · −0,50 | 0,91 · 1,34 |
 | 21 min, no olvida y aprende 4 veces más deprisa | 9,5 | 4,6 | −0,14 · −0,16 · −0,29 · −0,24 | 0,97 · 1,07 |
 
-«A tiempo» es la correlación entre la fuerza que hace falta y la que pone: 1 si sube y baja cuando debe, y 0 si no depende del momento. «Sin poner» es lo que queda por poner, en partes de lo que hace falta: 0 si no falta nada, 1 como si no hiciera nada, y más de 1 si estorba. **A los quince minutos el brazo ya pone de media la fuerza que hace falta, pero no cuando hace falta.** Seis minutos más no lo cambian, se olvide más o menos, y aprender cuatro veces más deprisa lo empeora.
+«A tiempo» es la correlación entre la fuerza que hace falta y la que pone: 1 si sube y baja cuando debe, y 0 si no depende del momento. «Sin poner» es lo que queda por poner, en partes de lo que hace falta: 0 si no falta nada, 1 como si no hiciera nada, y más de 1 si estorba. **A los quince minutos el brazo ya pone de media la fuerza que hace falta.** Seis minutos más no lo mejoran, se olvide más o menos, y aprender cuatro veces más deprisa lo empeora.
+
+**En el brazo, lo que sube y baja es casi todo ruido.** Con el mismo cerebro y la misma escena, la segunda vez tira de otra manera (`veces=2`). A los quince minutos de práctica:
+
+| | Hace falta (N·m) | Pone de media | Ruido | Se repite | Techo de «a tiempo» |
+|---|---:|---:|---:|---:|---:|
+| Hombro | 7,7 ± 1,1 | 7,0 | ± 5,8 | 0,02 | 0,19 |
+| Codo | 3,8 ± 0,9 | 3,7 | ± 3,1 | 0,30 | 0,29 |
+| Muñeca | −0,1 ± 0,3 | 1,0 | ± 0,9 | −0,06 | 0,34 |
+| Mandíbula | 0,4 ± 0,6 | 0,1 | ± 0,1 | 0,37 | 0,98 |
+
+El ruido está medido en ventanas de 0,2 segundos. «Se repite» es la correlación entre una vez y la otra, y el techo es lo que sacaría en «a tiempo» un alumno que pusiera justo lo que hace falta, con ese ruido encima. En el hombro el ruido es cinco veces mayor que el cambio que pide la lección, y nadie pasaría de 0,19. **Así que en el brazo la primera tabla no dice si ha aprendido el momento o no. En la mandíbula, donde casi no hay ruido, sí: no lo ha aprendido.**
+
+**El ruido crece por el camino.** Es el de los flexores del hombro y del codo, los que cargan con el brazo (`p148_ruido.py`):
+
+| | Espigas por segundo | Ruido | Veces el de unas neuronas que fueran cada una por su cuenta |
+|---|---:|---:|---:|
+| Purkinje | 29 · 29 | 9 % · 9 % | 2,3 · 2,3 |
+| Núcleo | 45 · 42 | 13 % · 15 % | 4,6 · 5,0 |
+| Premotoras | 9 · 9 | 33 % · 38 % | 5,1 · 5,8 |
+| Motoneuronas | 5 · 6 | 57 % · 56 % | 6,6 · 6,7 |
+
+Las Purkinje de un músculo suben y bajan algo a la vez, y cada paso lo agranda. Lo más probable es que sea porque las neuronas siguientes solo disparan a partir de un umbral: un cambio pequeño en las de antes es grande en ellas. La corteza motora explica una cuarta parte del de las premotoras. Qué mueve a la vez a las Purkinje está por medir. El total de las granulosas explica solo entre el 7 y el 13 %; faltan la suma que le llega de verdad a cada músculo, el freno de las interneuronas y la oliva, y `p148_ruido.py` ya los apunta.
 
 **Lo que se sabe de la causa:**
 
@@ -1937,8 +1959,9 @@ Llevarse la mano a la boca pide fuerzas distintas en cada momento, y practicar n
 
 - **Pero olvidar menos no lo arregla en el cerebro entero**, ni aprender cuatro veces más deprisa. Son las tres últimas filas de la primera tabla: «olvida menos» es 60 s : 30 s. Falta algo más.
 - **La oliva casi no distingue un error grande de uno pequeño.** Ya avisa todo lo que puede cuando el maestro tira con entre el 4 y el 7 % de la fuerza del músculo. En la boca eso hace daño: en reposo queda 3° abierta y el maestro la pide cerrada del todo. Ese tironcito de 0,07 N·m, que dura casi toda la lección, hace avisar a la oliva que la cierra hasta 8,5 veces por segundo. Abrirla de verdad pide 0,43 N·m y da 10,7, pero dura mucho menos. Está medido y sin arreglar.
+- **En el brazo, la oliva oye sobre todo el ruido.** El maestro tira con lo que falta, y ahí va entero el ruido de la orden, que es del 7 % de la fuerza del músculo. Eso ya basta para hacerla avisar todo lo que puede.
 
-**De pie con ruedas pasa algo parecido.** Un cuerpo sin cerebro se tiene con órdenes constantes, pero tienen que ser más exactas (`p147_precision.py`, 20 segundos, 12 o 18 cuerpos):
+**De pie con ruedas también cuenta la exactitud.** Un cuerpo sin cerebro se tiene con órdenes constantes, pero tienen que ser más exactas (`p147_precision.py`, 20 segundos, 12 o 18 cuerpos):
 
 | Las órdenes se apartan de las buenas un… | Andador sujeto | Con ruedas |
 |---|---:|---:|
@@ -1957,10 +1980,11 @@ Con las opciones nuevas del genoma, apagadas de fábrica, mejora y no llega. `vi
 ### 27.13 Qué falta, por orden
 
 1. **Los gemelos sin aprendizaje** de los dos alumnos de 27.1: dos o tres horas de reloj, los dos a la vez.
-2. **Aprender qué hacer en cada momento** (27.10 y 27.11). Es lo que frena a la vez la boca, la mano, las ruedas y no olvidar una postura con otra. Lo primero, que el maestro pida la boca como queda en reposo y que la oliva avise más de un error grande que de uno pequeño.
-3. **Que lo aprendido dure**: medirlo después de dormir.
-4. **Mirar y alcanzar**: ojos quietos, y que al cerebelo le llegue dónde están las cosas (26.4).
-5. **Andar sin andador.** El experto que marca el techo de los exámenes tampoco guarda el equilibrio, así que hoy no se podría ni examinar.
+2. **Que la orden tiemble menos** (27.11). Con el ruido que hay, en el brazo no se puede aprender el momento, ni ver si se aprende. Lo primero que probar, la inhibición lenta de las Purkinje al núcleo (`pcl`): en el banco de la cadena, el codo pasó de distinguir 2 o 3 posturas a 9 (25.5), y no se ha puesto en esta receta.
+3. **Aprender qué hacer en cada momento** (27.10 y 27.11): que el maestro pida la boca como queda en reposo, y que la oliva avise más de un error grande que de uno pequeño.
+4. **Que lo aprendido dure**: medirlo después de dormir.
+5. **Mirar y alcanzar**: ojos quietos, y que al cerebelo le llegue dónde están las cosas (26.4).
+6. **Andar sin andador.** El experto que marca el techo de los exámenes tampoco guarda el equilibrio, así que hoy no se podría ni examinar.
 
 ### 27.14 Cómo repetirlo
 
@@ -1984,10 +2008,11 @@ python estudios/aprendizaje/p139_recien_nacido.py CARPETA_DEL_CEREBRO objetivos=
 python estudios/aprendizaje/p147_precision.py aparta=0.15,0.3,0.5 freno=0              # sin cerebro
 ```
 
-Lo de 27.11 pide en `CEREBRO_GUIA` el genoma de `sostenerse.toml`. La primera orden, con un alumno que haya practicado `boca-cerca`; la segunda, con un recién nacido:
+Lo de 27.11 pide en `CEREBRO_GUIA` el genoma de `sostenerse.toml`. Las dos primeras órdenes, con un alumno que haya practicado `boca-cerca`; la tercera, con un recién nacido:
 
 ```sh
-python estudios/aprendizaje/p145_cuando.py CARPETA_DEL_CEREBRO leccion=boca 'dif={"camino": 0.4}'
+python estudios/aprendizaje/p145_cuando.py CARPETA_DEL_CEREBRO leccion=boca 'dif={"camino": 0.4}' veces=2 seg=30
+python estudios/aprendizaje/p148_ruido.py CARPETA_DEL_CEREBRO leccion=boca 'dif={"camino": 0.4}'
 python estudios/aprendizaje/p142_distinguir.py graba CARPETA_DEL_RECIEN_NACIDO boca prefijo=RUTA seg=120
 python estudios/aprendizaje/p142_distinguir.py aprende prefijo=RUTA lecciones=boca minutos=5 memoria=0:0,60:30,15:120
 python estudios/aprendizaje/p146_figura_alumnos.py                                     # la figura de 27.1

@@ -1,0 +1,306 @@
+{
+ "15 min": {
+  "segundos": 29.0,
+  "alisa": 0.2,
+  "grupos": {
+   "Purkinje hombro_flexor": {
+    "neuronas": 128,
+    "hz": 28.87,
+    "ruido": 0.086,
+    "juntas": 2.3
+   },
+   "Purkinje codo_flexor": {
+    "neuronas": 128,
+    "hz": 28.77,
+    "ruido": 0.085,
+    "juntas": 2.3
+   },
+   "Purkinje muneca_flexor": {
+    "neuronas": 128,
+    "hz": 31.34,
+    "ruido": 0.073,
+    "juntas": 2.1
+   },
+   "Purkinje hombro_extensor": {
+    "neuronas": 128,
+    "hz": 57.77,
+    "ruido": 0.049,
+    "juntas": 1.9
+   },
+   "Purkinje codo_extensor": {
+    "neuronas": 128,
+    "hz": 57.74,
+    "ruido": 0.046,
+    "juntas": 1.8
+   },
+   "Purkinje muneca_extensor": {
+    "neuronas": 128,
+    "hz": 49.19,
+    "ruido": 0.054,
+    "juntas": 1.9
+   },
+   "nucleo hombro_flexor": {
+    "neuronas": 128,
+    "hz": 44.98,
+    "ruido": 0.134,
+    "juntas": 4.6
+   },
+   "nucleo codo_flexor": {
+    "neuronas": 128,
+    "hz": 41.88,
+    "ruido": 0.152,
+    "juntas": 5.0
+   },
+   "nucleo muneca_flexor": {
+    "neuronas": 128,
+    "hz": 37.3,
+    "ruido": 0.145,
+    "juntas": 4.5
+   },
+   "nucleo hombro_extensor": {
+    "neuronas": 128,
+    "hz": 4.79,
+    "ruido": 0.998,
+    "juntas": 11.1
+   },
+   "nucleo codo_extensor": {
+    "neuronas": 128,
+    "hz": 4.56,
+    "ruido": 0.937,
+    "juntas": 10.1
+   },
+   "nucleo muneca_extensor": {
+    "neuronas": 128,
+    "hz": 8.84,
+    "ruido": 0.608,
+    "juntas": 9.1
+   },
+   "premotora hombro_flexor": {
+    "neuronas": 128,
+    "hz": 9.49,
+    "ruido": 0.328,
+    "juntas": 5.1
+   },
+   "premotora codo_flexor": {
+    "neuronas": 128,
+    "hz": 8.88,
+    "ruido": 0.384,
+    "juntas": 5.8
+   },
+   "premotora muneca_flexor": {
+    "neuronas": 128,
+    "hz": 7.48,
+    "ruido": 0.416,
+    "juntas": 5.8
+   },
+   "premotora hombro_extensor": {
+    "neuronas": 128,
+    "hz": 0.74,
+    "ruido": 2.135,
+    "juntas": 9.3
+   },
+   "premotora codo_extensor": {
+    "neuronas": 128,
+    "hz": 0.75,
+    "ruido": 1.923,
+    "juntas": 8.4
+   },
+   "premotora muneca_extensor": {
+    "neuronas": 128,
+    "hz": 1.18,
+    "ruido": 1.682,
+    "juntas": 9.3
+   },
+   "huso hombro_flexor": {
+    "neuronas": 40,
+    "hz": 9.42,
+    "ruido": 0.112,
+    "juntas": 1.0
+   },
+   "huso hombro_extensor": {
+    "neuronas": 40,
+    "hz": 11.69,
+    "ruido": 0.111,
+    "juntas": 1.1
+   },
+   "huso codo_flexor": {
+    "neuronas": 40,
+    "hz": 6.33,
+    "ruido": 0.205,
+    "juntas": 1.5
+   },
+   "huso codo_extensor": {
+    "neuronas": 40,
+    "hz": 17.82,
+    "ruido": 0.089,
+    "juntas": 1.1
+   },
+   "huso muneca_flexor": {
+    "neuronas": 40,
+    "hz": 8.19,
+    "ruido": 0.144,
+    "juntas": 1.2
+   },
+   "huso muneca_extensor": {
+    "neuronas": 40,
+    "hz": 15.15,
+    "ruido": 0.114,
+    "juntas": 1.3
+   },
+   "motoneurona hombro_flexor": {
+    "neuronas": 128,
+    "hz": 5.33,
+    "ruido": 0.565,
+    "juntas": 6.6
+   },
+   "motoneurona hombro_extensor": {
+    "neuronas": 128,
+    "hz": 0.38,
+    "ruido": 3.123,
+    "juntas": 9.7
+   },
+   "motoneurona codo_flexor": {
+    "neuronas": 128,
+    "hz": 5.67,
+    "ruido": 0.557,
+    "juntas": 6.7
+   },
+   "motoneurona codo_extensor": {
+    "neuronas": 128,
+    "hz": 0.28,
+    "ruido": 3.422,
+    "juntas": 9.1
+   },
+   "motoneurona muneca_flexor": {
+    "neuronas": 128,
+    "hz": 4.71,
+    "ruido": 0.674,
+    "juntas": 7.4
+   },
+   "motoneurona muneca_extensor": {
+    "neuronas": 128,
+    "hz": 0.58,
+    "ruido": 2.437,
+    "juntas": 9.4
+   },
+   "M1": {
+    "neuronas": 960,
+    "hz": 4.63,
+    "ruido": 0.338,
+    "juntas": 10.1
+   },
+   "puente": {
+    "neuronas": 1500,
+    "hz": 4.96,
+    "ruido": 0.117,
+    "juntas": 4.5
+   },
+   "estrelladas": {
+    "neuronas": 600,
+    "hz": 12.0,
+    "ruido": 0.078,
+    "juntas": 3.0
+   },
+   "Golgi VIII": {
+    "neuronas": 29,
+    "hz": 5.99,
+    "ruido": 0.187,
+    "juntas": 1.1
+   },
+   "Golgi ant": {
+    "neuronas": 32,
+    "hz": 5.96,
+    "ruido": 0.179,
+    "juntas": 1.1
+   },
+   "granulosas VIII": {
+    "neuronas": 28591,
+    "hz": 0.3,
+    "ruido": 0.051,
+    "juntas": 2.1
+   },
+   "granulosas ant": {
+    "neuronas": 31768,
+    "hz": 0.3,
+    "ruido": 0.066,
+    "juntas": 2.9
+   }
+  },
+  "orden": {
+   "hombro_flexor": {
+    "media": 0.101,
+    "ruido": {
+     "0.02": 0.148,
+     "0.2": 0.074,
+     "1.0": 0.041,
+     "2.0": 0.03
+    }
+   },
+   "hombro_extensor": {
+    "media": 0.004,
+    "ruido": {
+     "0.02": 0.031,
+     "0.2": 0.014,
+     "1.0": 0.006,
+     "2.0": 0.005
+    }
+   },
+   "codo_flexor": {
+    "media": 0.113,
+    "ruido": {
+     "0.02": 0.16,
+     "0.2": 0.077,
+     "1.0": 0.042,
+     "2.0": 0.027
+    }
+   },
+   "codo_extensor": {
+    "media": 0.002,
+    "ruido": {
+     "0.02": 0.023,
+     "0.2": 0.011,
+     "1.0": 0.005,
+     "2.0": 0.004
+    }
+   },
+   "muneca_flexor": {
+    "media": 0.091,
+    "ruido": {
+     "0.02": 0.146,
+     "0.2": 0.073,
+     "1.0": 0.037,
+     "2.0": 0.024
+    }
+   },
+   "muneca_extensor": {
+    "media": 0.007,
+    "ruido": {
+     "0.02": 0.038,
+     "0.2": 0.019,
+     "1.0": 0.009,
+     "2.0": 0.006
+    }
+   }
+  },
+  "explica": {
+   "Purkinje hombro_flexor <- granulosas VIII": 0.07,
+   "nucleo hombro_flexor <- Purkinje hombro_flexor": 0.6,
+   "premotora hombro_flexor <- nucleo hombro_flexor": 0.53,
+   "premotora hombro_flexor <- M1": 0.23,
+   "premotora hombro_flexor <- nucleo hombro_flexor + M1": 0.59,
+   "motoneurona hombro_flexor <- premotora hombro_flexor": 0.71,
+   "Purkinje codo_flexor <- granulosas VIII": 0.13,
+   "nucleo codo_flexor <- Purkinje codo_flexor": 0.59,
+   "premotora codo_flexor <- nucleo codo_flexor": 0.62,
+   "premotora codo_flexor <- M1": 0.27,
+   "premotora codo_flexor <- nucleo codo_flexor + M1": 0.67,
+   "motoneurona codo_flexor <- premotora codo_flexor": 0.73,
+   "Purkinje muneca_flexor <- granulosas VIII": 0.13,
+   "nucleo muneca_flexor <- Purkinje muneca_flexor": 0.5,
+   "premotora muneca_flexor <- nucleo muneca_flexor": 0.54,
+   "premotora muneca_flexor <- M1": 0.29,
+   "premotora muneca_flexor <- nucleo muneca_flexor + M1": 0.63,
+   "motoneurona muneca_flexor <- premotora muneca_flexor": 0.77
+  }
+ }
+}
