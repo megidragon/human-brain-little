@@ -136,7 +136,8 @@ class Vista:
                 haces=haces, on=on, az=az0, el=el0, rho=rho,
                 az_c=az0[:, None] + rho[:, None] * pc[None, :, 0], el_c=el0[:, None] + rho[:, None] * pc[None, :, 1],
                 az_s=az0[:, None] + rho[:, None] * ps[None, :, 0], el_s=el0[:, None] + rho[:, None] * ps[None, :, 1],
-                ip=nervios.ent[f'ent.retina.{lado}.iprgc'], Lad=None, Lp=None, luz=0.0, r=np.zeros(len(az0)))
+                ip=nervios.ent[f'ent.retina.{lado}.iprgc'], Lad=None, Lp=None, Lps=None, luz=0.0, r=np.zeros(len(az0)),
+                entero=np.concatenate([np.full(h.n, h.entero) for h in haces]))
 
     # ------------------------------------------------------------------
     @staticmethod
@@ -175,7 +176,7 @@ class Vista:
             for h in o['haces']:
                 self.N.reposo(h.nombre)
             self.N.reposo(o['ip'].nombre)
-            o['Lp'] = None
+            o['Lp'] = o['Lps'] = None
             return None
         img = luminancia(imagen)
         plano = img.ravel()
@@ -200,7 +201,13 @@ class Vista:
             o['Lp'] = Lc.copy()
         o['Lad'] += (1.0 - math.exp(-dt_ms / self.tau_ad)) * (media - o['Lad'])
         norma = 0.5 * Ls + 0.5 * o['Lad'] + self.L0
-        d = self.k_esp * (Lc - Ls) / norma + self.k_temp * (Lc - o['Lp']) / norma
+        cambia = Lc - o['Lp']
+        if o['entero'].min() < 1.0:                      # el alrededor también resta de los cambios: un parpadeo no enciende la retina entera
+            if o['Lps'] is None:
+                o['Lps'] = Ls.copy()
+            cambia = cambia - (1.0 - o['entero']) * (Ls - o['Lps'])
+            o['Lps'] = o['Lps'] + (1.0 - math.exp(-dt_ms / self.tau_t)) * (Ls - o['Lps'])
+        d = self.k_esp * (Lc - Ls) / norma + self.k_temp * cambia / norma
         o['Lp'] += (1.0 - math.exp(-dt_ms / self.tau_t)) * (Lc - o['Lp'])
         r = np.where(o['on'], d, -d)
         r = np.where(r >= 0.0, r, 0.6 * r)               # el estímulo contrario solo frena en parte

@@ -4,8 +4,10 @@
 Sin simulador: delante de los ojos va una imagen fija a la cabeza, como la que manda el cuerpo (70 x 53 píxeles, 210° x 160°), con un disco que
 aparece cada vez en otro sitio.  El cerebro no aprende.  Se apuntan dos cosas:
 
-  lo que sabe   correlación entre dónde está el disco (respecto del ojo) y la mejor lectura lineal de las espigas de cada población durante una
-                presentación, en presentaciones que no se usaron para ajustarla (cinco partes)
+  lo que sabe   correlación entre dónde está el disco (respecto del ojo) y la mejor lectura lineal del mapa de cada población durante una
+                presentación, en presentaciones que no se usaron para ajustarla (cinco partes).  El mapa son las espigas sumadas por trozos de la
+                lámina, 8 a lo ancho por 5 a lo alto en cada hemisferio (y cada grupo, si los tiene).  Con una lectura por neurona no valen 60
+                presentaciones: no se localizaba ni leyendo la propia retina, donde el disco está por construcción
   lo que hace   correlación entre dónde está el disco (respecto de la cabeza) y hacia dónde van los ojos y el giro que ordena el cuello, y cuánto
                 se mueven por cada grado
 
@@ -14,6 +16,7 @@ archivo .npy (por omisión, `fondo`).
 
     CEREBRO_GUIA=... python p143_ver.py PLANTILLA casos=3:0.4:0,12:0.05:0,25:0.05:0 [fondo=0.8] [n=90] [ancho=50] [alto=20] [salida=NOMBRE]
 """
+import fnmatch
 import json
 import math
 import os
@@ -56,10 +59,23 @@ def lee(X, y, partes=5):
     return mejor
 
 
+def mapa(r, patron, trozos=(8, 5)):
+    """Las neuronas de una población y a qué trozo de su lámina pertenece cada una."""
+    ids, cual, n = [], [], 0
+    for i, x in enumerate(r.nombres):
+        if not fnmatch.fnmatch(x, patron) or x.endswith('.iprgc'):
+            continue
+        s, alto, G = np.arange(int(r.pop_n[i])), int(r.pop_alto[i]), max(1, len(r.grupos.get(x, [])))
+        px, py = (s // alto + 0.5) / ((len(s) + alto - 1) // alto), (s % alto + 0.5) / alto
+        a, b = np.minimum((px * G * trozos[0]).astype(int), G * trozos[0] - 1), np.minimum((py * trozos[1]).astype(int), trozos[1] - 1)
+        ids.append(int(r.pop_ini[i]) + s)
+        cual.append(n + a * trozos[1] + b)
+        n += G * trozos[0] * trozos[1]
+    return (np.concatenate(ids), np.concatenate(cual), n) if ids else None
+
+
 def main():
     plantilla, op = sys.argv[1], dict(a.split('=', 1) for a in sys.argv[2:])
-    import fnmatch
-
     import p127_informacion as p127
     from cerebro.interfaz import Cuerpo
     from cerebro.interfaz.__main__ import cerebro_adulto
@@ -68,13 +84,10 @@ def main():
     cu = Cuerpo(c, dt_ms=DT, fisiologia=True, compresion=72.0, detalle='minimo')
     cu.medio.K = 1.0
     r, rng, n = c.red, np.random.default_rng(int(op.get('semilla', 1))), int(op.get('n', 90))
-    cuales = {}
-    for p in POBS:
-        ids = np.concatenate([np.arange(r.pop_ini[i], r.pop_ini[i] + r.pop_n[i]) for i, x in enumerate(r.nombres) if fnmatch.fnmatch(x, p)] or [np.zeros(0, int)])
-        if ids.size:
-            cuales[p] = np.sort(rng.choice(ids, min(3000, ids.size), replace=False))
-    espigas = p127.Espigas(c, np.unique(np.concatenate(list(cuales.values()))))
-    todas = np.unique(np.concatenate(list(cuales.values())))
+    cuales = {p: mapa(r, p) for p in POBS}
+    cuales = {p: x for p, x in cuales.items() if x}
+    todas = np.unique(np.concatenate([x[0] for x in cuales.values()]))
+    espigas = p127.Espigas(c, todas)
     ancho, alto, ensena = float(op.get('ancho', 50)), float(op.get('alto', 20)), {}
 
     def paso(img, k):
@@ -105,7 +118,8 @@ def main():
             HACE.append(h[15:].mean(0))
         S, Y, HACE = np.array(S), np.array(Y), np.array(HACE)
         ret = Y - HACE[:, :2]
-        sabe = {p: [round(lee(S[:, np.searchsorted(todas, ids)], ret[:, e]), 3) for e in (0, 1)] for p, ids in cuales.items()}
+        suma = {p: np.stack([np.bincount(cual, x[np.searchsorted(todas, ids)], n_) for x in S]) for p, (ids, cual, n_) in cuales.items()}
+        sabe = {p: [round(lee(X, ret[:, e]), 3) for e in (0, 1)] for p, X in suma.items()}
         hace = {nombre: [round(float(np.corrcoef(HACE[:, i], Y[:, e])[0, 1]), 3), round(float(np.polyfit(Y[:, e], HACE[:, i], 1)[0]), 4)]
                 for nombre, i, e in (('ojos azimut', 0, 0), ('ojos elevacion', 1, 1), ('cuello giro', 2, 0), ('cuello cabeceo', 3, 1))}
         ensena[caso] = dict(sabe=sabe, hace=hace)

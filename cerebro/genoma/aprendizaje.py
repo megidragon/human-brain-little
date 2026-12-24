@@ -148,8 +148,8 @@ if GUIA.get('mint'):
     TIPOS_NUEVOS += ('MOTO_I',)
     TIPOS['MOTO_I'] = dataclasses.replace(TIPOS['MOTO_S'], nombre='MOTO_I', homeo='intrinseca', ruido=GUIA.get('mru', 0.2),
                                           nmda=GUIA.get('mnm', TIPOS['MOTO_S'].nmda))
-if GUIA.get('resp'):
-    # las motoneuronas del diafragma: su orden crece con lo que les llega, en vez de repartirse siempre las mismas espigas
+if GUIA.get('resp') or GUIA.get('vis'):
+    # las motoneuronas del diafragma y las de los ojos: su orden crece con lo que les llega, en vez de repartirse siempre las mismas espigas
     TIPOS_NUEVOS += ('MOTO_F',)
     TIPOS['MOTO_F'] = dataclasses.replace(TIPOS['MOTO_S'], nombre='MOTO_F', homeo='intrinseca')
 if GUIA.get('zonas'):
@@ -403,6 +403,36 @@ def poblaciones(G):
         for h in 'ID':
             for pob in (f'sal.medular.{h}.motoneuronas', PREMOTORA.format(h=h), IA.format(h=h)) + ((PREMOTORA_B.format(h=h),) if GUIA.get('prb') else ()):
                 G.pobs[pob].extra['m_min'] = int(GUIA['mmin'])
+    if GUIA.get('vis'):
+        # ENSAYO: la vista y la mirada, con las neuronas que tendrían a escala 1 (como mucho «vis» por población).  Al 10 % cada mitad de la retina son
+        # 10 x 6 puntos y el recto lateral lo mueven tres motoneuronas: un disco de 25 grados cambiaba 20 células y los ojos no iban hacia él (p143_ver.py)
+        for nombre, p in G.pobs.items():
+            if nombre.startswith(('ent.retina.', 'tal.lgn.', 'mes.cs.', 'pon.frpp.', 'pon.omnipausa.', 'sal.ocular.') + (('ent.vestibular.', 'pon.vestibular.') if GUIA.get('ojn') else ())) \
+                    or (GUIA.get('mirz') and nombre.endswith('.visaud')):
+                if p.grupos:
+                    p.extra['m_min'] = int(min(p.n, GUIA['vis']) / len(p.grupos))
+                else:
+                    p.n_min = int(min(p.n, GUIA['vis']))
+                if nombre.startswith('sal.ocular.'):
+                    p.tipo, p.homeostasis = 'MOTO_I' if GUIA.get('mint') else 'MOTO_F', 0.0
+                if GUIA.get('ojn') and nombre.startswith(('sal.ocular.', 'pon.frpp.')):
+                    # «ojn»: cuántas veces más.  El recto lateral lo movían 32 motoneuronas, y su ruido llevaba el ojo 20 grados de un lado a otro
+                    if p.grupos:
+                        p.extra['m_min'] = int(p.n * GUIA['ojn'] / len(p.grupos))
+                    else:
+                        p.n_min = int(p.n * GUIA['ojn'])
+                if GUIA.get('fijo') and nombre.startswith('pon.frpp.'):
+                    # «fijo» (Hz): las neuronas que lanzan las sacadas callan mientras se fija la vista.  Con la media de 2 Hz que les pedía su
+                    # homeostasis, disparaban solas y todas a la vez, y los dos ojos saltaban 12 grados a un lado y a otro sin nada que mirar
+                    p.tasa, p.homeostasis = GUIA['fijo'], 0.0
+                if GUIA.get('csp') and nombre.startswith('mes.cs.') and nombre.endswith('.profundo'):
+                    p.tasa, p.homeostasis = GUIA['csp'], 0.0                  # y lo mismo la capa del colículo que las manda
+                if GUIA.get('css') and nombre.startswith('mes.cs.') and nombre.endswith('.superficial'):
+                    p.tasa, p.homeostasis = GUIA['css'], 0.0
+                if nombre.startswith('ent.retina.') and p.grupos:
+                    # cuánto responde a que cambie la luz de todo el campo: con 1, cada parpadeo encendía la retina entera y tapaba lo que hay delante
+                    p.extra['entero'] = GUIA.get('ente', 0.1)
+                    p.extra['activa'] = GUIA.get('reta', 100.0)                # Hz con el mayor contraste (sin esto, 32)
     if GUIA.get('etmin'):
         for h in 'ID':
             G.pobs[f'ctx.m1.{h}.L5_ET'].n_min = int(GUIA['etmin'])
@@ -477,6 +507,21 @@ def conexiones(G):
         G.con(o, PREMOTORA, k, o=(0.35, 0.7), d=(0.5, 1.0), sigma=0.03, w=0.10,
               via='cst sobre las premotoras de los extensores', **F)
     G.con('mes.rojo.{c}.magno', PREMOTORA, 4, d=(7 / 20.0, 10 / 20.0), sigma=1.0, w=0.10, via='rubroespinal (cruzado)', **F)
+    if GUIA.get('vis'):
+        # El reflejo de mirar.  En el genoma todo el mapa del colículo empujaba igual a los ojos, y mandaba girar el cuello con el esternocleidomastoideo
+        # del otro lado, que lo gira hacia donde no es.  Aquí empuja más lo que está más lejos del centro («mirs», peso), y gira el del mismo lado
+        G.proys = [pr for pr in G.proys if pr.via != 'tectorreticular (cruzada): sacadas' and not (pr.origen.startswith('mes.cs.') and pr.destino.startswith('sal.cuello.'))]
+        for k, a in ((2, 0.0), (8, 0.25), (16, 0.5), (26, 0.75)):
+            G.con('mes.cs.{h}.profundo', 'pon.frpp.{c}.exc', k, o=(a, a + 0.25), sigma=1.0, w=GUIA.get('mirs', 0.2), via='tectorreticular (cruzada): sacadas, por excentricidad', **F)
+        G.con('mes.cs.{h}.profundo', 'sal.cuello.{h}.XI', 4, sigma=1.0, w=0.08, via='tectoespinal: gira la cabeza hacia lo que ve', **F)
+        if GUIA.get('mirz'):
+            # Dónde está lo que ve, para el cerebelo que gira y levanta la cabeza: del colículo, punto por punto, a los núcleos del puente, y de ahí al
+            # vermis posterior, que es el de la mirada.  «mirz»: cuántas de sus 2000 fibras paralelas le llegan de ahí a cada Purkinje del cuello
+            G.proys = [pr for pr in G.proys if pr.via != 'tectopontina']
+            G.con('mes.cs.{h}.profundo', 'pon.np.{h}.visaud', 12, sigma=0.05, w=GUIA.get('mirp', 0.2), via='tectopontina: en su sitio del mapa', **F)
+            for pr in G.proys:
+                if pr.destino.startswith('cbl.verm_post.') and pr.destino.endswith('.granulo') and pr.origen.endswith('.visaud'):
+                    pr.sigma = 0.08
     if GUIA.get('resp'):
         # Respirar según el esfuerzo.  Al frénico solo le llegaba el compás del centro respiratorio: una espiga por respiración, pidiera lo que
         # pidiera, y su homeostasis borraba lo demás en medio minuto.  Con las piernas tensas el cuerpo gastaba cuatro veces lo que en reposo, seguía
@@ -681,6 +726,22 @@ def conexiones(G):
             G.con(MLI_Z, PURK_C, GUIA.get('mlk', 200), o=(0.5, 1.0) if GUIA.get('sep') else (0.0, 1.0), sigma=1.0, w=GUIA['mli'], via='células estrelladas y en cesta', **F)
         G.con('pon.np.{c}.motor', NUC_C, 8, sigma=1.0, w=0.05, via='colaterales musgosas', **F)
         G.con('ent.propio.{h}.cuerpo', NUC_C, 4, sigma=1.0, w=0.05, via='colaterales musgosas', **F)
+    if GUIA.get('vis') and GUIA.get('mirz'):
+        # las Purkinje que levantan y giran la cabeza cambian «mirz» de sus 2000 fibras del lóbulo VIII por otras del vermis posterior, que traen dónde está
+        # lo que ve.  Cada lado del cerebelo sabe de lo que hay en el suyo
+        suyas = []
+        for pr in G.proys:
+            if pr.via == 'fibras paralelas' and '.VIII.' in pr.origen:
+                h, giro = pr.origen.split('.')[2], (0.5, 1.0)
+                if pr.destino == PURK_C.format(h=h) and pr.d == (0.0, 1.0):
+                    suyas += [dataclasses.replace(pr, d=(0.0, 0.5)), dataclasses.replace(pr, d=giro, k=pr.k - GUIA['mirz']),
+                              dataclasses.replace(pr, d=giro, k=GUIA['mirz'], origen=f'cbl.verm_post.{h}.granulo')]
+                    continue
+                if pr.destino == PURK_Z.format(h=h) and pr.d in ((0.25, 0.3), (0.75, 0.8)):
+                    suyas += [dataclasses.replace(pr, k=pr.k - GUIA['mirz']), dataclasses.replace(pr, k=GUIA['mirz'], origen=f'cbl.verm_post.{h}.granulo')]
+                    continue
+            suyas.append(pr)
+        G.proys = suyas
     if GUIA.get('gesp'):
         # ENSAYO: en los lóbulos del cuerpo (anterior y VIII), más dendritas de cada granulosa para el sentido muscular
         # (espinocerebelosa) y menos para la corteza motora.  Cada una tiene cuatro

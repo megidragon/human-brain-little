@@ -55,7 +55,8 @@ class Haz:
             self.base = float(p.extra.get('tasa_base', 2.0))              # tasa espontánea
             self.presinaptica = float(p.extra.get('presinaptica', 0.0))   # fibras Ib: parte de la fuerza propia que no pasa
             self.gamma = float(p.extra.get('gamma', 1.0))                 # husos: qué parte de su sensibilidad tienen con el músculo flojo
-            self.activa = float(tasa_activa(self.base))                   # tasa con estímulo intenso
+            self.entero = float(p.extra.get('entero', 1.0))               # retina: cuánto responde a que cambie la luz de todo el campo
+            self.activa = float(p.extra.get('activa', tasa_activa(self.base)))   # tasa con estímulo intenso
             self.objetivo = self.base
         else:
             self.base = self.activa = 0.0

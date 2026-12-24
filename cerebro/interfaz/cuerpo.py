@@ -586,7 +586,7 @@ class Cuerpo:
         for lado in LADOS:
             for k in ('w', 'carga', 'externo', 'libre', 'w_libre'):
                 out[f'esqueleto.{k}.{lado}'] = (getattr(self.esqueleto, k), lado)
-            for k in ('Lad', 'Lp'):
+            for k in ('Lad', 'Lp', 'Lps'):
                 out[f'vista.{k}.{lado}'] = (self.vista.ojos[lado], k)
             out[f'oido.onda.{lado}'] = (self.oido._onda, lado)
         for nombre, tabla in (('oido', self.oido.adapta), ('olfato', self.olfato.adapta), ('gusto', self.gusto.adapta),
