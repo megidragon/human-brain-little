@@ -65,7 +65,8 @@ class Formula:
 
 class Tronco(Formula):
     """Lo mismo con el tronco: cada costado siente cuánto se estira y manda en sus dos músculos."""
-    FLANCO = 0.35                                      # cuánto se estira un costado por cada grado de lado (cuerpo-humano/cuerpo.py)
+    FLANCO = 0.72                                      # cuánto se estira un costado por cada grado de lado (cuerpo-humano/cuerpo.py).
+                                                       # p129_tronco.json es de cuando era 0,35: la mitad de fuerza hacia los lados
 
     def paso(self, obs, m, leccion):
         from entrenamiento.fisica.escena import RELAJADO

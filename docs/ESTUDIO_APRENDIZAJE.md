@@ -12,6 +12,8 @@
 
 *El mismo día, en el simulador de física: aprender a sostener la cabeza apenas funciona, y ya se sabe por qué. Está en el apartado 26, con el arreglo que falta probar.*
 
+*24 de diciembre de 2026: con un reflejo de estiramiento y una regla que deja tensar los dos lados, un recién nacido aprende en minutos a sostener la cabeza y a sentarse erguido. Está en el apartado 27.*
+
 ## Conclusión
 
 El cerebro adulto no aprende por diseño. No es un fallo del entrenamiento de Claudio ni un parámetro mal ajustado: son siete causas, medidas una por una, y varias bastan por sí solas.
@@ -1669,13 +1671,13 @@ PLANTILLA=datos/estado_p40_gz2_e0.1 python p113_aprende.py SALIDA leccion=pasar 
 
 `control=1` repite cada ensayo sin que aprenda el cerebelo. Los datos de cada ensayo están en `datos/ap*.json`: una entrada por etapa, con los pesos de cada microzona y de cada vía. Los del banco están en `datos/p112_banco.txt`, y los de P120 a P125, en `datos/p12*.txt`, con sus opciones.
 
-## 26. Sostener la cabeza: qué hace falta y por qué no lo aprende (23 de diciembre de 2026, sin cerrar)
+## 26. Sostener la cabeza: qué hace falta y por qué no lo aprende (23 de diciembre de 2026)
 
 Es el primer objetivo de la escalera del [simulador de física](ENTRENAMIENTO_FISICO.md): dejar la cabeza derecha mientras la silla se inclina. Lo mismo hará falta para sentarse sin correa y para estar de pie.
 
 **Lo que hay.** En diez minutos de práctica, un cerebro con la receta gy1 pasa de 0,03 a 0,14, y se aprueba con 0,80. Su control, que practica lo mismo sin que aprenda el cerebelo, pasa de 0,03 a 0,00. Algo aprende, pero más minutos no lo arreglan: para sostener la cabeza hay que tensar a la vez los dos lados del cuello, y eso es justo lo que su regla no puede aprender. Además, la señal de error se apaga sola en un par de minutos.
 
-**El arreglo de las dos cosas está escrito y sin probar**, en la rama `ensayo/tensar`. Se probará por la noche, con control ([0019](coordinacion/conversaciones/0019-claude.md)).
+**Ya está resuelto**: el [apartado 27](#27-sostenerse-el-circuito-y-la-regla-que-lo-aprenden-24-de-diciembre-de-2026) cuenta cómo. Aquí queda el diagnóstico, con las medidas de ese día.
 
 ![Qué hace falta para sostener la cabeza, y por qué el cerebro no lo aprende](figuras/sostener_la_cabeza.png)
 
@@ -1743,7 +1745,7 @@ En el banco de mover cosas (P112), restarle a cada fibra paralela su actividad m
 
 ### 26.6 Qué falta, por orden
 
-1. **Probar la regla que tensa y la oliva que no se acostumbra**, con control, en `cabeza`. Si no sale, no vale la pena alargar el entrenamiento.
+1. ~~Probar la regla que tensa y la oliva que no se acostumbra, con control, en `cabeza`.~~ Hecho: no bastaban, y lo que faltaba está en el apartado 27.
 2. **Que lleguen al lóbulo VIII el oído interno y el tronco**, y al cerebelo, dónde están las cosas. Son vías conocidas en animales. Cambian la firma del genoma, así que piden un cerebro nuevo desde cero.
 3. **Seguir con la escalera**: tronco, de pie, agarrar, y después mirar y alcanzar.
 
@@ -1765,4 +1767,122 @@ El alumno y su control, desde la raíz, y después sus pesos puestos a mano:
 python -m entrenamiento.fisica entrenar fis_gy1 --minutos 10 --etapa 5 --plantilla estudios/aprendizaje/datos/estado_p40_gy1_e0.1 --eta 0.05
 python -m entrenamiento.fisica entrenar fis_gy1_control --como fis_gy1 --control --plantilla estudios/aprendizaje/datos/estado_p40_gy1_e0.1 --eta 0.05
 python estudios/aprendizaje/p130_tensar.py entrenamiento/alumnos/fis_gy1/cerebro
+```
+
+## 27. Sostenerse: el circuito y la regla que lo aprenden (24 de diciembre de 2026)
+
+**Lo que hay ahora.** Un cerebro recién nacido aprende a sostener la cabeza en 5 o 15 minutos de práctica, según la semilla, y también la sostiene en situaciones que no había visto. Un gemelo que practica lo mismo sin que cambien las sinapsis de su cerebelo se queda como estaba. Después, con 5 minutos más, aprende a sentarse erguido sin correa y no pierde la cabeza; de esto hay todavía una sola semilla, y falta su gemelo.
+
+Es una receta de ensayo, `estudios/aprendizaje/datos/guia_hd3.txt`: el genoma adoptado no cambia.
+
+### 27.1 Qué aprende
+
+La nota va de 0 a 1, y se aprueba con 0,80. Se examina solo, sin nadie que lo sujete y sin aprender, en dos situaciones de 40 o 60 segundos; cuando aprueba, otra vez en dos que no ha visto nunca.
+
+| Sostener la cabeza | Antes | 5 min | 10 min | 15 min | En situaciones nuevas |
+|---|---:|---:|---:|---:|---:|
+| semilla 1 | 0,25 | 0,63 | 0,84 | 0,88 | 0,89 |
+| semilla 2 | 0,25 | 0,90 | | | 0,90 |
+| control de la semilla 2 | 0,25 | 0,24 | | | |
+| la receta de antes (gy1), semilla 1 | 0,03 | 0,11 | 0,14 | | |
+
+A los 10 minutos, el de la semilla 1 aprobó el examen pero no en situaciones nuevas (0,79), y tuvo que seguir practicando. Después pasó al tronco, de dos maneras: es el mismo cerebro, copiado.
+
+| Sentarse erguido, 5 min | Antes | Después | En situaciones nuevas | La cabeza, después |
+|---|---:|---:|---:|---:|
+| sosteniendo él la cabeza | 0,00 | 0,95 | 0,87 | 0,97 |
+| con el maestro sujetándosela | 0,00 | 0,64 | | 0,21 |
+
+### 27.2 Por qué no bastaba con dejarle tensar los dos lados
+
+El apartado 26 acababa en dos arreglos: una regla que deja tensar a la vez los dos músculos contrarios, y una oliva que no se acostumbra al error. Solos no sirven. Lo que falta se fue viendo paso a paso, siempre con la semilla 1:
+
+| Qué lleva el alumno | Cabeza a los 10 min |
+|---|---:|
+| Los dos arreglos, con la receta gy1 | 0,00 |
+| Además, un reflejo de estiramiento en el cuello y el tronco | 0,43 |
+| Además, un cuerpo que se cansa a la velocidad de verdad, y una regla que afloja | 0,59 |
+| Además, los techos de fuerza ajustados (receta hd3) | 0,84 |
+
+- **Nada corregía deprisa.** Sin cerebro y con órdenes constantes, el tronco no se sostiene con ninguna de las cuatro tensiones que se probaron. Con un reflejo que tira en contra de lo que se estira, se sostiene con todas (`p129_sostener.py tronco`).
+- **El cuerpo se cansaba 72 veces más deprisa de lo debido.** Seguía el reloj de Minecraft, donde un día dura veinte minutos.
+- **La cabeza descansaba 15° atrás.** Los músculos que la levantan tienen vez y media la fuerza de los que la bajan, y el alumno los tensaba igual.
+- **El cuello se quedaba al límite y el tronco no llegaba.** La microzona del cuello mandaba hasta el 92 % de la fuerza, y ahí el reflejo ya no puede añadir nada. La del tronco no pasaba de un 10 %.
+
+**El circuito nuevo** es ese reflejo: los husos de cada músculo del cuello y del tronco excitan a sus propias motoneuronas, y más cuanto más tenso está el músculo. Las fuentes están en la [base de conocimiento](../brain-map/04-funcional/03-sistemas-funcionales.md) (2.2). Con los pesos de las microzonas puestos a mano, como si ya hubiera aprendido, la receta hd3 puede (`p130_tensar.py`, un examen de 20 segundos):
+
+| Pesos de las fibras paralelas | Cabeza | Tronco |
+|---|---:|---:|
+| los de nacimiento | 0,18 | 0,00 |
+| un quinto de su tope, en los dos lados | 0,66 | 1,00 |
+| cero, en los dos lados | 0,90 | 1,00 |
+
+El recién nacido sigue sin sostenerse. El reflejo solo ayuda a un músculo que ya esté tenso, y tensarlo es lo que tiene que aprender.
+
+### 27.3 La regla
+
+Cada músculo aprende solo de su error, y no del de su contrario (`coac_cb=0`). Eso tensa los dos lados, porque la cabeza se va unas veces hacia uno y otras hacia el otro. Además, cada espiga de una fibra paralela afloja un poco (`afloja_cb=0.02`): sin eso acaba tenso todo el cuerpo, también lo que nadie corrige. Y la oliva no se acostumbra (`homeo_oliva=0`).
+
+En el banco sin cerebro (`p131_banco_fisico.py`, una semilla) se compararon varias reglas. La de siempre no pasa de 0,16 en diez minutos y las que tensan llegan a 0,97. Entre estas las diferencias son pequeñas y cambian de un minuto a otro. Con el temblor de la orden que tiene el cerebro bajan todas, y lo que más las sube es el reflejo: de 0,44 a 0,60 a los dos minutos.
+
+### 27.4 El cuerpo estaba flojo de lado
+
+Tras practicar el tronco, un alumno lo tensaba bien y no se caía hacia delante ni hacia atrás, pero se vencía 25° hacia un lado. Con el mismo cerebro ya entrenado y un cuerpo más fuerte de lado, la nota de 26 segundos pasa de 0,23 a 1,00. No era cosa de aprender.
+
+El modelo repartía a cada costado 72 N·m. En hombres sanos se han medido 143 hacia la izquierda y 151 hacia la derecha, casi lo mismo que hacia delante, 149 ([McNeill y cols. 1980](https://stacks.cdc.gov/view/cdc/224853), tabla 3). Con 148 N·m, ese alumno saca 1,00 en el examen entero, en las dos situaciones. El cambio está en el módulo del cuerpo del simulador, [megidragon/trainig-physics-simulator#6](https://github.com/megidragon/trainig-physics-simulator/pull/6).
+
+### 27.5 Practicar una cosa le hacía olvidar la otra
+
+En la lección del tronco, el maestro le sujetaba la cabeza. Con la cabeza quieta el cuello no tiene errores, y la regla que afloja lo que nadie corrige iba borrando lo aprendido: en cinco minutos de tronco, la cabeza baja de 0,89 a 0,21.
+
+Lo que lo arregla es lo que hace cualquiera con un bebé: **dejar de sujetarle lo que ya sabe sostener**. Así lo sigue practicando mientras aprende otra cosa. Con eso la cabeza se queda en 0,97, y el tronco sube además más deprisa. El entrenador lo hace ahora siempre; `--sujetar-siempre` vuelve a lo de antes, para comparar.
+
+### 27.6 Estar de pie: hacía falta fuerza
+
+De pie en el andador, que lleva parte del peso, un cuerpo sin cerebro se sostiene con órdenes constantes si los extensores de las piernas tiran bastante más que los flexores: con una diferencia de tres décimas de su fuerza saca 0,98 o más, y con una décima, menos de 0,10 (`p141_de_pie.py`). No hace falta equilibrio fino; hace falta empujar.
+
+El cerebro no podía dar esa fuerza. Con los pesos puestos a mano para que empujara todo lo posible, la microzona de cada extensor llegaba a entre 0,15 y 0,18 de su fuerza. Subir cuánto manda sobre las piernas lo cambia (`p138_techo.py`: un examen de 20 segundos con cada uno de tres pesos, 0, 0,25 y 0,3 veces su tope):
+
+| En las piernas | Fuerza de los extensores | De pie, según el peso |
+|---|---:|---:|
+| el cerebelo manda 2,5 veces más (`psal`) | 0,14 a 0,24 | 0,31 · 0,20 · 0,16 |
+| manda 5 veces más | 0,60 a 0,82 | 1,00 · 1,00 · 1,00 |
+| 2,5 veces más, y un reflejo de estiramiento flojo (`miop=0.4`) | 0,23 a 0,35 | 0,12 · 0,16 · 0,14 |
+| 2,5 veces más, y un reflejo fuerte (`miop=0.8`) | 0,37 a 0,55 | 0,04 · 0,03 · 0,11 |
+
+El reflejo que sostiene el tronco no sirve en las piernas: también tensa los flexores.
+
+### 27.7 Lo innato: agarrar y dar pasos
+
+- **La mano.** Con el reflejo de prensión ([base de conocimiento](../brain-map/04-funcional/03-sistemas-funcionales.md), 2.3), el recién nacido tiene el palito en la mano la mitad del tiempo, pero lo suelta antes de los tres segundos que pide el examen: aguanta 2 veces de 14. Practicar no lo mejoraba, y las causas estaban en cómo se le enseñaba:
+  - Notaba como una corrección que alguien le abriera la mano para dárselo, y aprendía a abrirla: 0,14 → 0,00 en cinco minutos.
+  - Sin ese aviso falso, 0,14 → 0,57 → 0,43 en diez minutos, pero no es aprendizaje: las notas de práctica no suben y los pesos de sus dedos no cambian. El palito se escapa porque la mano afloja poco a poco: aprieta menos, nota menos contacto, y el reflejo se apaga. El maestro solo ayudaba cuando ya se había caído, y así le enseñaba a cerrar una mano vacía. Ahora le aprieta la mano en cuanto afloja; está en prueba.
+- **Los pasos.** Ayer se silenció el generador de pasos de la médula para ver qué se aprendía de cero (25.2). Así, diez minutos de práctica llevan la nota de 0,13 a 0,19. Pero un recién nacido sí da pasos si lo sostienen de pie. Con una pizca de ese generador (`paso=0.02` en vez de 0,0005) da 60 por minuto sin haber practicado, y se aprueba con esos. La receta lleva la mitad, 0,01, para que quede algo que aprender.
+
+### 27.8 Qué falta
+
+1. **Todo seguido, en un solo cerebro**: cabeza, tronco, de pie y pasos, con control y dos semillas. Está en marcha.
+2. **Que lo aprendido dure**: medirlo después de dormir y de practicar otras cosas.
+3. **Mirar y alcanzar.** No se pueden aprender todavía: ni la vista ni el oído interno llegan al cerebelo (26.4).
+4. **Andar sin andador.** El experto que marca el techo de los exámenes tampoco guarda el equilibrio, así que hoy no se podría ni examinar.
+
+### 27.9 Cómo repetirlo
+
+Con el simulador compilado al lado ([cómo se prepara](ENTRENAMIENTO_FISICO.md)) y la tarjeta gráfica:
+
+```sh
+python -m entrenamiento.fisica entrenar ana_fisica --receta sostenerse --minutos 60 --etapa 5 --lecciones cabeza,tronco,de_pie,pasos --dispositivo gpu
+python -m entrenamiento.fisica entrenar ana_control --como ana_fisica --control --dispositivo gpu
+```
+
+La receta `sostenerse` es la hd3 con lo de 27.6 y 27.7; las otras filas de la tabla de 27.6 son esa receta con `psal=2.5` y `paso=0.0005`, y con `miop` en las dos últimas. Los alumnos de la tabla de 27.1 se hicieron con la hd3, y sus notas están en `datos/p140_alumnos.json`.
+
+Las medidas sin alumno, desde la raíz:
+
+```sh
+export PYTHONIOENCODING=utf-8 CEREBRO_DISPOSITIVO=gpu CEREBRO_GUIA="$(cat estudios/aprendizaje/datos/guia_hd3.txt)"
+python estudios/aprendizaje/p129_sostener.py tronco leccion=tronco                    # sin cerebro
+python estudios/aprendizaje/p141_de_pie.py K=0 c=0.05,0.1,0.2 mas=0.1,0.15,0.2,0.3,0.4    # sin cerebro
+python estudios/aprendizaje/p130_tensar.py CARPETA_DEL_CEREBRO parte=tronco pares=como:como,0.2:0.2,0:0 fresco=1
+python estudios/aprendizaje/p139_recien_nacido.py CARPETA_DEL_CEREBRO objetivos=pasos,de_pie seg=20
 ```

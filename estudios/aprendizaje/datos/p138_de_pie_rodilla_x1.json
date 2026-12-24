@@ -1,0 +1,86 @@
+[
+ {
+  "caso": "rodilla_extensor:0+tronco:0.2",
+  "nota": 0.1222,
+  "de_pie": 0.1222,
+  "altura": 1.0534,
+  "fuerza": {
+   "cadera": [
+    0.02,
+    0.04
+   ],
+   "rodilla": [
+    0.02,
+    0.12
+   ],
+   "tobillo": [
+    0.03,
+    0.04
+   ],
+   "tronco": [
+    0.87,
+    0.83
+   ],
+   "cuello": [
+    0.03,
+    0.05
+   ]
+  }
+ },
+ {
+  "caso": "rodilla_extensor:0+tobillo_extensor:0+tronco:0.2",
+  "nota": 0.0,
+  "de_pie": 0.0,
+  "altura": 1.0539,
+  "fuerza": {
+   "cadera": [
+    0.02,
+    0.03
+   ],
+   "rodilla": [
+    0.02,
+    0.1
+   ],
+   "tobillo": [
+    0.02,
+    0.12
+   ],
+   "tronco": [
+    0.87,
+    0.83
+   ],
+   "cuello": [
+    0.03,
+    0.05
+   ]
+  }
+ },
+ {
+  "caso": "rodilla_extensor:0+cadera:0.3+tronco:0.2",
+  "nota": 0.0723,
+  "de_pie": 0.0723,
+  "altura": 1.054,
+  "fuerza": {
+   "cadera": [
+    0.05,
+    0.11
+   ],
+   "rodilla": [
+    0.02,
+    0.1
+   ],
+   "tobillo": [
+    0.03,
+    0.02
+   ],
+   "tronco": [
+    0.86,
+    0.83
+   ],
+   "cuello": [
+    0.02,
+    0.04
+   ]
+  }
+ }
+]
