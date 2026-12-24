@@ -196,7 +196,7 @@ class Agarrar(Ofrecida):
     sostiene = 3.0
     le_abren = False                                   # como a un bebé: alguien le abre la mano, le pone la cosa y se la cierra
     callada = False                                    # ahora mismo, lo que le mueve otro (`tomadas`) no lo nota como una corrección
-    firme = 0.4                                        # lo que aprieta, sumando la palma, los dedos y el pulgar, una mano que no lo va a soltar
+    firme = 0.8                                        # lo que aprieta, sumando la palma, los dedos y el pulgar, una mano que no lo va a soltar (suele apretar 1)
     crece = dict(sostiene=(3.0, None, 1.0), le_abren=[True, False], sin_correa=[False, True], sin_cuello=[False, True])
     reposo = {**SENTADO, 'dedos_mano_D': MANO_ABIERTA}
 
