@@ -124,7 +124,7 @@ class Cerebro:
         from cerebro.interfaz.protocolo import de_json
         from cerebro.sueno import PRESION_TONICA
         if self.correa_callada:
-            callar(obs, leccion.sujeta)
+            callar(obs, [*leccion.sujeta, *(leccion.tomadas if getattr(leccion, 'callada', False) else ())])
         cu, obs = self.cu, de_json(obs)
         if leccion.luz < 1.0 and 'vista' in obs:
             obs['vista'].update({o: (obs['vista'][o] * leccion.luz).astype(np.uint8) for o in LADOS})

@@ -33,12 +33,14 @@ from ..ayuda import Ayuda
 from .alumnos import Cerebro, Premio
 from .escalera import Escalera, Objetivo
 from .examen import examinar, juzgar, varas, vivir
+from .leccion import CABEZA, CORREA
 from .lecciones import LECCIONES
 
 EPISODIO_S = 60.0
 DESCANSO = Objetivo('descanso', 'dormir', titulo='Noches y días, sin maestro')
 PACIENCIA, MEJORA = 6, 0.05                            # etapas sin mejorar al menos esto antes de darlo por atascado
 REPASA = 2                                             # superados que se examinan en cada etapa
+SUELTAN = (('cabeza', 'sin_cuello', CABEZA), ('tronco', 'sin_correa', CORREA))     # la lección, y lo que deja de sujetarle el maestro cuando la supera
 METABOLISMO, DE_ANTES = 1.0, 72.0                       # segundos del cuerpo por segundo de lección: aquí el tiempo es el de verdad, y con el
                                                        # de Minecraft (un día en veinte minutos) tensar el cuello un minuto gasta como más de una hora
 CAMPOS = ('fecha', 'objetivo', 'leccion', 'repaso', 'minutos', 'segundos', 'ayuda', 'veces', 'fuerza_del_maestro', 'nota', 'premios',
@@ -49,14 +51,18 @@ class Escuela(Alumno):
     """ayuda    'a_demanda' (el alumno va solo, y el maestro le ayuda si se equivoca) o un número fijo, de 0 a 1
     premio     ver `alumnos.Premio`;  repaso   por cada minuto del objetivo, los que se repasa de lo superado
     correa_callada   ver `alumnos.Cerebro`.  Se decide al crearlo, y va con él
+    suelta           lo que ya sabe sostener no se lo sujeta nadie mientras practica otra cosa.  Si se lo sujetan, en cinco minutos de
+                     sentarse se le olvida la cabeza (estudio, 27.5).  En los exámenes se le sujeta lo que diga el objetivo
     en_vivo          se puede mirar desde el panel del simulador mientras dura"""
     ARCHIVO, DT_MS = 'fisica.json', 20
 
-    def __init__(self, nombre, ayuda='a_demanda', premio='ninguno', repaso=0.25, avisa=print, correa_callada=False, en_vivo=False, **opciones):
+    def __init__(self, nombre, ayuda='a_demanda', premio='ninguno', repaso=0.25, avisa=print, correa_callada=False, en_vivo=False, suelta=True,
+                 **opciones):
         super().__init__(nombre, dict(desde={}, correa_callada=bool(correa_callada), metabolismo=METABOLISMO), **opciones)
         if self.cu.medio is not None:                  # el sueño y el recambio de sinapsis siguen en el reloj lento
             self.cu.medio.K = float(self.reg.get('metabolismo', DE_ANTES))
         self.ayuda, self.premio, self.repaso, self.avisa, self.en_vivo = ayuda, premio, repaso, avisa, nombre if en_vivo else None
+        self.suelta = suelta
         self.alumno = Cerebro(self.cu, self.reg.get('correa_callada', False))
         self.escalera = Escalera(self.reg)
 
@@ -64,8 +70,14 @@ class Escuela(Alumno):
         return DESCANSO if nombre == DESCANSO.nombre else self.escalera[nombre]
 
     # ------------------------------------------------------------------ práctica
-    def _episodio(self, o, segundos, repaso=False):
+    def _sueltas(self, o):
+        """Las partes que ya sabe sostener y que esta lección le sujetaría, como dificultades de la lección."""
+        sabe = {self.escalera[n].leccion for n in self.reg['superados']} if self.suelta else ()
+        return {k: True for leccion, k, partes in SUELTAN if leccion in sabe and set(partes) & set(LECCIONES[o.leccion].sujeta)}
+
+    def _episodio(self, o, segundos, repaso=False, sueltas=None):
         """Un rato de práctica de un objetivo, en una situación nueva."""
+        sueltas = self._sueltas(o) if sueltas is None else sueltas
         t0, n = time.time(), self.reg['episodios']
         rng, ayuda, fuerza = np.random.default_rng([n, self.reg['semilla']]), Ayuda(dt=self.DT_MS / 1000.0), []
 
@@ -81,7 +93,7 @@ class Escuela(Alumno):
                 fuerza.append(np.mean([abs(m.par[a]) / le.c.fuerza(a, m.par[a]) for a in le.aprende]))
         self.alumno.empezar()
         premio = Premio(self.alumno, self.premio, rng)
-        r = vivir(o.leccion, premio, cuanta, 10 ** 6 + n, o.dificultad, segundos, apunta, en_vivo=self.en_vivo)
+        r = vivir(o.leccion, premio, cuanta, 10 ** 6 + n, {**o.dificultad, **sueltas}, segundos, apunta, en_vivo=self.en_vivo)
         self.reg['episodios'] += 1
         self.reg['minutos'] += segundos / 60.0
         fila = dict(fecha=time.strftime('%Y-%m-%d %H:%M:%S'), objetivo=o.nombre, leccion=o.leccion, repaso=int(repaso),
@@ -97,7 +109,7 @@ class Escuela(Alumno):
             if nuevo:
                 w.writeheader()
             w.writerow(fila)
-        return fila
+        return dict(fila, sueltas=sueltas)
 
     def practicar(self, o, minutos):
         """`minutos` del objetivo y, repartidos entre medias, repasos de los superados, empezando por los que peor lleva."""
@@ -118,7 +130,7 @@ class Escuela(Alumno):
         return dict(objetivo=o.nombre, minutos=round(sum(f['segundos'] for f in suyas) / 60.0, 2),
                     repaso_min=round(sum(f['segundos'] for f in filas if f['repaso']) / 60.0, 2),
                     **{k: [suyas[0][k], suyas[-1][k]] for k in ('ayuda', 'fuerza_del_maestro', 'nota')},
-                    episodios=[[f['objetivo'], f['segundos'], f['repaso']] for f in filas])
+                    episodios=[[f['objetivo'], f['segundos'], f['repaso'], f['sueltas']] for f in filas])
 
     # ------------------------------------------------------------------ exámenes
     def notas(self, nombre):
@@ -240,7 +252,7 @@ class Escuela(Alumno):
             hecho = e['practica']
             if hecho:
                 hecho = self._resumen(self._objetivo(hecho['objetivo']),
-                                      [self._episodio(self._objetivo(n), s, repaso) for n, s, repaso in hecho['episodios']])
+                                      [self._episodio(self._objetivo(n), s, repaso, *(sueltas or [{}])) for n, s, repaso, *sueltas in hecho['episodios']])
             self.examen(e['etapa'], [self.escalera[n] for n in e['examen']], hecho, otras=e.get('otras', 0))
             informe(self.nombre)
 

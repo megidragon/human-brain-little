@@ -1,10 +1,17 @@
 {
+ "agarrar {\"le_abren\": true}": {
+  "nadie": 0.0,
+  "experto": 1.0,
+  "maestro": 1.0,
+  "a_ciegas": 0.0714,
+  "huella": "4bb08db8573b"
+ },
  "agarrar {}": {
   "nadie": 0.0,
   "experto": 1.0,
   "maestro": 1.0,
   "a_ciegas": 0.0,
-  "huella": "e8bd39d4b74e"
+  "huella": "4bb08db8573b"
  },
  "andar {}": {
   "nadie": 0.0,
@@ -39,7 +46,7 @@
   "experto": 1.0,
   "maestro": 1.0,
   "a_ciegas": 0.0,
-  "huella": "0eb667adaa1e"
+  "huella": "a5c6c8d30bf4"
  },
  "comer {\"desvio\": 0.015}": {
   "nadie": 0.0,
@@ -107,7 +114,7 @@
   "experto": 0.9864,
   "maestro": 0.9864,
   "a_ciegas": 0.9864,
-  "huella": "91d1b537556e"
+  "huella": "9e90f6fd235c"
  },
  "recordar {}": {
   "nadie": 0.0,
@@ -141,7 +148,7 @@
   "nadie": 0.0,
   "experto": 1.0,
   "maestro": 1.0,
-  "a_ciegas": 0.0606,
-  "huella": "420c2adee385"
+  "a_ciegas": 0.1751,
+  "huella": "d488c91724e3"
  }
 }

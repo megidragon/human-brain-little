@@ -26,10 +26,20 @@ leccion = "mirar"
 necesita = ["cabeza"]
 ensena = "Que un movimiento dependa de lo que ve."
 
+# Un recién nacido cierra la mano sobre lo que le toca la palma, pero no sabe abrirla cuando se lo acercan: primero se lo ponen en la mano
+[[objetivo]]
+nombre = "agarrar-dado"
+leccion = "agarrar"
+dificultad = { le_abren = true }
+depende = false
+titulo = "No soltar lo que le ponen en la mano"
+ensena = "No aflojar mientras sostiene algo. La mano se la abren y se la cierran, como a un bebé."
+
 [[objetivo]]
 nombre = "agarrar"
 leccion = "agarrar"
-ensena = "Cerrar la mano cuando algo la toca, y no aflojar mientras lo sostiene."
+necesita = ["agarrar-dado"]
+ensena = "Tener la mano abierta cuando le acercan algo, y cerrarla cuando lo toca."
 
 [[objetivo]]
 nombre = "tocar"
@@ -50,9 +60,12 @@ necesita = ["boca-cerca"]
 ensena = "El camino entero, encadenado con lo que ya sabía."
 
 # ---------------------------------------------------------------------- sentado, sin que lo sujeten
+# Como la cabeza: el tronco se sostiene tensándolo por los dos lados, con el reflejo de estiramiento (estudios/aprendizaje/p129_sostener.py), y
+# vale hacerlo así, aunque no dependa de hacia dónde lo empujen
 [[objetivo]]
 nombre = "tronco"
 leccion = "tronco"
+depende = false
 ensena = "Aguantar su propio peso, y volver a su sitio cuando lo mueven."
 
 [[objetivo]]
@@ -69,10 +82,10 @@ nombre = "de_pie"
 leccion = "de_pie"
 ensena = "Empujar el suelo con las dos piernas, y no doblarse."
 
+# No necesita «de_pie»: un recién nacido ya da pasos si lo sostienen, meses antes de tenerse de pie
 [[objetivo]]
 nombre = "pasos"
 leccion = "pasos"
-necesita = ["de_pie"]
 ensena = "Alternar las piernas, con el ritmo de la médula. Casi sin peso, y con el tronco sujeto."
 
 # ---------------------------------------------------------------------- el día y la noche
@@ -115,7 +128,7 @@ ensena = "Lo mismo, mirando dónde está el cubo."
 [[objetivo]]
 nombre = "andar"
 leccion = "andar"
-necesita = ["pasos", "tronco"]
+necesita = ["de_pie", "pasos", "tronco"]
 ensena = "Avanzar, con más peso en las piernas y el tronco suelto."
 
 [[objetivo]]

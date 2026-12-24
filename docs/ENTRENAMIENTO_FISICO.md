@@ -45,16 +45,18 @@ La orden dice qué experimento hay que iniciar en el panel del simulador, y repi
 ## Entrenar a un alumno
 
 ```bash
-python -m entrenamiento.fisica entrenar ana_fisica --minutos 60 --dispositivo gpu
+python -m entrenamiento.fisica entrenar ana_fisica --receta sostenerse --minutos 60 --dispositivo gpu
 ```
 
-Si no existe, nace del cerebro de fábrica de esa escala (`--escala`, 0,1 por omisión). Si ya existe, sigue donde estaba. Va por etapas:
+Si no existe, nace con esa receta. Si ya existe, sigue donde estaba, y la receta no hace falta repetirla: la lleva apuntada. Va por etapas:
 
 1. **Practica** unos minutos el objetivo que le toca (`--etapa`, 10). Uno de cada cinco es de repaso de lo que ya superó.
 2. **Se examina** solo, sin aprender y sin premio: del objetivo, y de dos de los superados.
 3. **Si aprueba**, se examina otra vez en situaciones que no ha visto nunca. Si vuelve a aprobar, el objetivo está superado y pasa al siguiente.
 
-Mientras practica va solo. El maestro le ayuda cuando una articulación lleva 0,3 segundos lejos de donde debería (más de un octavo de su recorrido): la coge, la lleva y la suelta al medio segundo. Llevarlo siempre de la mano no le enseña, porque aprende a querer quedarse donde ya está ([ayuda.py](../entrenamiento/ayuda.py)). Con `--ayuda 0.5` el maestro pone siempre la mitad.
+Mientras practica va solo. El maestro le ayuda cuando una articulación lleva 0,3 segundos lejos de donde debería (más de un octavo de su recorrido): la coge, la lleva y la suelta al medio segundo. Cada lección puede decir de otra manera qué es ir mal: en la de sostener algo, que la mano afloje. Llevarlo siempre de la mano no le enseña, porque aprende a querer quedarse donde ya está ([ayuda.py](../entrenamiento/ayuda.py)). Con `--ayuda 0.5` el maestro pone siempre la mitad.
+
+**Lo que ya sabe sostener no se lo sujeta nadie.** Cuando supera `cabeza`, el maestro deja de sujetarle la cabeza en las demás lecciones, y cuando supera `tronco`, le quita la correa. Si se los siguieran sujetando, se le olvidarían en pocos minutos ([estudio, 27.5](ESTUDIO_APRENDIZAJE.md#27-sostenerse-el-circuito-y-la-regla-que-lo-aprenden-24-de-diciembre-de-2026)). En los exámenes sí se le sujeta lo que diga el objetivo.
 
 | Orden | Para qué |
 |---|---|
@@ -63,10 +65,23 @@ Mientras practica va solo. El maestro le ayuda cuando una articulación lleva 0,
 | `informe ALUMNO` | Rehacer el informe |
 | `escalera ALUMNO` | Por dónde va |
 
-Dos opciones de `entrenar` para ensayos, las dos apagadas si no se piden:
+### Con qué cerebro nace
+
+Una **receta** dice de qué cerebro nace un alumno y con qué regla aprende. Son archivos de [recetas/](../entrenamiento/fisica/recetas/):
+
+| Receta | Para qué |
+|---|---|
+| [sostenerse](../entrenamiento/fisica/recetas/sostenerse.toml) | La que ha aprendido a sostener la cabeza y a sentarse erguido. Tiene los reflejos de un recién nacido: estiramiento, prensión y pasos |
+
+La primera vez cría al recién nacido, en un minuto o dos, y lo guarda en `resultados/recien_nacidos/`. Otra `--semilla` es otro recién nacido. Sin `--receta` nace el cerebro de fábrica, el mismo que vive en Minecraft: no tiene esos reflejos ni esa regla, y no se ha probado en estas lecciones.
+
+### Opciones para ensayos
+
+Apagadas si no se piden:
 
 - `--lecciones cabeza,tronco,de_pie`: solo le tocan los objetivos de esas lecciones. Sirve para practicar una rama mientras otra está atascada.
-- `--correa-callada`: el alumno no nota la correa ni nada de lo que lo sujeta en lo que esa lección no enseña. Se decide al crearlo y va con él.
+- `--correa-callada`: el alumno no nota la correa ni nada de lo que lo sujeta en lo que esa lección no enseña. Se decide al crearlo y va con él. La receta `sostenerse` ya la pide.
+- `--sujetar-siempre`: le sujeta también lo que ya sabe sostener, para comparar.
 
 Para parar sin perder nada, se crea un archivo vacío llamado `PARAR` en la carpeta del alumno: termina la etapa y lo guarda todo.
 
@@ -100,7 +115,7 @@ Una nota sola engaña. Cada examen tiene al lado con qué compararla, y para sup
 
 El examen mismo también se examina antes de usarlo, con `comprobar`: tiene que aprobarlo un experto con los mismos músculos, y suspenderlo un cuerpo inerte. Si no, no dice nada del cerebro.
 
-**Para afirmar que aprendió hace falta además un control:** otro alumno que hace exactamente lo mismo, episodio a episodio, pero con el aprendizaje de los movimientos parado. Si mejora igual, no era aprendizaje.
+**Para afirmar que aprendió hace falta además un control:** otro alumno que nace del mismo cerebro y hace exactamente lo mismo, episodio a episodio, pero con el aprendizaje de los movimientos parado. Si mejora igual, no era aprendizaje. Si se corta, o si el otro ha seguido practicando, la misma orden lo retoma donde estaba.
 
 ```bash
 python -m entrenamiento.fisica entrenar ana_control --como ana_fisica --control --dispositivo gpu
@@ -119,6 +134,14 @@ Son falsos aciertos que salieron al medir, y por eso cada uno tiene ahora su fre
 | Va a por el cubo | El cubo casi no cambiaba de sitio: a ciegas acertaba 9 de 10 | Se mueve más, y se compara con hacerlo de memoria |
 | Mira lo que aparece | Aparecía de frente, y bastaba con no moverse | Aparece siempre a un lado |
 
+Y tres falsos fracasos, en los que el cerebro no tenía la culpa:
+
+| Parecía que… | Y era que… | Ahora |
+|---|---|---|
+| No aprende a sentarse erguido: se vence de lado | El cuerpo tenía hacia los lados la mitad de fuerza que una persona | Corregido en el módulo del cuerpo ([megidragon/trainig-physics-simulator#6](https://github.com/megidragon/trainig-physics-simulator/pull/6), sin integrar todavía) |
+| No aprende a no soltar lo que le dan | Notaba como una corrección que alguien le abriera la mano para dárselo, y aprendía a abrirla | Lo que le mueve otro para preparar la prueba no lo nota como un error |
+| Lo mismo, otra vez | El maestro solo le ayudaba cuando ya se le había caído: le enseñaba a cerrar una mano vacía | Le aprieta la mano en cuanto afloja, con la cosa todavía dentro |
+
 ## Las lecciones
 
 `python -m entrenamiento.fisica lecciones` cuenta cada una, con lo que se puede cambiar en ella.
@@ -128,7 +151,7 @@ Son falsos aciertos que salieron al medir, y por eso cada uno tiene ahora su fre
 | `cabeza` | Dejar la cabeza derecha mientras la silla se inclina | Sentado, con correa |
 | `mirar` | Volver la cara hacia lo que aparece | Sentado, con correa |
 | `tocar` | Llevar la mano a lo que le ofrecen | Sentado, con correa |
-| `agarrar` | Cerrar la mano y sostener un palito | Sentado, con correa |
+| `agarrar` | Cerrar la mano y sostener un palito. Primero se lo ponen dentro, como a un bebé (`le_abren`) | Sentado, con correa |
 | `boca` | Llevarse el pan a la boca y abrirla | Sentado, con correa |
 | `tronco` | Volver a ponerse derecho | Sentado, sin correa |
 | `seguir` | Que la mano vaya con algo que se mueve | Sentado, con correa |
@@ -289,4 +312,5 @@ Están en [entrenamiento/fisica/](../entrenamiento/fisica/):
 | `examen.py` | Los exámenes, y lo que vale cada nota. Lo medido se guarda en `varas.json` |
 | `escalera.py`, `escalera.toml` | Los objetivos, y qué toca ahora |
 | `escuela.py`, `informe.py` | Las etapas de un alumno, y su informe |
+| `recetas.py`, `recetas/` | De qué cerebro nace un alumno nuevo |
 | `prueba_escalera.py` | Comprueba la escalera y la escuela con un alumno de mentira, sin simulador |

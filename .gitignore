@@ -3,6 +3,7 @@
 # el primer experimento que los necesite.
 resultados/estado_adulto_*/
 resultados/genoma_anterior/
+resultados/recien_nacidos/
 
 # Registros de ejecución
 resultados/log_*.txt

@@ -17,7 +17,7 @@ import argparse
 import os
 import sys
 
-from ..alumno import ALUMNOS, como_se_crio, num
+from ..alumno import ALUMNOS, RAIZ, como_se_crio, num
 
 PUERTO = 8765
 
@@ -58,10 +58,12 @@ def _partes(argv):
     t.add_argument('--control', action='store_true', help='las microzonas del cerebelo no aprenden')
     t.add_argument('--escala', type=float, default=0.1)
     t.add_argument('--semilla', type=int, default=1)
+    t.add_argument('--receta', help='de qué cerebro nace y con qué regla aprende: un archivo de recetas/')
     t.add_argument('--plantilla', help='carpeta del cerebro de partida, si no es el de esa escala y esa semilla')
     t.add_argument('--plasticidad', type=float, default=2.0)
     t.add_argument('--eta', type=float, help='cuánto cambian las microzonas')
     t.add_argument('--correa-callada', action='store_true', help='no nota lo que le sujeta lo que la lección no enseña (alumnos.Cerebro)')
+    t.add_argument('--sujetar-siempre', action='store_true', help='le sujeta también lo que ya sabe sostener solo: así se le olvida (para comparar)')
     t.add_argument('--lecciones', type=lambda x: tuple(x.split(',')), default=(), help='solo los objetivos de esas lecciones, separadas por comas')
     x = sub.add_parser('examinar', help='lo examina, sin que aprenda')
     x.add_argument('alumno')
@@ -184,6 +186,21 @@ def _examen(o, semilla=1):
 
 
 # ====================================================================== un alumno
+def _nace(a):
+    """De dónde sale un alumno nuevo: del mismo cerebro que otro, si va a hacer lo mismo que él, o de una receta."""
+    if a.como:
+        otro = como_se_crio(_ruta(a.como))
+        if otro is None:
+            raise SystemExit(f'no hay ningún alumno «{a.como}» en esta escuela')
+        a.plantilla, a.eta, a.correa_callada = os.path.join(RAIZ, otro['plantilla']), otro.get('eta'), otro.get('correa_callada', False)
+    elif a.receta:
+        from .recetas import leer, poner, recien_nacido
+        r = leer(a.receta)
+        poner(r)
+        a.plantilla = a.plantilla or recien_nacido(a.receta, a.escala, a.semilla, a.dispositivo, a.hilos)
+        a.eta, a.correa_callada = r.get('eta') if a.eta is None else a.eta, a.correa_callada or r.get('correa_callada', False)
+
+
 def main(argv=None):
     for f in (sys.stdout, sys.stderr):
         try:
@@ -202,7 +219,9 @@ def main(argv=None):
             return mostrar(a.objetivo, a.quien, a.puerto, a.dispositivo, a.hilos)
         except KeyboardInterrupt:
             return 0
-    como_se_crio(_ruta(a.alumno))                      # su genoma y sus músculos, antes de importar nada del cerebro
+    suyo = como_se_crio(_ruta(a.alumno))               # su genoma y sus músculos, antes de importar nada del cerebro
+    if a.orden == 'entrenar' and suyo is None:
+        _nace(a)
     from .informe import informe
     if a.orden == 'informe':
         print(informe(a.alumno, a.salida))
@@ -213,7 +232,7 @@ def main(argv=None):
     opciones = dict(dispositivo=a.dispositivo, hilos=a.hilos, en_vivo=a.en_vivo)
     if a.orden == 'entrenar':
         s = Escuela(a.alumno, a.ayuda, a.premio, a.repaso, plantilla=a.plantilla, escala=a.escala, semilla=a.semilla, plasticidad=a.plasticidad,
-                    control=a.control, eta=a.eta, correa_callada=a.correa_callada, **opciones)
+                    control=a.control, eta=a.eta, correa_callada=a.correa_callada, suelta=not a.sujetar_siempre, **opciones)
         if a.como:
             s.seguir_a(a.como)
         else:

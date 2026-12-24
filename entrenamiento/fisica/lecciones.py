@@ -194,7 +194,10 @@ class Agarrar(Ofrecida):
     aprende, sujeta = ('dedos_mano_D',), CORREA + CABEZA + brazo('D')[:3]
     segundos, aprobado, depende = 60.0, 0.7, True
     sostiene = 3.0
-    crece = dict(sostiene=(3.0, None, 1.0), sin_correa=[False, True], sin_cuello=[False, True])
+    le_abren = False                                   # como a un bebé: alguien le abre la mano, le pone la cosa y se la cierra
+    callada = False                                    # ahora mismo, lo que le mueve otro (`tomadas`) no lo nota como una corrección
+    firme = 0.4                                        # lo que aprieta, sumando la palma, los dedos y el pulgar, una mano que no lo va a soltar
+    crece = dict(sostiene=(3.0, None, 1.0), le_abren=[True, False], sin_correa=[False, True], sin_cuello=[False, True])
     reposo = {**SENTADO, 'dedos_mano_D': MANO_ABIERTA}
 
     def preparar(self):
@@ -207,22 +210,37 @@ class Agarrar(Ofrecida):
         self.ofrecer(mano + APARTE, giro)
         yield from self.quieto(1.0, 'reposo')
         while True:
+            self.le_mueven_los_dedos(False)
             yield from self.enderezar()
             yield from self.espera()
+            if self.le_abren:
+                self.le_mueven_los_dedos()
+                yield from self.quieto(0.4, 'le abren la mano')
             yield from self.poner_en(mano, giro)
             yield from self.ir({'dedos_mano_D': MANO_CERRADA}, 0.4, 'cerrar')
             yield from self.quieto(0.4)
             self.soltar()
+            self.le_mueven_los_dedos(False)
             yield from self.quieto(self.sostiene, 'sostener')
             self.apuntar('sostenidas', self.m.medidas['sostener']['logrado'])
             self.ofrecer(mano, giro)
+            self.le_mueven_los_dedos()
             yield from self.quieto(0.4, 'devolver')
             yield from self.ir({'dedos_mano_D': MANO_ABIERTA}, 0.4, 'abrir')
             yield from self.llevar_cosa(mano + DEBAJO, 0.6, giro, 'se va')
 
+    def le_mueven_los_dedos(self, si=True):
+        """Alguien le abre la mano para darle la cosa o para quitársela.  No es un error suyo: si lo notara como los tirones del maestro,
+        aprendería a abrir la mano justo cuando tiene algo dentro."""
+        self.tomadas, self.callada = {'dedos_mano_D': 1.0} if si else {}, si
+
     def lejos(self, m):
-        # una mano cerrada sobre algo no llega a cerrarse del todo: lo que cuenta es que lo tenga
-        return 0.0 if self.fase == 'sostener' and m.medidas['sostener']['mano'] < 0.045 else super().lejos(m)
+        """Mientras lo sostiene, el maestro le aprieta la mano en cuanto afloja.  Si esperase a que se le cayera, le enseñaría a cerrar una
+        mano vacía.  Y si se la abren y se la cierran, en lo demás no se le pide nada."""
+        if self.fase == 'sostener':
+            aprieta = sum(x['presion'] for x in m.obs['tacto'] if x['parte'] == 'mano' and x['lado'] == 'D')
+            return 1.0 if m.medidas['sostener']['mano'] < 0.045 and aprieta < self.firme else 0.0
+        return 0.0 if self.le_abren or self.callada else super().lejos(m)
 
     def medir(self, m):
         if self.fase == 'sostener' and self.en_fase > 0.5:

@@ -16,6 +16,7 @@ from . import escuela as S
 from .alumnos import callar
 from .escalera import DELANTE, Escalera, Objetivo, leer, paso
 from .lecciones import LECCIONES
+from .recetas import hay, leer as leer_receta
 
 
 def ok(que, bien, detalle=''):
@@ -34,16 +35,17 @@ class DeMentira(S.Escuela):
     def __init__(self, carpeta, techo=None, por_minuto=0.05, olvida=()):
         self.nombre, self.carpeta, self.dicho = 'mentira', carpeta, []
         self.reg = dict(alumno='mentira', semilla=1, control=False, minutos=0.0, episodios=0, etapas=[], desde={})
-        self.ayuda, self.premio, self.repaso, self.avisa = 'a_demanda', 'ninguno', 0.25, self.dicho.append
+        self.ayuda, self.premio, self.repaso, self.avisa, self.suelta = 'a_demanda', 'ninguno', 0.25, self.dicho.append, True
         self.escalera, self.sabe, self.techo, self.por_minuto, self.olvida = Escalera(self.reg), {}, techo or {}, por_minuto, olvida
         os.makedirs(carpeta, exist_ok=True)
 
-    def _episodio(self, o, segundos, repaso=False):
+    def _episodio(self, o, segundos, repaso=False, sueltas=None):
         techo = self.techo.get(o.nombre, self.techo.get(o.leccion, 1.0) if not o.antes_de else 1.0)
         self.sabe[o.nombre] = min(techo, self.sabe.get(o.nombre, 0.0) + self.por_minuto * segundos / 60.0)
         self.reg['episodios'] += 1
         self.reg['minutos'] += segundos / 60.0
-        return dict(objetivo=o.nombre, segundos=segundos, repaso=int(repaso), ayuda=0.5, fuerza_del_maestro=0.1, nota=self.sabe[o.nombre])
+        return dict(objetivo=o.nombre, segundos=segundos, repaso=int(repaso), ayuda=0.5, fuerza_del_maestro=0.1, nota=self.sabe[o.nombre],
+                    sueltas=self._sueltas(o) if sueltas is None else sueltas)
 
     def examen(self, etapa, objetivos, practica=None, otras=0):
         notas = {}
@@ -88,6 +90,13 @@ def main():
         ok('siempre hay al menos tres por delante', min(siempre) >= DELANTE, f'el mínimo fue {min(siempre)}')
         orden = [n for n in a.reg['superados'] if n in {o.nombre for o in comunes}]
         ok('supera los comunes por orden', orden == [o.nombre for o in comunes] and list(a.reg['superados'].values()) == sorted(a.reg['superados'].values()))
+        cabeza, tronco = (a.reg['superados'][n] + 0.01 for n in ('cabeza', 'tronco'))
+        antes = [x for e in a.reg['etapas'] if e['practica'] and e['minutos'] <= cabeza for x in e['practica']['episodios']]
+        luego = [x for e in a.reg['etapas'] if e['practica'] and e['minutos'] - e['practica']['minutos'] - e['practica']['repaso_min'] > tronco
+                 for x in e['practica']['episodios']]
+        ok('nadie le sujeta lo que ya sabe sostener', antes and luego and not any(x[3] for x in antes) and all(
+            x[3] == {k: True for _, k, partes in S.SUELTAN if set(partes) & set(LECCIONES[a.escalera[x[0]].leccion].sujeta)} for x in luego),
+           f'{sum(bool(x[3]) for x in luego)} de {len(luego)} ratos')
         ok('y la escalera sigue', len(a.reg['superados']) > len(comunes), f'{len(a.reg["superados"])} superados, {len(a.reg["propios"])} creados')
         veces = {}
         for x in a.reg['propios']:
@@ -155,6 +164,12 @@ def main():
         ok('lo que le sujetan', [obs['articulaciones'][n]['carga'] for n in ('tronco_I', 'tronco_D')] == [0.0, 0.0] and 'cabeceo' not in obs['cabeza_llevada'])
         ok('y solo eso', obs['articulaciones']['hombro_D'] == dict(angulo=0.1, carga=0.5) and obs['articulaciones']['tronco_I']['angulo'] == 0.1
            and obs['cabeza_llevada'] == dict(giro=0.3))
+
+        print('Las recetas')
+        for n in hay():
+            r = leer_receta(n)
+            ok(f'{n}: se lee, y sus opciones tienen valor', all(float(x.split('=')[1]) is not None for k in ('guia', 'memoria') for x in r[k].split(','))
+               and set(r) <= {'guia', 'memoria', 'musculos', 'eta', 'correa_callada'}, f'{len(r["guia"].split(","))} del genoma')
 
         print('Lo que está mal escrito')
         ok('un objetivo que no existe se dice claro', _falla(lambda: a.escalera['nada'], KeyError))
